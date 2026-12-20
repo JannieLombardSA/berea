@@ -68,7 +68,7 @@ few testers.
 
 - **Content packs:**
   - the format is fixed (schema 1)
-  - the builder in `tools/packs`
+  - the builder in `tools/Berea.PackBuilder`
   - signing and checking
   - the Heidelberg, Belgic and Dort packs (test texts are acceptable until
     permission arrives)

@@ -79,7 +79,7 @@ what the app shows its users, which is Afrikaans.
 | `Berea.Android` | `net10.0-android` | Application and activity classes, manifest, Android implementations of platform services | `Berea.App` |
 | `Berea.Core.Tests` | `net10.0` | xUnit tests for Core | `Berea.Core` |
 | `Berea.App.Tests` | `net10.0` | Avalonia.Headless tests for view models and views | `Berea.App` |
-| `tools/packs` | | The content-pack builder | `Berea.Core` |
+| `tools/Berea.PackBuilder` | `net10.0` | The content-pack builder (a build tool for developers; users never run it) | `Berea.Core` |
 
 Folders: `src/` for the four app projects, `tests/` for the tests, `tools/`
 for build tools, `docs/` for this standard and the release plan, `content/`
@@ -313,7 +313,7 @@ classes. There are never separate views per platform.
 **Content packs.**
 
 - **One SQLite file per work and language edition,** for example
-  `heidelberg-af-1.0.0.berea`, built by `tools/packs` from the source texts
+  `heidelberg-af-1.0.0.berea`, built by `tools/Berea.PackBuilder` from the source texts
   in `content/`.
 - **Each pack holds:**
   - a `pack_info` table with id, title, version, `pack_schema`, licence and
@@ -347,8 +347,11 @@ classes. There are never separate views per platform.
   their plain letters. This is deliberate: "sê" and "se" become one search
   term, but nobody fails to find a word for want of a circumflex.
 - **Apostrophes:**
-  - ’, ‘ and ʼ are changed to `'` and then removed, both when indexing and
-    when searching.
+  - Packs are indexed exactly as written, so snippets keep the proper ’n: the
+    tokeniser itself treats every apostrophe as a separator, so "’n" is
+    indexed as "n".
+  - What a user types is cleaned first: ’, ‘, ʼ, ' and ` become spaces, so
+    every way of typing "’n" searches the same.
   - `'` is **not** added to `tokenchars`, or "’n" and "n" would stop matching
     each other.
 - **No stemming:** none exists for Afrikaans, and a Dutch stemmer damages
