@@ -47,12 +47,6 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
         }
       },
-      "Microsoft.NET.ILLink.Tasks": {
-        "type": "Direct",
-        "requested": "[10.0.16, )",
-        "resolved": "10.0.16",
-        "contentHash": "sgI8rcPxXLAOOISqIU+dkepnoIcblXM8JztjDEeXauzBYU5Ca3oKxPOezZqad/QmGrjFhS5DC42rNiasjOB8qg=="
-      },
       "Avalonia.BuildServices": {
         "type": "Transitive",
         "resolved": "12.0.0",

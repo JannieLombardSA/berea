@@ -8,9 +8,10 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Berea.Core</RootNamespace>
-    <!-- Safe for trimming on Android: no reflection over unknown types. -->
-    <IsTrimmable>true</IsTrimmable>
-    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Not marked IsTrimmable: that makes the SDK add Microsoft.NET.ILLink.Tasks, whose package hash differs
+         between Microsoft's and Linux distributions' builds of .NET, so the lock file could not match both.
+         Trimming is still checked where it happens: the Android publish, where trim warnings stop the build.
+         Keep this library free of reflection over unknown types. -->
   </PropertyGroup>
 
   <ItemGroup>

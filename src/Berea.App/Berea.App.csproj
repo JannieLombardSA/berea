@@ -7,7 +7,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Berea.App</RootNamespace>
-    <IsTrimmable>true</IsTrimmable>
+    <!-- Not marked IsTrimmable, for the same reason as Berea.Core (see its project file). -->
   </PropertyGroup>
 
   <!-- Fonts, images and the bundled packs travel inside the app. -->
