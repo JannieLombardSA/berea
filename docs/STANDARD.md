@@ -522,7 +522,7 @@ These are the plan's principles, written as rules for whoever prepares a text.
 | Android upload keystore | Every APK. Losing it means users can never update. | Two offline copies, never in the repository. Password in a password manager. On CI as an encrypted secret. |
 | Pack-signing key (Ed25519) | `catalogue.json` | Offline only. Packs are signed on Jan's laptop, not on CI. |
 | Windows code signing (SignPath Foundation, or Certum €49) | The Windows installer | With the signing service |
-| Trial keystore (alias `berea-trial`) | Every trial APK, so each trial installs over the last. Never used for a release, so trial and release builds cannot replace each other. | Jan's copy offline; on CI as the secrets `TRIAL_KEYSTORE_BASE64` and `TRIAL_KEYSTORE_PASS` |
+| Trial keystore (alias `berea-trial`) | Every trial APK, so each trial installs over the last. Never used for a release, so trial and release builds cannot replace each other. | In the repository encrypted (`signing/berea-trial.keystore.enc`); its password as the CI secret `TRIAL_KEYSTORE_PASS`, with Jan's copy offline |
 
 The fingerprints of the Android certificate and the pack key are published on
 the download page.

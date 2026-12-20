@@ -10,12 +10,12 @@
 # the Linux and Windows builds and SHA256SUMS, and attach them to a GitHub
 # release as a draft, which Jan checks and publishes by hand.
 #
-# Secrets for the trial channel (Settings > Secrets and variables > Actions).
-# Without them the trial APK is signed with a throwaway key and not published,
+# Secret for the trial channel (Settings > Secrets and variables > Actions):
+#   TRIAL_KEYSTORE_PASS      - the password of signing/berea-trial.keystore.enc, the
+#                              encrypted trial key (alias berea-trial; see signing/README.md)
+# Without it the trial APK is signed with a throwaway key and not published,
 # because every build would then have a different key and could not update the
-# one before it:
-#   TRIAL_KEYSTORE_BASE64    - the trial keystore file, base64-encoded
-#   TRIAL_KEYSTORE_PASS      - its password (the key inside, alias berea-trial, has the same one)
+# one before it.
 #
 # Secrets needed for tagged releases:
 #   ANDROID_KEYSTORE_BASE64  - the upload keystore file, base64-encoded
@@ -82,10 +82,11 @@ jobs:
       - name: Restore the trial signing key
         id: trialkey
         env:
-          TRIAL_KEYSTORE_BASE64: ${{ secrets.TRIAL_KEYSTORE_BASE64 }}
+          TRIAL_KEYSTORE_PASS: ${{ secrets.TRIAL_KEYSTORE_PASS }}
         run: |
-          if [ -n "$TRIAL_KEYSTORE_BASE64" ]; then
-            echo "$TRIAL_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/trial.keystore"
+          if [ -n "$TRIAL_KEYSTORE_PASS" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in signing/berea-trial.keystore.enc \
+              -out "$RUNNER_TEMP/trial.keystore" -pass env:TRIAL_KEYSTORE_PASS
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
