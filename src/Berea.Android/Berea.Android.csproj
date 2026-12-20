@@ -16,9 +16,10 @@
          Based on Jan's GitHub address, which he controls. -->
     <ApplicationId>io.github.jannielombardsa.berea</ApplicationId>
     <ApplicationTitle>Berea</ApplicationTitle>
-    <!-- versionCode = major x 10000 + minor x 100 + patch (docs/STANDARD.md, section 13): 0.1.0 -> 100. -->
-    <ApplicationVersion>100</ApplicationVersion>
-    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <!-- Both come from Directory.Build.props, where the version is set once for every project: the versionCode
+         rises with every build so each trial installs as an update (docs/STANDARD.md, section 13). -->
+    <ApplicationVersion>$(BereaVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(BereaDisplayVersion)</ApplicationDisplayVersion>
 
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>

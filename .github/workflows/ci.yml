@@ -3,11 +3,21 @@
 # On every push and pull request: check code style, build everything (warnings
 # are errors), run the tests, and keep a trial APK for two weeks (Actions >
 # the run > Artifacts) to install on a test phone.
+# On every push to main, once the trial key is set up: also publish the trial
+# APK and version.json to the "trial" pre-release, where the app's
+# "Kyk vir opdaterings" finds them (src/Berea.Core/Updates/UpdateChecker.cs).
 # On a version tag (v0.1.0, v1.0.0, ...): also publish signed Android APKs,
 # the Linux and Windows builds and SHA256SUMS, and attach them to a GitHub
 # release as a draft, which Jan checks and publishes by hand.
 #
-# Secrets needed for tagged releases (Settings > Secrets and variables > Actions):
+# Secrets for the trial channel (Settings > Secrets and variables > Actions).
+# Without them the trial APK is signed with a throwaway key and not published,
+# because every build would then have a different key and could not update the
+# one before it:
+#   TRIAL_KEYSTORE_BASE64    - the trial keystore file, base64-encoded
+#   TRIAL_KEYSTORE_PASS      - its password (the key inside, alias berea-trial, has the same one)
+#
+# Secrets needed for tagged releases:
 #   ANDROID_KEYSTORE_BASE64  - the upload keystore file, base64-encoded
 #   ANDROID_KEYSTORE_PASS    - the keystore password
 #   ANDROID_KEY_ALIAS        - the key's alias inside the keystore
@@ -33,6 +43,10 @@ env:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    # Write access only so the last step can update the "trial" pre-release on pushes to main. Pull requests
+    # from other people's copies always get a read-only token from GitHub, whatever this says.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
 
@@ -63,14 +77,36 @@ jobs:
       - name: Test
         run: dotnet test --no-build -c Release
 
-      # A trial APK on every push, signed with the build machine's throwaway debug key: for testing on Jan's own
-      # phones only, never for handing out (a release APK is signed with the real key, below).
+      # The trial key signs every trial APK the same way, so each one installs as an update over the last.
+      # It is not the release key: trial and release builds can never replace each other.
+      - name: Restore the trial signing key
+        id: trialkey
+        env:
+          TRIAL_KEYSTORE_BASE64: ${{ secrets.TRIAL_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$TRIAL_KEYSTORE_BASE64" ]; then
+            echo "$TRIAL_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/trial.keystore"
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A trial APK on every push, numbered with this run's number (BereaBuildNumber, Directory.Build.props), so
+      # each build has a higher versionCode than the last. For testing only, never for handing out.
       # RestoreLockedMode=false: "-r android-arm64" reaches Core and App too, whose lock files hold no Android
       # entries. The lock files were already enforced by the Restore step above.
       - name: Build trial APK
-        run: >-
-          dotnet publish src/Berea.Android -c Release -f net10.0-android -r android-arm64
-          -p:RestoreLockedMode=false -o out/trial
+        env:
+          TRIAL_KEYSTORE_PASS: ${{ secrets.TRIAL_KEYSTORE_PASS }}
+        run: |
+          SIGN=""
+          if [ "${{ steps.trialkey.outputs.present }}" = "true" ]; then
+            SIGN="-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/trial.keystore \
+                  -p:AndroidSigningStorePass=env:TRIAL_KEYSTORE_PASS -p:AndroidSigningKeyAlias=berea-trial \
+                  -p:AndroidSigningKeyPass=env:TRIAL_KEYSTORE_PASS"
+          fi
+          dotnet publish src/Berea.Android -c Release -f net10.0-android -r android-arm64 \
+            -p:RestoreLockedMode=false -p:BereaBuildNumber=${{ github.run_number }} $SIGN -o out/trial
 
       # One plain .apk, not zipped (archive: false), so a phone can download and install it directly.
       # With archive: false the file name becomes the artifact name, hence the fixed name.
@@ -82,6 +118,33 @@ jobs:
           path: out/Berea-trial.apk
           archive: false
           retention-days: 14
+
+      # The trial channel: replace the APK and version.json on the "trial" pre-release. The APK goes up first,
+      # so version.json never points to an APK that is not there yet. Version numbers come from
+      # Directory.Build.props, so they are worked out in one place only.
+      - name: Publish to the trial channel
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          steps.trialkey.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NUMBER=${{ github.run_number }}
+          CODE=$(dotnet msbuild src/Berea.App -getProperty:BereaVersionCode -p:BereaBuildNumber=$NUMBER)
+          VERSION=$(dotnet msbuild src/Berea.App -getProperty:BereaDisplayVersion -p:BereaBuildNumber=$NUMBER)
+          SHA=$(sha256sum out/Berea-trial.apk | cut -d' ' -f1)
+          SIZE=$(stat -c%s out/Berea-trial.apk)
+          URL="https://github.com/${{ github.repository }}/releases/download/trial/Berea-trial.apk"
+          printf '{ "versionCode": %s, "version": "%s", "apkUrl": "%s", "sha256": "%s", "sizeBytes": %s }\n' \
+            "$CODE" "$VERSION" "$URL" "$SHA" "$SIZE" > out/version.json
+          cat out/version.json
+          if ! gh release view trial > /dev/null 2>&1; then
+            gh release create trial --prerelease --target main --title "Berea (proef)" \
+              --notes "Proefweergawe vir toetsfone. Berea vind dit self onder Instellings > Kyk vir opdaterings."
+          fi
+          gh release upload trial out/Berea-trial.apk --clobber
+          gh release upload trial out/version.json --clobber
+          gh release edit trial --title "Berea $VERSION (proef)"
 
   release:
     # Only for version tags, and only after the build and tests have passed.

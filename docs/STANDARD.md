@@ -368,6 +368,7 @@ classes. There are never separate views per platform.
 | What | When | Where to |
 |---|---|---|
 | Pack downloads (request only, no identifier) | When the user downloads a work | The pack host |
+| Update check: a plain download of `version.json`, then of the APK (no identifier) | When the user taps *Kyk vir opdaterings*, or at start-up if they switched *Kyk self wanneer Berea oopmaak* on (off by default) | GitHub Releases |
 | A problem report or suggestion | Only when the user presses Send | Berea's feedback endpoint |
 | Weekly component counts | Only if the user switched them on (off by default) | Berea's counter endpoint |
 | Encrypted sync data | Only if the user chose that sync method (1.1) | The chosen folder, the other device, or the sync server |
@@ -486,7 +487,10 @@ These are the plan's principles, written as rules for whoever prepares a text.
   branches that pass CI before merging.
 - **App versions** follow Semantic Versioning: 0.x before 1.0, then
   MAJOR.MINOR.PATCH.
-  - The Android `versionCode` is `major × 10000 + minor × 100 + patch`.
+  - The Android `versionCode` is `(major × 10000 + minor × 100 + patch) × 1000 + build`, where *build* is
+    the build server's run number (0 on a laptop). It is set once, in `Directory.Build.props`, and rises with
+    every trial build, so each one installs as an update. 0.1.0 build 12 is `100012`, shown as
+    `0.1.0-proef.12`.
 - **Content packs have their own versions.** A corrected Heidelberg pack is
   1.0.1 without a new app release.
 - **Changelogs:**
@@ -498,7 +502,11 @@ These are the plan's principles, written as rules for whoever prepares a text.
 
 **GitHub Actions** (`.github/workflows/ci.yml`):
 
-- **On every push:** format check, build and tests on Linux.
+- **On every push:** format check, build and tests on Linux, and a trial APK kept for two weeks.
+- **On every push to `main`:** the trial APK and its `version.json` replace those on the `trial`
+  pre-release. Berea's *Instellings > Kyk vir opdaterings* reads that `version.json`, downloads the APK,
+  checks its SHA-256 checksum and hands it to Android's installer, where the user confirms the update.
+  Android itself refuses an update signed with a different key.
 - **On a version tag:**
   - signed Android APKs (one for arm64, plus a universal one)
   - a Linux self-contained `.tar.gz`
@@ -514,6 +522,7 @@ These are the plan's principles, written as rules for whoever prepares a text.
 | Android upload keystore | Every APK. Losing it means users can never update. | Two offline copies, never in the repository. Password in a password manager. On CI as an encrypted secret. |
 | Pack-signing key (Ed25519) | `catalogue.json` | Offline only. Packs are signed on Jan's laptop, not on CI. |
 | Windows code signing (SignPath Foundation, or Certum €49) | The Windows installer | With the signing service |
+| Trial keystore (alias `berea-trial`) | Every trial APK, so each trial installs over the last. Never used for a release, so trial and release builds cannot replace each other. | Jan's copy offline; on CI as the secrets `TRIAL_KEYSTORE_BASE64` and `TRIAL_KEYSTORE_PASS` |
 
 The fingerprints of the Android certificate and the pack key are published on
 the download page.

@@ -1,0 +1,271 @@
+// SETTINGS SCREEN (Instellings): language, animations and updates. Every choice is saved on the device the moment
+// it is made. Language and animations take effect the next time Berea opens, which the screen says plainly.
+
+using System.Globalization;
+using System.Text;
+using Berea.App.Resources;
+using Berea.App.Services;
+using Berea.Core.Settings;
+using Berea.Core.Updates;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace Berea.App.ViewModels;
+
+/// <summary>
+/// The settings screen.
+/// </summary>
+public sealed partial class SettingsViewModel : ViewModelBase
+{
+    /// <summary>"Weergawe {0}", prepared once.</summary>
+    private static readonly CompositeFormat VersionFormat = CompositeFormat.Parse(Strings.Settings_Version);
+
+    /// <summary>"Weergawe {0} is beskikbaar.", prepared once.</summary>
+    private static readonly CompositeFormat AvailableFormat = CompositeFormat.Parse(Strings.Update_Available);
+
+    /// <summary>"Laai af … {0}%", prepared once.</summary>
+    private static readonly CompositeFormat DownloadingFormat = CompositeFormat.Parse(Strings.Update_Downloading);
+
+    /// <summary>The longest an update check may take before it counts as failed.</summary>
+    private static readonly TimeSpan CheckTimeLimit = TimeSpan.FromSeconds(30);
+
+    /// <summary>Where the user's settings are kept.</summary>
+    private readonly SettingsStore _store;
+
+    /// <summary>Asks the update channel for the newest version.</summary>
+    private readonly UpdateChecker _checker;
+
+    /// <summary>Installs an update on this platform.</summary>
+    private readonly IUpdateInstaller _installer;
+
+    /// <summary>This installation's version.</summary>
+    private readonly AppVersion _version;
+
+    /// <summary>The settings as they were when the app opened, to tell whether a restart is needed.</summary>
+    private readonly AppSettings _atStart;
+
+    /// <summary>Gets or sets the settings as they are now.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsAfrikaans), nameof(IsEnglish), nameof(IsMotionSystem), nameof(IsMotionOn),
+        nameof(IsMotionOff), nameof(CheckForUpdatesAtStart), nameof(RestartNeeded))]
+    private AppSettings _current;
+
+    /// <summary>Gets or sets the line under the update buttons: checking, up to date, failed, and so on.</summary>
+    [ObservableProperty]
+    private string _updateStatus = string.Empty;
+
+    /// <summary>Gets or sets the newer version, once a check has found one.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsUpdateAvailable))]
+    [NotifyCanExecuteChangedFor(nameof(InstallUpdateCommand))]
+    private UpdateInfo? _availableUpdate;
+
+    /// <summary>Gets or sets a value indicating whether a check or download is running.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(CheckForUpdatesCommand), nameof(InstallUpdateCommand))]
+    private bool _isBusy;
+
+    /// <summary>Gets or sets how much of the update has been downloaded, from 0 to 100.</summary>
+    [ObservableProperty]
+    private double _downloadPercent;
+
+    /// <summary>Gets or sets a value indicating whether a download is running (shows the progress bar).</summary>
+    [ObservableProperty]
+    private bool _isDownloading;
+
+    /// <summary>
+    /// Create the settings screen.
+    /// </summary>
+    /// <param name="store">Where the user's settings are kept.</param>
+    /// <param name="checker">Asks the update channel for the newest version.</param>
+    /// <param name="installer">Installs an update on this platform.</param>
+    /// <param name="version">This installation's version.</param>
+    public SettingsViewModel(
+        SettingsStore store, UpdateChecker checker, IUpdateInstaller installer, AppVersion version)
+    {
+        ArgumentNullException.ThrowIfNull(store);
+        ArgumentNullException.ThrowIfNull(version);
+        _store = store;
+        _checker = checker;
+        _installer = installer;
+        _version = version;
+        _atStart = store.Load();
+        _current = _atStart;
+        VersionText = string.Format(CultureInfo.CurrentCulture, VersionFormat, version.Display);
+    }
+
+    /// <summary>Gets this installation's version, as shown on the screen.</summary>
+    public string VersionText { get; }
+
+    /// <summary>Gets a value indicating whether a newer version has been found.</summary>
+    public bool IsUpdateAvailable => AvailableUpdate is not null;
+
+    /// <summary>Gets a value indicating whether a changed setting only takes effect after Berea reopens.</summary>
+    public bool RestartNeeded =>
+        Current.Language != _atStart.Language || Current.Motion != _atStart.Motion;
+
+    /// <summary>Gets or sets a value indicating whether Afrikaans is chosen (one of a pair of options).</summary>
+    public bool IsAfrikaans
+    {
+        get => Current.Language == LanguageChoice.Afrikaans;
+        set => ChooseIf(value, Current with { Language = LanguageChoice.Afrikaans });
+    }
+
+    /// <summary>Gets or sets a value indicating whether English is chosen (one of a pair of options).</summary>
+    public bool IsEnglish
+    {
+        get => Current.Language == LanguageChoice.English;
+        set => ChooseIf(value, Current with { Language = LanguageChoice.English });
+    }
+
+    /// <summary>Gets or sets a value indicating whether animations follow the device's own setting.</summary>
+    public bool IsMotionSystem
+    {
+        get => Current.Motion == MotionChoice.FollowSystem;
+        set => ChooseIf(value, Current with { Motion = MotionChoice.FollowSystem });
+    }
+
+    /// <summary>Gets or sets a value indicating whether animations are always on.</summary>
+    public bool IsMotionOn
+    {
+        get => Current.Motion == MotionChoice.On;
+        set => ChooseIf(value, Current with { Motion = MotionChoice.On });
+    }
+
+    /// <summary>Gets or sets a value indicating whether animations are always off.</summary>
+    public bool IsMotionOff
+    {
+        get => Current.Motion == MotionChoice.Off;
+        set => ChooseIf(value, Current with { Motion = MotionChoice.Off });
+    }
+
+    /// <summary>Gets or sets a value indicating whether Berea checks for updates each time it opens.</summary>
+    public bool CheckForUpdatesAtStart
+    {
+        get => Current.CheckForUpdatesAtStart;
+        set => Choose(Current with { CheckForUpdatesAtStart = value });
+    }
+
+    /// <summary>
+    /// Check for an update when Berea opens, if the user switched that on. Called once by the shell.
+    /// </summary>
+    /// <returns>A task that finishes when the check is done.</returns>
+    public async Task CheckAtStartIfWantedAsync()
+    {
+        if (Current.CheckForUpdatesAtStart)
+        {
+            await CheckForUpdatesAsync().ConfigureAwait(true);
+        }
+    }
+
+    /// <summary>
+    /// Save the settings when they change.
+    /// </summary>
+    /// <param name="value">The new settings.</param>
+    partial void OnCurrentChanged(AppSettings value)
+    {
+        _store.Save(value);
+    }
+
+    /// <summary>
+    /// Ask the update channel whether a newer version exists.
+    /// </summary>
+    /// <returns>A task that finishes when the answer is shown.</returns>
+    [RelayCommand(CanExecute = nameof(CanCheck))]
+    private async Task CheckForUpdatesAsync()
+    {
+        IsBusy = true;
+        UpdateStatus = Strings.Update_Checking;
+        using CancellationTokenSource limit = new(CheckTimeLimit);
+        UpdateCheckResult result;
+        try
+        {
+            result = await _checker.CheckAsync(_version.VersionCode, limit.Token).ConfigureAwait(true);
+        }
+        catch (OperationCanceledException)
+        {
+            // The time limit ran out: the same as any other failed check.
+            result = new UpdateCheckResult(UpdateCheckStatus.Failed, null);
+        }
+
+        AvailableUpdate = result.Update;
+        UpdateStatus = result.Status switch
+        {
+            UpdateCheckStatus.UpToDate => Strings.Update_UpToDate,
+            UpdateCheckStatus.UpdateAvailable => _installer.IsSupported
+                ? string.Format(CultureInfo.CurrentCulture, AvailableFormat, result.Update!.Version)
+                : Strings.Update_NotSupported,
+            _ => Strings.Update_Failed,
+        };
+        IsBusy = false;
+    }
+
+    /// <summary>
+    /// Download the update, check it, and hand it to the phone's installer.
+    /// </summary>
+    /// <returns>A task that finishes when the installer is open or the attempt has failed.</returns>
+    [RelayCommand(CanExecute = nameof(CanInstall))]
+    private async Task InstallUpdateAsync()
+    {
+        IsBusy = true;
+        IsDownloading = true;
+        DownloadPercent = 0;
+        Progress<double> progress = new(share =>
+        {
+            DownloadPercent = share * 100;
+            UpdateStatus = string.Format(CultureInfo.CurrentCulture, DownloadingFormat, (int)DownloadPercent);
+        });
+
+        UpdateInstallResult result = await _installer
+            .InstallAsync(AvailableUpdate!, progress, CancellationToken.None).ConfigureAwait(true);
+
+        IsDownloading = false;
+        UpdateStatus = result switch
+        {
+            UpdateInstallResult.InstallerOpened => Strings.Update_Opened,
+            UpdateInstallResult.PermissionNeeded => Strings.Update_Permission,
+            UpdateInstallResult.NotSupported => Strings.Update_NotSupported,
+            _ => Strings.Update_Failed,
+        };
+        IsBusy = false;
+    }
+
+    /// <summary>Whether the check button may be pressed now.</summary>
+    /// <returns>True when nothing else is running.</returns>
+    private bool CanCheck()
+    {
+        return !IsBusy;
+    }
+
+    /// <summary>Whether the install button may be pressed now.</summary>
+    /// <returns>True when an update was found, this platform can install it, and nothing else is running.</returns>
+    private bool CanInstall()
+    {
+        return AvailableUpdate is not null && _installer.IsSupported && !IsBusy;
+    }
+
+    /// <summary>
+    /// Take a choice from a pair of options: only the option being switched on counts.
+    /// </summary>
+    /// <param name="switchedOn">True when this option was chosen; false when it was switched off by another.</param>
+    /// <param name="chosen">The settings with this option chosen.</param>
+    private void ChooseIf(bool switchedOn, AppSettings chosen)
+    {
+        if (switchedOn)
+        {
+            Choose(chosen);
+        }
+    }
+
+    /// <summary>
+    /// Take a new set of settings, if anything changed.
+    /// </summary>
+    /// <param name="chosen">The new settings.</param>
+    private void Choose(AppSettings chosen)
+    {
+        if (chosen != Current)
+        {
+            Current = chosen;
+        }
+    }
+}

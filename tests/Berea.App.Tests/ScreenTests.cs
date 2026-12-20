@@ -68,6 +68,10 @@ public sealed class ScreenTests
         Run(0.3);
         Save(window, "6-search");
 
+        shell.ShowSettingsCommand.Execute(null);
+        Run(0.3);
+        Save(window, "7-settings");
+
         window.Close();
     }
 

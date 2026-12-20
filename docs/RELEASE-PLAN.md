@@ -28,6 +28,10 @@ back.
 
 ## 0.1: Technical spike
 
+**Update, 20 Dec 2026 (evening):** the first APK built on GitHub and installed. Added since: the
+*Instellings* screen (language, *Animasies*, updates), Afrikaans whatever the phone's language, and updating
+from inside the app through the trial channel (`docs/STANDARD.md`, section 14).
+
 **Status, 20 Dec 2026:** built and tested on Linux. Everything below exists; the
 phone tests (points 2, 3 and the measurements) wait for the first APK. 33 tests
 pass, the code-style check is clean, and the desktop app builds with no warnings.

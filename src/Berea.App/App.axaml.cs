@@ -60,6 +60,10 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+
+        // The update check, if switched on, runs once the first screen is showing, so it never delays it.
+        // Fire and forget is safe: the check catches its own failures and only updates the settings screen.
+        _ = shell.StartAsync();
     }
 
     /// <summary>

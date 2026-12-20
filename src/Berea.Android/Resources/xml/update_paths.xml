@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FILES BEREA MAY SHOW TO THE SYSTEM: only the folder in the app's private cache where a downloaded update waits
+  for the system installer. Nothing else in Berea's storage can be reached through the file provider.
+-->
+<paths>
+  <cache-path name="updates" path="updates/" />
+</paths>

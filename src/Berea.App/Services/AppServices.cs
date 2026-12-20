@@ -5,6 +5,8 @@ using Berea.App.ViewModels;
 using Berea.Core.Packs;
 using Berea.Core.Platform;
 using Berea.Core.Search;
+using Berea.Core.Settings;
+using Berea.Core.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -29,6 +31,19 @@ public static class AppServices
 
         // Defaults for anything the head did not provide. TryAdd keeps the head's own choice when there is one.
         services.TryAddSingleton<IReducedMotionSource, NoReducedMotionSource>();
+        services.TryAddSingleton<IUpdateInstaller, NoUpdateInstaller>();
+
+        // The user's settings come first: the language must be chosen before any screen or word is created.
+        SettingsStore settings = new(SettingsStore.DefaultFolder());
+        LanguageSetup.Apply(settings.Load().Language);
+        services.AddSingleton(settings);
+        services.AddSingleton<AppVersion>();
+
+        // One HTTP client for the whole app. It sends the app's name and version and nothing else about the user.
+        services.AddSingleton(provider => CreateHttpClient(provider.GetRequiredService<AppVersion>()));
+        services.AddSingleton(provider => new UpdateChecker(
+            provider.GetRequiredService<HttpClient>(), UpdateChecker.TrialChannel));
+        services.AddSingleton(provider => new UpdateDownloader(provider.GetRequiredService<HttpClient>()));
 
         services.AddSingleton(_ => BundledPacks.InstallAndOpen(PackLibrary.DefaultFolder()));
         services.AddSingleton(provider => new SearchService(provider.GetRequiredService<PackLibrary>().Packs));
@@ -37,8 +52,23 @@ public static class AppServices
 
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();
+        services.AddSingleton<SettingsViewModel>();
         services.AddSingleton<ShellViewModel>();
 
         return services.BuildServiceProvider();
+    }
+
+    /// <summary>
+    /// Create the app's HTTP client.
+    /// </summary>
+    /// <param name="version">This installation's version, sent as part of the client's name.</param>
+    /// <returns>The client; the service provider disposes of it when the app closes.</returns>
+    private static HttpClient CreateHttpClient(AppVersion version)
+    {
+        // A whole update can take a while on a slow rural connection; quick requests set shorter limits of
+        // their own.
+        HttpClient client = new() { Timeout = TimeSpan.FromMinutes(10) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("Berea/" + version.Display);
+        return client;
     }
 }

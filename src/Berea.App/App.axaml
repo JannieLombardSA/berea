@@ -22,6 +22,9 @@
     <DataTemplate DataType="vm:SearchViewModel">
       <views:SearchView />
     </DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel">
+      <views:SettingsView />
+    </DataTemplate>
     <DataTemplate DataType="vm:CatechismCardViewModel">
       <views:CatechismCardView />
     </DataTemplate>

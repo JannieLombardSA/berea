@@ -54,6 +54,26 @@
     <NeutralLanguage>af</NeutralLanguage>
   </PropertyGroup>
 
+  <!-- VERSION NUMBER for updates (docs/STANDARD.md, section 13), set here once for every project.
+       BereaVersionBase = major x 10000 + minor x 100 + patch, so 0.1.0 is 100.
+       BereaBuildNumber is the build server's run number (0 for a build on a laptop).
+       BereaVersionCode = BereaVersionBase x 1000 + BereaBuildNumber: Android's versionCode, which must rise with
+       every build that is installed as an update. 0.1.0 build 12 is 100012; 0.2.0 build 0 is 200000. -->
+  <PropertyGroup>
+    <BereaVersionBase>100</BereaVersionBase>
+    <BereaBuildNumber Condition="'$(BereaBuildNumber)' == ''">0</BereaBuildNumber>
+    <BereaVersionCode>$([MSBuild]::Add($([MSBuild]::Multiply($(BereaVersionBase), 1000)), $(BereaBuildNumber)))</BereaVersionCode>
+    <!-- What people read: "0.1.0" for a laptop build, "0.1.0-proef.12" for trial build 12. -->
+    <BereaDisplayVersion>$(Version)</BereaDisplayVersion>
+    <BereaDisplayVersion Condition="'$(BereaBuildNumber)' != '0'">$(Version)-proef.$(BereaBuildNumber)</BereaDisplayVersion>
+  </PropertyGroup>
+
+  <!-- The version is written into every assembly, where the app reads it at run time (Services/AppVersion.cs). -->
+  <ItemGroup>
+    <AssemblyMetadata Include="BereaVersionCode" Value="$(BereaVersionCode)" />
+    <AssemblyMetadata Include="BereaDisplayVersion" Value="$(BereaDisplayVersion)" />
+  </ItemGroup>
+
   <!-- Avalonia: bindings are checked when compiling, so a wrong property name stops the build. -->
   <PropertyGroup>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>

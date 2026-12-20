@@ -7,6 +7,10 @@ using Avalonia.Headless;
 
 [assembly: AvaloniaTestApplication(typeof(Berea.App.Tests.TestAppBuilder))]
 
+// The language and the settings file are shared by the whole app, so tests that change them must not run at the
+// same time as tests that draw screens.
+[assembly: CollectionBehavior(DisableTestParallelization = true)]
+
 namespace Berea.App.Tests;
 
 /// <summary>

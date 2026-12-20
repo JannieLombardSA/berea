@@ -1,0 +1,61 @@
+<!--
+  SETTINGS SCREEN (Instellings): three cards, one per subject: language, animations, updates. Each choice is
+  saved at once; the screen says when a change needs Berea to be opened again.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="0,8,0,16">
+
+      <!-- Language of buttons and messages. -->
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Language}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_LanguageHint}" />
+          <RadioButton GroupName="language" Content="{x:Static res:Strings.Settings_Afrikaans}"
+                       IsChecked="{Binding IsAfrikaans}" />
+          <RadioButton GroupName="language" Content="{x:Static res:Strings.Settings_English}"
+                       IsChecked="{Binding IsEnglish}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Animations. -->
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Motion}" />
+          <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionSystem}"
+                       IsChecked="{Binding IsMotionSystem}" />
+          <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionOn}"
+                       IsChecked="{Binding IsMotionOn}" />
+          <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionOff}"
+                       IsChecked="{Binding IsMotionOff}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Shown under the two cards above once a change needs Berea to open again. -->
+      <TextBlock Classes="caption" TextWrapping="Wrap" TextAlignment="Center" Margin="24,0,24,6"
+                 IsVisible="{Binding RestartNeeded}" Text="{x:Static res:Strings.Settings_RestartNotice}" />
+
+      <!-- Updates. -->
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Updates}" />
+          <TextBlock Classes="body" Text="{Binding VersionText}" />
+          <CheckBox Content="{x:Static res:Strings.Settings_AutoCheck}" IsChecked="{Binding CheckForUpdatesAtStart}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_AutoCheckHint}" />
+          <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0"
+                  Content="{x:Static res:Strings.Settings_CheckNow}" Command="{Binding CheckForUpdatesCommand}" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding UpdateStatus}" />
+          <ProgressBar Minimum="0" Maximum="100" Value="{Binding DownloadPercent}" IsVisible="{Binding IsDownloading}" />
+          <Button Classes="primary" HorizontalAlignment="Left" IsVisible="{Binding IsUpdateAvailable}"
+                  Content="{x:Static res:Strings.Update_Install}" Command="{Binding InstallUpdateCommand}" />
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

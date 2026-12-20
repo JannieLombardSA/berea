@@ -1,5 +1,6 @@
 <!--
-  THE SHELL: the current screen, with the bottom navigation under it. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
+  THE SHELL: the current screen, with the bottom navigation under it and, when a new version was found at start-up,
+  a banner above it. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -8,16 +9,27 @@
              x:Class="Berea.App.Views.ShellView"
              x:DataType="vm:ShellViewModel">
   <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}">
-    <Grid RowDefinitions="*,Auto">
-      <ContentControl Grid.Row="0" Content="{Binding CurrentPage}" />
+    <Grid RowDefinitions="Auto,*,Auto">
+      <!-- New version banner: opens Instellings, where the update is installed. -->
+      <Border Grid.Row="0" Classes="banner" IsVisible="{Binding ShowUpdateBanner}">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Grid.Column="0" Classes="banner" Text="{x:Static res:Strings.Update_Banner}" />
+          <Button Grid.Column="1" Classes="link" Content="{x:Static res:Strings.Update_BannerShow}"
+                  Command="{Binding ShowSettingsCommand}" />
+        </Grid>
+      </Border>
+
+      <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" />
 
       <!-- Bottom navigation: always within thumb reach on a phone. -->
-      <Border Grid.Row="1" Classes="nav">
-        <Grid ColumnDefinitions="*,*">
+      <Border Grid.Row="2" Classes="nav">
+        <Grid ColumnDefinitions="*,*,*">
           <Button Grid.Column="0" Classes="nav" Classes.selected="{Binding IsFeedShown}"
                   Content="{x:Static res:Strings.Nav_Feed}" Command="{Binding ShowFeedCommand}" />
           <Button Grid.Column="1" Classes="nav" Classes.selected="{Binding IsSearchShown}"
                   Content="{x:Static res:Strings.Nav_Search}" Command="{Binding ShowSearchCommand}" />
+          <Button Grid.Column="2" Classes="nav" Classes.selected="{Binding IsSettingsShown}"
+                  Content="{x:Static res:Strings.Nav_Settings}" Command="{Binding ShowSettingsCommand}" />
         </Grid>
       </Border>
     </Grid>

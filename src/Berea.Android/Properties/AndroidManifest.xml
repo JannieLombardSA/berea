@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ANDROID MANIFEST: what Berea asks of the phone. Only INTERNET, for downloading content packs (from the alpha) and
-  for sending a problem report the user writes. No location, contacts, storage or other permissions.
+  ANDROID MANIFEST: what Berea asks of the phone.
+  - INTERNET: for downloading content packs and updates, and for sending a problem report the user writes.
+  - REQUEST_INSTALL_PACKAGES: to hand a downloaded update to the phone's own installer. Android still asks the
+    user to allow it, and the user confirms every update on the installer's screen.
+  No location, contacts, storage or other permissions.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
   <uses-permission android:name="android.permission.INTERNET" />
-  <application android:label="Berea" android:icon="@drawable/Icon" android:allowBackup="false" />
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+  <application android:label="Berea" android:icon="@drawable/Icon" android:allowBackup="false">
+    <!-- Lets the system installer read the downloaded update, and nothing else (Resources/xml/update_paths.xml). -->
+    <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="io.github.jannielombardsa.berea.updates"
+        android:exported="false"
+        android:grantUriPermissions="true">
+      <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/update_paths" />
+    </provider>
+  </application>
 </manifest>

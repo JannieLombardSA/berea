@@ -26,4 +26,30 @@
   <data name="Search_FoundInEnglish" xml:space="preserve"><value>Gevind in die Engels</value><comment>Badge on a result matched in the English source.</comment></data>
   <data name="Search_ShowAll" xml:space="preserve"><value>Wys alles</value><comment>Expands a search result.</comment></data>
   <data name="Search_ShowLess" xml:space="preserve"><value>Wys minder</value><comment>Collapses a search result.</comment></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Instellings</value><comment>Bottom navigation: the settings screen.</comment></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Taal</value><comment>Heading: the language of buttons and messages.</comment></data>
+  <data name="Settings_LanguageHint" xml:space="preserve"><value>Die taal van die knoppies en boodskappe. Die tekste self bly Afrikaans, met die Engelse bron langsaan.</value><comment>Explains what the language setting changes.</comment></data>
+  <data name="Settings_Afrikaans" xml:space="preserve"><value>Afrikaans</value><comment>Language option. Always written in its own language.</comment></data>
+  <data name="Settings_English" xml:space="preserve"><value>English</value><comment>Language option. Always written in its own language.</comment></data>
+  <data name="Settings_Motion" xml:space="preserve"><value>Animasies</value><comment>Heading: whether cards animate.</comment></data>
+  <data name="Settings_MotionSystem" xml:space="preserve"><value>Volg die toestel se instelling</value><comment>Animation option: follow the phone's or computer's own setting.</comment></data>
+  <data name="Settings_MotionOn" xml:space="preserve"><value>Aan</value><comment>Animation option: always animate.</comment></data>
+  <data name="Settings_MotionOff" xml:space="preserve"><value>Af</value><comment>Animation option: never animate.</comment></data>
+  <data name="Settings_RestartNotice" xml:space="preserve"><value>Die verandering geld wanneer Berea weer oopmaak.</value><comment>Shown after the language or animation setting changes.</comment></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Opdaterings</value><comment>Heading: updates.</comment></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Weergawe {0}</value><comment>{0} = this installation's version, e.g. 0.1.0-proef.12.</comment></data>
+  <data name="Settings_CheckNow" xml:space="preserve"><value>Kyk vir opdaterings</value><comment>Button: ask whether a newer version exists.</comment></data>
+  <data name="Settings_AutoCheck" xml:space="preserve"><value>Kyk self wanneer Berea oopmaak</value><comment>Switch: check for updates at start-up. Off by default.</comment></data>
+  <data name="Settings_AutoCheckHint" xml:space="preserve"><value>Berea vra net watter weergawe die nuutste is. Niks oor jou word gestuur nie.</value><comment>Explains what the update check sends.</comment></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Kyk …</value><comment>Shown while checking for updates.</comment></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Jy het die nuutste weergawe.</value><comment>Result of an update check.</comment></data>
+  <data name="Update_Available" xml:space="preserve"><value>Weergawe {0} is beskikbaar.</value><comment>{0} = the new version.</comment></data>
+  <data name="Update_Install" xml:space="preserve"><value>Laai af en installeer</value><comment>Button: download and install the update.</comment></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Laai af … {0}%</value><comment>{0} = percentage downloaded, 0 to 100.</comment></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Kon nie die opdatering kry nie. Kyk of jy internet het en probeer weer.</value><comment>The check or download failed.</comment></data>
+  <data name="Update_Permission" xml:space="preserve"><value>Laat Berea toe om programme te installeer, kom terug en tik weer op ‘Laai af en installeer’.</value><comment>Android must allow Berea to install apps; its setting has been opened.</comment></data>
+  <data name="Update_Opened" xml:space="preserve"><value>Volg die stappe op die skerm om die opdatering te installeer.</value><comment>The phone's installer is open.</comment></data>
+  <data name="Update_NotSupported" xml:space="preserve"><value>Op die rekenaar kan Berea homself nog nie opdateer nie. Dit kom later.</value><comment>Desktop: installing from inside the app is not available yet.</comment></data>
+  <data name="Update_Banner" xml:space="preserve"><value>’n Nuwe weergawe van Berea is beskikbaar.</value><comment>Banner at the top of the app when an update is found at start-up.</comment></data>
+  <data name="Update_BannerShow" xml:space="preserve"><value>Wys</value><comment>Banner button: opens Instellings.</comment></data>
 </root>

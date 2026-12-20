@@ -52,6 +52,11 @@
     <x:Double x:Key="ContentMaxWidth">640</x:Double>
     <!-- Touch targets at least 48 dp (docs/STANDARD.md, section 8). -->
     <x:Double x:Key="TouchTarget">48</x:Double>
+
+    <!-- Fluent's own controls (option buttons, switches, progress bar) take Berea's red instead of Fluent blue. -->
+    <Color x:Key="SystemAccentColor">#A32D2D</Color>
+    <Color x:Key="SystemAccentColorDark1">#8C2525</Color>
+    <Color x:Key="SystemAccentColorLight1">#B84444</Color>
   </Styles.Resources>
 
   <!-- ===== Surfaces ===== -->
@@ -208,6 +213,55 @@
     <Setter Property="Background" Value="{StaticResource CardBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <!-- The main action on a screen, e.g. "Laai af en installeer": filled, so it stands out from link buttons. -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{StaticResource RedBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="18,8" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#8C2525" />
+    <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
+  </Style>
+  <!-- Link buttons fade while they cannot be pressed (for example during a download). -->
+  <Style Selector="Button.link:disabled">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+  <Style Selector="Button.link:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <!-- ===== Settings ===== -->
+  <Style Selector="RadioButton, CheckBox">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
+  </Style>
+  <Style Selector="ProgressBar">
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="MinHeight" Value="8" />
+  </Style>
+  <!-- The "new version" banner above the current screen. -->
+  <Style Selector="Border.banner">
+    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1.5" />
+    <Setter Property="Padding" Value="16,8" />
+  </Style>
+  <Style Selector="TextBlock.banner">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,0,12,0" />
   </Style>
 
   <!-- ===== Search ===== -->
