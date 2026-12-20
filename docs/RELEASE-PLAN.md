@@ -168,11 +168,14 @@ simplest and needs no server. The Wi-Fi method needs Android 17's
 local-network permission and targetSdk 37. The server comes last, because it
 is the only method that needs hosting.
 
+## Decisions made
+
+- **Licence:** the code is open source under the GNU GPL version 3 (decided 20 December 2026). This keeps IzzyOnDroid and SignPath's free signing open to Berea.
+
 ## Decisions Jan needs to make
 
 | Decision | Needed by | Notes |
 |---|---|---|
-| **Licence** for the code (and whether it is open source) | Before the repository is public | SignPath's free Windows signing and IzzyOnDroid both need an open-source licence. The texts can carry their own licence. |
 | **Hosting** for the feedback endpoint (and later counts and sync) | Alpha | A small server or service, not Google. Packs and `catalogue.json` can live on GitHub Releases. |
 | **Google developer verification** | Before the 2027 worldwide start | Register (US$25 and ID, or the free hobbyist account with a device limit) or accept the extra install steps for users. Affects only Jan, not users' privacy. |
 | **Permission** for the Afrikaans confession texts | Beta exit | Ask the Geloofsbond. Prepare our own translation as a fallback. |

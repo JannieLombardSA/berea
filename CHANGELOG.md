@@ -6,6 +6,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 
 ## [Unreleased]
 
+- Licensed under the GNU GPL version 3.
+
 ### Added
 - Development standard (`docs/STANDARD.md`) and release plan (`docs/RELEASE-PLAN.md`).
 - Shared build settings, central package versions, code-style rules and the CI workflow.

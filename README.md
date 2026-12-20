@@ -20,3 +20,10 @@ Catechism. See [`docs/RELEASE-PLAN.md`](docs/RELEASE-PLAN.md).
 - [`docs/STANDARD.md`](docs/STANDARD.md): how code, texts and releases are done. Read it first.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to set up, build and send a change.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed in each release.
+
+## Licence
+
+Berea is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, version 3. See [`LICENSE`](LICENSE).
+
+Copyright (C) 2026 Jan Louis Lombard.
