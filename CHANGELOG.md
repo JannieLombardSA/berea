@@ -9,6 +9,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Report a problem and Suggest something (Instellings → Terugvoer), the same as Leadwood: fill in, check exactly
+  what will be sent, then send. It becomes an issue on Berea's GitHub page. Until the feedback relay is set up,
+  the app opens GitHub with the message filled in.
 - A daily feed of 9 to 12 cards that changes every day: the day's Sondag of the Heidelberg Catechism, the person of
   the day, three "Weet jy?" facts, a timeline and, every third day, the map. The end card leads deeper: the day's
   Sondag in the Biblioteek, the Persone, or search.

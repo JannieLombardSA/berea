@@ -4,6 +4,7 @@
 
 using System.ComponentModel;
 using Berea.App.Services;
+using Berea.Core.Feedback;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -29,12 +30,14 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <param name="search">The search screen.</param>
     /// <param name="settings">The settings screen.</param>
     /// <param name="motion">Whether animations should play.</param>
+    /// <param name="newFeedback">Makes an empty problem report or suggestion form.</param>
     public ShellViewModel(
         FeedViewModel feed,
         LibraryViewModel library,
         SearchViewModel search,
         SettingsViewModel settings,
-        MotionPolicy motion)
+        MotionPolicy motion,
+        Func<FeedbackKind, FeedbackViewModel> newFeedback)
     {
         ArgumentNullException.ThrowIfNull(feed);
         ArgumentNullException.ThrowIfNull(library);
@@ -53,6 +56,13 @@ public sealed partial class ShellViewModel : ViewModelBase
         feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));
         feed.PersonRequested += (_, id) => ShowInLibrary(() => library.OpenPerson(id));
         settings.PropertyChanged += OnSettingsChanged;
+        settings.FeedbackRequested += (_, kind) =>
+        {
+            // A new, empty form each time; leaving it returns to Instellings, where it was opened from.
+            FeedbackViewModel form = newFeedback(kind);
+            form.Closed += (_, _) => CurrentPage = settings;
+            CurrentPage = form;
+        };
     }
 
     /// <summary>Gets the card feed.</summary>
@@ -79,8 +89,11 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether search is on screen (marks its navigation button).</summary>
     public bool IsSearchShown => CurrentPage == Search;
 
-    /// <summary>Gets a value indicating whether the settings are on screen (marks its navigation button).</summary>
-    public bool IsSettingsShown => CurrentPage == Settings;
+    /// <summary>
+    /// Gets a value indicating whether the settings, or a feedback form opened from them, are on screen (marks its
+    /// navigation button).
+    /// </summary>
+    public bool IsSettingsShown => CurrentPage == Settings || CurrentPage is FeedbackViewModel;
 
     /// <summary>
     /// Gets a value indicating whether to show the "new version" banner: an update was found and the settings

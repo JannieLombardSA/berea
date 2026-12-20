@@ -75,4 +75,47 @@
   <data name="Share_Footer" xml:space="preserve"><value>Berea · Bybelstudiegids</value><comment>Printed at the bottom of a shared picture.</comment></data>
   <data name="Share_Attribution" xml:space="preserve"><value>— Berea, Bybelstudiegids</value><comment>Last line of shared text.</comment></data>
   <data name="Share_LookUp" xml:space="preserve"><value>Slaan na: {0}</value><comment>Shared text. {0} = the Scripture references.</comment></data>
+  <data name="Feedback_Heading" xml:space="preserve"><value>Terugvoer</value><comment>Settings card heading.</comment></data>
+  <data name="Feedback_Intro" xml:space="preserve"><value>Werk iets nie, of is ’n teks verkeerd? Of het jy ’n idee? Laat weet ons. Dit word op Berea se openbare GitHub-bladsy geplaas.</value><comment>Settings card text above the two feedback buttons.</comment></data>
+  <data name="Feedback_Report" xml:space="preserve"><value>Meld ’n probleem aan</value><comment>Button and screen heading.</comment></data>
+  <data name="Feedback_Suggest" xml:space="preserve"><value>Stel iets voor</value><comment>Button and screen heading.</comment></data>
+  <data name="Feedback_Step1" xml:space="preserve"><value>Stap 1 van 2: Vul in</value><comment>Feedback screen, first step.</comment></data>
+  <data name="Feedback_Step2" xml:space="preserve"><value>Stap 2 van 2: Kontroleer en stuur</value><comment>Feedback screen, second step.</comment></data>
+  <data name="Feedback_Missing" xml:space="preserve"><value>Vul eers die velde met ’n * in.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
+  <data name="Feedback_Next" xml:space="preserve"><value>Volgende</value><comment>Feedback button: to the check step.</comment></data>
+  <data name="Feedback_CheckIntro" xml:space="preserve"><value>Dit is presies wat gestuur sal word. Niks is nog gestuur nie.</value><comment>Check step, above the preview.</comment></data>
+  <data name="Feedback_HowDirect" xml:space="preserve"><value>Stuur plaas dit op Berea se openbare GitHub-bladsy. Jy het nie ’n rekening nodig nie, en niks behalwe die teks hierbo word gestuur nie. Moet niks privaats insluit nie.</value><comment>Check step, with a relay.</comment></data>
+  <data name="Feedback_HowGitHub" xml:space="preserve"><value>Maak op GitHub oop maak jou blaaier oop met dit reeds ingevul. Meld by GitHub aan (’n gratis rekening), kyk of alles reg is, en druk die knoppie wat dit skep. Niks word gestuur voordat jy dit doen nie.</value><comment>Check step, without a relay.</comment></data>
+  <data name="Feedback_Send" xml:space="preserve"><value>Stuur</value><comment>Button.</comment></data>
+  <data name="Feedback_OpenGitHub" xml:space="preserve"><value>Maak op GitHub oop</value><comment>Button, without a relay.</comment></data>
+  <data name="Feedback_Sending" xml:space="preserve"><value>Stuur…</value><comment>Status while sending.</comment></data>
+  <data name="Feedback_Sent" xml:space="preserve"><value>Gestuur. Dankie. Dit is nou op Berea se openbare GitHub-bladsy, waar jy dit kan volg: {0}</value><comment>{0} = the issue's address.</comment></data>
+  <data name="Feedback_FailedNetwork" xml:space="preserve"><value>Dit kon nie gestuur word nie: daar is geen internetverbinding nie, of die bediener het nie geantwoord nie. Niks wat jy getik het, is verlore nie; probeer oor ’n oomblik weer.</value><comment>Send failed: network.</comment></data>
+  <data name="Feedback_FailedBusy" xml:space="preserve"><value>Baie verslae het hierdie uur ingekom, so nuwes word vir ’n rukkie gekeer. Probeer later weer; niks wat jy getik het, is verlore nie.</value><comment>Send failed: the relay's hourly limit.</comment></data>
+  <data name="Feedback_FailedOther" xml:space="preserve"><value>Dit kon nie gestuur word nie. Probeer later weer; niks wat jy getik het, is verlore nie.</value><comment>Send failed: any other reason.</comment></data>
+  <data name="Feedback_HeadingDevice" xml:space="preserve"><value>Toestel</value><comment>Heading in the sent text.</comment></data>
+  <data name="Report_Where" xml:space="preserve"><value>Waar is die probleem? *</value><comment>Label above the list of areas.</comment></data>
+  <data name="Report_What" xml:space="preserve"><value>Wat het gebeur? *</value><comment>Label above the main box of a report.</comment></data>
+  <data name="Report_WhatHint" xml:space="preserve"><value>Sê wat jy gedoen het, wat jy verwag het, en wat eerder gebeur het. Is ’n teks verkeerd, sê watter een en wat reg moet wees.</value><comment>Hint under the main box of a report.</comment></data>
+  <data name="Report_HowOften" xml:space="preserve"><value>Hoe gereeld gebeur dit?</value><comment>Label.</comment></data>
+  <data name="Report_Always" xml:space="preserve"><value>Elke keer</value><comment>How often.</comment></data>
+  <data name="Report_Sometimes" xml:space="preserve"><value>Soms</value><comment>How often.</comment></data>
+  <data name="Report_Once" xml:space="preserve"><value>Dit het een keer gebeur</value><comment>How often.</comment></data>
+  <data name="Report_HeadingWhere" xml:space="preserve"><value>Waar</value><comment>Heading in the sent text.</comment></data>
+  <data name="Report_HeadingWhat" xml:space="preserve"><value>Wat het gebeur</value><comment>Heading in the sent text.</comment></data>
+  <data name="Report_HeadingHowOften" xml:space="preserve"><value>Hoe gereeld</value><comment>Heading in the sent text.</comment></data>
+  <data name="Suggest_Title" xml:space="preserve"><value>Naam van die idee *</value><comment>Label.</comment></data>
+  <data name="Suggest_TitleHint" xml:space="preserve"><value>Byvoorbeeld: Wys die Engels en Afrikaans langs mekaar</value><comment>Watermark in the name box.</comment></data>
+  <data name="Suggest_Idea" xml:space="preserve"><value>Wat moet dit doen? *</value><comment>Label above the main box of a suggestion.</comment></data>
+  <data name="Suggest_IdeaHint" xml:space="preserve"><value>Beskryf die idee in ’n paar sinne.</value><comment>Hint under the main box of a suggestion.</comment></data>
+  <data name="Suggest_Reason" xml:space="preserve"><value>Hoe sal dit jou help? (opsioneel)</value><comment>Label.</comment></data>
+  <data name="Suggest_HeadingIdea" xml:space="preserve"><value>Wat dit moet doen</value><comment>Heading in the sent text.</comment></data>
+  <data name="Suggest_HeadingReason" xml:space="preserve"><value>Hoe dit sal help</value><comment>Heading in the sent text.</comment></data>
+  <data name="Area_Feed" xml:space="preserve"><value>Stroom (die kaarte van die dag)</value><comment>Report area.</comment></data>
+  <data name="Area_Catechism" xml:space="preserve"><value>Die Kategismus (teks of verwysings)</value><comment>Report area.</comment></data>
+  <data name="Area_People" xml:space="preserve"><value>Persone</value><comment>Report area.</comment></data>
+  <data name="Area_Search" xml:space="preserve"><value>Soek</value><comment>Report area.</comment></data>
+  <data name="Area_Share" xml:space="preserve"><value>Deel</value><comment>Report area.</comment></data>
+  <data name="Area_Settings" xml:space="preserve"><value>Instellings en opdaterings</value><comment>Report area.</comment></data>
+  <data name="Area_Other" xml:space="preserve"><value>Iets anders</value><comment>Report area; also the fallback.</comment></data>
 </root>

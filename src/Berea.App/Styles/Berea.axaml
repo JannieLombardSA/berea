@@ -155,8 +155,9 @@
     <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
   </Style>
 
-  <!-- A quiet text button inside a card, e.g. "Speel weer". -->
-  <Style Selector="Button.link">
+  <!-- A quiet text button inside a card, e.g. "Speel weer". ":is(Button)" also takes in HyperlinkButton, which opens
+       a web address, so both look the same. -->
+  <Style Selector=":is(Button).link">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
@@ -164,7 +165,7 @@
     <Setter Property="CornerRadius" Value="20" />
     <Setter Property="Padding" Value="16,6" />
   </Style>
-  <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+  <Style Selector=":is(Button).link:pointerover /template/ ContentPresenter">
     <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
   </Style>
@@ -229,10 +230,10 @@
     <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
   </Style>
   <!-- Link buttons fade while they cannot be pressed (for example during a download). -->
-  <Style Selector="Button.link:disabled">
+  <Style Selector=":is(Button).link:disabled">
     <Setter Property="Opacity" Value="0.4" />
   </Style>
-  <Style Selector="Button.link:disabled /template/ ContentPresenter">
+  <Style Selector=":is(Button).link:disabled /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
@@ -273,6 +274,15 @@
     <Setter Property="HorizontalContentAlignment" Value="Center" />
   </Style>
   <!-- The portrait frame: an arch with the person's initial; never an invented face (STANDARD 11, rule 10). -->
+  <!-- Text shown exactly as it will be sent, e.g. a problem report before Stuur. -->
+  <Style Selector="Border.preview">
+    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+
   <Style Selector="Border.frame">
     <Setter Property="Width" Value="110" />
     <Setter Property="Height" Value="130" />
@@ -354,8 +364,8 @@
     <Setter Property="Margin" Value="0,0,12,0" />
   </Style>
 
-  <!-- ===== Search ===== -->
-  <Style Selector="TextBox.search">
+  <!-- ===== Text boxes and choices: the search box and the feedback forms ===== -->
+  <Style Selector="TextBox.search, TextBox.field">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
     <Setter Property="Background" Value="{StaticResource CardBrush}" />
@@ -364,6 +374,18 @@
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
     <Setter Property="Padding" Value="14,10" />
+  </Style>
+
+  <!-- A box for more than one line: what happened, an idea. -->
+  <Style Selector="TextBox.long">
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="AcceptsReturn" Value="True" />
+  </Style>
+  <Style Selector="ListBox.choices, ComboBox.choices">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
   </Style>
 
   <Style Selector="Border.badge">

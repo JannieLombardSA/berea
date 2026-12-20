@@ -1,6 +1,7 @@
-// CONTENT LOADER: reads the bundled data files for the daily feed and the Persone gallery.
+// CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery and feedback.
 
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using Avalonia.Platform;
 using Berea.App.Feed;
 
@@ -11,33 +12,47 @@ namespace Berea.App.Services;
 /// </summary>
 public sealed class ContentLoader
 {
-    /// <summary>The feed content inside the app's own files.</summary>
-    private readonly Uri _feedFile = new("avares://Berea.App/Assets/Feed/feed.json");
-
-    /// <summary>The Persone profiles inside the app's own files.</summary>
-    private readonly Uri _peopleFile = new("avares://Berea.App/Assets/People/persone.json");
+    /// <summary>The folder inside the app's own files that holds the data files.</summary>
+    private readonly Uri _assets = new("avares://Berea.App/Assets/");
 
     /// <summary>
     /// Read the feed content.
     /// </summary>
     /// <returns>The map, timelines and facts.</returns>
-    /// <exception cref="InvalidDataException">The file is empty: a build fault, caught by the tests.</exception>
     public FeedContent LoadFeed()
     {
-        using Stream stream = AssetLoader.Open(_feedFile);
-        return JsonSerializer.Deserialize(stream, ContentJsonContext.Default.FeedContent)
-            ?? throw new InvalidDataException("The feed file is empty.");
+        return Load("Feed/feed.json", ContentJsonContext.Default.FeedContent);
     }
 
     /// <summary>
     /// Read the Persone profiles.
     /// </summary>
     /// <returns>The profiles and the note that goes with them.</returns>
-    /// <exception cref="InvalidDataException">The file is empty: a build fault, caught by the tests.</exception>
     public PeopleFile LoadPeople()
     {
-        using Stream stream = AssetLoader.Open(_peopleFile);
-        return JsonSerializer.Deserialize(stream, ContentJsonContext.Default.PeopleFile)
-            ?? throw new InvalidDataException("The Persone file is empty.");
+        return Load("People/persone.json", ContentJsonContext.Default.PeopleFile);
+    }
+
+    /// <summary>
+    /// Read where feedback goes.
+    /// </summary>
+    /// <returns>The relay's address, GitHub's "new issue" page and the areas a problem can be reported on.</returns>
+    public FeedbackFile LoadFeedback()
+    {
+        return Load("Feedback/feedback.json", ContentJsonContext.Default.FeedbackFile);
+    }
+
+    /// <summary>
+    /// Read one data file.
+    /// </summary>
+    /// <typeparam name="T">The file's shape.</typeparam>
+    /// <param name="file">The file's path under Assets.</param>
+    /// <param name="shape">The file's generated JSON shape.</param>
+    /// <returns>The file's contents.</returns>
+    /// <exception cref="InvalidDataException">The file is empty: a build fault, caught by the tests.</exception>
+    private T Load<T>(string file, JsonTypeInfo<T> shape)
+    {
+        using Stream stream = AssetLoader.Open(new Uri(_assets, file));
+        return JsonSerializer.Deserialize(stream, shape) ?? throw new InvalidDataException(file + " is empty.");
     }
 }

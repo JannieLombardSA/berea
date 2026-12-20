@@ -1,0 +1,14 @@
+{
+  "_about": "Where problem reports and suggestions go. relayUrl: the https address of Berea's feedback relay (relay/README.md); empty means the app opens a filled-in GitHub issue in the browser instead. newIssuePage: the project's GitHub 'new issue' page. areas: the parts of Berea a problem can be reported on, in the order shown; each is the name of its word in Resources/Strings.resx.",
+  "relayUrl": "",
+  "newIssuePage": "https://github.com/JannieLombardSA/berea/issues/new",
+  "areas": [
+    "Area_Feed",
+    "Area_Catechism",
+    "Area_People",
+    "Area_Search",
+    "Area_Share",
+    "Area_Settings",
+    "Area_Other"
+  ]
+}

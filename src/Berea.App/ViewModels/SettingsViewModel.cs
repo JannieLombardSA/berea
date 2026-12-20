@@ -1,10 +1,11 @@
-// SETTINGS SCREEN (Instellings): language, animations and updates. Every choice is saved on the device the moment
+// SETTINGS SCREEN (Instellings): language, animations, updates, and the way to report a problem or suggest something. Every choice is saved on the device the moment
 // it is made. Language and animations take effect the next time Berea opens, which the screen says plainly.
 
 using System.Globalization;
 using System.Text;
 using Berea.App.Resources;
 using Berea.App.Services;
+using Berea.Core.Feedback;
 using Berea.Core.Settings;
 using Berea.Core.Updates;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -93,6 +94,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _current = _atStart;
         VersionText = string.Format(CultureInfo.CurrentCulture, VersionFormat, version.Display);
     }
+
+    /// <summary>Raised when the person wants to report a problem or suggest something; the shell opens the form.</summary>
+    public event EventHandler<FeedbackKind>? FeedbackRequested;
 
     /// <summary>Gets this installation's version, as shown on the screen.</summary>
     public string VersionText { get; }
@@ -235,6 +239,16 @@ public sealed partial class SettingsViewModel : ViewModelBase
             _ => Strings.Update_Failed,
         };
         IsBusy = false;
+    }
+
+    /// <summary>
+    /// Open the problem report or the suggestion form.
+    /// </summary>
+    /// <param name="kind">Which of the two.</param>
+    [RelayCommand]
+    private void OpenFeedback(FeedbackKind kind)
+    {
+        FeedbackRequested?.Invoke(this, kind);
     }
 
     /// <summary>Whether the check button may be pressed now.</summary>

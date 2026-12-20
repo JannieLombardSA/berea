@@ -22,7 +22,7 @@ what the app shows its users, which is Afrikaans.
 |---|---|---|
 | Avalonia handover: Windows and Linux only, no Android; use the `avalonia.mvvm` template | Windows, Linux **and Android**; use the `avalonia.xplat` template, keeping only the Desktop and Android heads | Berea is a phone app first. This exception is for Berea only. |
 | Avalonia handover: words files British English first, Afrikaans may follow | **Afrikaans first**: `Strings.resx` is Afrikaans, `Strings.en.resx` is English | Berea is an Afrikaans app. |
-| GPU Dashboard pattern: Report and Suggest go through a Google Apps Script relay | **No Google service may handle any user data**, so the relay is Berea's own small endpoint | Berea's privacy promise. |
+| GPU Dashboard (Leadwood) pattern: Report and Suggest go through a Google Apps Script relay | Same screens and the same relay contract, but **no Google service may handle any user data**, so Berea's relay runs elsewhere | Berea's privacy promise. |
 | LL standard: constants in UPPER_CASE | Constants in PascalCase | The C# convention; analysers and contributors expect it. |
 
 ## 1. Decisions
@@ -383,15 +383,25 @@ what is searched, notes, reading position, a device identifier, or an install
 date.
 
 **No Google, Firebase, crash-reporting or analytics library** may be added.
-The **Report** and **Suggest** buttons work like this:
+The **Report** and **Suggest** buttons work the same way as Leadwood's (Instellings → Terugvoer):
 
-- **The user writes** the message. An email address for a reply is optional.
-- **One box, ticked by default,** adds the app version and platform. It shows
-  the exact values that will be sent.
+- **The user writes** the message: for a problem, where it is, what happened
+  and how often; for a suggestion, a name, the idea and (optionally) why. No
+  name or email is asked for: feedback is anonymous.
+- **A line about the device** (Berea version, platform, operating system) goes
+  with every message. The check step shows the whole message, that line
+  included, exactly as it will be sent.
 - **Nothing is attached automatically:** no logs, no screenshots.
-- **The message goes by HTTPS** to Berea's own small endpoint. That endpoint
-  passes it to Jan's mailbox and keeps no IP addresses.
-- **A mailto: fallback** is offered for people who prefer their own email.
+- **It becomes a GitHub issue** on the public repository, labelled `bug` or
+  `enhancement`.
+  - **With the relay set up** (`relayUrl` in
+    `src/Berea.App/Assets/Feedback/feedback.json`), Stuur posts it by HTTPS to
+    the relay, which files the issue with the project's own key. No account is
+    needed, and the key never appears in the app. The relay speaks the same
+    JSON as Leadwood's.
+  - **Without a relay,** the app opens GitHub's "new issue" page with the
+    message filled in, and the person submits it there with a GitHub account.
+- **Where the relay runs** is still open (release plan, decisions): not Google.
 
 **Component counts (from 1.1):**
 

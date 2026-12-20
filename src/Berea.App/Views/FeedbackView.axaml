@@ -1,0 +1,75 @@
+<!--
+  FEEDBACK SCREEN: "Meld ’n probleem aan" and "Stel iets voor" share this one view. Step 1 shows the boxes for the
+  kind of feedback; step 2 shows exactly what will be sent, with Stuur (relay) or Maak op GitHub oop (no relay).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.FeedbackView"
+             x:DataType="vm:FeedbackViewModel">
+  <Grid RowDefinitions="Auto,*">
+    <Button Grid.Row="0" Classes="back" Content="{x:Static res:Strings.Library_Back}" Command="{Binding BackCommand}" />
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <Border Classes="card" Margin="12,4,12,16">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="heading" Text="{Binding Heading}" />
+          <TextBlock Classes="label" Text="{Binding StepText}" />
+
+          <!-- Step 1: fill in. -->
+          <StackPanel Spacing="8" IsVisible="{Binding IsFilling}">
+            <StackPanel Spacing="6" IsVisible="{Binding IsProblem}">
+              <TextBlock Classes="body" Text="{x:Static res:Strings.Report_Where}" />
+              <ListBox Classes="choices" ItemsSource="{Binding Areas}" SelectedIndex="{Binding AreaIndex}" />
+            </StackPanel>
+            <StackPanel Spacing="6" IsVisible="{Binding IsSuggestion}">
+              <TextBlock Classes="body" Text="{x:Static res:Strings.Suggest_Title}" />
+              <TextBox Classes="field" MaxLength="{x:Static vm:FeedbackViewModel.TitleLength}" Text="{Binding Title}"
+                       PlaceholderText="{x:Static res:Strings.Suggest_TitleHint}" />
+            </StackPanel>
+
+            <TextBlock Classes="body" Text="{Binding TextLabel}" />
+            <TextBox Classes="field long" MinHeight="120" MaxLength="{x:Static vm:FeedbackViewModel.TextLength}"
+                     Text="{Binding Text}" />
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding TextHint}" />
+
+            <StackPanel Spacing="6" IsVisible="{Binding IsProblem}">
+              <TextBlock Classes="body" Text="{x:Static res:Strings.Report_HowOften}" />
+              <ComboBox Classes="choices" ItemsSource="{Binding Frequencies}" SelectedIndex="{Binding FrequencyIndex}" />
+            </StackPanel>
+            <StackPanel Spacing="6" IsVisible="{Binding IsSuggestion}">
+              <TextBlock Classes="body" Text="{x:Static res:Strings.Suggest_Reason}" />
+              <TextBox Classes="field long" MinHeight="80" MaxLength="{x:Static vm:FeedbackViewModel.TextLength}"
+                       Text="{Binding Reason}" />
+            </StackPanel>
+
+            <TextBlock Classes="caption" Foreground="{StaticResource RedBrush}" IsVisible="{Binding ShowMissing}"
+                       Text="{x:Static res:Strings.Feedback_Missing}" />
+            <Button Classes="primary" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Next}"
+                    Command="{Binding NextCommand}" />
+          </StackPanel>
+
+          <!-- Step 2: check and send. -->
+          <StackPanel Spacing="8" IsVisible="{Binding IsChecking}">
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_CheckIntro}" />
+            <Border Classes="preview">
+              <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Preview}" />
+            </Border>
+
+            <StackPanel Spacing="8" IsVisible="{Binding CanSendDirect}">
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_HowDirect}" />
+              <Button Classes="primary" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Send}"
+                      Command="{Binding SendCommand}" />
+            </StackPanel>
+            <StackPanel Spacing="8" IsVisible="{Binding OpensGitHub}">
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_HowGitHub}" />
+              <HyperlinkButton Classes="link" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_OpenGitHub}"
+                               NavigateUri="{Binding IssueLink}" />
+            </StackPanel>
+            <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Status}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,11 +1,12 @@
 <!--
-  SETTINGS SCREEN (Instellings): three cards, one per subject: language, animations, updates. Each choice is
+  SETTINGS SCREEN (Instellings): four cards, one per subject: language, animations, updates, feedback. Each choice is
   saved at once; the screen says when a change needs Berea to be opened again.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:fb="using:Berea.Core.Feedback"
              x:Class="Berea.App.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -53,6 +54,18 @@
           <ProgressBar Minimum="0" Maximum="100" Value="{Binding DownloadPercent}" IsVisible="{Binding IsDownloading}" />
           <Button Classes="primary" HorizontalAlignment="Left" IsVisible="{Binding IsUpdateAvailable}"
                   Content="{x:Static res:Strings.Update_Install}" Command="{Binding InstallUpdateCommand}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Feedback: report a problem or suggest something. -->
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Feedback_Heading}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_Intro}" />
+          <Button Classes="link" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Report}"
+                  Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Problem}" />
+          <Button Classes="link" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Suggest}"
+                  Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Suggestion}" />
         </StackPanel>
       </Border>
 

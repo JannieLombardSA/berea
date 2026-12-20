@@ -3,6 +3,7 @@
 
 using Berea.App.Feed;
 using Berea.App.ViewModels;
+using Berea.Core.Feedback;
 using Berea.Core.Packs;
 using Berea.Core.Platform;
 using Berea.Core.Search;
@@ -59,6 +60,19 @@ public static class AppServices
             provider.GetRequiredService<CatechismSource>().Passages,
             provider.GetRequiredService<FeedContent>(),
             provider.GetRequiredService<PeopleFile>().People));
+
+        // Feedback: the relay's address comes from Assets/Feedback/feedback.json; an empty one means "open GitHub".
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeedback());
+        services.AddSingleton(provider => new FeedbackSender(
+            provider.GetRequiredService<HttpClient>(),
+            Uri.TryCreate(provider.GetRequiredService<FeedbackFile>().RelayUrl, UriKind.Absolute, out Uri? relay)
+                ? relay
+                : null));
+        services.AddSingleton<Func<FeedbackKind, FeedbackViewModel>>(provider => kind => new FeedbackViewModel(
+            kind,
+            provider.GetRequiredService<FeedbackFile>(),
+            provider.GetRequiredService<FeedbackSender>(),
+            provider.GetRequiredService<AppVersion>()));
 
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();

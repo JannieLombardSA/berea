@@ -75,4 +75,47 @@
   <data name="Share_Footer" xml:space="preserve"><value>Berea · Bible study guide</value><comment>Printed at the bottom of a shared picture.</comment></data>
   <data name="Share_Attribution" xml:space="preserve"><value>— Berea, Afrikaans Bible study guide</value><comment>Last line of shared text.</comment></data>
   <data name="Share_LookUp" xml:space="preserve"><value>Look up: {0}</value><comment>Shared text. {0} = the Scripture references.</comment></data>
+  <data name="Feedback_Heading" xml:space="preserve"><value>Feedback</value><comment>Settings card heading.</comment></data>
+  <data name="Feedback_Intro" xml:space="preserve"><value>Is something not working, or is a text wrong? Or do you have an idea? Let us know. It is posted on Berea's public GitHub page.</value><comment>Settings card text above the two feedback buttons.</comment></data>
+  <data name="Feedback_Report" xml:space="preserve"><value>Report a problem</value><comment>Button and screen heading.</comment></data>
+  <data name="Feedback_Suggest" xml:space="preserve"><value>Suggest something</value><comment>Button and screen heading.</comment></data>
+  <data name="Feedback_Step1" xml:space="preserve"><value>Step 1 of 2: Fill in</value><comment>Feedback screen, first step.</comment></data>
+  <data name="Feedback_Step2" xml:space="preserve"><value>Step 2 of 2: Check and send</value><comment>Feedback screen, second step.</comment></data>
+  <data name="Feedback_Missing" xml:space="preserve"><value>Fill in the boxes marked * first.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
+  <data name="Feedback_Next" xml:space="preserve"><value>Next</value><comment>Feedback button: to the check step.</comment></data>
+  <data name="Feedback_CheckIntro" xml:space="preserve"><value>This is exactly what will be sent. Nothing has been sent yet.</value><comment>Check step, above the preview.</comment></data>
+  <data name="Feedback_HowDirect" xml:space="preserve"><value>Send posts this on Berea's public GitHub page. You need no account, and nothing but the text above is sent. Don't include anything private.</value><comment>Check step, with a relay.</comment></data>
+  <data name="Feedback_HowGitHub" xml:space="preserve"><value>Open on GitHub opens your browser with this already filled in. Sign in to GitHub (a free account), check that everything is right, and press the button that creates it. Nothing is sent before you do.</value><comment>Check step, without a relay.</comment></data>
+  <data name="Feedback_Send" xml:space="preserve"><value>Send</value><comment>Button.</comment></data>
+  <data name="Feedback_OpenGitHub" xml:space="preserve"><value>Open on GitHub</value><comment>Button, without a relay.</comment></data>
+  <data name="Feedback_Sending" xml:space="preserve"><value>Sending…</value><comment>Status while sending.</comment></data>
+  <data name="Feedback_Sent" xml:space="preserve"><value>Sent. Thank you. It is now on Berea's public GitHub page, where you can follow it: {0}</value><comment>{0} = the issue's address.</comment></data>
+  <data name="Feedback_FailedNetwork" xml:space="preserve"><value>It could not be sent: there is no internet connection, or the server did not answer. Nothing you typed is lost; try again in a moment.</value><comment>Send failed: network.</comment></data>
+  <data name="Feedback_FailedBusy" xml:space="preserve"><value>Many reports came in this hour, so new ones are held back for a while. Try again later; nothing you typed is lost.</value><comment>Send failed: the relay's hourly limit.</comment></data>
+  <data name="Feedback_FailedOther" xml:space="preserve"><value>It could not be sent. Try again later; nothing you typed is lost.</value><comment>Send failed: any other reason.</comment></data>
+  <data name="Feedback_HeadingDevice" xml:space="preserve"><value>Device</value><comment>Heading in the sent text.</comment></data>
+  <data name="Report_Where" xml:space="preserve"><value>Where is the problem? *</value><comment>Label above the list of areas.</comment></data>
+  <data name="Report_What" xml:space="preserve"><value>What happened? *</value><comment>Label above the main box of a report.</comment></data>
+  <data name="Report_WhatHint" xml:space="preserve"><value>Say what you did, what you expected, and what happened instead. If a text is wrong, say which one and what it should be.</value><comment>Hint under the main box of a report.</comment></data>
+  <data name="Report_HowOften" xml:space="preserve"><value>How often does it happen?</value><comment>Label.</comment></data>
+  <data name="Report_Always" xml:space="preserve"><value>Every time</value><comment>How often.</comment></data>
+  <data name="Report_Sometimes" xml:space="preserve"><value>Sometimes</value><comment>How often.</comment></data>
+  <data name="Report_Once" xml:space="preserve"><value>It happened once</value><comment>How often.</comment></data>
+  <data name="Report_HeadingWhere" xml:space="preserve"><value>Where</value><comment>Heading in the sent text.</comment></data>
+  <data name="Report_HeadingWhat" xml:space="preserve"><value>What happened</value><comment>Heading in the sent text.</comment></data>
+  <data name="Report_HeadingHowOften" xml:space="preserve"><value>How often</value><comment>Heading in the sent text.</comment></data>
+  <data name="Suggest_Title" xml:space="preserve"><value>Name of the idea *</value><comment>Label.</comment></data>
+  <data name="Suggest_TitleHint" xml:space="preserve"><value>For example: Show the English and Afrikaans side by side</value><comment>Watermark in the name box.</comment></data>
+  <data name="Suggest_Idea" xml:space="preserve"><value>What should it do? *</value><comment>Label above the main box of a suggestion.</comment></data>
+  <data name="Suggest_IdeaHint" xml:space="preserve"><value>Describe the idea in a few sentences.</value><comment>Hint under the main box of a suggestion.</comment></data>
+  <data name="Suggest_Reason" xml:space="preserve"><value>How would it help you? (optional)</value><comment>Label.</comment></data>
+  <data name="Suggest_HeadingIdea" xml:space="preserve"><value>What it should do</value><comment>Heading in the sent text.</comment></data>
+  <data name="Suggest_HeadingReason" xml:space="preserve"><value>How it would help</value><comment>Heading in the sent text.</comment></data>
+  <data name="Area_Feed" xml:space="preserve"><value>Stroom (the day's cards)</value><comment>Report area.</comment></data>
+  <data name="Area_Catechism" xml:space="preserve"><value>The Catechism (text or references)</value><comment>Report area.</comment></data>
+  <data name="Area_People" xml:space="preserve"><value>Persone (people)</value><comment>Report area.</comment></data>
+  <data name="Area_Search" xml:space="preserve"><value>Search</value><comment>Report area.</comment></data>
+  <data name="Area_Share" xml:space="preserve"><value>Sharing</value><comment>Report area.</comment></data>
+  <data name="Area_Settings" xml:space="preserve"><value>Settings and updates</value><comment>Report area.</comment></data>
+  <data name="Area_Other" xml:space="preserve"><value>Something else</value><comment>Report area; also the fallback.</comment></data>
 </root>

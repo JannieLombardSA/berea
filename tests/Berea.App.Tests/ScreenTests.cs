@@ -13,6 +13,7 @@ using Avalonia.VisualTree;
 using Berea.App.Services;
 using Berea.App.ViewModels;
 using Berea.App.Views;
+using Berea.Core.Feedback;
 using Berea.Core.Platform;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -32,7 +33,7 @@ public sealed class ScreenTests
     private const double PhoneHeight = 892;
 
     /// <summary>
-    /// Show each of the day's cards, let it animate, and draw it; then the Biblioteek, search and settings.
+    /// Show each of the day's cards, let it animate, and draw it; then the Biblioteek, search, settings and feedback.
     /// </summary>
     [AvaloniaFact]
     public void EveryScreenDraws()
@@ -73,6 +74,21 @@ public sealed class ScreenTests
         shell.ShowSettingsCommand.Execute(null);
         Run(0.3);
         Save(window, "settings");
+
+        shell.Settings.OpenFeedbackCommand.Execute(FeedbackKind.Problem);
+        FeedbackViewModel report = (FeedbackViewModel)shell.CurrentPage;
+        Run(0.3);
+        Save(window, "feedback-1-report");
+        report.AreaIndex = 3;
+        report.Text = "Wys meer wys die antwoord twee keer: eers kort, dan heel.";
+        report.NextCommand.Execute(null);
+        Run(0.3);
+        Save(window, "feedback-2-check");
+        report.BackCommand.Execute(null);
+        report.BackCommand.Execute(null);
+        shell.Settings.OpenFeedbackCommand.Execute(FeedbackKind.Suggestion);
+        Run(0.3);
+        Save(window, "feedback-3-suggest");
 
         window.Close();
     }

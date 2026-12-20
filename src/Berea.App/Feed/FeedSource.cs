@@ -1,6 +1,6 @@
-// CONTENT FILES: the shapes of the bundled data files the daily feed and the Persone gallery are built from
-// (Assets/Feed/feed.json and Assets/People/persone.json). Content lives in data files, never in code or the words
-// files (docs/STANDARD.md, section 8).
+// CONTENT FILES: the shapes of the bundled data files the daily feed, the Persone gallery and feedback are built
+// from (Assets/Feed/feed.json, Assets/People/persone.json and Assets/Feedback/feedback.json). Content lives in data
+// files, never in code or the words files (docs/STANDARD.md, section 8).
 
 using System.Text.Json.Serialization;
 
@@ -93,11 +93,20 @@ public sealed record PersonSource(
     IReadOnlyList<string> Highlights);
 
 /// <summary>
+/// Where feedback goes (Assets/Feedback/feedback.json).
+/// </summary>
+/// <param name="RelayUrl">The feedback relay's https address; empty when there is none.</param>
+/// <param name="NewIssuePage">The project's GitHub "new issue" page, used when there is no relay.</param>
+/// <param name="Areas">The parts of Berea a problem can be reported on: names of words in the words files.</param>
+public sealed record FeedbackFile(string RelayUrl, Uri NewIssuePage, IReadOnlyList<string> Areas);
+
+/// <summary>
 /// The content files' JSON shapes, generated at build time so Android trimming keeps them working.
 /// </summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(FeedContent))]
 [JsonSerializable(typeof(PeopleFile))]
+[JsonSerializable(typeof(FeedbackFile))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext
 {
 }
