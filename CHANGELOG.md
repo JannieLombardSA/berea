@@ -9,6 +9,22 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- A daily feed of 9 to 12 cards that changes every day: the day's Sondag of the Heidelberg Catechism, the person of
+  the day, three "Weet jy?" facts, a timeline and, every third day, the map. The end card leads deeper: the day's
+  Sondag in the Biblioteek, the Persone, or search.
+- Biblioteek tab: the Catechism reader (Sondag by Sondag, remembers where the user was) and the Persone gallery
+  with factual profiles of eleven people.
+- Deel (share) on every card: a picture of the card as it looks, with its text formatted for WhatsApp, through
+  Android's share sheet; on the desktop the picture is copied to the clipboard.
+- Heidelberg pack 0.2.0: questions 1-19 (Sondag 1-6) with the Catechism's own Scripture references, from the
+  traditional English translation from the Dutch.
+- Pack schema 2: Scripture references per passage.
+- Instellings screen (language, animations, updates); Afrikaans whatever the device's language; updating from
+  inside the app through the trial channel.
+
+### Changed
+- Text can no longer be selected on cards (it worked poorly on phones); Deel replaces it.
+
 - Development standard (`docs/STANDARD.md`) and release plan (`docs/RELEASE-PLAN.md`).
 - Shared build settings, central package versions, code-style rules and the CI workflow.
 - Trial build 0.1: solution with Core, App, Desktop and Android projects.

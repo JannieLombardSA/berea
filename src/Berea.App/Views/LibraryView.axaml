@@ -1,0 +1,37 @@
+<!--
+  BIBLIOTEEK: on its home page, what can be read (the Catechism, the Persone). Anything opened shows inside this
+  tab, under a back button, so the bottom navigation stays where it is.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.LibraryView"
+             x:DataType="vm:LibraryViewModel">
+  <Grid>
+    <!-- Home page. -->
+    <ScrollViewer IsVisible="{Binding IsHome}" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="0,8,0,16">
+        <Button Classes="tile" Command="{Binding OpenReaderCommand}">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="heading" Text="{Binding CatechismTitle}" />
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_CatechismHint}" />
+            <TextBlock Classes="label" Text="{Binding Reader.Section}" />
+          </StackPanel>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenPeopleCommand}">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_People}" />
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_PeopleHint}" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- An open page, with the way back above it. -->
+    <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsHome}">
+      <Button Grid.Row="0" Classes="back" Content="{x:Static res:Strings.Library_Back}" Command="{Binding BackCommand}" />
+      <ContentControl Grid.Row="1" Content="{Binding Page}" />
+    </Grid>
+  </Grid>
+</UserControl>

@@ -35,6 +35,7 @@ public enum MotionChoice
 /// </summary>
 /// <param name="Language">The language of buttons and messages.</param>
 /// <param name="Motion">Whether to animate.</param>
+/// <param name="CatechismSection">The Sondag the reader had open last, e.g. "Sondag 3"; null before any reading.</param>
 /// <param name="CheckForUpdatesAtStart">
 /// Whether Berea asks for the newest version number each time it opens. Off by default: the check is a request
 /// to the internet, and Berea sends nothing unless the user chooses to (docs/STANDARD.md, section 10).
@@ -42,4 +43,5 @@ public enum MotionChoice
 public sealed record AppSettings(
     LanguageChoice Language = LanguageChoice.Afrikaans,
     MotionChoice Motion = MotionChoice.FollowSystem,
-    bool CheckForUpdatesAtStart = false);
+    bool CheckForUpdatesAtStart = false,
+    string? CatechismSection = null);

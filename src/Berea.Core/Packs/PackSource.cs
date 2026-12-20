@@ -31,6 +31,9 @@ public sealed record PackSource(
 /// <param name="AnswerEn">The answer or paragraph in the English source.</param>
 /// <param name="SourceRef">Where the English is found, e.g. a page in the source edition.</param>
 /// <param name="NoteAf">An editorial note in Afrikaans, kept apart from the text; null when there is none.</param>
+/// <param name="ScriptureRefs">
+/// The passage's Scripture references in Afrikaans abbreviations, e.g. <c>Rom. 3:20</c>; null when there are none.
+/// </param>
 public sealed record PassageSource(
     int Number,
     string Section,
@@ -39,4 +42,5 @@ public sealed record PassageSource(
     string QuestionEn,
     string AnswerEn,
     string SourceRef,
-    string? NoteAf);
+    string? NoteAf,
+    IReadOnlyList<string>? ScriptureRefs = null);

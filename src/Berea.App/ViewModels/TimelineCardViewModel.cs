@@ -1,6 +1,8 @@
 // TIMELINE CARD: key years that appear one after another down a line.
 
+using System.Text;
 using Berea.App.Feed;
+using Berea.App.Resources;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -31,6 +33,13 @@ public sealed partial class TimelineCardViewModel : CardViewModel
         ArgumentNullException.ThrowIfNull(source);
         Heading = source.Heading ?? string.Empty;
         Entries = (source.Entries ?? []).Select(entry => new TimelineEntryViewModel(entry.Year, entry.Text)).ToList();
+        StringBuilder text = new StringBuilder().Append('*').Append(Heading).Append("*\n\n");
+        foreach (TimelineEntrySource entry in source.Entries ?? [])
+        {
+            text.Append(entry.Year).Append(" – ").Append(entry.Text).Append('\n');
+        }
+
+        ShareText = text.Append('\n').Append(Strings.Share_Attribution).ToString();
     }
 
     /// <summary>Gets the card's heading.</summary>
@@ -38,6 +47,9 @@ public sealed partial class TimelineCardViewModel : CardViewModel
 
     /// <summary>Gets the years, oldest first.</summary>
     public IReadOnlyList<TimelineEntryViewModel> Entries { get; }
+
+    /// <summary>Gets the text that goes with a shared picture, formatted for WhatsApp.</summary>
+    public string ShareText { get; }
 
     /// <summary>
     /// Show the years one after another, or all at once when motion is reduced.

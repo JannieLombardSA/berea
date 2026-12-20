@@ -1,0 +1,25 @@
+<!--
+  FACT CARD ("Weet jy?"): one short fact in large type, with its source underneath.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:controls="using:Berea.App.Controls"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.FactCardView"
+             x:DataType="vm:FactCardViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border x:Name="Card" Classes="card" VerticalAlignment="Top">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="heading" Text="{x:Static res:Strings.Fact_Heading}" />
+        <Border Classes="rule" />
+        <TextBlock Classes="title" Text="{Binding Fact.Text}" Margin="0,8,0,0" />
+        <TextBlock Classes="credit" Text="{Binding Fact.Source}" />
+        <controls:ShareButton Classes="link" HorizontalAlignment="Left" Margin="0,8,0,0"
+                              Content="{x:Static res:Strings.Card_Share}"
+                              Target="{Binding #Card}" ShareText="{Binding ShareText}" />
+        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

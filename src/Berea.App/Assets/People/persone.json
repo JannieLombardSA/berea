@@ -1,0 +1,163 @@
+{
+  "note": "Proefprofiele: die bronne by elke feit word nog bygevoeg.",
+  "people": [
+    {
+      "id": "luther",
+      "name": "Luther",
+      "fullName": "Maarten Luther",
+      "dates": "1483–1546",
+      "born": "10 November 1483, Eisleben",
+      "died": "18 Februarie 1546, Eisleben",
+      "role": "Hervormer in Wittenberg",
+      "summary": "Augustynermonnik en professor in die Bybelwetenskap in Wittenberg. Sy 95 stellinge oor die aflaat (1517) het die Hervorming aan die gang gesit. Op die Ryksdag van Worms (1521) het hy geweier om sy geskrifte terug te trek. Hy het die Bybel in Duits vertaal.",
+      "highlights": [
+        "1517 – Die 95 stellinge",
+        "1521 – Voor die keiser in Worms",
+        "1522 – Die Nuwe Testament in Duits",
+        "1534 – Die hele Bybel in Duits"
+      ]
+    },
+    {
+      "id": "calvyn",
+      "name": "Calvyn",
+      "fullName": "Johannes Calvyn",
+      "dates": "1509–1564",
+      "born": "10 Julie 1509, Noyon",
+      "died": "27 Mei 1564, Genève",
+      "role": "Hervormer en predikant in Genève",
+      "summary": "Franse teoloog wat sy lewenswerk as predikant in Genève gedoen het. Sy Institusie is ’n samehangende uiteensetting van die Christelike leer. Hy het kommentare op die meeste boeke van die Bybel geskryf.",
+      "highlights": [
+        "1536 – Eerste uitgawe van die Institusie",
+        "1541 – Terug in Genève",
+        "1559 – Laaste uitgawe van die Institusie"
+      ]
+    },
+    {
+      "id": "zwingli",
+      "name": "Zwingli",
+      "fullName": "Huldrych Zwingli",
+      "dates": "1484–1531",
+      "born": "1 Januarie 1484, Wildhaus",
+      "died": "11 Oktober 1531, Kappel",
+      "role": "Hervormer in Zürich",
+      "summary": "Predikant aan die Grossmünster in Zürich vanaf 1519. Hy het die Hervorming in Zürich gelei en die Skrif as enigste maatstaf gestel. Hy het in die Tweede Kappeloorlog gesneuwel.",
+      "highlights": [
+        "1519 – Predikant aan die Grossmünster",
+        "1523 – Die 67 artikels",
+        "1531 – Sterf by Kappel"
+      ]
+    },
+    {
+      "id": "knox",
+      "name": "Knox",
+      "fullName": "John Knox",
+      "dates": "ca. 1514–1572",
+      "born": "ca. 1514, Haddington",
+      "died": "24 November 1572, Edinburg",
+      "role": "Hervormer in Skotland",
+      "summary": "Skotse predikant en die leidende figuur van die Hervorming in Skotland. Hy het ’n tyd lank in Genève gewerk. Saam met vyf ander predikante het hy in 1560 die Skotse Belydenis opgestel.",
+      "highlights": [
+        "1556–1559 – Predikant in Genève",
+        "1560 – Die Skotse Belydenis"
+      ]
+    },
+    {
+      "id": "ursinus",
+      "name": "Ursinus",
+      "fullName": "Zacharias Ursinus",
+      "dates": "1534–1583",
+      "born": "18 Julie 1534, Breslau",
+      "died": "6 Maart 1583, Neustadt an der Haardt",
+      "role": "Opsteller van die Heidelbergse Kategismus",
+      "summary": "Leerling van Melanchthon en later professor in Heidelberg. Hy was die belangrikste opsteller van die Heidelbergse Kategismus.",
+      "highlights": [
+        "1561 – Na Heidelberg",
+        "1563 – Die Heidelbergse Kategismus"
+      ]
+    },
+    {
+      "id": "olevianus",
+      "name": "Olevianus",
+      "fullName": "Caspar Olevianus",
+      "dates": "1536–1587",
+      "born": "10 Augustus 1536, Trier",
+      "died": "15 Maart 1587, Herborn",
+      "role": "Predikant in Heidelberg",
+      "summary": "Predikant in Heidelberg. Hy word tradisioneel saam met Ursinus as opsteller van die Heidelbergse Kategismus genoem.",
+      "highlights": [
+        "1563 – Die Heidelbergse Kategismus"
+      ]
+    },
+    {
+      "id": "frederik",
+      "name": "Frederik III",
+      "fullName": "Keurvors Frederik III van die Palts",
+      "dates": "1515–1576",
+      "born": "14 Februarie 1515, Simmern",
+      "died": "26 Oktober 1576, Heidelberg",
+      "role": "Keurvors van die Palts",
+      "summary": "Die keurvors wat opdrag gegee het vir ’n kategismus vir die kerke en skole van sy gebied. So het die Heidelbergse Kategismus in 1563 ontstaan.",
+      "highlights": [
+        "1559 – Keurvors van die Palts",
+        "1563 – Die Heidelbergse Kategismus"
+      ]
+    },
+    {
+      "id": "debres",
+      "name": "De Brès",
+      "fullName": "Guido de Brès",
+      "dates": "ca. 1522–1567",
+      "born": "ca. 1522, Bergen (Mons)",
+      "died": "31 Mei 1567, Valenciennes",
+      "role": "Opsteller van die Nederlandse Geloofsbelydenis",
+      "summary": "Predikant in die Suidelike Nederlande. Hy het die Nederlandse Geloofsbelydenis opgestel en is in 1567 in Valenciennes om sy geloof tereggestel.",
+      "highlights": [
+        "1561 – Die Nederlandse Geloofsbelydenis",
+        "1567 – Sterf in Valenciennes"
+      ]
+    },
+    {
+      "id": "vanriebeeck",
+      "name": "Van Riebeeck",
+      "fullName": "Jan van Riebeeck",
+      "dates": "1619–1677",
+      "born": "21 April 1619, Culemborg",
+      "died": "18 Januarie 1677, Batavia",
+      "role": "Kommandeur aan die Kaap",
+      "summary": "Kommandeur aan die Kaap vir die Verenigde Oos-Indiese Kompanjie van 1652 tot 1662. Sy Daghregister is ’n belangrike primêre bron vir die vroeë geskiedenis van die Kaap.",
+      "highlights": [
+        "1652 – Land in Tafelbaai",
+        "1654 – ’n Vaste dank- en biddag op 6 April",
+        "1662 – Vertrek van die Kaap"
+      ]
+    },
+    {
+      "id": "vanderhoff",
+      "name": "Van der Hoff",
+      "fullName": "Dirk van der Hoff",
+      "dates": "1814–1881",
+      "born": "2 September 1814, Dordrecht",
+      "died": "9 Oktober 1881, Potchefstroom",
+      "role": "Predikant van die Nederduitsch Hervormde Kerk",
+      "summary": "Hy het in 1853 as die eerste vaste predikant na Transvaal gekom en tot sy dood in Potchefstroom gewerk.",
+      "highlights": [
+        "1853 – Aankoms in Potchefstroom",
+        "1881 – Sterf in Potchefstroom"
+      ]
+    },
+    {
+      "id": "kruger",
+      "name": "Kruger",
+      "fullName": "Paul Kruger",
+      "dates": "1825–1904",
+      "born": "10 Oktober 1825",
+      "died": "14 Julie 1904, Clarens, Switserland",
+      "role": "Staatspresident van die Suid-Afrikaanse Republiek",
+      "summary": "Staatspresident van die Suid-Afrikaanse Republiek van 1883 tot 1902. Hy het die Bybel goed geken en dikwels self as lekeprediker opgetree.",
+      "highlights": [
+        "1883 – Staatspresident",
+        "1904 – Sterf in Switserland"
+      ]
+    }
+  ]
+}

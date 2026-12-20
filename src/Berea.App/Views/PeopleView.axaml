@@ -1,0 +1,37 @@
+<!--
+  PERSONE GALLERY: frames with each person's initial, name and years, in rows that fit the screen's width. No
+  likes, follows or comments: these are serious profiles (docs/STANDARD.md, section 11, rule 10).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.PeopleView"
+             x:DataType="vm:PeopleViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="12,0,12,16" Spacing="8">
+      <TextBlock Classes="title" Margin="8,0" Text="{x:Static res:Strings.Library_People}" />
+      <TextBlock Classes="caption" Margin="8,0" TextWrapping="Wrap" Text="{Binding Note}" />
+      <ItemsControl ItemsSource="{Binding Tiles}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel HorizontalAlignment="Center" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PersonTileViewModel">
+            <Button Classes="person" Command="{Binding OpenCommand}">
+              <StackPanel Spacing="4">
+                <Border Classes="frame small" HorizontalAlignment="Center">
+                  <TextBlock Classes="initial" Text="{Binding Initial}" />
+                </Border>
+                <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Person.Name}" />
+                <TextBlock Classes="credit" HorizontalAlignment="Center" Text="{Binding Person.Dates}" />
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

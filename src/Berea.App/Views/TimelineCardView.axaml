@@ -4,11 +4,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:controls="using:Berea.App.Controls"
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.TimelineCardView"
              x:DataType="vm:TimelineCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <Border x:Name="Card" Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="6">
         <TextBlock Classes="heading" Text="{Binding Heading}" />
         <Border Classes="rule" />
@@ -22,14 +23,18 @@
                 <Ellipse Grid.Column="1" Width="12" Height="12" Fill="{StaticResource RedBrush}"
                          Stroke="{StaticResource GoldLightBrush}" StrokeThickness="3"
                          VerticalAlignment="Center" HorizontalAlignment="Center" />
-                <TextBlock Grid.Column="2" Classes="body" Text="{Binding Text}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Classes="body" TextWrapping="Wrap" Text="{Binding Text}" VerticalAlignment="Center" />
               </Grid>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <Button Classes="link" Margin="0,12,0,0" HorizontalAlignment="Left"
-                Content="{x:Static res:Strings.Feed_Replay}" Command="{Binding ReplayCommand}" />
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,12,0,0">
+          <Button Classes="link" Content="{x:Static res:Strings.Feed_Replay}" Command="{Binding ReplayCommand}" />
+          <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}"
+                                Target="{Binding #Card}" ShareText="{Binding ShareText}" />
+        </StackPanel>
+        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
     </Border>
   </ScrollViewer>

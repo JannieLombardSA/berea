@@ -1,34 +1,36 @@
 <!--
-  CATECHISM CARD: the work, the question number, the question and the answer. The question rises into place first and the answer follows (classes 'reveal' and 'late' in the style file). The English source can be opened underneath.
+  CATECHISM CARD: the work, the Sondag and question number, then the passage (PassageView). Under it: show the
+  English source, and share the card as a picture (Deel). While the picture is taken, the buttons are hidden and
+  Berea's name is shown at the bottom (classes 'capturing' and 'captureOnly' in the style file).
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:views="using:Berea.App.Views"
+             xmlns:controls="using:Berea.App.Controls"
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.CatechismCardView"
              x:DataType="vm:CatechismCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
+    <Border x:Name="Card" Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
       <StackPanel Spacing="6">
-        <TextBlock Classes="heading" Text="{Binding WorkTitle}" />
+        <TextBlock Classes="heading" Text="{Binding Passage.WorkTitle}" />
         <StackPanel Orientation="Horizontal" Spacing="10">
-          <TextBlock Classes="label" Text="{Binding Section}" />
+          <TextBlock Classes="label" Text="{Binding Passage.Section}" />
           <TextBlock Classes="label" Text="·" />
-          <TextBlock Classes="label" Text="{Binding QuestionLabel}" />
+          <TextBlock Classes="label" Text="{Binding Passage.Label}" />
         </StackPanel>
         <Border Classes="rule" />
 
-        <SelectableTextBlock Classes="title reveal" Text="{Binding Question}" />
-        <SelectableTextBlock Classes="body reveal late" Text="{Binding Answer}" Margin="0,8,0,0" />
+        <views:PassageView DataContext="{Binding Passage}" />
 
-        <Button Classes="link" Margin="0,14,0,0" HorizontalAlignment="Left"
-                Content="{x:Static res:Strings.Card_ShowEnglish}" Command="{Binding ToggleEnglishCommand}" />
-
-        <StackPanel IsVisible="{Binding ShowEnglish}" Spacing="6" Margin="0,8,0,0">
-          <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
-          <SelectableTextBlock Classes="english" Text="{Binding QuestionEn}" />
-          <SelectableTextBlock Classes="english" Text="{Binding AnswerEn}" />
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
+          <Button Classes="link" Content="{x:Static res:Strings.Card_ShowEnglish}"
+                  Command="{Binding Passage.ToggleEnglishCommand}" />
+          <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}"
+                                Target="{Binding #Card}" ShareText="{Binding Passage.ShareText}" />
         </StackPanel>
+        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
     </Border>
   </ScrollViewer>

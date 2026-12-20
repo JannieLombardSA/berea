@@ -1,0 +1,48 @@
+<!--
+  PROFILE: one person, factually: name, years, who they were, birth and death, a short summary and their key
+  years. Shared as a picture with the Deel button.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:controls="using:Berea.App.Controls"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.PersonView"
+             x:DataType="vm:PersonViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border x:Name="Card" Classes="card" VerticalAlignment="Top">
+      <StackPanel Spacing="8">
+        <Border Classes="frame" HorizontalAlignment="Center">
+          <TextBlock Classes="initial" Text="{Binding Initial}" />
+        </Border>
+        <TextBlock Classes="title" TextAlignment="Center" Text="{Binding Person.FullName}" />
+        <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Person.Dates}" />
+        <TextBlock Classes="caption" TextAlignment="Center" Text="{Binding Person.Role}" />
+        <Border Classes="rule" Margin="0,6" />
+
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+          <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Margin="0,0,12,0" Text="{x:Static res:Strings.Person_Born}" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Classes="body" Text="{Binding Person.Born}" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Classes="label" Margin="0,0,12,0" Text="{x:Static res:Strings.Person_Died}" />
+          <TextBlock Grid.Row="1" Grid.Column="1" Classes="body" Text="{Binding Person.Died}" />
+        </Grid>
+
+        <TextBlock Classes="body" Text="{Binding Person.Summary}" Margin="0,8,0,0" />
+
+        <TextBlock Classes="heading" Margin="0,10,0,0" Text="{x:Static res:Strings.Person_KeyYears}" />
+        <ItemsControl ItemsSource="{Binding Person.Highlights}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <TextBlock Classes="body" Text="{Binding}" Margin="0,2" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <controls:ShareButton Classes="link" HorizontalAlignment="Left" Margin="0,12,0,0"
+                              Content="{x:Static res:Strings.Card_Share}"
+                              Target="{Binding #Card}" ShareText="{Binding ShareText}" />
+        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

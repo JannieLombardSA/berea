@@ -1,4 +1,5 @@
-// PACK SCHEMA: the tables inside a content pack (.berea file), version 1.
+// PACK SCHEMA: the tables inside a content pack (.berea file), version 2.
+// Version 2 added the Scripture references of each passage (passages.scripture_refs).
 // A pack is a read-only SQLite file built by tools/Berea.PackBuilder; the app never writes to it.
 
 namespace Berea.Core.Packs;
@@ -16,7 +17,17 @@ public static class PackSchema
     /// <summary>
     /// The highest pack schema version this build of the app can read.
     /// </summary>
-    public const int CurrentVersion = 1;
+    public const int CurrentVersion = 2;
+
+    /// <summary>
+    /// The first schema version with <c>passages.scripture_refs</c>. Older packs are still read, without references.
+    /// </summary>
+    public const int FirstWithScriptureRefs = 2;
+
+    /// <summary>
+    /// What separates the Scripture references inside <c>passages.scripture_refs</c>, e.g. <c>Rom. 3:20; Gal. 3:10</c>.
+    /// </summary>
+    public const string ScriptureRefSeparator = "; ";
 
     /// <summary>
     /// The SQL that creates an empty pack of <see cref="CurrentVersion"/>.
@@ -24,7 +35,8 @@ public static class PackSchema
     /// <remarks>
     /// <list type="bullet">
     /// <item><c>pack_info</c>: one row per key (id, title, version, schema, licence, attribution).</item>
-    /// <item><c>passages</c>: the text, Afrikaans and English side by side, in reading order.</item>
+    /// <item><c>passages</c>: the text, Afrikaans and English side by side, in reading order, with the passage's
+    /// Scripture references (references only, never Bible text: docs/STANDARD.md, section 11).</item>
     /// <item><c>notes</c>: editorial notes, kept apart from the text (docs/STANDARD.md, section 11).</item>
     /// <item><c>search_af</c> and <c>search_en</c>: one full-text index per language, so each can be tuned on
     /// its own. <c>remove_diacritics 2</c> folds ê, ë, ô, î and û; <c>prefix='2 3'</c> makes "genade*" fast.</item>
@@ -44,7 +56,8 @@ public static class PackSchema
             answer_af   TEXT    NOT NULL,
             question_en TEXT    NOT NULL,
             answer_en   TEXT    NOT NULL,
-            source_ref  TEXT    NOT NULL
+            source_ref  TEXT    NOT NULL,
+            scripture_refs TEXT NOT NULL DEFAULT ''
         );
 
         CREATE TABLE notes (

@@ -17,7 +17,7 @@
   <data name="Card_ShowEnglish" xml:space="preserve"><value>Wys Engels</value><comment>Toggle: show the English source under the Afrikaans.</comment></data>
   <data name="Card_EnglishLabel" xml:space="preserve"><value>Engelse bron</value><comment>Label above the English text.</comment></data>
   <data name="End_Title" xml:space="preserve"><value>Jy is vandag klaar.</value><comment>The feed's end card. No streaks or pressure.</comment></data>
-  <data name="End_Body" xml:space="preserve"><value>Daar is môre weer nuwe kaartjies. Wil jy intussen self iets opsoek?</value><comment>End card text.</comment></data>
+  <data name="End_Body" xml:space="preserve"><value>Môre is daar nuwe kaartjies. Wil jy intussen dieper gaan?</value><comment>End card text.</comment></data>
   <data name="End_Search" xml:space="preserve"><value>Soek in die biblioteek</value><comment>End card button to the search screen.</comment></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Soek, byvoorbeeld troos of genade</value><comment>Search box hint.</comment></data>
   <data name="Search_Hint" xml:space="preserve"><value>Soek in Afrikaans of Engels. Die begin van ’n woord is genoeg.</value><comment>Shown before the first search.</comment></data>
@@ -52,4 +52,27 @@
   <data name="Update_NotSupported" xml:space="preserve"><value>Op die rekenaar kan Berea homself nog nie opdateer nie. Dit kom later.</value><comment>Desktop: installing from inside the app is not available yet.</comment></data>
   <data name="Update_Banner" xml:space="preserve"><value>’n Nuwe weergawe van Berea is beskikbaar.</value><comment>Banner at the top of the app when an update is found at start-up.</comment></data>
   <data name="Update_BannerShow" xml:space="preserve"><value>Wys</value><comment>Banner button: opens Instellings.</comment></data>
+  <data name="Nav_Library" xml:space="preserve"><value>Biblioteek</value><comment>Bottom navigation: the library.</comment></data>
+  <data name="Library_CatechismHint" xml:space="preserve"><value>Lees Sondag vir Sondag, met die Engelse bron en die Skrifverwysings.</value><comment>Library home: what the Catechism reader offers.</comment></data>
+  <data name="Library_People" xml:space="preserve"><value>Persone</value><comment>Library home and gallery heading.</comment></data>
+  <data name="Library_PeopleHint" xml:space="preserve"><value>Die mense agter die belydenisse en die geskiedenis.</value><comment>Library home: what the gallery offers.</comment></data>
+  <data name="Library_Back" xml:space="preserve"><value>‹ Terug</value><comment>Back button inside the library.</comment></data>
+  <data name="Reader_Previous" xml:space="preserve"><value>Vorige Sondag</value><comment>Reader button and screen-reader name.</comment></data>
+  <data name="Reader_Next" xml:space="preserve"><value>Volgende Sondag</value><comment>Reader button and screen-reader name.</comment></data>
+  <data name="Card_References" xml:space="preserve"><value>Slaan self na</value><comment>Label above a passage's Scripture references. References only; the reader looks them up in their own Bible.</comment></data>
+  <data name="Card_Note" xml:space="preserve"><value>Nota</value><comment>Label above an editorial note.</comment></data>
+  <data name="Card_Share" xml:space="preserve"><value>Deel</value><comment>Button: share a picture of the card (WhatsApp, Facebook, …).</comment></data>
+  <data name="Card_PersonLabel" xml:space="preserve"><value>Persoon van die dag</value><comment>Label on the person card.</comment></data>
+  <data name="Card_ReadMore" xml:space="preserve"><value>Lees meer</value><comment>Button on the person card: opens the full profile.</comment></data>
+  <data name="Fact_Heading" xml:space="preserve"><value>Weet jy?</value><comment>Heading of a fact card.</comment></data>
+  <data name="End_ReadOn" xml:space="preserve"><value>Lees {0} in die Biblioteek</value><comment>End card button. {0} = the day's Sondag, e.g. Sondag 3.</comment></data>
+  <data name="End_People" xml:space="preserve"><value>Ontmoet die persone</value><comment>End card button: opens the Persone gallery.</comment></data>
+  <data name="Person_Born" xml:space="preserve"><value>Gebore</value><comment>Profile label.</comment></data>
+  <data name="Person_Died" xml:space="preserve"><value>Oorlede</value><comment>Profile label.</comment></data>
+  <data name="Person_KeyYears" xml:space="preserve"><value>Sleuteljare</value><comment>Profile heading above the key years.</comment></data>
+  <data name="Share_Copied" xml:space="preserve"><value>Die prentjie is gekopieer. Plak dit in WhatsApp, Facebook of ’n dokument.</value><comment>Desktop: after Deel, the card's picture is on the clipboard.</comment></data>
+  <data name="Share_Failed" xml:space="preserve"><value>Kon nie die prentjie maak nie.</value><comment>Shown if sharing fails.</comment></data>
+  <data name="Share_Footer" xml:space="preserve"><value>Berea · Bybelstudiegids</value><comment>Printed at the bottom of a shared picture.</comment></data>
+  <data name="Share_Attribution" xml:space="preserve"><value>— Berea, Bybelstudiegids</value><comment>Last line of shared text.</comment></data>
+  <data name="Share_LookUp" xml:space="preserve"><value>Slaan na: {0}</value><comment>Shared text. {0} = the Scripture references.</comment></data>
 </root>

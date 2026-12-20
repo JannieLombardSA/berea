@@ -37,5 +37,23 @@
     <DataTemplate DataType="vm:EndCardViewModel">
       <views:EndCardView />
     </DataTemplate>
+    <DataTemplate DataType="vm:PersonCardViewModel">
+      <views:PersonCardView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:FactCardViewModel">
+      <views:FactCardView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:LibraryViewModel">
+      <views:LibraryView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ReaderViewModel">
+      <views:ReaderView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:PeopleViewModel">
+      <views:PeopleView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:PersonViewModel">
+      <views:PersonView />
+    </DataTemplate>
   </Application.DataTemplates>
 </Application>

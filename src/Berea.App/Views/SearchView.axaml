@@ -30,9 +30,9 @@
 
                 <StackPanel IsVisible="{Binding IsExpanded}" Spacing="8" Margin="0,6,0,0">
                   <Border Classes="rule" Margin="0,2,0,2" />
-                  <SelectableTextBlock Classes="body" Text="{Binding Answer}" />
+                  <TextBlock Classes="body" Text="{Binding Answer}" />
                   <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
-                  <SelectableTextBlock Classes="english" Text="{Binding AnswerEn}" />
+                  <TextBlock Classes="english" Text="{Binding AnswerEn}" />
                 </StackPanel>
 
                 <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0"

@@ -1,6 +1,7 @@
 // COMPOSITION ROOT: the one place where Berea's parts are created and connected (docs/STANDARD.md, section 7).
 // Every other class receives what it needs through its constructor and never creates services itself.
 
+using Berea.App.Feed;
 using Berea.App.ViewModels;
 using Berea.Core.Packs;
 using Berea.Core.Platform;
@@ -32,6 +33,8 @@ public static class AppServices
         // Defaults for anything the head did not provide. TryAdd keeps the head's own choice when there is one.
         services.TryAddSingleton<IReducedMotionSource, NoReducedMotionSource>();
         services.TryAddSingleton<IUpdateInstaller, NoUpdateInstaller>();
+        services.TryAddSingleton<IShareService, NoShareService>();
+        services.TryAddSingleton(TimeProvider.System);
 
         // The user's settings come first: the language must be chosen before any screen or word is created.
         SettingsStore settings = new(SettingsStore.DefaultFolder());
@@ -48,10 +51,18 @@ public static class AppServices
         services.AddSingleton(_ => BundledPacks.InstallAndOpen(PackLibrary.DefaultFolder()));
         services.AddSingleton(provider => new SearchService(provider.GetRequiredService<PackLibrary>().Packs));
         services.AddSingleton<MotionPolicy>();
-        services.AddSingleton<FeedLoader>();
+        services.AddSingleton<ContentLoader>();
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeed());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPeople());
+        services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));
+        services.AddSingleton(provider => new DailyFeedPlanner(
+            provider.GetRequiredService<CatechismSource>().Passages,
+            provider.GetRequiredService<FeedContent>(),
+            provider.GetRequiredService<PeopleFile>().People));
 
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();
+        services.AddSingleton<LibraryViewModel>();
         services.AddSingleton<SettingsViewModel>();
         services.AddSingleton<ShellViewModel>();
 

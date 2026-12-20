@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  FILES BEREA MAY SHOW TO THE SYSTEM: only the folder in the app's private cache where a downloaded update waits
-  for the system installer. Nothing else in Berea's storage can be reached through the file provider.
+  FILES BEREA MAY SHOW TO OTHER APPS: only two folders in the app's private cache: where a downloaded update waits
+  for the system installer, and where a picture of a card waits for the app it is shared to. Nothing else in
+  Berea's storage can be reached through the file provider.
 -->
 <paths>
   <cache-path name="updates" path="updates/" />
+  <cache-path name="shares" path="shares/" />
 </paths>

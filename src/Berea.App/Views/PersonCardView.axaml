@@ -1,0 +1,34 @@
+<!--
+  PERSON CARD: the person of the day, in a frame with their initial (no invented faces), with their name, years,
+  role and a short factual summary. "Lees meer" opens the full profile in the Biblioteek.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:controls="using:Berea.App.Controls"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.PersonCardView"
+             x:DataType="vm:PersonCardViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border x:Name="Card" Classes="card" VerticalAlignment="Top">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="heading" Text="{x:Static res:Strings.Card_PersonLabel}" />
+        <Border Classes="rule" />
+        <Border Classes="frame" HorizontalAlignment="Center" Margin="0,6,0,4">
+          <TextBlock Classes="initial" Text="{Binding Initial}" />
+        </Border>
+        <TextBlock Classes="title" TextAlignment="Center" Text="{Binding Person.FullName}" />
+        <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Person.Dates}" />
+        <TextBlock Classes="caption" TextAlignment="Center" Text="{Binding Person.Role}" />
+        <TextBlock Classes="body" Text="{Binding Person.Summary}" Margin="0,6,0,0" />
+
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+          <Button Classes="link" Content="{x:Static res:Strings.Card_ReadMore}" Command="{Binding OpenProfileCommand}" />
+          <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}"
+                                Target="{Binding #Card}" ShareText="{Binding ShareText}" />
+        </StackPanel>
+        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

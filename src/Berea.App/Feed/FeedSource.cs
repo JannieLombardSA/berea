@@ -1,39 +1,33 @@
-// FEED SOURCE: the shape of a feed file (Assets/Feed/*.json), which lists the day's cards and their content.
-// Card content lives in data files, never in code or the words files (docs/STANDARD.md, section 8).
+// CONTENT FILES: the shapes of the bundled data files the daily feed and the Persone gallery are built from
+// (Assets/Feed/feed.json and Assets/People/persone.json). Content lives in data files, never in code or the words
+// files (docs/STANDARD.md, section 8).
 
 using System.Text.Json.Serialization;
 
 namespace Berea.App.Feed;
 
 /// <summary>
-/// One feed file: the cards in the order they are shown.
+/// Everything the daily feed draws on, apart from the content packs.
 /// </summary>
-/// <param name="Cards">The cards; the last should be an <c>end</c> card.</param>
-public sealed record FeedSource(IReadOnlyList<CardSource> Cards);
+/// <param name="Map">The journey drawn on an old map.</param>
+/// <param name="Timelines">Timelines of key years; one is shown each day, in turn.</param>
+/// <param name="Facts">Short, sourced facts for the "Weet jy?" cards; two are shown each day, in turn.</param>
+public sealed record FeedContent(CardSource Map, IReadOnlyList<CardSource> Timelines, IReadOnlyList<FactSource> Facts);
 
 /// <summary>
-/// One card in a feed file. Which fields are used depends on <see cref="Kind"/>.
+/// The content of a map or timeline card.
 /// </summary>
-/// <param name="Kind">
-/// <c>catechism</c> (a question and answer from a pack), <c>map</c> (a journey drawn on an old map),
-/// <c>timeline</c> (key years) or <c>end</c> (the end of the day's feed).
-/// </param>
-/// <param name="PackId">For <c>catechism</c>: the pack the question comes from.</param>
-/// <param name="Number">For <c>catechism</c>: the question number.</param>
-/// <param name="Heading">For <c>map</c> and <c>timeline</c>: the small heading, e.g. a date.</param>
-/// <param name="Title">For <c>map</c>: the card's title.</param>
-/// <param name="Caption">For <c>map</c>: the sentence under the map.</param>
-/// <param name="Credit">For <c>map</c>: the map's source and licence.</param>
-/// <param name="Image">For <c>map</c>: the file name in Assets/Images.</param>
-/// <param name="ImageWidth">For <c>map</c>: the image's width in pixels; route and towns use these pixels.</param>
-/// <param name="ImageHeight">For <c>map</c>: the image's height in pixels.</param>
-/// <param name="Route">For <c>map</c>: the route as [x, y] points in image pixels, in travel order.</param>
-/// <param name="Towns">For <c>map</c>: the places on the route, in travel order.</param>
-/// <param name="Entries">For <c>timeline</c>: the years, oldest first.</param>
+/// <param name="Heading">The small heading above the card, e.g. <c>April 1521</c>.</param>
+/// <param name="Title">For a map: its title.</param>
+/// <param name="Caption">For a map: the text under it.</param>
+/// <param name="Credit">For a map: the source and licence of the image.</param>
+/// <param name="Image">For a map: the image file in Assets/Images.</param>
+/// <param name="ImageWidth">For a map: the image's width in pixels; route and towns use these pixels.</param>
+/// <param name="ImageHeight">For a map: the image's height in pixels.</param>
+/// <param name="Route">For a map: the route's points, as [x, y] pairs in image pixels.</param>
+/// <param name="Towns">For a map: the towns along the route.</param>
+/// <param name="Entries">For a timeline: the years and what happened.</param>
 public sealed record CardSource(
-    string Kind,
-    string? PackId,
-    int? Number,
     string? Heading,
     string? Title,
     string? Caption,
@@ -46,26 +40,64 @@ public sealed record CardSource(
     IReadOnlyList<TimelineEntrySource>? Entries);
 
 /// <summary>
-/// A place on a map card's route.
+/// A town on a map.
 /// </summary>
-/// <param name="Name">The place name as shown on the card.</param>
-/// <param name="X">Horizontal position in image pixels.</param>
-/// <param name="Y">Vertical position in image pixels.</param>
-/// <param name="Keep">True if the label stays visible when the map zooms out at the end (start and end points).</param>
+/// <param name="Name">The town's name.</param>
+/// <param name="X">Its position across the image, in image pixels.</param>
+/// <param name="Y">Its position down the image, in image pixels.</param>
+/// <param name="Keep">Whether its name stays when the map zooms out at the end.</param>
 public sealed record TownSource(string Name, double X, double Y, bool Keep);
 
 /// <summary>
-/// One year on a timeline card.
+/// One line of a timeline.
 /// </summary>
-/// <param name="Year">The year or years as shown, e.g. <c>1618–19</c>.</param>
-/// <param name="Text">What happened, in a few words.</param>
+/// <param name="Year">The year, e.g. <c>1563</c> or <c>1618–19</c>.</param>
+/// <param name="Text">What happened.</param>
 public sealed record TimelineEntrySource(string Year, string Text);
 
 /// <summary>
-/// Compile-time JSON reading for feed files, so trimming on Android cannot remove what the reader needs.
+/// One "Weet jy?" fact.
+/// </summary>
+/// <param name="Text">The fact, in Afrikaans.</param>
+/// <param name="Source">Where it comes from.</param>
+public sealed record FactSource(string Text, string Source);
+
+/// <summary>
+/// The Persone file.
+/// </summary>
+/// <param name="Note">A note about the profiles as a whole, shown at the top of the gallery.</param>
+/// <param name="People">The people, in the order the gallery shows them.</param>
+public sealed record PeopleFile(string Note, IReadOnlyList<PersonSource> People);
+
+/// <summary>
+/// One person's profile: factual and serious (docs/STANDARD.md, section 11, rule 10).
+/// </summary>
+/// <param name="Id">Stable identifier, e.g. <c>calvyn</c>.</param>
+/// <param name="Name">The short name the gallery shows, e.g. <c>Calvyn</c>.</param>
+/// <param name="FullName">The full name, e.g. <c>Johannes Calvyn</c>.</param>
+/// <param name="Dates">Birth and death years, e.g. <c>1509–1564</c>.</param>
+/// <param name="Born">Date and place of birth.</param>
+/// <param name="Died">Date and place of death.</param>
+/// <param name="Role">One line saying who they were.</param>
+/// <param name="Summary">A short, factual paragraph.</param>
+/// <param name="Highlights">Key years, each "year – what happened".</param>
+public sealed record PersonSource(
+    string Id,
+    string Name,
+    string FullName,
+    string Dates,
+    string Born,
+    string Died,
+    string Role,
+    string Summary,
+    IReadOnlyList<string> Highlights);
+
+/// <summary>
+/// The content files' JSON shapes, generated at build time so Android trimming keeps them working.
 /// </summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
-[JsonSerializable(typeof(FeedSource))]
-internal sealed partial class FeedJsonContext : JsonSerializerContext
+[JsonSerializable(typeof(FeedContent))]
+[JsonSerializable(typeof(PeopleFile))]
+internal sealed partial class ContentJsonContext : JsonSerializerContext
 {
 }

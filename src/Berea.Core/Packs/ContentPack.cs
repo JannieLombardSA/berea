@@ -16,13 +16,25 @@ public sealed class ContentPack : IDisposable
     private readonly SqliteConnection _connection;
 
     /// <summary>
+    /// The columns every passage query selects, in the order <see cref="ReadPassage(SqliteDataReader)"/> reads
+    /// them. A pack older than <see cref="PackSchema.FirstWithScriptureRefs"/> has no references, so an empty
+    /// text stands in for them. The note comes from the notes table (at most one note per passage).
+    /// </summary>
+    private readonly string _passageColumns;
+
+    /// <summary>
     /// Create the object around a connection that has already been checked.
     /// </summary>
     /// <param name="connection">An open, read-only connection to a pack whose schema this app understands.</param>
     /// <param name="info">The pack's details from <c>pack_info</c>.</param>
-    private ContentPack(SqliteConnection connection, IReadOnlyDictionary<string, string> info)
+    /// <param name="schema">The pack's schema version, which decides which columns it has.</param>
+    private ContentPack(SqliteConnection connection, IReadOnlyDictionary<string, string> info, int schema)
     {
         _connection = connection;
+        string references = schema >= PackSchema.FirstWithScriptureRefs ? "p.scripture_refs" : "''";
+        _passageColumns = "p.id, p.number, p.section, p.question_af, p.answer_af, p.question_en, p.answer_en, "
+            + "p.source_ref, " + references + ", n.text_af "
+            + "FROM passages p LEFT JOIN notes n ON n.passage_id = p.id";
         Id = info["id"];
         Version = info["version"];
         TitleAf = info["title_af"];
@@ -76,7 +88,7 @@ public sealed class ContentPack : IDisposable
                     $"Pack '{info["id"]}' has schema {schema}; this app reads up to {PackSchema.CurrentVersion}.");
             }
 
-            return new ContentPack(connection, info);
+            return new ContentPack(connection, info, schema);
         }
         catch
         {
@@ -93,10 +105,7 @@ public sealed class ContentPack : IDisposable
     public IReadOnlyList<Passage> ReadPassages()
     {
         using SqliteCommand command = _connection.CreateCommand();
-        command.CommandText = """
-            SELECT id, number, section, question_af, answer_af, question_en, answer_en, source_ref
-            FROM passages ORDER BY id;
-            """;
+        command.CommandText = "SELECT " + _passageColumns + " ORDER BY p.id;";
         using SqliteDataReader reader = command.ExecuteReader();
         List<Passage> passages = [];
         while (reader.Read())
@@ -115,10 +124,7 @@ public sealed class ContentPack : IDisposable
     public Passage? ReadPassage(long id)
     {
         using SqliteCommand command = _connection.CreateCommand();
-        command.CommandText = """
-            SELECT id, number, section, question_af, answer_af, question_en, answer_en, source_ref
-            FROM passages WHERE id = $id;
-            """;
+        command.CommandText = "SELECT " + _passageColumns + " WHERE p.id = $id;";
         command.Parameters.AddWithValue("$id", id);
         using SqliteDataReader reader = command.ExecuteReader();
         return reader.Read() ? ReadPassage(reader) : null;
@@ -197,7 +203,7 @@ public sealed class ContentPack : IDisposable
     /// <summary>
     /// Turn the current row of a passage query into a <see cref="Passage"/>.
     /// </summary>
-    /// <param name="reader">A reader positioned on a row with the eight passage columns in schema order.</param>
+    /// <param name="reader">A reader positioned on a row selected with the passage columns.</param>
     /// <returns>The passage in that row.</returns>
     private static Passage ReadPassage(SqliteDataReader reader)
     {
@@ -209,6 +215,18 @@ public sealed class ContentPack : IDisposable
             reader.GetString(4),
             reader.GetString(5),
             reader.GetString(6),
-            reader.GetString(7));
+            reader.GetString(7),
+            reader.IsDBNull(9) ? null : reader.GetString(9),
+            SplitReferences(reader.GetString(8)));
+    }
+
+    /// <summary>
+    /// Split the stored references into a list.
+    /// </summary>
+    /// <param name="stored">The references as stored, e.g. <c>Rom. 3:20; Gal. 3:10</c>; empty when none.</param>
+    /// <returns>The references, e.g. <c>["Rom. 3:20", "Gal. 3:10"]</c>; empty when there are none.</returns>
+    private static string[] SplitReferences(string stored)
+    {
+        return stored.Split(PackSchema.ScriptureRefSeparator, StringSplitOptions.RemoveEmptyEntries);
     }
 }

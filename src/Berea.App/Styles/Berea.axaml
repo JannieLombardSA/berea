@@ -179,7 +179,9 @@
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
-    <Setter Property="FontSize" Value="{StaticResource SizeHeading}" />
+    <!-- Four tabs must fit a narrow phone (about 360 dp): a little smaller than the headings. -->
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Padding" Value="2,6" />
     <Setter Property="CornerRadius" Value="0" />
   </Style>
   <Style Selector="Button.nav.selected">
@@ -234,6 +236,94 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <!-- ===== Biblioteek ===== -->
+  <!-- A whole card that is a button, on the library's home page. -->
+  <Style Selector="Button.tile">
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="{StaticResource CardCorner}" />
+    <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+    <Setter Property="Margin" Value="{StaticResource CardMargin}" />
+    <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Button.tile:pointerover /template/ ContentPresenter, Button.person:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#F6E7C8" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+  </Style>
+  <!-- The way back inside the library: quiet, top left. -->
+  <Style Selector="Button.back">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Margin" Value="8,4,0,0" />
+  </Style>
+  <!-- One frame in the Persone gallery. -->
+  <Style Selector="Button.person">
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Width" Value="116" />
+    <Setter Property="Margin" Value="6" />
+    <Setter Property="Padding" Value="6,10" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <!-- The portrait frame: an arch with the person's initial; never an invented face (STANDARD 11, rule 10). -->
+  <Style Selector="Border.frame">
+    <Setter Property="Width" Value="110" />
+    <Setter Property="Height" Value="130" />
+    <Setter Property="CornerRadius" Value="55,55,10,10" />
+    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="3" />
+  </Style>
+  <Style Selector="Border.frame.small">
+    <Setter Property="Width" Value="70" />
+    <Setter Property="Height" Value="84" />
+    <Setter Property="CornerRadius" Value="35,35,8,8" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="TextBlock.initial">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="54" />
+    <Setter Property="Foreground" Value="{StaticResource GoldBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.frame.small TextBlock.initial">
+    <Setter Property="FontSize" Value="34" />
+  </Style>
+  <!-- Scripture references under a passage: references only, to look up in one's own Bible. -->
+  <Style Selector="TextBlock.refs">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{StaticResource TealBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="LineHeight" Value="24" />
+  </Style>
+
+  <!-- ===== Sharing a card as a picture (Controls/ShareButton.cs) ===== -->
+  <!-- Berea's name at the bottom of a shared picture; hidden on screen. -->
+  <Style Selector="TextBlock.footer">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{StaticResource GoldBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="Margin" Value="0,12,0,0" />
+  </Style>
+  <Style Selector=":is(Control).captureOnly">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <!-- While the picture is taken: buttons hidden, Berea's name shown. -->
+  <Style Selector=".capturing :is(Control).captureOnly">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector=".capturing Button">
+    <Setter Property="IsVisible" Value="False" />
   </Style>
 
   <!-- ===== Settings ===== -->

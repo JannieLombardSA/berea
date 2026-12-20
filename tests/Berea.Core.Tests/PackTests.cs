@@ -81,14 +81,31 @@ public sealed class PackTests
     }
 
     /// <summary>
+    /// Scripture references and the editorial note come back out of a pack exactly as they went in.
+    /// </summary>
+    [Fact]
+    public void ReferencesAndNotesRoundTrip()
+    {
+        using ContentPack pack = ContentPack.Open(TestPack.Write());
+        Passage second = pack.ReadPassages()[1];
+        Assert.Equal(["Rom. 14:7–8", "1 Kor. 6:19"], second.ScriptureRefs);
+        Assert.Equal("’n Toetsnota.", second.NoteAf);
+        Assert.Empty(pack.ReadPassages()[0].ScriptureRefs);
+        Assert.Null(pack.ReadPassages()[0].NoteAf);
+    }
+
+    /// <summary>
     /// The real Heidelberg pack has its eight trial questions, and "troos" finds questions 1 and 2.
     /// </summary>
     [Fact]
     public void HeidelbergPackHasItsQuestions()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-0.1.0.berea");
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-0.2.0.berea");
         using ContentPack pack = ContentPack.Open(path);
-        Assert.Equal(8, pack.ReadPassages().Count);
+        IReadOnlyList<Passage> passages = pack.ReadPassages();
+        Assert.Equal(19, passages.Count);
+        Assert.Equal("Sondag 6", passages[^1].Section);
+        Assert.Equal(["Rom. 3:20"], passages[2].ScriptureRefs);
 
         SearchService search = new([pack]);
         int[] found = search.Search("troos").Select(hit => hit.Passage.Number).Order().ToArray();

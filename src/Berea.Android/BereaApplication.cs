@@ -1,5 +1,5 @@
 // ANDROID APPLICATION: the first Berea code Android runs. Registers the Android platform services (animation
-// setting, update installer), then hands over to the shared app. Avalonia 12 pattern: an [Application] class derived from AvaloniaAndroidApplication.
+// setting, update installer, share sheet), then hands over to the shared app. Avalonia 12 pattern: an [Application] class derived from AvaloniaAndroidApplication.
 
 using Android.App;
 using Android.Runtime;
@@ -38,6 +38,7 @@ public sealed class BereaApplication : AvaloniaAndroidApplication<App.App>
         {
             services.AddSingleton<IReducedMotionSource, AndroidReducedMotionSource>();
             services.AddSingleton<IUpdateInstaller, AndroidUpdateInstaller>();
+            services.AddSingleton<IShareService, AndroidShareService>();
         };
         return base.CustomizeAppBuilder(builder);
     }

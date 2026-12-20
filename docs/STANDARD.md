@@ -282,6 +282,9 @@ classes. There are never separate views per platform.
 - The layout survives 200% font size. There is also an in-app reading-size
   slider.
 - No information is carried by motion alone.
+- **Text is not selectable** on cards: selection works poorly on phones. Every card has a **Deel** button
+  instead, which shares a picture of the card exactly as it looks (buttons hidden, "Berea · Bybelstudiegids" at
+  the bottom) with its text formatted for WhatsApp (`Controls/ShareButton.cs`, `IShareService`).
 
 **Animation:**
 
@@ -322,6 +325,8 @@ classes. There are never separate views per platform.
   - Afrikaans and English text side by side
   - editorial notes in their own table, never mixed into the text
   - full-text indexes built when the pack is built, not on the phone
+  - from schema 2, each passage's Scripture references (references only, never Bible text), in Afrikaans
+    abbreviations such as `Rom. 3:20`
 - **Packs are always opened read-only.** The app refuses a pack whose
   `pack_schema` is newer than it understands.
 - **`catalogue.json`** lists every pack with id, version, schema, size,

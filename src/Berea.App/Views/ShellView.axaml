@@ -23,12 +23,14 @@
 
       <!-- Bottom navigation: always within thumb reach on a phone. -->
       <Border Grid.Row="2" Classes="nav">
-        <Grid ColumnDefinitions="*,*,*">
+        <Grid ColumnDefinitions="*,*,*,*">
           <Button Grid.Column="0" Classes="nav" Classes.selected="{Binding IsFeedShown}"
                   Content="{x:Static res:Strings.Nav_Feed}" Command="{Binding ShowFeedCommand}" />
-          <Button Grid.Column="1" Classes="nav" Classes.selected="{Binding IsSearchShown}"
+          <Button Grid.Column="1" Classes="nav" Classes.selected="{Binding IsLibraryShown}"
+                  Content="{x:Static res:Strings.Nav_Library}" Command="{Binding ShowLibraryCommand}" />
+          <Button Grid.Column="2" Classes="nav" Classes.selected="{Binding IsSearchShown}"
                   Content="{x:Static res:Strings.Nav_Search}" Command="{Binding ShowSearchCommand}" />
-          <Button Grid.Column="2" Classes="nav" Classes.selected="{Binding IsSettingsShown}"
+          <Button Grid.Column="3" Classes="nav" Classes.selected="{Binding IsSettingsShown}"
                   Content="{x:Static res:Strings.Nav_Settings}" Command="{Binding ShowSettingsCommand}" />
         </Grid>
       </Border>

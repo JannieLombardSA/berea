@@ -1,0 +1,225 @@
+{
+  "map": {
+    "heading": "April 1521",
+    "title": "Luther op pad na Worms",
+    "caption": "Op 2 April 1521 vertrek Luther uit Wittenberg. Onderweg preek hy in Erfurt, Gotha en Eisenach, en by Oppenheim steek hy die Ryn oor na Worms.",
+    "credit": "Kaart: Nicolaas de Stoop, Germaniae descriptio (1542). Bibliothèque interuniversitaire de la Sorbonne, CC BY-SA 4.0.",
+    "image": "map-stoop-1542.jpg",
+    "imageWidth": 1020,
+    "imageHeight": 660,
+    "route": [
+      [
+        925,
+        62
+      ],
+      [
+        748,
+        110
+      ],
+      [
+        660,
+        138
+      ],
+      [
+        595,
+        140
+      ],
+      [
+        541,
+        158
+      ],
+      [
+        488,
+        176
+      ],
+      [
+        362,
+        238
+      ],
+      [
+        182,
+        395
+      ],
+      [
+        205,
+        447
+      ],
+      [
+        115,
+        528
+      ],
+      [
+        85,
+        578
+      ]
+    ],
+    "towns": [
+      {
+        "name": "Wittenberg",
+        "x": 925,
+        "y": 62,
+        "keep": true
+      },
+      {
+        "name": "Leipzig",
+        "x": 748,
+        "y": 110,
+        "keep": false
+      },
+      {
+        "name": "Weimar",
+        "x": 660,
+        "y": 138,
+        "keep": false
+      },
+      {
+        "name": "Erfurt",
+        "x": 595,
+        "y": 140,
+        "keep": false
+      },
+      {
+        "name": "Eisenach",
+        "x": 488,
+        "y": 176,
+        "keep": false
+      },
+      {
+        "name": "Frankfurt",
+        "x": 205,
+        "y": 447,
+        "keep": false
+      },
+      {
+        "name": "Oppenheim",
+        "x": 115,
+        "y": 528,
+        "keep": false
+      },
+      {
+        "name": "Worms",
+        "x": 85,
+        "y": 578,
+        "keep": true
+      }
+    ]
+  },
+  "timelines": [
+    {
+      "heading": "Sleuteljare van die Hervorming",
+      "entries": [
+        {
+          "year": "1517",
+          "text": "Luther se 95 stellinge"
+        },
+        {
+          "year": "1521",
+          "text": "Luther voor die keiser in Worms"
+        },
+        {
+          "year": "1523",
+          "text": "Zwingli se 67 artikels in Zürich"
+        },
+        {
+          "year": "1536",
+          "text": "Calvyn se Institusie verskyn"
+        },
+        {
+          "year": "1560",
+          "text": "Die Skotse Belydenis"
+        },
+        {
+          "year": "1561",
+          "text": "Die Nederlandse Geloofsbelydenis"
+        },
+        {
+          "year": "1563",
+          "text": "Die Heidelbergse Kategismus"
+        },
+        {
+          "year": "1618–19",
+          "text": "Die Sinode van Dordrecht"
+        }
+      ]
+    },
+    {
+      "heading": "Die Hervorming in Suid-Afrika",
+      "entries": [
+        {
+          "year": "1652",
+          "text": "Jan van Riebeeck land in Tafelbaai"
+        },
+        {
+          "year": "1654",
+          "text": "Van Riebeeck besluit: 6 April vir altyd ’n vaste dank- en biddag"
+        },
+        {
+          "year": "1838",
+          "text": "Die Gelofte (9–16 Desember) en die oorwinning by Bloedrivier"
+        },
+        {
+          "year": "1853",
+          "text": "Ds. Dirk van der Hoff, eerste vaste predikant in Transvaal"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Die Heidelbergse Kategismus het 129 vrae en antwoorde, verdeel in 52 Sondae, sodat die hele Kategismus in een jaar deurgegaan kan word.",
+      "source": "Die Heidelbergse Kategismus (1563)"
+    },
+    {
+      "text": "Luther se 95 stellinge is gedateer op 31 Oktober 1517.",
+      "source": "Luther, Weimar-uitgawe, deel 1"
+    },
+    {
+      "text": "Luther het op 2 April 1521 uit Wittenberg vertrek en op 16 April in Worms aangekom. Onderweg het hy in Erfurt gepreek.",
+      "source": "J. Köstlin, Life of Luther"
+    },
+    {
+      "text": "Zwingli het sy 67 artikels op 29 Januarie 1523 by die Eerste Disputasie in Zürich verdedig, en aangebied om dit uit die Skrif alleen te bewys.",
+      "source": "Zwingli, 67 artikels (1523)"
+    },
+    {
+      "text": "Calvyn se Institusie het die eerste keer in Maart 1536 in Basel verskyn. Die laaste uitgawe wat hy self besorg het, is dié van 1559.",
+      "source": "Calvyn, Institusie (1536; 1559)"
+    },
+    {
+      "text": "Henry Beveridge se Engelse vertaling van Calvyn se Institusie het in 1845 in Edinburg verskyn, vir die Calvin Translation Society.",
+      "source": "Calvin Translation Society, 1845"
+    },
+    {
+      "text": "Die Skotse Belydenis van 1560 is in vier dae opgestel deur ses predikante wat almal John geheet het, onder wie John Knox.",
+      "source": "Knox, History of the Reformation in Scotland"
+    },
+    {
+      "text": "Die Nederlandse Geloofsbelydenis het 37 artikels. Guido de Brès het dit in 1561 opgestel.",
+      "source": "Nederlandse Geloofsbelydenis (1561)"
+    },
+    {
+      "text": "Zacharias Ursinus was 28 jaar oud toe die Heidelbergse Kategismus in 1563 verskyn het.",
+      "source": "Heidelbergse Kategismus (1563)"
+    },
+    {
+      "text": "Die Sinode van Dordrecht het van 13 November 1618 tot 9 Mei 1619 vergader.",
+      "source": "Acta van die Sinode van Dordrecht"
+    },
+    {
+      "text": "Die Dordtse Leerreëls is in hoofstukke van die leer ingedeel: I, II, III/IV en V. Die derde en vierde word saam behandel.",
+      "source": "Dordtse Leerreëls (1619)"
+    },
+    {
+      "text": "Jan van Riebeeck het op 6 April 1652 met die Drommedaris, die Reijger en die Goede Hoop in Tafelbaai aangekom.",
+      "source": "Van Riebeeck, Daghregister"
+    },
+    {
+      "text": "Op 6 April 1654 skryf Van Riebeeck in sy Daghregister dat besluit is om dié dag vir altyd as ’n vaste dank- en biddag te hou, sodat die nageslag die Here se weldade nooit sal vergeet nie.",
+      "source": "Van Riebeeck, Daghregister, 6 April 1654"
+    },
+    {
+      "text": "Ds. Dirk van der Hoff het in 1853 in Potchefstroom aangekom as die eerste vaste predikant in Transvaal.",
+      "source": "NHKA, Grepe uit die geskiedenis: ds. Dirk van der Hoff"
+    }
+  ]
+}

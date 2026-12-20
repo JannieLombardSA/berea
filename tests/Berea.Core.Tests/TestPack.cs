@@ -24,7 +24,8 @@ internal static class TestPack
             new PassageSource(1, "Deel 1", "Wat sê die wet?", "Die wet sê ons moet God liefhê.",
                 "What does the law say?", "The law says we must love God.", "p. 1", null),
             new PassageSource(2, "Deel 1", "Is daar ’n troos?", "Ja, ’n enigste troos in lewe en sterwe.",
-                "Is there a comfort?", "Yes, an only comfort in life and death.", "p. 2", "’n Toetsnota."),
+                "Is there a comfort?", "Yes, an only comfort in life and death.", "p. 2", "’n Toetsnota.",
+                ["Rom. 14:7–8", "1 Kor. 6:19"]),
             new PassageSource(3, "Deel 2", "Wat is genade?", "Genade is onverdiende guns van God.",
                 "What is grace?", "Grace is undeserved favour of God.", "p. 3", null),
         ]);

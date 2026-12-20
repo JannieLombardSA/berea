@@ -1,0 +1,33 @@
+<!--
+  PASSAGE: one question and answer, used inside the catechism card and the reader. The question and answer carry
+  the classes 'reveal' and 'late', so they rise into place when their card is 'revealed'. Below them: the
+  Catechism's own Scripture references (references only, never Bible text), any editorial note and, on request,
+  the English source. Plain text blocks: text is shared as a picture with the Deel button, not selected.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.PassageView"
+             x:DataType="vm:PassageViewModel">
+  <StackPanel Spacing="6">
+    <TextBlock Classes="title reveal" Text="{Binding Question}" />
+    <TextBlock Classes="body reveal late" Text="{Binding Answer}" Margin="0,8,0,0" />
+
+    <StackPanel Classes="reveal late" Spacing="2" Margin="0,10,0,0" IsVisible="{Binding HasReferences}">
+      <TextBlock Classes="label" Text="{x:Static res:Strings.Card_References}" />
+      <TextBlock Classes="refs" Text="{Binding References}" />
+    </StackPanel>
+
+    <StackPanel Spacing="2" Margin="0,8,0,0" IsVisible="{Binding HasNote}">
+      <TextBlock Classes="label" Text="{x:Static res:Strings.Card_Note}" />
+      <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding Note}" />
+    </StackPanel>
+
+    <StackPanel IsVisible="{Binding ShowEnglish}" Spacing="6" Margin="0,8,0,0">
+      <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
+      <TextBlock Classes="english" Text="{Binding QuestionEn}" />
+      <TextBlock Classes="english" Text="{Binding AnswerEn}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

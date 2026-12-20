@@ -92,8 +92,9 @@ public static class PackWriter
     {
         using SqliteCommand passage = connection.CreateCommand();
         passage.CommandText = """
-            INSERT INTO passages (id, number, section, question_af, answer_af, question_en, answer_en, source_ref)
-            VALUES ($id, $number, $section, $qaf, $aaf, $qen, $aen, $ref);
+            INSERT INTO passages
+                (id, number, section, question_af, answer_af, question_en, answer_en, source_ref, scripture_refs)
+            VALUES ($id, $number, $section, $qaf, $aaf, $qen, $aen, $ref, $refs);
             """;
         using SqliteCommand note = connection.CreateCommand();
         note.CommandText = "INSERT INTO notes (passage_id, text_af) VALUES ($id, $text);";
@@ -109,7 +110,8 @@ public static class PackWriter
 
             SetValues(passage, ("$id", id), ("$number", p.Number), ("$section", p.Section),
                 ("$qaf", p.QuestionAf), ("$aaf", p.AnswerAf), ("$qen", p.QuestionEn), ("$aen", p.AnswerEn),
-                ("$ref", p.SourceRef));
+                ("$ref", p.SourceRef),
+                ("$refs", string.Join(PackSchema.ScriptureRefSeparator, p.ScriptureRefs ?? [])));
             passage.ExecuteNonQuery();
 
             SetValues(searchAf, ("$id", id), ("$q", p.QuestionAf), ("$a", p.AnswerAf));

@@ -2,14 +2,18 @@
 // an error. With the environment variable BEREA_SCREENSHOTS set to a folder, a picture of each moment is saved
 // there, for checking the look by eye.
 
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Berea.App.Services;
 using Berea.App.ViewModels;
 using Berea.App.Views;
+using Berea.Core.Platform;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Berea.App.Tests;
@@ -28,37 +32,35 @@ public sealed class ScreenTests
     private const double PhoneHeight = 892;
 
     /// <summary>
-    /// Show each card, let it animate, and draw it; then search and draw the results.
+    /// Show each of the day's cards, let it animate, and draw it; then the Biblioteek, search and settings.
     /// </summary>
     [AvaloniaFact]
     public void EveryScreenDraws()
     {
-        using ServiceProvider services = AppServices.Build(null);
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
-        Window window = new()
+        Window window = Show(shell);
+
+        for (int i = 0; i < shell.Feed.Cards.Count; i++)
         {
-            Width = PhoneWidth,
-            Height = PhoneHeight,
-            Content = new ShellView { DataContext = shell },
-        };
-        window.Show();
+            CardViewModel card = shell.Feed.Cards[i];
+            Run(card is MapCardViewModel ? 8.0 : 1.5);
+            Save(window, $"feed-{i + 1:00}-{card.GetType().Name.Replace("CardViewModel", string.Empty, StringComparison.Ordinal)}");
+            shell.Feed.NextCommand.Execute(null);
+        }
 
-        Run(1.5);
-        Save(window, "1-catechism");
-
-        shell.Feed.NextCommand.Execute(null);
-        Run(3.0);
-        Save(window, "2-map-drawing");
-        Run(5.0);
-        Save(window, "3-map-finished");
-
-        shell.Feed.NextCommand.Execute(null);
-        Run(2.5);
-        Save(window, "4-timeline");
-
-        shell.Feed.NextCommand.Execute(null);
-        Run(0.6);
-        Save(window, "5-end");
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        Save(window, "library-1-home");
+        shell.Library.OpenReaderAt("Sondag 4");
+        Run(0.3);
+        Save(window, "library-2-reader");
+        shell.Library.OpenPeopleCommand.Execute(null);
+        Run(0.3);
+        Save(window, "library-3-people");
+        shell.Library.OpenPerson("calvyn");
+        Run(0.3);
+        Save(window, "library-4-person");
 
         shell.ShowSearchCommand.Execute(null);
         shell.Search.Query = "troos";
@@ -66,13 +68,72 @@ public sealed class ScreenTests
         Assert.NotEmpty(shell.Search.Results);
         shell.Search.Results[0].ToggleExpandedCommand.Execute(null);
         Run(0.3);
-        Save(window, "6-search");
+        Save(window, "search");
 
         shell.ShowSettingsCommand.Execute(null);
         Run(0.3);
-        Save(window, "7-settings");
+        Save(window, "settings");
 
         window.Close();
+    }
+
+    /// <summary>
+    /// Pressing Deel on the first card writes a picture of the card and hands it, with its text, to the share
+    /// service. The picture is saved with the screenshots, to check by eye that buttons are hidden and Berea's
+    /// name is shown.
+    /// </summary>
+    [AvaloniaFact]
+    public void DeelMakesAPictureOfTheCard()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        RecordingShareService sharer = new();
+        Controls.ShareButton.Service = sharer;
+        try
+        {
+            Window window = Show(shell);
+            Run(1.5);
+            Controls.ShareButton deel = window.GetVisualDescendants().OfType<Controls.ShareButton>()
+                .First(button => button.IsEffectivelyVisible);
+            Point centre = deel.TranslatePoint(new Point(deel.Bounds.Width / 2, deel.Bounds.Height / 2), window)!.Value;
+            window.MouseDown(centre, MouseButton.Left);
+            window.MouseUp(centre, MouseButton.Left);
+            Run(0.5);
+
+            Assert.NotNull(sharer.PicturePath);
+            Assert.True(new FileInfo(sharer.PicturePath).Length > 10_000);
+            Assert.StartsWith("*Vraag", sharer.Text, StringComparison.Ordinal);
+
+            string? folder = Environment.GetEnvironmentVariable("BEREA_SCREENSHOTS");
+            if (!string.IsNullOrEmpty(folder))
+            {
+                Directory.CreateDirectory(folder);
+                File.Copy(sharer.PicturePath, Path.Combine(folder, "shared-picture.png"), overwrite: true);
+            }
+
+            window.Close();
+        }
+        finally
+        {
+            Controls.ShareButton.Service = null;
+        }
+    }
+
+    /// <summary>
+    /// Show the shell in a phone-sized window.
+    /// </summary>
+    /// <param name="shell">The shell.</param>
+    /// <returns>The window.</returns>
+    private static Window Show(ShellViewModel shell)
+    {
+        Window window = new()
+        {
+            Width = PhoneWidth,
+            Height = PhoneHeight,
+            Content = new ShellView { DataContext = shell },
+        };
+        window.Show();
+        return window;
     }
 
     /// <summary>
@@ -106,6 +167,29 @@ public sealed class ScreenTests
         {
             Directory.CreateDirectory(folder);
             frame.Save(Path.Combine(folder, name + ".png"), PngBitmapEncoderOptions.Default);
+        }
+    }
+
+    /// <summary>
+    /// A share service that only records what it was given.
+    /// </summary>
+    private sealed class RecordingShareService : IShareService
+    {
+        /// <inheritdoc />
+        public string PictureFolder { get; } = Path.Combine(Path.GetTempPath(), "berea-share-test-" + Guid.NewGuid().ToString("N"));
+
+        /// <summary>Gets the text it was given.</summary>
+        public string? Text { get; private set; }
+
+        /// <summary>Gets the picture it was given.</summary>
+        public string? PicturePath { get; private set; }
+
+        /// <inheritdoc />
+        public Task<bool> ShareAsync(string text, string picturePath)
+        {
+            Text = text;
+            PicturePath = picturePath;
+            return Task.FromResult(true);
         }
     }
 }

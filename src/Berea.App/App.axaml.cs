@@ -41,6 +41,9 @@ public partial class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         _services = AppServices.Build(PlatformServices);
+
+        // The share button is created by XAML, so it gets the platform's share service here, once.
+        Controls.ShareButton.Service = _services.GetRequiredService<Berea.Core.Platform.IShareService>();
         ShellViewModel shell = _services.GetRequiredService<ShellViewModel>();
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

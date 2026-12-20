@@ -9,7 +9,7 @@
              x:Class="Berea.App.Views.MapCardView"
              x:DataType="vm:MapCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <Border x:Name="Card" Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="6">
         <TextBlock Classes="heading" Text="{Binding Heading}" />
         <TextBlock Classes="title" Text="{Binding Title}" />
@@ -25,8 +25,12 @@
 
         <TextBlock Classes="caption" Text="{Binding Caption}" />
         <TextBlock Classes="credit" Text="{Binding Credit}" Margin="0,4,0,0" />
-        <Button Classes="link" Margin="0,12,0,0" HorizontalAlignment="Left"
-                Content="{x:Static res:Strings.Feed_Replay}" Command="{Binding ReplayCommand}" />
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,12,0,0">
+          <Button Classes="link" Content="{x:Static res:Strings.Feed_Replay}" Command="{Binding ReplayCommand}" />
+          <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}"
+                                Target="{Binding #Card}" ShareText="{Binding ShareText}" />
+        </StackPanel>
+        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
     </Border>
   </ScrollViewer>

@@ -164,7 +164,14 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <param name="value">The new settings.</param>
     partial void OnCurrentChanged(AppSettings value)
     {
-        _store.Save(value);
+        // Only this screen's own settings are taken from it; others (such as the reader's position) are kept as
+        // they are in the file, so this screen never overwrites them with an old value.
+        _store.Save(_store.Load() with
+        {
+            Language = value.Language,
+            Motion = value.Motion,
+            CheckForUpdatesAtStart = value.CheckForUpdatesAtStart,
+        });
     }
 
     /// <summary>

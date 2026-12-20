@@ -1,0 +1,53 @@
+<!--
+  READER: one Sondag at a time. Each question and answer is a card of its own, with the English source on request
+  and a Deel button; the previous and next buttons move between Sondae, as the feed's buttons move between cards.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:views="using:Berea.App.Views"
+             xmlns:controls="using:Berea.App.Controls"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.ReaderView"
+             x:DataType="vm:ReaderViewModel">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <StackPanel Grid.Row="0" Margin="20,0,20,4" Spacing="2">
+      <TextBlock Classes="heading" Text="{Binding Title}" />
+      <TextBlock Classes="title" Text="{Binding Section}" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <ItemsControl ItemsSource="{Binding Passages}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PassageViewModel">
+            <!-- 'revealed' always: the reader shows its text at once, without the feed's animation. -->
+            <Border x:Name="Card" Classes="card revealed">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="{Binding Label}" />
+                <views:PassageView />
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,12,0,0">
+                  <Button Classes="link" Content="{x:Static res:Strings.Card_ShowEnglish}"
+                          Command="{Binding ToggleEnglishCommand}" />
+                  <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}"
+                                        Target="{Binding #Card}" ShareText="{Binding ShareText}" />
+                </StackPanel>
+                <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
+      <Button Grid.Column="0" Classes="pager" Content="‹" Command="{Binding PreviousCommand}"
+              AutomationProperties.Name="{x:Static res:Strings.Reader_Previous}"
+              ToolTip.Tip="{x:Static res:Strings.Reader_Previous}" />
+      <TextBlock Grid.Column="1" Classes="label" Text="{Binding Position}"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+      <Button Grid.Column="2" Classes="pager" Content="›" Command="{Binding NextCommand}"
+              AutomationProperties.Name="{x:Static res:Strings.Reader_Next}"
+              ToolTip.Tip="{x:Static res:Strings.Reader_Next}" />
+    </Grid>
+  </Grid>
+</UserControl>

@@ -2,6 +2,7 @@
 // model only holds the card's content and says when to play.
 
 using Berea.App.Feed;
+using Berea.App.Resources;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -34,6 +35,7 @@ public sealed partial class MapCardViewModel : CardViewModel
         ImageHeight = source.ImageHeight ?? 1;
         Route = source.Route ?? [];
         Towns = source.Towns ?? [];
+        ShareText = "*" + Title + "*\n\n" + Caption + "\n\n_" + Credit + "_\n\n" + Strings.Share_Attribution;
     }
 
     /// <summary>Gets the small heading, e.g. "April 1521".</summary>
@@ -62,6 +64,9 @@ public sealed partial class MapCardViewModel : CardViewModel
 
     /// <summary>Gets the places on the route, in travel order.</summary>
     public IReadOnlyList<TownSource> Towns { get; }
+
+    /// <summary>Gets the text that goes with a shared picture, formatted for WhatsApp.</summary>
+    public string ShareText { get; }
 
     /// <summary>
     /// Draw the route again from the start.

@@ -1,4 +1,4 @@
-// SHELL: the frame around every screen, with the bottom navigation (Stroom, Soek, Instellings). It also carries
+// SHELL: the frame around every screen, with the bottom navigation (Stroom, Biblioteek, Soek, Instellings). It also carries
 // the reduced-motion setting, which the shell view turns into a style class on the whole app, and the banner that
 // says a new version is available.
 
@@ -18,35 +18,48 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// Gets or sets the screen being shown.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsSearchShown), nameof(IsSettingsShown), nameof(ShowUpdateBanner))]
+    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsSearchShown), nameof(IsSettingsShown), nameof(ShowUpdateBanner))]
     private ViewModelBase _currentPage;
 
     /// <summary>
     /// Create the shell with its screens.
     /// </summary>
     /// <param name="feed">The card feed.</param>
+    /// <param name="library">The Biblioteek.</param>
     /// <param name="search">The search screen.</param>
     /// <param name="settings">The settings screen.</param>
     /// <param name="motion">Whether animations should play.</param>
     public ShellViewModel(
-        FeedViewModel feed, SearchViewModel search, SettingsViewModel settings, MotionPolicy motion)
+        FeedViewModel feed,
+        LibraryViewModel library,
+        SearchViewModel search,
+        SettingsViewModel settings,
+        MotionPolicy motion)
     {
         ArgumentNullException.ThrowIfNull(feed);
+        ArgumentNullException.ThrowIfNull(library);
         ArgumentNullException.ThrowIfNull(search);
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(motion);
 
         Feed = feed;
+        Library = library;
         Search = search;
         Settings = settings;
         ReducedMotion = motion.ReducedMotion;
         _currentPage = feed;
         feed.SearchRequested += (_, _) => ShowSearch();
+        feed.ReaderRequested += (_, section) => ShowInLibrary(() => library.OpenReaderAt(section));
+        feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));
+        feed.PersonRequested += (_, id) => ShowInLibrary(() => library.OpenPerson(id));
         settings.PropertyChanged += OnSettingsChanged;
     }
 
     /// <summary>Gets the card feed.</summary>
     public FeedViewModel Feed { get; }
+
+    /// <summary>Gets the Biblioteek.</summary>
+    public LibraryViewModel Library { get; }
 
     /// <summary>Gets the search screen.</summary>
     public SearchViewModel Search { get; }
@@ -59,6 +72,9 @@ public sealed partial class ShellViewModel : ViewModelBase
 
     /// <summary>Gets a value indicating whether the feed is on screen (marks its navigation button).</summary>
     public bool IsFeedShown => CurrentPage == Feed;
+
+    /// <summary>Gets a value indicating whether the Biblioteek is on screen (marks its navigation button).</summary>
+    public bool IsLibraryShown => CurrentPage == Library;
 
     /// <summary>Gets a value indicating whether search is on screen (marks its navigation button).</summary>
     public bool IsSearchShown => CurrentPage == Search;
@@ -88,6 +104,30 @@ public sealed partial class ShellViewModel : ViewModelBase
     private void ShowFeed()
     {
         CurrentPage = Feed;
+    }
+
+    /// <summary>
+    /// Show the Biblioteek. Tapping its tab while it is already showing goes back to its home page.
+    /// </summary>
+    [RelayCommand]
+    private void ShowLibrary()
+    {
+        if (CurrentPage == Library)
+        {
+            Library.Page = null;
+        }
+
+        CurrentPage = Library;
+    }
+
+    /// <summary>
+    /// Open something inside the Biblioteek and show it.
+    /// </summary>
+    /// <param name="open">What to open, e.g. the reader at a Sondag.</param>
+    private void ShowInLibrary(Action open)
+    {
+        open();
+        CurrentPage = Library;
     }
 
     /// <summary>
