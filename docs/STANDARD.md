@@ -1,6 +1,6 @@
 # Berea: development standard
 
-Berea is a free, offline Afrikaans study library of the Reformation, for
+Berea is a free, offline Afrikaans Bible study guide (Bybelstudiegids), for
 Windows, Linux and Android. This document is the rulebook for its code,
 its content and its releases. It applies to everyone who works on Berea.
 

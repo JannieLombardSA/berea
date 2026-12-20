@@ -1,6 +1,6 @@
 # Berea
 
-*Studiebiblioteek van die Hervorming.* A free, offline Afrikaans study library of the Reformation: the works of
+*Bybelstudiegids.* A free, offline Afrikaans Bible study guide: it opens up the Bible through the works of
 Calvin, Luther, Zwingli and Knox, and the Reformed confessions, in Afrikaans with the English source alongside.
 For Windows, Linux and Android.
 
