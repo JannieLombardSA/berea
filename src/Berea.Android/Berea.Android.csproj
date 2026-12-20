@@ -22,6 +22,11 @@
 
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+
+    <!-- No packages.lock.json yet for this project: it can only be restored where the Android workload is
+         installed. Until a lock file is made on such a machine and committed, CI may restore it unlocked.
+         Remove this line in the same commit that adds the lock file. -->
+    <RestoreLockedMode>false</RestoreLockedMode>
   </PropertyGroup>
 
   <ItemGroup>
