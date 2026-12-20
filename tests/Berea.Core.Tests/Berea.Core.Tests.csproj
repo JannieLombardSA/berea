@@ -1,0 +1,36 @@
+<!--
+  BEREA.CORE.TESTS: tests for packs, search and the Afrikaans text rules. They run on any computer, without a
+  screen, and must all pass before anything is released (docs/STANDARD.md, section 12).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- xUnit v3 test projects are small programs of their own. -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Berea.Core.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Every test file uses xUnit, so it is imported once here. -->
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Berea.Core\Berea.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The real Heidelberg pack, so its contents are tested too. -->
+  <ItemGroup>
+    <None Include="..\..\src\Berea.App\Assets\Packs\*.berea" Link="Packs\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

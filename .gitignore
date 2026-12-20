@@ -1,0 +1,30 @@
+# Files Git must not store for the Berea solution.
+
+# Build output.
+bin/
+obj/
+publish/
+artifacts/
+
+# Editor and IDE settings that belong to one person.
+.vs/
+.idea/
+*.user
+*.suo
+.vscode/*
+!.vscode/extensions.json
+
+# Signing keys and secrets: never in the repository (docs/STANDARD.md, section 10).
+*.keystore
+*.jks
+*.pfx
+*.p12
+secrets/
+
+# Content packs are built by tools/Berea.PackBuilder. Only the bundled ones in the app's assets are kept in Git.
+*.berea
+!src/Berea.App/Assets/Packs/*.berea
+
+# Operating-system clutter.
+.DS_Store
+Thumbs.db

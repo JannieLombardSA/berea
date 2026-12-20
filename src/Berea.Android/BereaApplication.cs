@@ -1,0 +1,40 @@
+// ANDROID APPLICATION: the first Berea code Android runs. Registers the Android platform services, then hands
+// over to the shared app. Avalonia 12 pattern: an [Application] class derived from AvaloniaAndroidApplication.
+
+using Android.App;
+using Android.Runtime;
+using Avalonia;
+using Avalonia.Android;
+using Berea.Core.Platform;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Berea.Android;
+
+/// <summary>
+/// Berea's Android application.
+/// </summary>
+[Application]
+public sealed class BereaApplication : AvaloniaAndroidApplication<App.App>
+{
+    /// <summary>
+    /// Create the application object. Android calls this; Berea code never does.
+    /// </summary>
+    /// <param name="javaReference">The handle of the Java object Android created.</param>
+    /// <param name="transfer">Who owns that handle.</param>
+    public BereaApplication(nint javaReference, JniHandleOwnership transfer)
+        : base(javaReference, transfer)
+    {
+    }
+
+    /// <summary>
+    /// Register the Android platform services before the shared app starts.
+    /// </summary>
+    /// <param name="builder">Avalonia's application builder.</param>
+    /// <returns>The builder, unchanged apart from the base class's own settings.</returns>
+    protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
+    {
+        App.App.PlatformServices = services =>
+            services.AddSingleton<IReducedMotionSource, AndroidReducedMotionSource>();
+        return base.CustomizeAppBuilder(builder);
+    }
+}

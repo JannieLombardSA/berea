@@ -1,0 +1,32 @@
+<!--
+  BEREA.APP.TESTS: tests for the view models and views, run on Avalonia's headless platform (no screen needed).
+  With BEREA_SCREENSHOTS set to a folder, the screen tests also save phone-sized pictures of every screen.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Berea.App.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Every test file uses xUnit, so it is imported once here. -->
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <!-- Brings the Skia renderer, so the headless tests can draw real pictures. -->
+    <PackageReference Include="Avalonia.Desktop" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Berea.App\Berea.App.csproj" />
+  </ItemGroup>
+
+</Project>

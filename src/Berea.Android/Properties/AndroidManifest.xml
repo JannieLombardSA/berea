@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ANDROID MANIFEST: what Berea asks of the phone. Only INTERNET, for downloading content packs (from the alpha) and
+  for sending a problem report the user writes. No location, contacts, storage or other permissions.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <application android:label="Berea" android:icon="@drawable/Icon" android:allowBackup="false" />
+</manifest>

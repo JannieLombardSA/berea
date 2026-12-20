@@ -1,0 +1,35 @@
+<!--
+  CATECHISM CARD: the work, the question number, the question and the answer. The question rises into place first and the answer follows (classes 'reveal' and 'late' in the style file). The English source can be opened underneath.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.CatechismCardView"
+             x:DataType="vm:CatechismCardViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="heading" Text="{Binding WorkTitle}" />
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <TextBlock Classes="label" Text="{Binding Section}" />
+          <TextBlock Classes="label" Text="·" />
+          <TextBlock Classes="label" Text="{Binding QuestionLabel}" />
+        </StackPanel>
+        <Border Classes="rule" />
+
+        <SelectableTextBlock Classes="title reveal" Text="{Binding Question}" />
+        <SelectableTextBlock Classes="body reveal late" Text="{Binding Answer}" Margin="0,8,0,0" />
+
+        <Button Classes="link" Margin="0,14,0,0" HorizontalAlignment="Left"
+                Content="{x:Static res:Strings.Card_ShowEnglish}" Command="{Binding ToggleEnglishCommand}" />
+
+        <StackPanel IsVisible="{Binding ShowEnglish}" Spacing="6" Margin="0,8,0,0">
+          <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
+          <SelectableTextBlock Classes="english" Text="{Binding QuestionEn}" />
+          <SelectableTextBlock Classes="english" Text="{Binding AnswerEn}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,38 @@
+<!--
+  THE APPLICATION: loads the Fluent theme, then Berea's own style file on top of it, and says which view shows
+  which view model. The pairs are listed here by hand instead of found by name at run time, so trimming on
+  Android can never remove a view (docs/STANDARD.md, section 7).
+-->
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:views="using:Berea.App.Views"
+             x:Class="Berea.App.App"
+             RequestedThemeVariant="Light">
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Berea.App/Styles/Berea.axaml" />
+  </Application.Styles>
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:FeedViewModel">
+      <views:FeedView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SearchViewModel">
+      <views:SearchView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:CatechismCardViewModel">
+      <views:CatechismCardView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:MapCardViewModel">
+      <views:MapCardView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:TimelineCardViewModel">
+      <views:TimelineCardView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:EndCardViewModel">
+      <views:EndCardView />
+    </DataTemplate>
+  </Application.DataTemplates>
+</Application>

@@ -1,0 +1,192 @@
+# Berea: release plan
+
+**How Berea gets from nothing to a 1.0 that people can rely on, and what
+comes after.**
+
+- **Each phase has a goal and exit criteria.** A phase is finished when its
+  criteria are met, not when a date passes.
+- **The numbers are app versions** (Semantic Versioning, `docs/STANDARD.md`
+  section 13).
+- **The project plan's "Weergawe 1–4"** map onto them as the table at the end
+  shows.
+
+Written 20 Dec 2026.
+
+## Overview
+
+| Phase | Version | Rough size | Who uses it |
+|---|---|---|---|
+| Technical spike | 0.1 | 2–4 weeks | Jan only |
+| Alpha | 0.2–0.5 | 2–4 months | 5–15 testers Jan knows |
+| Beta | 0.8–0.9 | 1–2 months | Anyone who downloads the beta |
+| Release | 1.0 | | Everyone |
+| After 1.0 | 1.1, 1.2, … | Every 1–3 months | Everyone |
+
+**Release small and often:** in alpha and beta, a new build every 4–8 weeks.
+A slipped feature waits for the next build. It never holds the current one
+back.
+
+## 0.1: Technical spike
+
+**Status, 20 Dec 2026:** built and tested on Linux. Everything below exists; the
+phone tests (points 2, 3 and the measurements) wait for the first APK. 33 tests
+pass, the code-style check is clean, and the desktop app builds with no warnings.
+
+**Goal:** prove that Avalonia on Android is good enough for Berea before
+anything else is built on it. **This is the go/no-go point for Avalonia.**
+
+Build only what answers that question:
+
+1. **A fresh solution** from the `avalonia.xplat` template, on Avalonia 12.2
+   and .NET 10, keeping only the Desktop and Android heads. The starter files
+   from this folder go in, and the solution builds with no warnings.
+2. **A signed APK** that installs on both test phones (one cheap, one recent).
+3. **A paged card feed** with three cards, including **the Luther map card,
+   drawn in code** with its route animating.
+4. **Search** over the Heidelberg Catechism in a test pack, passing the tests
+   for diacritics and ’n.
+5. **Animations off** works from the system setting on Android and on KDE.
+6. **CI** produces the Android, Linux and Windows builds.
+
+**Measure and write down:** APK size, cold start on each phone, and the
+smoothness of swiping and of the map animation.
+
+**Exit criteria (go):**
+
+- swiping and animation feel smooth on the cheap phone
+- cold start is under about 3 seconds on the cheap phone
+- the APK is a size Jan accepts
+
+**If no-go:** write down exactly what failed and look again at the
+alternatives (another framework, or native Android for the phone). The
+content packs and `Berea.Core` carry over either way.
+
+## 0.2–0.5: Alpha
+
+**Goal:** all 1.0 features exist and work, with real texts, in the hands of a
+few testers.
+
+- **Content packs:**
+  - the format is fixed (schema 1)
+  - the builder in `tools/packs`
+  - signing and checking
+  - the Heidelberg, Belgic and Dort packs (test texts are acceptable until
+    permission arrives)
+- **Library:**
+  - works by author and by confession
+  - Afrikaans and English side by side, or toggled on a phone
+  - bookmarks and notes, kept on the device only
+- **Search:** screen and results across all installed packs.
+- **Persone gallery:** a grid of portraits and names; each opens a profile
+  (who they were, their church and office, their works and the events that
+  matter, all sourced, linked to the library and timeline). In 1.0: the
+  Reformers and the authors of the three confessions.
+- **History:**
+  - the first section and the timeline
+  - a few South African key years (1652, 1654, 1838) as a first taste of that
+    section
+- **Feed:**
+  - 10–20 cards a day
+  - card types: catechism question, quotation, map, timeline, portrait
+  - an end card
+- **Settings:**
+  - theme (light/dark)
+  - reading size
+  - *Animasies*
+  - language of the interface
+- **Report and Suggest,** to Berea's own endpoint.
+- **Delivery:** to testers by direct APK and a Linux bundle or zip.
+- **The first selected *Institutes* chapters** translated and checked
+  against Beveridge.
+
+**Exit criteria:**
+
+- every 1.0 feature works on both phones and on Kubuntu
+- TalkBack walk-through done, with problems listed
+- testers' reports sorted into "before 1.0" and "later"
+
+## 0.8–0.9: Beta
+
+**Goal:** nothing new. Finish, polish and check.
+
+- **Feature freeze:** only fixes from here on.
+- **All 1.0 texts in final form,** with:
+  - **written permission for the Afrikaans confession texts,** or our own
+    translation ready in their place
+  - every pack's attribution and licence recorded
+- **Accessibility and contrast audit;** 200% font size checked.
+- **Migration tests** from 0.8 onwards.
+- **A public beta** on GitHub Releases and Obtainium.
+- **Privacy statement** written (in Afrikaans and English).
+- **Packaging:** the Flathub manifest and the Windows installer built.
+
+**Exit criteria:**
+
+- no known bug that can lose a user's notes or bookmarks
+- every text cleared for copyright
+
+## 1.0: Release
+
+- **Download page** with:
+  - signed APKs (arm64 and universal)
+  - `SHA256SUMS`
+  - the certificate fingerprint
+  - clear install steps
+- **Flathub listing** live.
+- **Windows:** built on every release from the start, so nothing breaks
+  unnoticed, but released publicly only in 1.1 (below).
+- **IzzyOnDroid application** submitted.
+- **Android keystore and pack key** each backed up twice, offline.
+- **Release notes** in Afrikaans.
+
+**1.0 scope.** The project plan's Weergawe 1:
+
+- Heidelberg Catechism, Belgic Confession and Canons of Dort
+- selected chapters of Calvin's *Institutes*
+- library, search, history and timeline, feed
+- the Persone gallery with the first profiles
+- Report and Suggest
+
+**Not in 1.0:** sync, usage counts, accounts of any kind, Lottie, and
+anything "daily" that keeps score.
+
+## After 1.0
+
+| Version | App features | Content (as packs) |
+|---|---|---|
+| 1.1 | **Windows public release** (installer, signed with SignPath or Certum, or unsigned with instructions; tested with NVDA). Sync by encrypted file in a chosen folder. Usage counts (opt-in). | Corrections from reports |
+| 1.2 | Sync by direct Wi-Fi pairing. Animated maps and timelines throughout the feed. | Project plan Weergawe 2: more Calvin, first Luther works |
+| 1.3 | Sync through the Berea server | Weergawe 3: Zwingli and Knox; more primary sources for history |
+| 1.4 | "Mall" navigation once there are enough shops | Weergawe 4: **Die Hervorming in Suid-Afrika**, led by the Ds, with its people added to the Persone gallery |
+| Later | Afrikaans voice for cards, only if it sounds natural | Sermons and devotions with permission |
+
+Content packs do not wait for app releases: a finished pack can be published
+whenever it is ready, as long as the app already understands its schema.
+
+**Order of the sync methods.** The folder method comes first: it is the
+simplest and needs no server. The Wi-Fi method needs Android 17's
+local-network permission and targetSdk 37. The server comes last, because it
+is the only method that needs hosting.
+
+## Decisions Jan needs to make
+
+| Decision | Needed by | Notes |
+|---|---|---|
+| **Licence** for the code (and whether it is open source) | Before the repository is public | SignPath's free Windows signing and IzzyOnDroid both need an open-source licence. The texts can carry their own licence. |
+| **Hosting** for the feedback endpoint (and later counts and sync) | Alpha | A small server or service, not Google. Packs and `catalogue.json` can live on GitHub Releases. |
+| **Google developer verification** | Before the 2027 worldwide start | Register (US$25 and ID, or the free hobbyist account with a device limit) or accept the extra install steps for users. Affects only Jan, not users' privacy. |
+| **Permission** for the Afrikaans confession texts | Beta exit | Ask the Geloofsbond. Prepare our own translation as a fallback. |
+| **Windows signing** | 1.0 | SignPath (free, certificate in SignPath's name) or Certum (€49, in Jan's name) or unsigned |
+| **Test phones** | Spike | One cheap, one recent |
+
+## Pitfalls to avoid
+
+1. **Losing the Android signing key:** users can never update again.
+2. **Upgrading Avalonia or .NET in the middle of a phase.**
+3. **Leaving copyright to the end.**
+4. **Building sync before there are users.**
+5. **A free-scrolling feed on Android** (Avalonia #22749).
+6. **Letting the scope grow inside a phase.** New ideas go in the "later"
+   list, not into the current build.
+7. **Burnout.** Small releases, a clear "later" list, and no deadline that
+   isn't real.

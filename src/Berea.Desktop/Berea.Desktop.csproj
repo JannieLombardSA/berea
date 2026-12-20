@@ -1,0 +1,25 @@
+<!--
+  BEREA.DESKTOP: starts Berea on Linux and Windows, and provides the desktop versions of the platform services.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Berea.Desktop</RootNamespace>
+    <AssemblyName>Berea</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Berea.App\Assets\Images\berea-icon.ico</ApplicationIcon>
+    <!-- Needed for the source-generated call into Windows (LibraryImport) that reads the animation setting. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Berea.App\Berea.App.csproj" />
+  </ItemGroup>
+
+</Project>

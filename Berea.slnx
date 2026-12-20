@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Berea.Core/Berea.Core.csproj" />
+    <Project Path="src/Berea.App/Berea.App.csproj" />
+    <Project Path="src/Berea.Desktop/Berea.Desktop.csproj" />
+    <Project Path="src/Berea.Android/Berea.Android.csproj">
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Berea.Core.Tests/Berea.Core.Tests.csproj" />
+    <Project Path="tests/Berea.App.Tests/Berea.App.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Berea.PackBuilder/Berea.PackBuilder.csproj" />
+  </Folder>
+</Solution>

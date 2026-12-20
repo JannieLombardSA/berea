@@ -1,0 +1,317 @@
+<!--
+  THE STYLE FILE: every colour, font, size and animation timing in Berea lives here, and only here.
+  Views use these names and never write a colour, font size or margin of their own (docs/STANDARD.md,
+  section 8). The look is "an old book, but alive": parchment, ink, red, teal and gold, with EB Garamond
+  for reading and IM Fell English SC for small-capital headings.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Berea.App.Controls">
+
+  <Styles.Resources>
+    <!-- Colours. -->
+    <Color x:Key="ParchmentColour">#FAEEDA</Color>
+    <Color x:Key="CardColour">#FDF5E6</Color>
+    <Color x:Key="InkColour">#412402</Color>
+    <Color x:Key="InkSoftColour">#7A5A30</Color>
+    <Color x:Key="RedColour">#A32D2D</Color>
+    <Color x:Key="TealColour">#0F6E56</Color>
+    <Color x:Key="GoldColour">#BA7517</Color>
+    <Color x:Key="GoldLightColour">#FAC775</Color>
+    <Color x:Key="NavColour">#412402</Color>
+
+    <SolidColorBrush x:Key="ParchmentBrush" Color="{StaticResource ParchmentColour}" />
+    <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardColour}" />
+    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColour}" />
+    <SolidColorBrush x:Key="InkSoftBrush" Color="{StaticResource InkSoftColour}" />
+    <SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColour}" />
+    <SolidColorBrush x:Key="TealBrush" Color="{StaticResource TealColour}" />
+    <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource GoldColour}" />
+    <SolidColorBrush x:Key="GoldLightBrush" Color="{StaticResource GoldLightColour}" />
+    <SolidColorBrush x:Key="NavBrush" Color="{StaticResource NavColour}" />
+    <!-- Behind a search match: light gold, so bold ink on it still has strong contrast. -->
+    <SolidColorBrush x:Key="MarkBrush" Color="#F6DDA8" />
+
+    <!-- Fonts, bundled with the app (SIL Open Font Licence; licences in Assets/Fonts). -->
+    <FontFamily x:Key="ReadingFont">avares://Berea.App/Assets/Fonts#EB Garamond</FontFamily>
+    <FontFamily x:Key="ReadingSemiBoldFont">avares://Berea.App/Assets/Fonts#EB Garamond SemiBold</FontFamily>
+    <FontFamily x:Key="DisplayFont">avares://Berea.App/Assets/Fonts#IM FELL English SC</FontFamily>
+
+    <!-- Type sizes, in device-independent pixels. Body text 19 reads like a printed book page on a phone. -->
+    <x:Double x:Key="SizeSmall">14</x:Double>
+    <x:Double x:Key="SizeCaption">16</x:Double>
+    <x:Double x:Key="SizeBody">19</x:Double>
+    <x:Double x:Key="SizeHeading">20</x:Double>
+    <x:Double x:Key="SizeTitle">27</x:Double>
+    <x:Double x:Key="SizeYear">30</x:Double>
+
+    <!-- Spacing and shapes. -->
+    <Thickness x:Key="CardMargin">14,10,14,10</Thickness>
+    <Thickness x:Key="CardPadding">22,22,22,20</Thickness>
+    <CornerRadius x:Key="CardCorner">18</CornerRadius>
+    <x:Double x:Key="ContentMaxWidth">640</x:Double>
+    <!-- Touch targets at least 48 dp (docs/STANDARD.md, section 8). -->
+    <x:Double x:Key="TouchTarget">48</x:Double>
+  </Styles.Resources>
+
+  <!-- ===== Surfaces ===== -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
+  </Style>
+
+  <Style Selector="Border.page">
+    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
+  </Style>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="{StaticResource CardCorner}" />
+    <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+    <Setter Property="Margin" Value="{StaticResource CardMargin}" />
+    <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
+  </Style>
+
+  <Style Selector="Border.rule">
+    <Setter Property="Height" Value="2" />
+    <Setter Property="Background" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Margin" Value="0,10,0,14" />
+  </Style>
+
+  <Style Selector="Border.mapFrame">
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Margin" Value="0,12,0,12" />
+  </Style>
+
+  <!-- ===== Text ===== -->
+  <Style Selector="TextBlock, SelectableTextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeHeading}" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{StaticResource TealBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.title, SelectableTextBlock.title">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeTitle}" />
+    <Setter Property="LineHeight" Value="34" />
+  </Style>
+
+  <Style Selector="TextBlock.body, SelectableTextBlock.body">
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="LineHeight" Value="27" />
+  </Style>
+
+  <Style Selector="TextBlock.english, SelectableTextBlock.english">
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{StaticResource InkSoftBrush}" />
+    <Setter Property="LineHeight" Value="23" />
+  </Style>
+
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{StaticResource TealBrush}" />
+    <Setter Property="LineHeight" Value="22" />
+  </Style>
+
+  <Style Selector="TextBlock.credit">
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
+    <Setter Property="Foreground" Value="{StaticResource InkSoftBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.year">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeYear}" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <!-- ===== Buttons ===== -->
+  <Style Selector="Button">
+    <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
+    <Setter Property="MinWidth" Value="{StaticResource TouchTarget}" />
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+  </Style>
+
+  <!-- A quiet text button inside a card, e.g. "Speel weer". -->
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="16,6" />
+  </Style>
+  <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <!-- Bottom navigation. -->
+  <Style Selector="Border.nav">
+    <Setter Property="Background" Value="{StaticResource NavBrush}" />
+  </Style>
+  <Style Selector="Button.nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource ParchmentBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeHeading}" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="Button.nav.selected">
+    <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}" />
+  </Style>
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#5A3610" />
+    <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}" />
+  </Style>
+
+  <!-- Previous and next card: round, on the parchment below the card. -->
+  <Style Selector="Button.pager">
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="24" />
+    <Setter Property="Width" Value="{StaticResource TouchTarget}" />
+    <Setter Property="Height" Value="{StaticResource TouchTarget}" />
+    <Setter Property="Padding" Value="0,0,0,4" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+    <Setter Property="FontSize" Value="32" />
+  </Style>
+  <!-- At the first or last card the button fades instead of turning into Fluent's grey disabled look. -->
+  <Style Selector="Button.pager:disabled">
+    <Setter Property="Opacity" Value="0.35" />
+  </Style>
+  <Style Selector="Button.pager:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <!-- ===== Search ===== -->
+  <Style Selector="TextBox.search">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
+    <Setter Property="Padding" Value="14,10" />
+  </Style>
+
+  <Style Selector="Border.badge">
+    <Setter Property="Background" Value="{StaticResource TealBrush}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.badge TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
+  </Style>
+
+  <!-- MarkedTextBlock is its own type, so the TextBlock styles above do not reach it: it gets its own. -->
+  <Style Selector="controls|MarkedTextBlock">
+    <Setter Property="MarkBackground" Value="{StaticResource MarkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="LineHeight" Value="27" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="controls|MarkedTextBlock.question">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+  </Style>
+
+  <!-- ===== The map card's drawing ===== -->
+  <Style Selector="controls|RouteMapControl">
+    <Setter Property="RouteBrush" Value="{StaticResource RedBrush}" />
+    <Setter Property="DotBrush" Value="{StaticResource RedBrush}" />
+    <Setter Property="DotRingBrush" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="LabelBrush" Value="{StaticResource InkBrush}" />
+    <Setter Property="LabelBackground" Value="{StaticResource CardBrush}" />
+    <Setter Property="LabelFontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+  </Style>
+
+  <!-- ===== Motion =====
+       A card's parts marked "reveal" fade and rise into place when the card becomes "revealed".
+       "late" parts follow 0.7 s later, so a question appears before its answer. -->
+  <Style Selector=":is(Control).reveal">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="RenderTransform" Value="translateY(14px)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.6" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.6" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Control).reveal.late">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.8" Delay="0:0:0.7" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.8" Delay="0:0:0.7"
+                                       Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector=".revealed :is(Control).reveal">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="RenderTransform" Value="translateY(0px)" />
+  </Style>
+
+  <!-- Timeline years: each slides in from the left when it is "shown". -->
+  <Style Selector="Grid.entry">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="RenderTransform" Value="translateX(-24px)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.45" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.45" Easing="BackEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Grid.entry.shown">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="RenderTransform" Value="translateX(0px)" />
+  </Style>
+
+  <!-- Animations off (system setting, or later the in-app "Animasies" setting): no transitions at all, and
+       cards change without sliding. Everything simply appears in its final place. -->
+  <Style Selector=".reduced-motion :is(Control).reveal">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion Grid.entry">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion Carousel">
+    <Setter Property="PageTransition" Value="{x:Null}" />
+  </Style>
+</Styles>

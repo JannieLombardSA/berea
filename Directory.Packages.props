@@ -1,0 +1,61 @@
+<!--
+  PACKAGE VERSIONS for the whole Berea solution (Central Package Management).
+
+  Every package version is set here, once. Project files name a package
+  without a version, so all projects always use the same one, and the
+  Avalonia packages can never drift apart.
+
+  Versions checked on nuget.org on 20 Dec 2026. Upgrade only right after a
+  release, never during one (docs/STANDARD.md, section 2).
+-->
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!-- User interface: Avalonia 12, all on one version. -->
+  <ItemGroup>
+    <PackageVersion Include="Avalonia" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Android" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <!-- Developer tools window (F12), included in Debug builds only. -->
+    <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
+  </ItemGroup>
+
+  <!-- Android: the splash screen shown while the app starts. -->
+  <ItemGroup>
+    <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
+  </ItemGroup>
+
+  <!-- Application structure: MVVM source generators and dependency injection.
+       The Microsoft.Extensions packages stay on the 10.0 line to match .NET 10 LTS. -->
+  <ItemGroup>
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+  </ItemGroup>
+
+  <!-- Data: SQLite with our own bundled engine (FTS5 full-text search switched on),
+       so Android's built-in SQLite is never used. -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+  </ItemGroup>
+
+  <!-- Cryptography (libsodium): Ed25519 to check content-pack signatures from 1.0;
+       XChaCha20-Poly1305 and HKDF for sync from 1.1. -->
+  <ItemGroup>
+    <PackageVersion Include="NSec.Cryptography" Version="26.4.0" />
+  </ItemGroup>
+
+  <!-- Tests. xUnit stays on 3.x: Avalonia.Headless.XUnit 12.2 requires xunit.v3 below 4.0. -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.2.2" />
+  </ItemGroup>
+
+</Project>

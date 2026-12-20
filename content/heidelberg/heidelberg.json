@@ -1,0 +1,89 @@
+{
+  "id": "heidelberg",
+  "version": "0.1.0",
+  "titleAf": "Die Heidelbergse Kategismus (1563)",
+  "englishSource": "The Heidelberg Catechism, English text as printed in Philip Schaff, The Creeds of Christendom, vol. III (1877), pp. 307-310. Public domain.",
+  "licence": "Trial pack. The English text is in the public domain. The Afrikaans is the project's own translation from the English, checked against the German of 1563, and may still change.",
+  "passages": [
+    {
+      "number": 1,
+      "section": "Sondag 1",
+      "questionAf": "Wat is jou enigste troos in lewe en in sterwe?",
+      "answerAf": "Dat ek met liggaam en siel, in lewe en in sterwe, nie my eie is nie, maar aan my getroue Verlosser Jesus Christus behoort. Hy het met sy kosbare bloed vir al my sondes ten volle betaal en my uit al die mag van die duiwel verlos. Hy bewaar my so dat sonder die wil van my Vader in die hemel nie ’n haar van my kop kan val nie; ja, dat alles tot my saligheid moet meewerk. Daarom verseker Hy my ook deur sy Heilige Gees van die ewige lewe, en maak Hy my van harte gewillig en bereid om voortaan vir Hom te lewe.",
+      "questionEn": "What is thy only comfort in life and in death?",
+      "answerEn": "That I, with body and soul, both in life and in death, am not my own, but belong to my faithful Saviour Jesus Christ, who with his precious blood has fully satisfied for all my sins, and redeemed me from all the power of the devil; and so preserves me that without the will of my Father in heaven not a hair can fall from my head; yea, that all things must work together for my salvation. Wherefore, by his Holy Spirit, he also assures me of eternal life, and makes me heartily willing and ready henceforth to live unto him.",
+      "sourceRef": "Schaff, Creeds III, pp. 307-308",
+      "noteAf": null
+    },
+    {
+      "number": 2,
+      "section": "Sondag 1",
+      "questionAf": "Hoeveel dinge moet jy weet om in hierdie troos salig te lewe en te sterwe?",
+      "answerAf": "Drie dinge: eerstens, hoe groot my sonde en ellende is; tweedens, hoe ek van al my sondes en ellende verlos word; en derdens, hoe ek God vir so ’n verlossing dankbaar moet wees.",
+      "questionEn": "How many things are necessary for thee to know, that thou in this comfort mayest live and die happily?",
+      "answerEn": "Three things: First, the greatness of my sin and misery. Second, how I am redeemed from all my sins and misery. Third, how I am to be thankful to God for such redemption.",
+      "sourceRef": "Schaff, Creeds III, p. 308",
+      "noteAf": "Die Engels se \"happily\" weerspieël die Duits \"seliglich\": dit gaan oor saligheid, nie oor geluk in die gewone sin nie."
+    },
+    {
+      "number": 3,
+      "section": "Sondag 2",
+      "questionAf": "Waaruit ken jy jou ellende?",
+      "answerAf": "Uit die wet van God.",
+      "questionEn": "Whence knowest thou thy misery?",
+      "answerEn": "Out of the Law of God.",
+      "sourceRef": "Schaff, Creeds III, p. 308",
+      "noteAf": null
+    },
+    {
+      "number": 4,
+      "section": "Sondag 2",
+      "questionAf": "Wat eis die wet van God van ons?",
+      "answerAf": "Dit leer Christus ons in ’n samevatting in Matteus 22: Jy moet die Here jou God liefhê met jou hele hart, met jou hele siel, met jou hele verstand en met al jou krag. Dit is die eerste en groot gebod. Die tweede is daaraan gelyk: Jy moet jou naaste liefhê soos jouself. Aan hierdie twee gebooie hang die hele wet en die profete.",
+      "questionEn": "What does the Law of God require of us?",
+      "answerEn": "This Christ teaches us in sum, Matt 22: Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind, and with all thy strength. This is the first and great commandment; and the second is like unto it: Thou shalt love thy neighbor as thyself.—On these two commandments hang all the law and the prophets.",
+      "sourceRef": "Schaff, Creeds III, pp. 308-309",
+      "noteAf": "Die Kategismus haal hier self Matteus 22:37-40 aan. Die Afrikaans is die projek se eie vertaling van die Kategismus se woorde; slaan die gedeelte in jou eie Bybel na."
+    },
+    {
+      "number": 5,
+      "section": "Sondag 2",
+      "questionAf": "Kan jy dit alles volkome hou?",
+      "answerAf": "Nee, want ek is van nature geneig om God en my naaste te haat.",
+      "questionEn": "Canst thou keep all this perfectly?",
+      "answerEn": "No; for I am by nature prone to hate God and my neighbor.",
+      "sourceRef": "Schaff, Creeds III, p. 309",
+      "noteAf": null
+    },
+    {
+      "number": 6,
+      "section": "Sondag 3",
+      "questionAf": "Het God die mens dan so sleg en verkeerd geskep?",
+      "answerAf": "Nee, maar God het die mens goed en na sy beeld geskep, dit is, in ware geregtigheid en heiligheid, sodat hy God, sy Skepper, reg sou ken, Hom van harte sou liefhê en in die ewige saligheid by Hom sou lewe om Hom te loof en te prys.",
+      "questionEn": "Did God create man thus wicked and perverse?",
+      "answerEn": "No; but God created man good, and after his own image—that is, in righteousness and true holiness; that he might rightly know God his Creator, heartily love him, and live with him in eternal blessedness, to praise and glorify him.",
+      "sourceRef": "Schaff, Creeds III, p. 309",
+      "noteAf": null
+    },
+    {
+      "number": 7,
+      "section": "Sondag 3",
+      "questionAf": "Waar kom hierdie verdorwe aard van die mens dan vandaan?",
+      "answerAf": "Uit die val en ongehoorsaamheid van ons eerste ouers, Adam en Eva, in die paradys, waardeur ons natuur so verdorwe geword het dat ons almal in sonde ontvang en gebore word.",
+      "questionEn": "Whence, then, comes this depraved nature of man?",
+      "answerEn": "From the fall and disobedience of our first parents, Adam and Eve, in Paradise, whereby our nature became so corrupt that we are all conceived and born in sin.",
+      "sourceRef": "Schaff, Creeds III, pp. 309-310",
+      "noteAf": null
+    },
+    {
+      "number": 8,
+      "section": "Sondag 3",
+      "questionAf": "Is ons dan so verdorwe dat ons heeltemal ongeskik is vir enige goed en geneig tot alle kwaad?",
+      "answerAf": "Ja, tensy ons deur die Gees van God wedergebore word.",
+      "questionEn": "But are we so far depraved that we are wholly unapt to any good, and prone to all evil?",
+      "answerEn": "Yes; unless we are born again by the Spirit of God.",
+      "sourceRef": "Schaff, Creeds III, p. 310",
+      "noteAf": null
+    }
+  ]
+}

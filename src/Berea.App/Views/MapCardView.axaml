@@ -1,0 +1,33 @@
+<!--
+  MAP CARD: a journey drawn on an old map by RouteMapControl, with the date, a title, one sentence and the map's credit.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:controls="using:Berea.App.Controls"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.MapCardView"
+             x:DataType="vm:MapCardViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border Classes="card" VerticalAlignment="Top">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="heading" Text="{Binding Heading}" />
+        <TextBlock Classes="title" Text="{Binding Title}" />
+
+        <Border Classes="mapFrame">
+          <controls:RouteMapControl ImageName="{Binding ImageName}"
+                                    Route="{Binding Route}"
+                                    Towns="{Binding Towns}"
+                                    IsActive="{Binding IsActive}"
+                                    PlayCount="{Binding PlayCount}"
+                                    ReducedMotion="{Binding ReducedMotion}" />
+        </Border>
+
+        <TextBlock Classes="caption" Text="{Binding Caption}" />
+        <TextBlock Classes="credit" Text="{Binding Credit}" Margin="0,4,0,0" />
+        <Button Classes="link" Margin="0,12,0,0" HorizontalAlignment="Left"
+                Content="{x:Static res:Strings.Feed_Replay}" Command="{Binding ReplayCommand}" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

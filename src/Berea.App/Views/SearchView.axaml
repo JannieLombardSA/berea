@@ -1,0 +1,47 @@
+<!--
+  SEARCH: a search box and the passages found, with the matched words marked. Each result opens to show the whole answer and its English source.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:controls="using:Berea.App.Controls"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.SearchView"
+             x:DataType="vm:SearchViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" MaxWidth="{StaticResource ContentMaxWidth}">
+    <TextBox Grid.Row="0" Classes="search" Margin="14,16,14,6"
+             Text="{Binding Query}" PlaceholderText="{x:Static res:Strings.Search_Placeholder}"
+             AutomationProperties.Name="{x:Static res:Strings.Nav_Search}" />
+    <TextBlock Grid.Row="1" Classes="caption" Text="{Binding Status}" Margin="18,2,18,4"
+               IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+      <ItemsControl ItemsSource="{Binding Results}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SearchResultViewModel">
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="{Binding Title}" />
+                <controls:MarkedTextBlock Classes="question" MarkedText="{Binding Question}" />
+                <Border Classes="badge" IsVisible="{Binding FoundInEnglish}">
+                  <TextBlock Text="{x:Static res:Strings.Search_FoundInEnglish}" />
+                </Border>
+                <controls:MarkedTextBlock MarkedText="{Binding Snippet}" />
+
+                <StackPanel IsVisible="{Binding IsExpanded}" Spacing="8" Margin="0,6,0,0">
+                  <Border Classes="rule" Margin="0,2,0,2" />
+                  <SelectableTextBlock Classes="body" Text="{Binding Answer}" />
+                  <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
+                  <SelectableTextBlock Classes="english" Text="{Binding AnswerEn}" />
+                </StackPanel>
+
+                <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0"
+                        Content="{Binding ExpandLabel}" Command="{Binding ToggleExpandedCommand}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WORDS FILE (Afrikaans, the neutral language): every word a Berea user reads, found by its key.
+     A translation is a copy of this file with the values changed (docs/STANDARD.md, section 8). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Berea</value><comment>Window title and app name.</comment></data>
+  <data name="Nav_Feed" xml:space="preserve"><value>Stroom</value><comment>Bottom navigation: the card feed.</comment></data>
+  <data name="Nav_Search" xml:space="preserve"><value>Soek</value><comment>Bottom navigation: search.</comment></data>
+  <data name="Feed_Previous" xml:space="preserve"><value>Vorige kaartjie</value><comment>Button and screen-reader name.</comment></data>
+  <data name="Feed_Next" xml:space="preserve"><value>Volgende kaartjie</value><comment>Button and screen-reader name.</comment></data>
+  <data name="Feed_Position" xml:space="preserve"><value>{0} van {1}</value><comment>Card position, e.g. 2 van 4. {0} = this card, {1} = all cards.</comment></data>
+  <data name="Feed_Replay" xml:space="preserve"><value>Speel weer</value><comment>Replays a card's animation.</comment></data>
+  <data name="Card_Question" xml:space="preserve"><value>Vraag {0}</value><comment>{0} = the question number.</comment></data>
+  <data name="Card_ShowEnglish" xml:space="preserve"><value>Wys Engels</value><comment>Toggle: show the English source under the Afrikaans.</comment></data>
+  <data name="Card_EnglishLabel" xml:space="preserve"><value>Engelse bron</value><comment>Label above the English text.</comment></data>
+  <data name="End_Title" xml:space="preserve"><value>Jy is vandag klaar.</value><comment>The feed's end card. No streaks or pressure.</comment></data>
+  <data name="End_Body" xml:space="preserve"><value>Daar is môre weer nuwe kaartjies. Wil jy intussen self iets opsoek?</value><comment>End card text.</comment></data>
+  <data name="End_Search" xml:space="preserve"><value>Soek in die biblioteek</value><comment>End card button to the search screen.</comment></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Soek, byvoorbeeld troos of genade</value><comment>Search box hint.</comment></data>
+  <data name="Search_Hint" xml:space="preserve"><value>Soek in Afrikaans of Engels. Die begin van ’n woord is genoeg.</value><comment>Shown before the first search.</comment></data>
+  <data name="Search_NoResults" xml:space="preserve"><value>Niks gevind nie. Probeer ’n ander woord, of net die begin van ’n woord.</value><comment>Shown when a search finds nothing.</comment></data>
+  <data name="Search_ResultTitle" xml:space="preserve"><value>Vraag {0} · {1}</value><comment>{0} = question number, {1} = title of the work.</comment></data>
+  <data name="Search_FoundInEnglish" xml:space="preserve"><value>Gevind in die Engels</value><comment>Badge on a result matched in the English source.</comment></data>
+  <data name="Search_ShowAll" xml:space="preserve"><value>Wys alles</value><comment>Expands a search result.</comment></data>
+  <data name="Search_ShowLess" xml:space="preserve"><value>Wys minder</value><comment>Collapses a search result.</comment></data>
+</root>

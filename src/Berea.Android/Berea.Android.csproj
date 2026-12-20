@@ -1,0 +1,42 @@
+<!--
+  BEREA.ANDROID: starts Berea on Android phones and provides the Android versions of the platform services.
+  Android 7.0 (API 24) and later; built against Android 16 (API 36). Stay on targetSdk 36 until Wi-Fi sync needs
+  Android 17's local network permission (docs/STANDARD.md, section 15).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <TargetPlatformVersion>36</TargetPlatformVersion>
+    <RootNamespace>Berea.Android</RootNamespace>
+
+    <!-- The package name is permanent once the app is published: it identifies Berea to Android for ever.
+         Based on Jan's GitHub address, which he controls. -->
+    <ApplicationId>io.github.jannielombardsa.berea</ApplicationId>
+    <ApplicationTitle>Berea</ApplicationTitle>
+    <!-- versionCode = major x 10000 + minor x 100 + patch (docs/STANDARD.md, section 13): 0.1.0 -> 100. -->
+    <ApplicationVersion>100</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AndroidResource Include="Icon.png">
+      <Link>Resources\drawable\Icon.png</Link>
+    </AndroidResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Berea.App\Berea.App.csproj" />
+  </ItemGroup>
+
+</Project>

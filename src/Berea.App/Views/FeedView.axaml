@@ -1,0 +1,32 @@
+<!--
+  THE FEED: one card per page. Swipe sideways or use the buttons underneath. Paged, not scrolled: kinetic scrolling stutters on Android (Avalonia #22749), and paging gives the feed its natural end.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.FeedView"
+             x:DataType="vm:FeedViewModel">
+  <Grid RowDefinitions="*,Auto">
+    <!-- Sideways paging: each card scrolls up and down inside itself, so up/down stays free for long texts. -->
+    <Carousel Grid.Row="0"
+              ItemsSource="{Binding Cards}"
+              SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
+              IsSwipeEnabled="True">
+      <Carousel.PageTransition>
+        <PageSlide Duration="0:0:0.35" Orientation="Horizontal" />
+      </Carousel.PageTransition>
+    </Carousel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
+      <Button Grid.Column="0" Classes="pager" Content="‹" Command="{Binding PreviousCommand}"
+              AutomationProperties.Name="{x:Static res:Strings.Feed_Previous}"
+              ToolTip.Tip="{x:Static res:Strings.Feed_Previous}" />
+      <TextBlock Grid.Column="1" Classes="label" Text="{Binding Position}"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+      <Button Grid.Column="2" Classes="pager" Content="›" Command="{Binding NextCommand}"
+              AutomationProperties.Name="{x:Static res:Strings.Feed_Next}"
+              ToolTip.Tip="{x:Static res:Strings.Feed_Next}" />
+    </Grid>
+  </Grid>
+</UserControl>

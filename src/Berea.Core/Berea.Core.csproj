@@ -1,0 +1,26 @@
+<!--
+  BEREA.CORE: everything that is not user interface. Content packs, search,
+  Afrikaans text rules and the interfaces for platform services. It has no
+  Avalonia reference, so all of it can be tested on any computer.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Berea.Core</RootNamespace>
+    <!-- Safe for trimming on Android: no reflection over unknown types. -->
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+  </ItemGroup>
+
+  <!-- The tests may reach internal helpers. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Berea.Core.Tests" />
+  </ItemGroup>
+
+</Project>

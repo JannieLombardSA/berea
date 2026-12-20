@@ -1,0 +1,136 @@
+# CODE STYLE for the Berea solution.
+#
+# Editors (VS Code, Rider) read this file to format code, and the build checks
+# it too (EnforceCodeStyleInBuild in Directory.Build.props). CI runs
+# `dotnet format --verify-no-changes`, so code that breaks these rules is not
+# merged. The rules follow Microsoft's .NET coding conventions; see
+# docs/STANDARD.md, section 5.
+
+root = true
+
+# ---------- All files ----------
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# XML-like files and data: 2 spaces keeps deep nesting readable.
+[*.{axaml,xaml,xml,csproj,props,targets,resx,json,yml,yaml}]
+indent_size = 2
+
+# Markdown uses two trailing spaces for a line break, so they are kept.
+[*.md]
+trim_trailing_whitespace = false
+
+# ---------- C# ----------
+[*.cs]
+# Lines of at most 120 characters (a guide for review; not every analyser enforces it).
+max_line_length = 120
+
+# One namespace line per file, without braces around the whole file.
+csharp_style_namespace_declarations = file_scoped:error
+
+# `using` lines: System first, outside the namespace.
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:error
+
+# Braces on their own line, and always braces, even for one-line blocks.
+csharp_new_line_before_open_brace = all
+csharp_prefer_braces = true:error
+
+# Types are always written out, never `var`: every line shows what kind of value it holds, as in C.
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_when_type_is_apparent = false:warning
+csharp_style_var_elsewhere = false:warning
+
+# Keywords (`string`, `int`) instead of type names (`String`, `Int32`).
+dotnet_style_predefined_type_for_locals_parameters_members = true:error
+
+# `this.` is not written.
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+
+# Access modifiers are always written (`private`, `public`), except on interface members, which are public anyway.
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:error
+
+# Fields that never change after construction are readonly.
+dotnet_style_readonly_field = true:error
+
+# Unused parameters and values are removed.
+dotnet_code_quality_unused_parameters = all:warning
+csharp_style_unused_value_expression_statement_preference = discard_variable:silent
+
+# Nested ? : is hard to read (LL coding standard, stage 2 rule).
+csharp_style_prefer_conditional_expression_over_assignment = false:silent
+csharp_style_prefer_conditional_expression_over_return = false:silent
+
+# ---------- Naming ----------
+# Interfaces start with I: IContentPackReader.
+dotnet_naming_rule.interfaces_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_start_with_i.style = prefix_i
+dotnet_naming_rule.interfaces_start_with_i.severity = error
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.prefix_i.required_prefix = I
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+
+# Types, methods, properties and events: PascalCase.
+dotnet_naming_rule.types_pascal.symbols = types_and_members
+dotnet_naming_rule.types_pascal.style = pascal
+dotnet_naming_rule.types_pascal.severity = error
+dotnet_naming_symbols.types_and_members.applicable_kinds = class, struct, enum, delegate, method, property, event
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+# Private static readonly fields (shared values that never change): PascalCase, like constants.
+dotnet_naming_rule.static_readonly_pascal.symbols = static_readonly_fields
+dotnet_naming_rule.static_readonly_pascal.style = pascal
+dotnet_naming_rule.static_readonly_pascal.severity = error
+dotnet_naming_symbols.static_readonly_fields.applicable_kinds = field
+dotnet_naming_symbols.static_readonly_fields.required_modifiers = static, readonly
+
+# Local constants: PascalCase too.
+dotnet_naming_rule.local_constants_pascal.symbols = local_constants
+dotnet_naming_rule.local_constants_pascal.style = pascal
+dotnet_naming_rule.local_constants_pascal.severity = error
+dotnet_naming_symbols.local_constants.applicable_kinds = local
+dotnet_naming_symbols.local_constants.required_modifiers = const
+
+# Private fields: _camelCase.
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_rule.private_fields_underscore.severity = error
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel.required_prefix = _
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+
+# Constants: PascalCase (the .NET convention, not UPPER_CASE).
+dotnet_naming_rule.constants_pascal.symbols = constants
+dotnet_naming_rule.constants_pascal.style = pascal
+dotnet_naming_rule.constants_pascal.severity = error
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+
+# Parameters and locals: camelCase.
+dotnet_naming_rule.locals_camel.symbols = locals_and_parameters
+dotnet_naming_rule.locals_camel.style = camel
+dotnet_naming_rule.locals_camel.severity = error
+dotnet_naming_symbols.locals_and_parameters.applicable_kinds = parameter, local
+dotnet_naming_style.camel.capitalization = camel_case
+
+# Async methods end in Async: LoadPackAsync.
+dotnet_naming_rule.async_methods_end_in_async.symbols = async_methods
+dotnet_naming_rule.async_methods_end_in_async.style = end_in_async
+dotnet_naming_rule.async_methods_end_in_async.severity = error
+dotnet_naming_symbols.async_methods.applicable_kinds = method
+dotnet_naming_symbols.async_methods.required_modifiers = async
+dotnet_naming_style.end_in_async.required_suffix = Async
+dotnet_naming_style.end_in_async.capitalization = pascal_case
+
+# ---------- Generated code ----------
+# Files generated by tools (Android resources, source generators) are not checked.
+[**/obj/**]
+generated_code = true

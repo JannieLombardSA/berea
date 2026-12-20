@@ -1,0 +1,97 @@
+// PACK TESTS: building, opening, refusing and installing content packs, and the real Heidelberg pack.
+
+using Berea.Core.Packs;
+using Berea.Core.Search;
+using Microsoft.Data.Sqlite;
+
+namespace Berea.Core.Tests;
+
+/// <summary>
+/// Tests for content packs and the pack library.
+/// </summary>
+public sealed class PackTests
+{
+    /// <summary>
+    /// A pack written by PackWriter opens with its details and passages intact.
+    /// </summary>
+    [Fact]
+    public void WrittenPackOpensWithItsContent()
+    {
+        using ContentPack pack = ContentPack.Open(TestPack.Write());
+        Assert.Equal("toets", pack.Id);
+        Assert.Equal("1.0.0", pack.Version);
+        IReadOnlyList<Passage> passages = pack.ReadPassages();
+        Assert.Equal(3, passages.Count);
+        Assert.Equal("Is daar ’n troos?", passages[1].QuestionAf);
+        Assert.Equal("Is there a comfort?", passages[1].QuestionEn);
+    }
+
+    /// <summary>
+    /// A pack built for a newer app is refused with a clear error, not read wrongly.
+    /// </summary>
+    [Fact]
+    public void PackFromANewerAppIsRefused()
+    {
+        string path = TestPack.Write();
+        SqliteConnectionStringBuilder builder = new() { DataSource = path, Pooling = false };
+        using (SqliteConnection connection = new(builder.ToString()))
+        {
+            connection.Open();
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = "UPDATE pack_info SET value = '99' WHERE key = 'schema';";
+            command.ExecuteNonQuery();
+        }
+
+        Assert.Throws<PackTooNewException>(() => ContentPack.Open(path));
+    }
+
+    /// <summary>
+    /// A missing pack file gives a clear error.
+    /// </summary>
+    [Fact]
+    public void MissingPackIsReported()
+    {
+        Assert.Throws<FileNotFoundException>(() => ContentPack.Open("/nowhere/none.berea"));
+    }
+
+    /// <summary>
+    /// Installing a bundled pack twice copies it only once, and the library opens it.
+    /// </summary>
+    [Fact]
+    public void BundledPackIsInstalledOnce()
+    {
+        string source = TestPack.Write();
+        string folder = Path.Combine(Path.GetTempPath(), "berea-library-" + Guid.NewGuid().ToString("N"));
+        int copies = 0;
+        using PackLibrary library = new(folder);
+
+        for (int i = 0; i < 2; i++)
+        {
+            library.InstallBundled("toets-1.0.0.berea", () =>
+            {
+                copies++;
+                return File.OpenRead(source);
+            });
+        }
+
+        library.OpenAll();
+        Assert.Equal(1, copies);
+        Assert.Single(library.Packs);
+        Assert.Empty(Directory.GetFiles(folder, "*.part"));
+    }
+
+    /// <summary>
+    /// The real Heidelberg pack has its eight trial questions, and "troos" finds questions 1 and 2.
+    /// </summary>
+    [Fact]
+    public void HeidelbergPackHasItsQuestions()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-0.1.0.berea");
+        using ContentPack pack = ContentPack.Open(path);
+        Assert.Equal(8, pack.ReadPassages().Count);
+
+        SearchService search = new([pack]);
+        int[] found = search.Search("troos").Select(hit => hit.Passage.Number).Order().ToArray();
+        Assert.Equal([1, 2], found);
+    }
+}

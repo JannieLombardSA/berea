@@ -1,0 +1,36 @@
+<!--
+  TIMELINE CARD: key years, each sliding in after the one before (class 'entry' in the style file).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.TimelineCardView"
+             x:DataType="vm:TimelineCardViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border Classes="card" VerticalAlignment="Top">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="heading" Text="{Binding Heading}" />
+        <Border Classes="rule" />
+
+        <ItemsControl ItemsSource="{Binding Entries}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:TimelineEntryViewModel">
+              <!-- Year | dot | what happened. -->
+              <Grid Classes="entry" Classes.shown="{Binding IsShown}" ColumnDefinitions="110,26,*" Margin="0,8">
+                <TextBlock Grid.Column="0" Classes="year" Text="{Binding Year}" VerticalAlignment="Center" />
+                <Ellipse Grid.Column="1" Width="12" Height="12" Fill="{StaticResource RedBrush}"
+                         Stroke="{StaticResource GoldLightBrush}" StrokeThickness="3"
+                         VerticalAlignment="Center" HorizontalAlignment="Center" />
+                <TextBlock Grid.Column="2" Classes="body" Text="{Binding Text}" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Classes="link" Margin="0,12,0,0" HorizontalAlignment="Left"
+                Content="{x:Static res:Strings.Feed_Replay}" Command="{Binding ReplayCommand}" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

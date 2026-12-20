@@ -1,0 +1,62 @@
+<!--
+  BUILD SETTINGS shared by every project in the Berea solution.
+
+  MSBuild reads this file automatically for every project below this folder,
+  so these rules are set once here and never repeated in a project file.
+  The reasons for each rule are in docs/STANDARD.md, section 4.
+-->
+<Project>
+
+  <!-- Language and safety rules for all code. -->
+  <PropertyGroup>
+    <!-- The newest C# the .NET 10 SDK understands. -->
+    <LangVersion>latest</LangVersion>
+    <!-- The compiler warns wherever a value could be null and the code does not say so. -->
+    <Nullable>enable</Nullable>
+    <!-- Common namespaces (System, System.Linq, ...) are imported in every file. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- A warning stops the build: nothing is released with a known warning. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Microsoft's recommended set of code-quality analysers. -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- The style rules in .editorconfig are checked when building, not only in the editor. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <!-- Commenting standard: every public and protected member must have an XML doc comment. -->
+  <PropertyGroup>
+    <!-- Writes the XML documentation file; with warnings as errors, a missing
+         comment (warning CS1591) stops the build. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Builds that can be repeated and checked. -->
+  <PropertyGroup>
+    <!-- The same source always produces the same output. -->
+    <Deterministic>true</Deterministic>
+    <!-- Each project records the exact package versions it used in packages.lock.json. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <!-- On GitHub Actions: no package may differ from the lock file, and paths are normalised. -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <RestoreLockedMode>true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <!-- Product details shown in file properties and on Android. -->
+  <PropertyGroup>
+    <Product>Berea</Product>
+    <Authors>Jan Louis Lombard</Authors>
+    <!-- The app's version, Semantic Versioning (docs/STANDARD.md, section 9). Changed only for a release. -->
+    <Version>0.1.0</Version>
+    <!-- Afrikaans is the app's own language: Strings.resx holds Afrikaans, Strings.en.resx English. -->
+    <NeutralLanguage>af</NeutralLanguage>
+  </PropertyGroup>
+
+  <!-- Avalonia: bindings are checked when compiling, so a wrong property name stops the build. -->
+  <PropertyGroup>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+</Project>

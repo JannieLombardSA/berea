@@ -1,0 +1,73 @@
+// SHELL: the frame around every screen, with the bottom navigation (Stroom, Soek). It also carries the
+// reduced-motion setting, which the shell view turns into a style class on the whole app.
+
+using Berea.App.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace Berea.App.ViewModels;
+
+/// <summary>
+/// The app's frame and navigation.
+/// </summary>
+public sealed partial class ShellViewModel : ViewModelBase
+{
+    /// <summary>
+    /// Gets or sets the screen being shown.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsSearchShown))]
+    private ViewModelBase _currentPage;
+
+    /// <summary>
+    /// Create the shell with its screens.
+    /// </summary>
+    /// <param name="feed">The card feed.</param>
+    /// <param name="search">The search screen.</param>
+    /// <param name="motion">Whether animations should play.</param>
+    public ShellViewModel(FeedViewModel feed, SearchViewModel search, MotionPolicy motion)
+    {
+        ArgumentNullException.ThrowIfNull(feed);
+        ArgumentNullException.ThrowIfNull(search);
+        ArgumentNullException.ThrowIfNull(motion);
+
+        Feed = feed;
+        Search = search;
+        ReducedMotion = motion.ReducedMotion;
+        _currentPage = feed;
+        feed.SearchRequested += (_, _) => ShowSearch();
+    }
+
+    /// <summary>Gets the card feed.</summary>
+    public FeedViewModel Feed { get; }
+
+    /// <summary>Gets the search screen.</summary>
+    public SearchViewModel Search { get; }
+
+    /// <summary>Gets a value indicating whether animations are kept to a minimum.</summary>
+    public bool ReducedMotion { get; }
+
+    /// <summary>Gets a value indicating whether the feed is on screen (marks its navigation button).</summary>
+    public bool IsFeedShown => CurrentPage == Feed;
+
+    /// <summary>Gets a value indicating whether search is on screen (marks its navigation button).</summary>
+    public bool IsSearchShown => CurrentPage == Search;
+
+    /// <summary>
+    /// Show the card feed.
+    /// </summary>
+    [RelayCommand]
+    private void ShowFeed()
+    {
+        CurrentPage = Feed;
+    }
+
+    /// <summary>
+    /// Show the search screen.
+    /// </summary>
+    [RelayCommand]
+    private void ShowSearch()
+    {
+        CurrentPage = Search;
+    }
+}

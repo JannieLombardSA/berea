@@ -1,0 +1,15 @@
+<!--
+  THE DESKTOP WINDOW: shows the shell. On Android there is no window; the shell view is shown directly.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Berea.App.ViewModels"
+        xmlns:views="using:Berea.App.Views"
+        xmlns:res="using:Berea.App.Resources"
+        x:Class="Berea.App.Views.MainWindow"
+        x:DataType="vm:ShellViewModel"
+        Title="{x:Static res:Strings.App_Title}"
+        Icon="avares://Berea.App/Assets/Images/berea-icon.png"
+        Width="440" Height="900" MinWidth="360" MinHeight="560">
+  <views:ShellView />
+</Window>
