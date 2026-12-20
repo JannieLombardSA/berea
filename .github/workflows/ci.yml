@@ -65,8 +65,12 @@ jobs:
 
       # A trial APK on every push, signed with the build machine's throwaway debug key: for testing on Jan's own
       # phones only, never for handing out (a release APK is signed with the real key, below).
+      # RestoreLockedMode=false: "-r android-arm64" reaches Core and App too, whose lock files hold no Android
+      # entries. The lock files were already enforced by the Restore step above.
       - name: Build trial APK
-        run: dotnet publish src/Berea.Android -c Release -f net10.0-android -r android-arm64 -o out/trial
+        run: >-
+          dotnet publish src/Berea.Android -c Release -f net10.0-android -r android-arm64
+          -p:RestoreLockedMode=false -o out/trial
 
       - uses: actions/upload-artifact@v7
         with:
@@ -108,18 +112,20 @@ jobs:
                 -p:AndroidSigningStorePass=env:ANDROID_KEYSTORE_PASS \
                 -p:AndroidSigningKeyAlias=${{ secrets.ANDROID_KEY_ALIAS }} \
                 -p:AndroidSigningKeyPass=env:ANDROID_KEY_PASS \
-                -p:AndroidPackageFormats=apk"
+                -p:AndroidPackageFormats=apk \
+                -p:RestoreLockedMode=false"
           dotnet publish src/Berea.Android -c Release -f net10.0-android -r android-arm64 $SIGN -o out/android-arm64
           dotnet publish src/Berea.Android -c Release -f net10.0-android $SIGN -o out/android-universal
         env:
           ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
           ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
 
-      # Self-contained, so users need no .NET installed.
+      # Self-contained, so users need no .NET installed. RestoreLockedMode=false for the same reason as the
+      # trial APK: the runtime given with -r is not in the lock files, which the Restore step already checked.
       - name: Publish Linux and Windows
         run: |
-          dotnet publish src/Berea.Desktop -c Release -r linux-x64 --self-contained -o out/linux-x64
-          dotnet publish src/Berea.Desktop -c Release -r win-x64 --self-contained -o out/win-x64
+          dotnet publish src/Berea.Desktop -c Release -r linux-x64 --self-contained -p:RestoreLockedMode=false -o out/linux-x64
+          dotnet publish src/Berea.Desktop -c Release -r win-x64 --self-contained -p:RestoreLockedMode=false -o out/win-x64
 
       - name: Package and checksum
         run: |
