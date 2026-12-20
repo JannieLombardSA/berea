@@ -72,10 +72,15 @@ jobs:
           dotnet publish src/Berea.Android -c Release -f net10.0-android -r android-arm64
           -p:RestoreLockedMode=false -o out/trial
 
+      # One plain .apk, not zipped (archive: false), so a phone can download and install it directly.
+      # With archive: false the file name becomes the artifact name, hence the fixed name.
+      - name: Name the trial APK
+        run: cp out/trial/*-Signed.apk out/Berea-trial.apk
+
       - uses: actions/upload-artifact@v7
         with:
-          name: berea-trial-apk
-          path: out/trial/*-Signed.apk
+          path: out/Berea-trial.apk
+          archive: false
           retention-days: 14
 
   release:
