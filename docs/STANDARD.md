@@ -459,7 +459,7 @@ card.
 | What | When | Where to |
 |---|---|---|
 | Pack downloads (request only, no identifier) | When the user downloads a work | The pack host |
-| Update check: a plain download of `version.json`, then of the APK (no identifier) | Every time Berea opens (always on, Jan's decision of 21 Dec 2026), and when the user taps *Kyk vir opdaterings*. The check sends nothing about the user. | GitHub Releases |
+| Update check: a plain download of `version.json` (Linux: `version-linux.json`), then of the APK or archive (no identifier) | Every time Berea opens (always on, Jan's decision of 21 Dec 2026), and when the user taps *Kyk vir opdaterings*. The check sends nothing about the user. | GitHub Releases |
 | A problem report or suggestion | Only when the user presses Send | Berea's feedback endpoint |
 | Weekly component counts | Only if the user switched them on (off by default) | Berea's counter endpoint |
 | Encrypted sync data | Only if the user chose that sync method (1.1) | The chosen folder, the other device, or the sync server |
@@ -625,6 +625,13 @@ These are the plan's principles, written as rules for whoever prepares a text.
   pre-release. Berea's *Instellings > Kyk vir opdaterings* reads that `version.json`, downloads the APK,
   checks its SHA-256 checksum and hands it to Android's installer, where the user confirms the update.
   Android itself refuses an update signed with a different key.
+- **Linux, on the same pushes:** `Berea-trial-linux-x64.tar.gz` (made by `packaging/linux/make-archive.sh`) and
+  its `version-linux.json` go on the same pre-release. The archive holds `berea/install.sh`, which copies Berea
+  into `~/.local/share/Berea/program` and adds the menu entry, with no password. From then on Berea updates itself
+  the same way as on the phone: *Kyk vir opdaterings* reads `version-linux.json`, downloads the archive, checks its
+  SHA-256, swaps the program folder (`ProgramFolderUpdate`, two renames, the old version put back if the swap
+  fails) and starts the new version. Settings, bookmarks and packs in `~/.local/share/Berea` are never touched.
+  A copy run straight from the download, without `install.sh`, never overwrites itself.
 - **On a version tag:**
   - signed Android APKs (one for arm64, plus a universal one)
   - a Linux self-contained `.tar.gz`

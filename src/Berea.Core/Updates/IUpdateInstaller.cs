@@ -1,5 +1,5 @@
-// PLATFORM SERVICE: installs a downloaded update. Only Android can do this for now; on the desktop updates come
-// later, and the default installer says so.
+// PLATFORM SERVICE: installs a downloaded update. Android hands it to the phone's installer; Linux replaces its own
+// program folder and starts again. Other platforms (Windows, for now) use the default installer, which says so.
 
 namespace Berea.Core.Updates;
 
@@ -17,6 +17,9 @@ public enum UpdateInstallResult
     /// <summary>The download failed or the file did not match its checksum; nothing was installed.</summary>
     DownloadFailed,
 
+    /// <summary>The update is installed and the new version is starting; this one closes.</summary>
+    Restarting,
+
     /// <summary>This platform cannot install updates from inside Berea.</summary>
     NotSupported,
 }
@@ -30,7 +33,7 @@ public interface IUpdateInstaller
     bool IsSupported { get; }
 
     /// <summary>
-    /// Download, check and hand the update to the system's installer.
+    /// Download, check and install the update.
     /// </summary>
     /// <param name="update">The update to install.</param>
     /// <param name="progress">Receives the share downloaded, from 0 to 1; may be null.</param>

@@ -3,6 +3,7 @@
 using Avalonia;
 using Berea.App;
 using Berea.Core.Platform;
+using Berea.Core.Updates;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Berea.Desktop;
@@ -24,7 +25,18 @@ public static class Program
     public static void Main(string[] args)
     {
         App.App.PlatformServices = services =>
+        {
             services.AddSingleton<IReducedMotionSource, DesktopReducedMotionSource>();
+
+            // Linux updates itself from its own channel, like Android does from version.json. Windows keeps the
+            // default installer until it has its own.
+            if (OperatingSystem.IsLinux())
+            {
+                services.AddSingleton(provider => new UpdateChecker(
+                    provider.GetRequiredService<HttpClient>(), UpdateChecker.TrialLinuxChannel));
+                services.AddSingleton<IUpdateInstaller, LinuxUpdateInstaller>();
+            }
+        };
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 

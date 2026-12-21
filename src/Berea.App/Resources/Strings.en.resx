@@ -47,7 +47,8 @@
   <data name="Update_Failed" xml:space="preserve"><value>Could not get the update. Check your internet connection and try again.</value><comment>The check or download failed.</comment></data>
   <data name="Update_Permission" xml:space="preserve"><value>Allow Berea to install apps, come back and tap ‘Download and install’ again.</value><comment>Android must allow Berea to install apps; its setting has been opened.</comment></data>
   <data name="Update_Opened" xml:space="preserve"><value>Follow the steps on the screen to install the update.</value><comment>The phone's installer is open.</comment></data>
-  <data name="Update_NotSupported" xml:space="preserve"><value>On the computer Berea cannot update itself yet. That comes later.</value><comment>Desktop: installing from inside the app is not available yet.</comment></data>
+  <data name="Update_NotSupported" xml:space="preserve"><value>This copy of Berea cannot update itself. Download the newest version and install it.</value><comment>A copy that cannot update itself: Windows for now, or a Linux copy run straight from the download.</comment></data>
+  <data name="Update_Restarting" xml:space="preserve"><value>Berea has been updated and is starting again.</value><comment>The computer: the update is installed and Berea restarts.</comment></data>
   <data name="Nav_Library" xml:space="preserve"><value>Library</value><comment>Bottom navigation: the library.</comment></data>
   <data name="Library_CatechismHint" xml:space="preserve"><value>Read Sunday by Sunday, with the English source and the Scripture references.</value><comment>Library home: what the Catechism reader offers.</comment></data>
   <data name="Library_People" xml:space="preserve"><value>People</value><comment>Library home and gallery heading.</comment></data>

@@ -21,6 +21,12 @@ public sealed class UpdateChecker(HttpClient http, Uri channelUrl)
         new("https://github.com/JannieLombardSA/berea/releases/download/trial/version.json");
 
     /// <summary>
+    /// The trial channel for Linux: the same pre-release, with the Linux archive and its own version file.
+    /// </summary>
+    public static readonly Uri TrialLinuxChannel =
+        new("https://github.com/JannieLombardSA/berea/releases/download/trial/version-linux.json");
+
+    /// <summary>
     /// Ask the channel for the newest version and compare it with this one.
     /// </summary>
     /// <param name="currentVersionCode">This installation's version number.</param>

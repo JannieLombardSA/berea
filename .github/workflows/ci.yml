@@ -120,6 +120,14 @@ jobs:
           archive: false
           retention-days: 14
 
+      # The Linux trial: the same build number, packed with its installer (packaging/linux). People download this
+      # file once; after that Berea fetches it itself through version-linux.json, as the phone does with the APK.
+      - name: Build trial Linux download
+        run: |
+          dotnet publish src/Berea.Desktop -c Release -r linux-x64 --self-contained \
+            -p:RestoreLockedMode=false -p:BereaBuildNumber=${{ github.run_number }} -o out/trial-linux
+          packaging/linux/make-archive.sh out/trial-linux out/Berea-trial-linux-x64.tar.gz
+
       # The trial channel: replace the APK and version.json on the "trial" pre-release. The APK goes up first,
       # so version.json never points to an APK that is not there yet. Version numbers come from
       # Directory.Build.props, so they are worked out in one place only.
@@ -139,12 +147,21 @@ jobs:
           printf '{ "versionCode": %s, "version": "%s", "apkUrl": "%s", "sha256": "%s", "sizeBytes": %s }\n' \
             "$CODE" "$VERSION" "$URL" "$SHA" "$SIZE" > out/version.json
           cat out/version.json
+          # Linux: the same shape (UpdateInfo.cs; the address keeps the name "apkUrl").
+          LSHA=$(sha256sum out/Berea-trial-linux-x64.tar.gz | cut -d' ' -f1)
+          LSIZE=$(stat -c%s out/Berea-trial-linux-x64.tar.gz)
+          LURL="https://github.com/${{ github.repository }}/releases/download/trial/Berea-trial-linux-x64.tar.gz"
+          printf '{ "versionCode": %s, "version": "%s", "apkUrl": "%s", "sha256": "%s", "sizeBytes": %s }\n' \
+            "$CODE" "$VERSION" "$LURL" "$LSHA" "$LSIZE" > out/version-linux.json
+          cat out/version-linux.json
           if ! gh release view trial > /dev/null 2>&1; then
             gh release create trial --prerelease --target main --title "Berea (proef)" \
               --notes "Proefweergawe vir toetsfone. Berea vind dit self onder Instellings > Kyk vir opdaterings."
           fi
           gh release upload trial out/Berea-trial.apk --clobber
           gh release upload trial out/version.json --clobber
+          gh release upload trial out/Berea-trial-linux-x64.tar.gz --clobber
+          gh release upload trial out/version-linux.json --clobber
           gh release edit trial --title "Berea $VERSION (proef)"
 
   release:
@@ -202,7 +219,7 @@ jobs:
           mkdir dist
           cp out/android-arm64/*-Signed.apk "dist/Berea-$VERSION-arm64.apk"
           cp out/android-universal/*-Signed.apk "dist/Berea-$VERSION-universal.apk"
-          tar -czf "dist/Berea-$VERSION-linux-x64.tar.gz" -C out linux-x64
+          packaging/linux/make-archive.sh out/linux-x64 "dist/Berea-$VERSION-linux-x64.tar.gz"
           (cd out && zip -qr "../dist/Berea-$VERSION-win-x64.zip" win-x64)
           (cd dist && sha256sum * > SHA256SUMS)
 

@@ -294,7 +294,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Download the update, check it, and hand it to the phone's installer.
+    /// Download the update, check it, and install it the platform's way.
     /// </summary>
     /// <returns>A task that finishes when the installer is open or the attempt has failed.</returns>
     [RelayCommand(CanExecute = nameof(CanInstall))]
@@ -317,6 +317,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         {
             UpdateInstallResult.InstallerOpened => Strings.Update_Opened,
             UpdateInstallResult.PermissionNeeded => Strings.Update_Permission,
+            UpdateInstallResult.Restarting => Strings.Update_Restarting,
             UpdateInstallResult.NotSupported => Strings.Update_NotSupported,
             _ => Strings.Update_Failed,
         };

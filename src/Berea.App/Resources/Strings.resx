@@ -47,7 +47,8 @@
   <data name="Update_Failed" xml:space="preserve"><value>Kon nie die opdatering kry nie. Kyk of jy internet het en probeer weer.</value><comment>The check or download failed.</comment></data>
   <data name="Update_Permission" xml:space="preserve"><value>Laat Berea toe om programme te installeer, kom terug en tik weer op ‘Laai af en installeer’.</value><comment>Android must allow Berea to install apps; its setting has been opened.</comment></data>
   <data name="Update_Opened" xml:space="preserve"><value>Volg die stappe op die skerm om die opdatering te installeer.</value><comment>The phone's installer is open.</comment></data>
-  <data name="Update_NotSupported" xml:space="preserve"><value>Op die rekenaar kan Berea homself nog nie opdateer nie. Dit kom later.</value><comment>Desktop: installing from inside the app is not available yet.</comment></data>
+  <data name="Update_NotSupported" xml:space="preserve"><value>Hierdie kopie van Berea kan homself nie opdateer nie. Laai die nuutste weergawe af en installeer dit.</value><comment>A copy that cannot update itself: Windows for now, or a Linux copy run straight from the download.</comment></data>
+  <data name="Update_Restarting" xml:space="preserve"><value>Berea is opgedateer en begin nou weer.</value><comment>The computer: the update is installed and Berea restarts.</comment></data>
   <data name="Nav_Library" xml:space="preserve"><value>Biblioteek</value><comment>Bottom navigation: the library.</comment></data>
   <data name="Library_CatechismHint" xml:space="preserve"><value>Lees Sondag vir Sondag, met die Engelse bron en die Skrifverwysings.</value><comment>Library home: what the Catechism reader offers.</comment></data>
   <data name="Library_People" xml:space="preserve"><value>Persone</value><comment>Library home and gallery heading.</comment></data>

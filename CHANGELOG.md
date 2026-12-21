@@ -9,6 +9,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Linux: a download with its own installer (double-click `install.sh`, no password), and in-app updates that work
+  as on the phone: Berea downloads the new version, checks it, puts it in place and starts again.
 - Portraits in Persone (issue #1): period engravings, woodcuts, paintings and a photograph, public domain, with the
   source on each profile; De Brès keeps his initial, as no true likeness is known.
 - The old-book look in both themes: gilt double rules, gold tooling, corner pieces, headpieces on the feed's cards,

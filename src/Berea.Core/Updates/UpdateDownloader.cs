@@ -1,4 +1,4 @@
-// UPDATE DOWNLOADER: fetches the new APK to a private folder and checks it, before any platform code installs it.
+// UPDATE DOWNLOADER: fetches the new package (APK or Linux archive) to a private folder and checks it, before any platform code installs it.
 // Shared by every platform, so the checking is tested once; only the installing itself is platform code.
 
 namespace Berea.Core.Updates;
@@ -34,7 +34,7 @@ public sealed class UpdateDownloader(HttpClient http)
         try
         {
             using HttpResponseMessage response = await http
-                .GetAsync(update.ApkUrl, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+                .GetAsync(update.PackageUrl, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
                 .ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             long total = response.Content.Headers.ContentLength ?? update.SizeBytes;

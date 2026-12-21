@@ -73,7 +73,8 @@ public static class AppServices
         // One HTTP client for the whole app. It sends the app's name and version and nothing else about the user.
         // TryAdd: the tests give their own, which never touches the internet.
         services.TryAddSingleton(provider => CreateHttpClient(provider.GetRequiredService<AppVersion>()));
-        services.AddSingleton(provider => new UpdateChecker(
+        // TryAdd: a head whose packages come from another channel (Linux) registers its own checker first.
+        services.TryAddSingleton(provider => new UpdateChecker(
             provider.GetRequiredService<HttpClient>(), UpdateChecker.TrialChannel));
         services.AddSingleton(provider => new UpdateDownloader(provider.GetRequiredService<HttpClient>()));
 
