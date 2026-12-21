@@ -9,6 +9,13 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Alpha 1 (0.2.0). The whole Heidelberg Catechism (Q1–129, Sondag 1–52) in Berea's own Afrikaans, with the
+  public-domain English and the Catechism's references; where it quotes Scripture at length (Q77, 92, 119) the
+  Afrikaans gives the content and the reference, not Bible text.
+- The feed keeps going: after today's cards (and the card that offers to go deeper), the next days' cards are
+  added as the reader goes, with nothing but the Catechism repeated in a session until everything has been shown.
+- Fifteen more "Op hierdie dag" days, nine facts and the timeline "Opbou ná 1880" (Engelbrecht 1953).
+- The Android start screen shows the Ratel Taai Software logo instead of Avalonia's.
 - On wide windows (1,200 dp and up) the feed opens like a book, two cards side by side; from 1,600 dp everything is
   drawn 15 % larger; Instellings' cards stand two by two.
 - The report form marks each choice with a round option mark, and names each empty required field where it is.

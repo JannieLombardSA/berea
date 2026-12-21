@@ -23,7 +23,7 @@ public sealed class LibraryTests
         {
             ReaderViewModel reader = first.GetRequiredService<LibraryViewModel>().Reader;
             reader.OpenSection("Sondag 1");
-            Assert.Equal("1 van 6", reader.Position);
+            Assert.Equal("1 van 52", reader.Position);
             Assert.False(reader.PreviousCommand.CanExecute(null));
 
             reader.NextCommand.Execute(null);

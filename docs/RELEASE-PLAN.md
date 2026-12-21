@@ -67,6 +67,15 @@ content packs and `Berea.Core` carry over either way.
 
 ## 0.2–0.5: Alpha
 
+**Status, 21 Dec 2026: Alpha 1 (0.2.0) out to the first testers** through the trial channel (APK and Linux
+download). In it: the whole Heidelberg Catechism, a feed that keeps going, the Persone gallery with portraits,
+search with common questions, light and dark themes, text size, layouts for every width, Report and Suggest
+through Berea's own relay (sending once Jan adds the relay's token), in-app updates on Android and Linux.
+Still to come in the alpha: the Belgic and Dort packs (waiting on the permission decision), notes, the library
+by author and confession, sources on every Persone fact, the first *Institutes* chapters, the TalkBack
+walk-through, the spike measurements, and a single navigation service.
+
+
 **Goal:** all 1.0 features exist and work, with real texts, in the hands of a
 few testers.
 

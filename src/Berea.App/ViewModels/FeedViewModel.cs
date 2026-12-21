@@ -1,7 +1,10 @@
-// FEED: the day's cards, one per page, or two side by side like an open book when the window is wide enough
-// (PageSize, set by the view from the layout the style file chose). Swiping (or the previous and next buttons) moves between them; the card on
-// screen plays its animation and the one that left goes back to its start. Which cards appear is decided by the
-// DailyFeedPlanner from the date, so each day brings the next Sondag, a person, facts and a timeline.
+// FEED: the cards, one per page, or two side by side like an open book when the window is wide enough (PageSize,
+// set by the view from the layout the style file chose). Swiping (or the previous and next buttons) moves between
+// them; the card on screen plays its animation and the one that left goes back to its start.
+// Today's cards come first (the DailyFeedPlanner decides them from the date), ending with a card that offers to go
+// deeper. The feed does not stop there: as the reader nears the end, the next days' cards are added (the next
+// Sondag, more people, facts, history and timelines), leaving out anything already shown in this session, so there
+// is always more to read.
 
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -19,11 +22,32 @@ namespace Berea.App.ViewModels;
 /// </summary>
 public sealed partial class FeedViewModel : ViewModelBase
 {
-    /// <summary>"{0} van {1}", prepared once.</summary>
-    private static readonly CompositeFormat PositionFormat = CompositeFormat.Parse(Strings.Feed_Position);
+    /// <summary>"Kaart {0}", prepared once.</summary>
+    private static readonly CompositeFormat PositionFormat = CompositeFormat.Parse(Strings.Feed_Card);
 
-    /// <summary>"{0}–{1} van {2}" for an open book, prepared once.</summary>
-    private static readonly CompositeFormat SpreadPositionFormat = CompositeFormat.Parse(Strings.Feed_SpreadPosition);
+    /// <summary>"Kaarte {0}–{1}" for an open book, prepared once.</summary>
+    private static readonly CompositeFormat SpreadPositionFormat = CompositeFormat.Parse(Strings.Feed_Cards);
+
+    /// <summary>
+    /// How many pages ahead there must always be: when fewer cards are left, the next day's cards are added, so
+    /// paging never reaches an end.
+    /// </summary>
+    private const int PagesAhead = 3;
+
+    /// <summary>Decides each day's cards.</summary>
+    private readonly DailyFeedPlanner _planner;
+
+    /// <summary>The Catechism's title, shown on its cards.</summary>
+    private readonly string _catechismTitle;
+
+    /// <summary>The marked passages.</summary>
+    private readonly Bookmarks _bookmarks;
+
+    /// <summary>Everything already shown in this session (except the Catechism), so it is not shown twice.</summary>
+    private readonly HashSet<object> _used = [];
+
+    /// <summary>The day whose cards were added last.</summary>
+    private DateOnly _lastDay;
 
     /// <summary>Whether animations are kept to a minimum.</summary>
     private readonly bool _reducedMotion;
@@ -70,35 +94,15 @@ public sealed partial class FeedViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(motion);
 
         _reducedMotion = motion.ReducedMotion;
-        DateOnly today = DateOnly.FromDateTime(time.GetLocalNow().DateTime);
-        DailyPlan plan = planner.Plan(today);
+        _planner = planner;
+        _catechismTitle = catechism.Title;
+        _bookmarks = bookmarks;
+        _lastDay = DateOnly.FromDateTime(time.GetLocalNow().DateTime);
+        DailyPlan plan = planner.Plan(_lastDay);
         Section = plan.Section;
+        AddDay(plan, plan.IsToday);
 
-        // The order mixes the kinds, so no two cards of the same kind follow each other after the questions.
-        foreach (Core.Packs.Passage question in plan.Questions)
-        {
-            Cards.Add(new CatechismCardViewModel(catechism.Title, question, bookmarks));
-        }
-
-        if (plan.HistoryDay is not null)
-        {
-            Cards.Add(new HistoryDayCardViewModel(plan.HistoryDay, plan.IsToday));
-        }
-
-        Cards.Add(new PersonCardViewModel(plan.Person, id => PersonRequested?.Invoke(this, id)));
-        Cards.Add(new FactCardViewModel(plan.Facts[0]));
-        Cards.Add(new TimelineCardViewModel(plan.Timeline));
-        Cards.Add(new FactCardViewModel(plan.Facts[1]));
-        if (plan.IncludeMap)
-        {
-            Cards.Add(new MapCardViewModel(content.Map));
-        }
-
-        foreach (FactSource fact in plan.Facts.Skip(2))
-        {
-            Cards.Add(new FactCardViewModel(fact));
-        }
-
+        // Today ends with the card that offers to go deeper; the feed carries on after it.
         Cards.Add(new EndCardViewModel(
             plan.Section,
             () => ReaderRequested?.Invoke(this, plan.Section),
@@ -130,8 +134,8 @@ public sealed partial class FeedViewModel : ViewModelBase
     public string Position => SelectedIndex < 0
         ? string.Empty
         : RightCard is null
-            ? string.Format(CultureInfo.CurrentCulture, PositionFormat, SelectedIndex + 1, Cards.Count)
-            : string.Format(CultureInfo.CurrentCulture, SpreadPositionFormat, SelectedIndex + 1, SelectedIndex + 2, Cards.Count);
+            ? string.Format(CultureInfo.CurrentCulture, PositionFormat, SelectedIndex + 1)
+            : string.Format(CultureInfo.CurrentCulture, SpreadPositionFormat, SelectedIndex + 1, SelectedIndex + 2);
 
     /// <summary>Gets the card on the left of an open book (the current card).</summary>
     public CardViewModel? LeftCard => SelectedIndex >= 0 && SelectedIndex < Cards.Count ? Cards[SelectedIndex] : null;
@@ -147,7 +151,96 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <param name="value">The index of the card now on screen (the left one of an open book).</param>
     partial void OnSelectedIndexChanged(int value)
     {
+        KeepCardsAhead();
         ShowCards();
+    }
+
+    /// <summary>
+    /// Add the following days' cards whenever the reader comes within a few pages of the end.
+    /// </summary>
+    private void KeepCardsAhead()
+    {
+        while (SelectedIndex >= 0 && Cards.Count - SelectedIndex <= PagesAhead * PageSize)
+        {
+            _lastDay = _lastDay.AddDays(1);
+            // A later day's history card is never "today", even if its date falls on that later day.
+            AddDay(_planner.Plan(_lastDay), isToday: false);
+        }
+    }
+
+    /// <summary>
+    /// Add one day's cards. The order mixes the kinds, so no two cards of the same kind follow each other after the
+    /// questions. Anything already shown in this session is left out (the Catechism moves on by itself).
+    /// </summary>
+    /// <param name="plan">The day's plan.</param>
+    /// <param name="isToday">Whether the history card's date is today's date.</param>
+    private void AddDay(DailyPlan plan, bool isToday)
+    {
+        foreach (Core.Packs.Passage question in plan.Questions)
+        {
+            Cards.Add(new CatechismCardViewModel(_catechismTitle, question, _bookmarks));
+        }
+
+        AddOthers(plan, isToday);
+    }
+
+    /// <summary>
+    /// Add a day's cards other than the Catechism, leaving out what this session has already shown.
+    /// </summary>
+    /// <param name="plan">The day's plan.</param>
+    /// <param name="isToday">Whether the history card's date is today's date.</param>
+    private void AddOthers(DailyPlan plan, bool isToday)
+    {
+        FeedContent content = _planner.Content;
+        if (plan.HistoryDay is not null)
+        {
+            DaySource day = Fresh(plan.HistoryDay, content.Days);
+            Cards.Add(new HistoryDayCardViewModel(day, isToday && day == plan.HistoryDay));
+        }
+
+        PersonSource person = Fresh(plan.Person, _planner.People);
+        Cards.Add(new PersonCardViewModel(person, id => PersonRequested?.Invoke(this, id)));
+        Cards.Add(new FactCardViewModel(Fresh(plan.Facts[0], content.Facts)));
+        Cards.Add(new TimelineCardViewModel(Fresh(plan.Timeline, content.Timelines)));
+        Cards.Add(new FactCardViewModel(Fresh(plan.Facts[1], content.Facts)));
+        if (plan.IncludeMap && _used.Add(content.Map))
+        {
+            Cards.Add(new MapCardViewModel(content.Map));
+        }
+
+        foreach (FactSource fact in plan.Facts.Skip(2))
+        {
+            Cards.Add(new FactCardViewModel(Fresh(fact, content.Facts)));
+        }
+    }
+
+    /// <summary>
+    /// Choose what to show: the day's own pick if this session has not shown it yet, otherwise the first one of
+    /// the same kind not yet shown. Only when every one has been shown do they all come round again.
+    /// </summary>
+    /// <typeparam name="T">The kind of content: a fact, a person, a timeline or a history day.</typeparam>
+    /// <param name="preferred">The day's own pick.</param>
+    /// <param name="all">Everything of that kind.</param>
+    /// <returns>The item to show, now marked as shown.</returns>
+    private T Fresh<T>(T preferred, IEnumerable<T> all)
+        where T : class
+    {
+        if (_used.Add(preferred))
+        {
+            return preferred;
+        }
+
+        T? unused = all.FirstOrDefault(item => !_used.Contains(item));
+        if (unused is not null)
+        {
+            _used.Add(unused);
+            return unused;
+        }
+
+        // Everything of this kind has been shown: start the round again with the day's own pick.
+        _used.ExceptWith(all);
+        _used.Add(preferred);
+        return preferred;
     }
 
     /// <summary>
@@ -204,6 +297,7 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <returns>True when this is not the last card.</returns>
     private bool CanGoNext()
     {
+        // More cards are always added before the end is reached (KeepCardsAhead).
         return SelectedIndex + PageSize < Cards.Count;
     }
 }

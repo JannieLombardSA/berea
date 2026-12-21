@@ -55,10 +55,11 @@ public sealed class FeedTests
     }
 
     /// <summary>
-    /// Paging stops at the first and last card, and the position counts every card.
+    /// Paging stops at the first card but never at the last: the next days' cards keep being added, the Catechism
+    /// moves on Sondag by Sondag, and every fact and person is shown once before any of them is shown again.
     /// </summary>
     [AvaloniaFact]
-    public void PagingStopsAtBothEnds()
+    public void FeedKeepsGoingWithoutRepeats()
     {
         using ServiceProvider services = Build(FixedTime.MapDay);
         FeedViewModel feed = services.GetRequiredService<FeedViewModel>();
@@ -66,15 +67,31 @@ public sealed class FeedTests
         Assert.True(feed.Cards[0].IsActive);
         Assert.False(feed.PreviousCommand.CanExecute(null));
 
-        for (int i = 0; i < feed.Cards.Count - 1; i++)
+        // Well past today's cards: a hundred pages on, there is still a next card.
+        for (int i = 0; i < 100; i++)
         {
+            Assert.True(feed.NextCommand.CanExecute(null));
             feed.NextCommand.Execute(null);
         }
 
-        Assert.Equal(feed.Cards.Count - 1, feed.SelectedIndex);
-        Assert.False(feed.NextCommand.CanExecute(null));
+        Assert.Equal(100, feed.SelectedIndex);
+        Assert.True(feed.Cards.Count > 100);
         Assert.False(feed.Cards[0].IsActive);
-        Assert.Equal($"{feed.Cards.Count} van {feed.Cards.Count}", feed.Position);
+        Assert.Equal("Kaart 101", feed.Position);
+
+        // The Catechism moves on: several different Sondae appear, and no question is shown twice.
+        List<string> questions = feed.Cards.OfType<CatechismCardViewModel>().Select(card => card.Passage.Label).ToList();
+        Assert.Equal(questions.Count, questions.Distinct().Count());
+        Assert.True(feed.Cards.OfType<CatechismCardViewModel>().Select(card => card.Passage.Section).Distinct().Count() > 5);
+
+        // Every fact and every person is shown once before any of them comes round again.
+        FeedContent content = services.GetRequiredService<FeedContent>();
+        List<string> facts = feed.Cards.OfType<FactCardViewModel>().Select(card => card.Fact.Text).ToList();
+        Assert.True(facts.Count >= content.Facts.Count);
+        Assert.Equal(content.Facts.Count, facts.Take(content.Facts.Count).Distinct().Count());
+        int everyone = services.GetRequiredService<DailyFeedPlanner>().People.Count;
+        List<string> people = feed.Cards.OfType<PersonCardViewModel>().Select(card => card.Person.Name).ToList();
+        Assert.Equal(Math.Min(everyone, people.Count), people.Take(everyone).Distinct().Count());
     }
 
     /// <summary>
@@ -183,12 +200,12 @@ public sealed class FeedTests
         Assert.True(onTheDay.IsToday);
         Assert.Equal(1853, onTheDay.HistoryDay!.Year);
 
-        DailyPlan between = planner.Plan(new DateOnly(2027, 5, 28));
+        DailyPlan between = planner.Plan(new DateOnly(2027, 5, 29));
         Assert.False(between.IsToday);
-        Assert.Equal((7, 13), (between.HistoryDay!.Month, between.HistoryDay.Day));
+        Assert.Equal((5, 31), (between.HistoryDay!.Month, between.HistoryDay.Day));
 
         DailyPlan yearEnd = planner.Plan(new DateOnly(2027, 12, 31));
-        Assert.Equal((1, 27), (yearEnd.HistoryDay!.Month, yearEnd.HistoryDay.Day));
+        Assert.Equal((1, 9), (yearEnd.HistoryDay!.Month, yearEnd.HistoryDay.Day));
     }
 
     /// <summary>

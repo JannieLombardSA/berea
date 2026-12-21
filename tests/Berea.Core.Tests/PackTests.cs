@@ -95,20 +95,24 @@ public sealed class PackTests
     }
 
     /// <summary>
-    /// The real Heidelberg pack has its eight trial questions, and "troos" finds questions 1 and 2.
+    /// The real Heidelberg pack holds the whole Catechism, all 129 questions in 52 Sondae, and "troos" finds the
+    /// questions about comfort, among them questions 1 and 2.
     /// </summary>
     [Fact]
     public void HeidelbergPackHasItsQuestions()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-0.2.0.berea");
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-1.0.0.berea");
         using ContentPack pack = ContentPack.Open(path);
         IReadOnlyList<Passage> passages = pack.ReadPassages();
-        Assert.Equal(19, passages.Count);
-        Assert.Equal("Sondag 6", passages[^1].Section);
+        Assert.Equal(129, passages.Count);
+        Assert.Equal(Enumerable.Range(1, 129), passages.Select(passage => passage.Number));
+        Assert.Equal("Sondag 52", passages[^1].Section);
+        Assert.Equal(52, passages.Select(passage => passage.Section).Distinct().Count());
         Assert.Equal(["Rom. 3:20"], passages[2].ScriptureRefs);
 
         SearchService search = new([pack]);
-        int[] found = search.Search("troos").Select(hit => hit.Passage.Number).Order().ToArray();
-        Assert.Equal([1, 2], found);
+        int[] found = search.Search("troos").Select(hit => hit.Passage.Number).ToArray();
+        Assert.Contains(1, found);
+        Assert.Contains(2, found);
     }
 }

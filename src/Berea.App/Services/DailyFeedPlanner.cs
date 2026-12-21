@@ -65,6 +65,12 @@ public sealed class DailyFeedPlanner
         _people = people;
     }
 
+    /// <summary>Gets everyone in the Persone gallery, for a feed that wants someone not yet shown.</summary>
+    public IReadOnlyList<PersonSource> People => _people;
+
+    /// <summary>Gets the feed content: facts, timelines, history days and the map.</summary>
+    public FeedContent Content => _content;
+
     /// <summary>
     /// Plan one day's feed.
     /// </summary>

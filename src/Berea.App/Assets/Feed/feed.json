@@ -195,6 +195,39 @@
           "text": "Lydenburg sluit by die Hervormde Kerk aan"
         }
       ]
+    },
+    {
+      "heading": "Opbou ná 1880",
+      "entries": [
+        {
+          "year": "1881",
+          "text": "Ds. Van der Hoff sterf ná 28 jaar in Transvaal"
+        },
+        {
+          "year": "1891",
+          "text": "Ds. Van Belkum bevestig op Rustenburg"
+        },
+        {
+          "year": "1902",
+          "text": "Vrede ná die Driejarige Oorlog; die Kerk bou weer op"
+        },
+        {
+          "year": "1904",
+          "text": "Die eerste Transvaalsche Kerkbode verskyn"
+        },
+        {
+          "year": "1905",
+          "text": "Pretoria se nuwe kerkgebou ingewy"
+        },
+        {
+          "year": "1918",
+          "text": "Die Teologiese Fakulteit in Pretoria begin"
+        },
+        {
+          "year": "1940",
+          "text": "Die eerste kongres van die Sustersvereniging"
+        }
+      ]
     }
   ],
   "facts": [
@@ -273,9 +306,63 @@
     {
       "text": "Ds. Van der Hoff en ds. Begemann is albei deur dieselfde Kommissie vir die Indiese Protestantse Kerk in Nederland georden, agt jaar uitmekaar.",
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205."
+    },
+    {
+      "text": "By sy laaste nagmaal in Oktober 1881, ’n week voor sy dood, het ds. Van der Hoff nog 63 nuwe lidmate bevestig.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 326."
+    },
+    {
+      "text": "Ds. Van der Hoff wou in 1856 by die Buffelsrivier ’n gemeente stig met die naam Dordrecht, sy geboortestad in Nederland.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 292."
+    },
+    {
+      "text": "Ná die Driejarige Oorlog het in die gemeente Rustenburg net sowat twintig huise ongeskonde gestaan.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 426."
+    },
+    {
+      "text": "Toe die Teologiese Fakulteit in 1918 in Pretoria begin het, was die Hervormde Kerk die enigste kerk wat sy aanstaande predikante daar wou laat oplei.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 432."
+    },
+    {
+      "text": "Ds. Jac. van Belkum het van 1891 tot sy emeritaat in 1927 in Transvaal gearbei; teen 1927 was die Hervormde Kerk in ’n bloeiende toestand.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 382."
+    },
+    {
+      "text": "Die gemeente Middelburg het oorspronklik Lydenburg geheet. Die naam het eers ná 1868 geleidelik verander.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 293."
+    },
+    {
+      "text": "Die eerste kongres van die Hervormde Sustersvereniging, in Mei 1940 in Pretoria, is deur meer as honderd vroue bygewoon.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 441."
+    },
+    {
+      "text": "De Transvaalsche Kerkbode, die Kerk se amptelike weekblad, het in September 1904 die eerste keer verskyn.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 429."
+    },
+    {
+      "text": "By die viering van ds. Van der Hoff se 25 jaar as leraar, in 1878, het die skoolkinders vir hom gesing: “U, Eerste Leeraar van Transvaal!”",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 313."
     }
   ],
   "days": [
+    {
+      "month": 1,
+      "day": 9,
+      "year": 1875,
+      "title": "Wakkerstroom kry sy eerste predikant",
+      "text": "Ds. D.P. Ackerman word deur ds. Van Warmelo as eerste predikant van Wakkerstroom bevestig. Die gemeente gee by dié geleentheid aan ds. Van Warmelo ’n beurs van meer as £40 en ’n ryperd, uit dank vir sy jare as konsulent.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 292."
+    },
+    {
+      "month": 1,
+      "day": 25,
+      "year": 1917,
+      "title": "Die Kerk se eerste professor",
+      "text": "Die Kuratorium, onder leiding van ds. Van Belkum, benoem dr. J.H. Greyvenstein as professor van die Kerk, om die opleiding van predikante voor te berei.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 432."
+    },
     {
       "month": 1,
       "day": 27,
@@ -311,6 +398,33 @@
       "text": "Die Volksraad stel die eerste kerkraad vir Potchefstroom aan. Potchefstroom omvat toe die hele Voortrekkergebied noord van die Vaal, en dit is dus die eerste kerkraad in Transvaal.",
       "quote": null,
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 75."
+    },
+    {
+      "month": 2,
+      "day": 25,
+      "year": 1905,
+      "title": "Pretoria se nuwe kerk ingewy",
+      "text": "Die nuwe kerkgebou van die Hervormde gemeente Pretoria word ingewy. Die bejaarde ds. Begemann, Pretoria se eerste eie predikant, klim weer op die kansel van sy ou gemeente en hou ’n rede oor die verlede.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 307."
+    },
+    {
+      "month": 3,
+      "day": 7,
+      "year": 1860,
+      "title": "Ds. Begemann georden",
+      "text": "In Nederland word A.J. Begemann georden as predikant vir Transvaal, deur dieselfde kommissie wat agt jaar vroeër ds. Van der Hoff georden het. Op 24 April vaar hy met die seilskip Johanna Maria na Kaapstad.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205."
+    },
+    {
+      "month": 4,
+      "day": 1,
+      "year": 1918,
+      "title": "Die Teologiese Fakulteit in Pretoria begin",
+      "text": "By die Transvaalse Universiteitskollege in Pretoria begin die Teologiese Fakulteit, met prof. A.C. Paterson, dr. J.H. Greyvenstein en ds. E. Macmillan. Die Hervormde Kerk was die enigste kerk wat sy predikante daar wou laat oplei.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 432."
     },
     {
       "month": 4,
@@ -359,6 +473,15 @@
     },
     {
       "month": 5,
+      "day": 22,
+      "year": 1940,
+      "title": "Die eerste kongres van die Sustersvereniging",
+      "text": "In Pretoria begin die eerste kongres van die nuwe Sustersvereniging van die Hervormde Kerk, oor twee dae. Meer as honderd vroue woon dit by, en die Algemene Kerkvergadering verwelkom die stigting hartlik.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 441."
+    },
+    {
+      "month": 5,
       "day": 24,
       "year": 1855,
       "title": "Die enigste predikant breek sy been",
@@ -374,6 +497,42 @@
       "text": "Ná die lang reis uit Nederland kom ds. Van der Hoff in die middel van die nag, in bitter koue, op Potchefstroom aan as die eerste vaste predikant in Transvaal. Niks was vir hom gereed nie. In Durban het hy ’n beter beroep na New-Germany van die hand gewys, want sy roeping was Transvaal.",
       "quote": null,
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 101–102."
+    },
+    {
+      "month": 5,
+      "day": 28,
+      "year": 1878,
+      "title": "Vyf-en-twintig jaar eerste leraar",
+      "text": "Potchefstroom vier dat ds. Van der Hoff presies 25 jaar tevore sy werk as eerste vaste predikant in Transvaal begin het. Die skoolkinders sing vir hom, en die gemeente gee hom ’n beurs van meer as £100.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 313."
+    },
+    {
+      "month": 5,
+      "day": 31,
+      "year": 1902,
+      "title": "Vrede ná die oorlog",
+      "text": "Die Driejarige Oorlog eindig. Die land lê in ellende: op die platteland is byna alle huise afgebrand, en in die uitgestrekte gemeente Rustenburg staan net sowat twintig huise nog ongeskonde. Die Kerk moet van voor af opbou.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 426."
+    },
+    {
+      "month": 6,
+      "day": 6,
+      "year": 1891,
+      "title": "Ds. Van Belkum bevestig",
+      "text": "Ds. Jac. van Belkum, uit Zierikzee in Nederland, word op Rustenburg bevestig. Engelbrecht noem hom ’n man van geloof wat besonder baie bygedra het om die Hervormde Kerk geestelik op te bou.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 382."
+    },
+    {
+      "month": 6,
+      "day": 8,
+      "year": 1903,
+      "title": "Die Algemene Kerkvergadering kom weer byeen",
+      "text": "Vir die eerste keer ná die oorlog kom die Algemene Kerkvergadering weer byeen, met ds. C.W. du Toit as voorsitter, nadat ds. Van Belkum die kerkrade in die noorde en ooste weer voltallig gemaak het.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 428."
     },
     {
       "month": 7,
@@ -413,6 +572,15 @@
     },
     {
       "month": 9,
+      "day": 1,
+      "year": 1904,
+      "title": "Die eerste Transvaalsche Kerkbode",
+      "text": "Die eerste nommer van die weekblad De Transvaalsche Kerkbode verskyn as amptelike blad van die Kerk, met prof. P.J. Muller as hoofredakteur.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 429."
+    },
+    {
+      "month": 9,
       "day": 12,
       "year": 1864,
       "title": "Lydenburg sluit by die Hervormde Kerk aan",
@@ -431,12 +599,30 @@
     },
     {
       "month": 10,
+      "day": 9,
+      "year": 1881,
+      "title": "Ds. Dirk van der Hoff sterf",
+      "text": "Ds. Van der Hoff sterf, in die jaar waarin Transvaal sy onafhanklikheid herwin het. Selfs by sy laaste nagmaal, ’n week tevore, het hy nog 63 nuwe lidmate bevestig.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 326."
+    },
+    {
+      "month": 10,
       "day": 15,
       "year": 1830,
       "title": "’n Doop op ’n grensplaas",
       "text": "Ds. George Morgan, predikant van Somerset, doop Louis Tregardt se seun Jeremias Josias op die plaas van J.D. Nel aan die Kaga. Tregardt teken die doop self agter in sy dagboek aan.",
       "quote": "door de Eerwaarde heer Georg Morgen",
       "source": "Dagboek van Louis Trichardt (1836–1838), red. G.S. Preller (2de uitg., 1938), bl. 6."
+    },
+    {
+      "month": 10,
+      "day": 22,
+      "year": 1862,
+      "title": "Ds. Van Warmelo kom in Kaapstad aan",
+      "text": "Die jong proponent N.J. van Warmelo, gebore in Gouda in 1835, stap in Kaapstad aan wal. Hy sou ’n merkwaardige loopbaan in die Hervormde Kerk hê, onder meer in Zoutpansberg en Heidelberg.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 210."
     },
     {
       "month": 10,
@@ -455,6 +641,24 @@
       "text": "Daar is nog geen kerkraad noord van die Vaal nie, maar Hendrik Potgieter en ’n paar ander stuur ’n kollektelys rond aan hulle “broeders en medelidmate” om geld in te samel vir ’n kerkgebou op Potchefstroom.",
       "quote": null,
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 75."
+    },
+    {
+      "month": 11,
+      "day": 3,
+      "year": 1876,
+      "title": "Middelburg se eerste kerk ingewy",
+      "text": "Ds. Smits wy die eerste kerkgebou van die gemeente in. Die gemeente het eers Lydenburg geheet; ná 1868, toe die Uitvoerende Raad erwe vir ’n kerk op Middelburg gegee het, het die naam geleidelik verander.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 293."
+    },
+    {
+      "month": 12,
+      "day": 6,
+      "year": 1873,
+      "title": "Waterberg se eerste kerk",
+      "text": "Ds. Smits wy die eerste kerkgebou van die gemeente Waterberg in. In die streek is sedert 1859 met tussenposes kerk gehou, en die gemeente is in 1866 gestig.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 293."
     },
     {
       "month": 12,

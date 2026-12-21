@@ -46,7 +46,9 @@ public sealed class ScreenTests
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         Window window = Show(shell);
 
-        for (int i = 0; i < shell.Feed.Cards.Count; i++)
+        // Today's cards, up to and including the card that offers to go deeper (the feed itself has no end).
+        int todaysCards = shell.Feed.Cards.IndexOf(shell.Feed.Cards.OfType<EndCardViewModel>().First()) + 1;
+        for (int i = 0; i < todaysCards; i++)
         {
             CardViewModel card = shell.Feed.Cards[i];
             Run(card is MapCardViewModel ? 8.0 : 1.5);

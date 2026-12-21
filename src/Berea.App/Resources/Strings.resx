@@ -16,8 +16,8 @@
   <data name="Card_Question" xml:space="preserve"><value>Vraag {0}</value><comment>{0} = the question number.</comment></data>
   <data name="Card_ShowEnglish" xml:space="preserve"><value>Wys Engels</value><comment>Toggle: show the English source under the Afrikaans.</comment></data>
   <data name="Card_EnglishLabel" xml:space="preserve"><value>Engelse bron</value><comment>Label above the English text.</comment></data>
-  <data name="End_Title" xml:space="preserve"><value>Jy is vandag klaar.</value><comment>The feed's end card. No streaks or pressure.</comment></data>
-  <data name="End_Body" xml:space="preserve"><value>Môre is daar nuwe kaartjies. Wil jy intussen dieper gaan?</value><comment>End card text.</comment></data>
+  <data name="End_Title" xml:space="preserve"><value>Jy het vandag se Sondag deurgewerk.</value><comment>The feed's end card. No streaks or pressure.</comment></data>
+  <data name="End_Body" xml:space="preserve"><value>Blaai verder vir nog, of gaan dieper:</value><comment>End card text.</comment></data>
   <data name="End_Search" xml:space="preserve"><value>Soek in die biblioteek</value><comment>End card button to the search screen.</comment></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Soek, byvoorbeeld troos of genade</value><comment>Search box hint.</comment></data>
   <data name="Search_Hint" xml:space="preserve"><value>Soek in Afrikaans of Engels. Die begin van ’n woord is genoeg.</value><comment>Shown before the first search.</comment></data>
@@ -178,5 +178,6 @@
   <data name="Reader_Sections" xml:space="preserve"><value>Sondae</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
   <data name="Report_WhereMissing" xml:space="preserve"><value>Kies hier waar die probleem is: tik op een van die lyne hierbo.</value><comment>Under the list of areas when Volgende is pressed without one chosen.</comment></data>
   <data name="Feedback_FieldMissing" xml:space="preserve"><value>Vul hierdie veld in.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
-  <data name="Feed_SpreadPosition" xml:space="preserve"><value>{0}–{1} van {2}</value><comment>Under two cards side by side (wide windows): the first, the second, and how many cards there are.</comment></data>
+  <data name="Feed_Card" xml:space="preserve"><value>Kaart {0}</value><comment>Under the card in the feed, which has no end: which card this is.</comment></data>
+  <data name="Feed_Cards" xml:space="preserve"><value>Kaarte {0}–{1}</value><comment>Under two cards side by side (wide windows).</comment></data>
 </root>

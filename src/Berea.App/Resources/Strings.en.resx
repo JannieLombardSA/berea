@@ -16,8 +16,8 @@
   <data name="Card_Question" xml:space="preserve"><value>Question {0}</value><comment>{0} = the question number.</comment></data>
   <data name="Card_ShowEnglish" xml:space="preserve"><value>Show English</value><comment>Toggle: show the English source under the Afrikaans.</comment></data>
   <data name="Card_EnglishLabel" xml:space="preserve"><value>English source</value><comment>Label above the English text.</comment></data>
-  <data name="End_Title" xml:space="preserve"><value>You are done for today.</value><comment>The feed's end card. No streaks or pressure.</comment></data>
-  <data name="End_Body" xml:space="preserve"><value>There will be new cards tomorrow. Would you like to go deeper in the meantime?</value><comment>End card text.</comment></data>
+  <data name="End_Title" xml:space="preserve"><value>You have worked through today’s Sondag.</value><comment>The feed's end card. No streaks or pressure.</comment></data>
+  <data name="End_Body" xml:space="preserve"><value>Keep turning for more, or go deeper:</value><comment>End card text.</comment></data>
   <data name="End_Search" xml:space="preserve"><value>Search the library</value><comment>End card button to the search screen.</comment></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Search, for example comfort or grace</value><comment>Search box hint.</comment></data>
   <data name="Search_Hint" xml:space="preserve"><value>Search in Afrikaans or English. The start of a word is enough.</value><comment>Shown before the first search.</comment></data>
@@ -178,5 +178,6 @@
   <data name="Reader_Sections" xml:space="preserve"><value>Sundays</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
   <data name="Report_WhereMissing" xml:space="preserve"><value>Choose where the problem is: tap one of the lines above.</value><comment>Under the list of areas when Volgende is pressed without one chosen.</comment></data>
   <data name="Feedback_FieldMissing" xml:space="preserve"><value>Fill in this field.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
-  <data name="Feed_SpreadPosition" xml:space="preserve"><value>{0}–{1} of {2}</value><comment>Under two cards side by side (wide windows): the first, the second, and how many cards there are.</comment></data>
+  <data name="Feed_Card" xml:space="preserve"><value>Card {0}</value><comment>Under the card in the feed, which has no end: which card this is.</comment></data>
+  <data name="Feed_Cards" xml:space="preserve"><value>Cards {0}–{1}</value><comment>Under two cards side by side (wide windows).</comment></data>
 </root>

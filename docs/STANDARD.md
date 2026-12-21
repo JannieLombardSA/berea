@@ -443,10 +443,14 @@ card.
 
 **The feed:**
 
-- 10–20 cards a day, paged one per sideways swipe, with previous and next
-  buttons. Sideways, so up and down stay free for scrolling a long card.
-- The last card is an end card ("Jy is vandag klaar").
-- No streaks, counters, badges or reminders.
+- Paged one card per sideways swipe, with previous and next buttons (two at a time on a wide window).
+  Sideways, so up and down stay free for scrolling a long card.
+- **It does not end** (Jan's decision, 21 Dec 2026: ten cards are finished too quickly). Today's cards come
+  first, followed by a card that offers to go deeper ("Jy het vandag se Sondag deurgewerk"); as the reader
+  comes within three pages of the end, the next days' cards are added. The Catechism moves on Sondag by Sondag;
+  nothing else is repeated in a session until everything has been shown once. The position reads "Kaart 12",
+  without a total.
+- Still no streaks, counters, badges or reminders: the feed is there to read, not to keep people hooked.
 
 ## 9. Data
 
