@@ -47,7 +47,8 @@ public sealed class ProgramFolderUpdateTests : IDisposable
     {
         string archive = MakeArchive("berea/program/Berea", "new");
 
-        string started = await ProgramFolderUpdate.ApplyAsync(archive, _root, TestContext.Current.CancellationToken);
+        string? started = await ProgramFolderUpdate.ApplyAsync(archive, _root, TestContext.Current.CancellationToken);
+        Assert.NotNull(started);
 
         Assert.Equal(Path.Combine(_root, "program", "Berea"), started);
         Assert.Equal("new", await File.ReadAllTextAsync(started, TestContext.Current.CancellationToken));
@@ -70,8 +71,7 @@ public sealed class ProgramFolderUpdateTests : IDisposable
     {
         string archive = MakeArchive("something/else.txt", "x");
 
-        await Assert.ThrowsAsync<InvalidDataException>(
-            () => ProgramFolderUpdate.ApplyAsync(archive, _root, TestContext.Current.CancellationToken));
+        Assert.Null(await ProgramFolderUpdate.ApplyAsync(archive, _root, TestContext.Current.CancellationToken));
 
         Assert.Equal("old", await File.ReadAllTextAsync(Path.Combine(_root, "program", "Berea"), TestContext.Current.CancellationToken));
     }
@@ -86,8 +86,7 @@ public sealed class ProgramFolderUpdateTests : IDisposable
         string archive = Path.Combine(_root, "damaged.tar.gz");
         await File.WriteAllTextAsync(archive, "not an archive", TestContext.Current.CancellationToken);
 
-        await Assert.ThrowsAsync<InvalidDataException>(
-            () => ProgramFolderUpdate.ApplyAsync(archive, _root, TestContext.Current.CancellationToken));
+        Assert.Null(await ProgramFolderUpdate.ApplyAsync(archive, _root, TestContext.Current.CancellationToken));
 
         Assert.Equal("old", await File.ReadAllTextAsync(Path.Combine(_root, "program", "Berea"), TestContext.Current.CancellationToken));
     }

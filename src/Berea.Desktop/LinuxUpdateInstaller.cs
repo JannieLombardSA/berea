@@ -44,19 +44,12 @@ public sealed class LinuxUpdateInstaller(UpdateDownloader downloader) : IUpdateI
             return UpdateInstallResult.DownloadFailed;
         }
 
-        string program;
-        try
-        {
-            program = await ProgramFolderUpdate.ApplyAsync(archive, _installFolder, cancellationToken)
-                .ConfigureAwait(false);
-        }
-        catch (InvalidDataException)
+        string? program = await ProgramFolderUpdate.ApplyAsync(archive, _installFolder, cancellationToken)
+            .ConfigureAwait(false);
+        File.Delete(archive);
+        if (program is null)
         {
             return UpdateInstallResult.DownloadFailed;
-        }
-        finally
-        {
-            File.Delete(archive);
         }
 
         // The new version starts alongside, then this one closes once the user has seen the message.

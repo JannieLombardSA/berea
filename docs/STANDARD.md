@@ -261,6 +261,42 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
   `AddBereaCore`, `AddBereaContent`, `AddBereaScreens`); they stay in
   `Berea.App` so `Berea.Core` keeps no dependency on a DI package.
 
+**Checked against three more references Jan named (21 Dec 2026):**
+
+1. *Scaling with .NET: How to Build High-Performance Applications* (C# Corner).
+2. *Avalonia UI Succinctly*, "Building the User Interface with XAML" (Syncfusion).
+3. The C# guide's Avalonia UI chapter, from 10.1 *Introduction* onward (csharp.labinator.com).
+
+- **Followed:**
+  - **Asynchronous work.** Everything slow (network, packs, update downloads)
+    is `async` all the way down, with no `.Result` or `.Wait()` anywhere.
+  - **Fast searching.** The packs are SQLite with an FTS5 index.
+  - **No exceptions for expected outcomes.** A failed update check, a
+    mismatched checksum and a refused update archive come back as results.
+    Exceptions are caught only where .NET itself throws them, as with
+    network and file errors.
+  - **Layout in XAML, logic outside it.** XAML holds the layout, and C# makes
+    controls only where they draw themselves (`CardFrame`,
+    `InitialTextBlock`).
+  - **Commands, not handlers.** Buttons are bound to commands. Code-behind is
+    kept for what belongs to a view alone, such as scrolling a card into view.
+  - **Shared core.** One core project with thin heads (Desktop, Android).
+  - **Platform interfaces.** Platform features sit behind interfaces, picked
+    at start-up through DI. One example is the Linux update installer, chosen
+    with `OperatingSystem.IsLinux()`.
+  - **Class-based styling.** Styles use classes and pseudo-classes
+    (`:pointerover`, `:pressed`) in one style file.
+- **Not applicable:** the server advice in the first article. Berea is an
+  offline app on one device with no server of its own, so these don't apply:
+  - EF Core, stored procedures and connection pooling;
+  - Redis and other distributed caches;
+  - Docker and Kubernetes, Azure services and load balancers;
+  - Application Insights, which would also break the no-tracking rule in
+    section 10.
+- **Kept in mind:** profile before optimising (dotnet-trace / dotnet-counters
+  when a screen feels slow), and `OnPlatform` for the few values that should
+  differ between phone and computer, rather than repeating styles.
+
 ## 8. User interface
 
 **One style file.**

@@ -58,9 +58,12 @@ public static class ProgramFolderUpdate
     /// <param name="archivePath">The downloaded archive, already checked against its SHA-256.</param>
     /// <param name="installFolder">The install folder from <see cref="FindInstallFolder"/>.</param>
     /// <param name="cancellationToken">Stops the unpacking; the installed program is then untouched.</param>
-    /// <returns>The path of the new program file, to start it.</returns>
-    /// <exception cref="InvalidDataException">The archive is damaged, unsafe or holds no Berea program.</exception>
-    public static async Task<string> ApplyAsync(
+    /// <returns>
+    /// The path of the new program file, to start it; or null when the archive is damaged, unsafe or holds no Berea
+    /// program, in which case the installed program is untouched. A refused archive is an expected outcome, so it
+    /// is a return value, not an exception.
+    /// </returns>
+    public static async Task<string?> ApplyAsync(
         string archivePath, string installFolder, CancellationToken cancellationToken)
     {
         string current = Path.Combine(installFolder, ProgramFolderName);
@@ -92,7 +95,7 @@ public static class ProgramFolderUpdate
             string newProgram = Path.Combine(unpacked, ArchiveTopFolder, ProgramFolderName);
             if (!File.Exists(Path.Combine(newProgram, ProgramFileName)))
             {
-                throw new InvalidDataException("The update archive holds no Berea program.");
+                return null;
             }
 
             // Same file system, so these moves are renames: instant, never half done.
@@ -108,10 +111,15 @@ public static class ProgramFolderUpdate
                 throw;
             }
         }
+        catch (InvalidDataException)
+        {
+            // The .NET archive readers report a damaged file this way.
+            return null;
+        }
         catch (IOException exception) when (exception is not FileNotFoundException)
         {
-            // TarFile reports damaged and unsafe archives as IOException; the caller only needs to know it failed.
-            throw new InvalidDataException("The update archive could not be unpacked.", exception);
+            // …and an entry that would land outside the folder this way. The caller only needs to know it failed.
+            return null;
         }
         finally
         {
