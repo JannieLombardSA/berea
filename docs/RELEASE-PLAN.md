@@ -184,13 +184,17 @@ is the only method that needs hosting.
 ## Decisions made
 
 - **Licence:** the code is open source under the GNU GPL version 3 (decided 20 December 2026). This keeps IzzyOnDroid and SignPath's free signing open to Berea.
+- **Description:** Berea is a *Bybelstudiegids* (Bible study guide), not a "study library of the Reformation" (decided 20 December 2026).
+- **Feedback endpoint:** Berea's own Google Apps Script relay ("Berea terugvoer"), which files reports as GitHub issues without the user needing an account. Jan accepted Google for this one purpose (21 December 2026); no other user data goes through Google.
+- **The feed has no end** (21 December 2026): ten cards were finished too quickly.
+- **What is true now** is kept in `docs/STATUS.md`, checked against the sources and updated with every change.
 
 ## Decisions Jan needs to make
 
 | Decision | Needed by | Notes |
 |---|---|---|
-| **Hosting** for the feedback endpoint (and later counts and sync) | Alpha | A small server or service, not Google. Packs and `catalogue.json` can live on GitHub Releases. |
-| **Google developer verification** | Before the 2027 worldwide start | Register (US$25 and ID, or the free hobbyist account with a device limit) or accept the extra install steps for users. Affects only Jan, not users' privacy. |
+| **Hosting** for later counts and sync | Before 1.1 | The feedback endpoint is decided (above). Packs and `catalogue.json` can live on GitHub Releases. |
+| **Google developer verification** | In progress | Account created and paid on 21 Dec 2026; identity and other checks pending in the Play Console. Then Berea's package and key are registered. |
 | **Permission** for the Afrikaans confession texts | Beta exit | Ask the Geloofsbond. Prepare our own translation as a fallback. |
 | **Windows signing** | 1.0 | SignPath (free, certificate in SignPath's name) or Certum (€49, in Jan's name) or unsigned |
 | **Test phones** | Spike | One cheap, one recent |

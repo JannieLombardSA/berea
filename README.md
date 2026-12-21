@@ -12,8 +12,10 @@ every day to see whether what they heard was so.
 
 ## Status
 
-Trial build (0.1): a feed of four animated cards, and search over the first eight questions of the Heidelberg
-Catechism. See [`docs/RELEASE-PLAN.md`](docs/RELEASE-PLAN.md).
+Alpha 1 (0.2.0), for testers: the whole Heidelberg Catechism, a feed that keeps going, the Persone gallery,
+search, and updates from inside the app on Android and Linux. Download it from the
+[trial release](https://github.com/JannieLombardSA/berea/releases/tag/trial). What is done and what is not:
+[`docs/STATUS.md`](docs/STATUS.md); the road to 1.0: [`docs/RELEASE-PLAN.md`](docs/RELEASE-PLAN.md).
 
 ## For contributors
 
