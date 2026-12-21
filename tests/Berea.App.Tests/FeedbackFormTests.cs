@@ -1,7 +1,10 @@
 // FEEDBACK FORM TESTS: the form opens from Instellings, will not go on with a required box empty, shows exactly
-// what will be sent, and returns to Instellings when closed.
+// what will be sent, and closes back to Instellings: with a thank-you once sent, or without when the person leaves.
+// No test sends to the real relay: sending goes to a stand-in that answers like it.
 
 using Avalonia.Headless.XUnit;
+using Berea.App.Feed;
+using Berea.App.Services;
 using Berea.App.ViewModels;
 using Berea.Core.Feedback;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,8 +42,6 @@ public sealed class FeedbackFormTests
         Assert.Contains("`Area_Other`", form.Preview, StringComparison.Ordinal);
         Assert.Contains(form.Frequencies[0], form.Preview, StringComparison.Ordinal);
         Assert.Contains(form.DeviceText, form.Preview, StringComparison.Ordinal);
-        Assert.True(form.OpensGitHub);
-        Assert.StartsWith("https://github.com/JannieLombardSA/berea/issues/new?", form.IssueLink!.AbsoluteUri, StringComparison.Ordinal);
 
         form.BackCommand.Execute(null);
         Assert.True(form.IsFilling);
@@ -68,6 +69,56 @@ public sealed class FeedbackFormTests
         form.NextCommand.Execute(null);
         Assert.StartsWith("Twee tale langs mekaar\n\n### ", form.Preview, StringComparison.Ordinal);
         Assert.DoesNotContain("help", form.Preview, StringComparison.OrdinalIgnoreCase);
-        Assert.EndsWith("&labels=enhancement", form.IssueLink!.AbsoluteUri, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Once sent, the form closes by itself with "sent"; a failed send keeps it open and says why.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task SentFormClosesFailedFormStaysAsync()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        using StandInRelay relay = new("""{"ok":true,"url":"https://example.test/1"}""");
+        using HttpClient http = new(relay);
+        FeedbackViewModel form = new(
+            FeedbackKind.Suggestion,
+            services.GetRequiredService<FeedbackFile>(),
+            new FeedbackSender(http, new Uri("https://example.test/relay")),
+            services.GetRequiredService<AppVersion>());
+        bool? closedAsSent = null;
+        form.Closed += (_, sent) => closedAsSent = sent;
+        form.Title = "Twee tale";
+        form.Text = "Langs mekaar.";
+        form.NextCommand.Execute(null);
+
+        relay.Answer = """{"ok":false,"error":"busy"}""";
+        await form.SendCommand.ExecuteAsync(null);
+        Assert.Null(closedAsSent);
+        Assert.Equal(Resources.Strings.Feedback_FailedBusy, form.Status);
+
+        relay.Answer = """{"ok":true,"url":"https://example.test/1"}""";
+        await form.SendCommand.ExecuteAsync(null);
+        Assert.True(closedAsSent);
+    }
+
+    /// <summary>
+    /// A stand-in for the relay: answers every request with the given JSON.
+    /// </summary>
+    /// <param name="answer">The first answer.</param>
+    private sealed class StandInRelay(string answer) : HttpMessageHandler
+    {
+        /// <summary>Gets or sets the JSON the next request gets back.</summary>
+        public string Answer { get; set; } = answer;
+
+        /// <inheritdoc />
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent(Answer, System.Text.Encoding.UTF8, "application/json"),
+            });
+        }
     }
 }

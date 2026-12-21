@@ -22,7 +22,7 @@ what the app shows its users, which is Afrikaans.
 |---|---|---|
 | Avalonia handover: Windows and Linux only, no Android; use the `avalonia.mvvm` template | Windows, Linux **and Android**; use the `avalonia.xplat` template, keeping only the Desktop and Android heads | Berea is a phone app first. This exception is for Berea only. |
 | Avalonia handover: words files British English first, Afrikaans may follow | **Afrikaans first**: `Strings.resx` is Afrikaans, `Strings.en.resx` is English | Berea is an Afrikaans app. |
-| GPU Dashboard (Leadwood) pattern: Report and Suggest go through a Google Apps Script relay | Same screens and the same relay contract, but **no Google service may handle any user data**, so Berea's relay runs elsewhere | Berea's privacy promise. |
+| GPU Dashboard (Leadwood) pattern: Report and Suggest go through a Google Apps Script relay | **The same**: Berea shares Leadwood's relay. It is the one exception to "no Google service handles user data" | Jan's decision, 21 Dec 2026: the person sends only the text they checked. |
 | LL standard: constants in UPPER_CASE | Constants in PascalCase | The C# convention; analysers and contributors expect it. |
 
 ## 1. Decisions
@@ -392,16 +392,14 @@ The **Report** and **Suggest** buttons work the same way as Leadwood's (Instelli
   with every message. The check step shows the whole message, that line
   included, exactly as it will be sent.
 - **Nothing is attached automatically:** no logs, no screenshots.
-- **It becomes a GitHub issue** on the public repository, labelled `bug` or
-  `enhancement`.
-  - **With the relay set up** (`relayUrl` in
-    `src/Berea.App/Assets/Feedback/feedback.json`), Stuur posts it by HTTPS to
-    the relay, which files the issue with the project's own key. No account is
-    needed, and the key never appears in the app. The relay speaks the same
-    JSON as Leadwood's.
-  - **Without a relay,** the app opens GitHub's "new issue" page with the
-    message filled in, and the person submits it there with a GitHub account.
-- **Where the relay runs** is still open (release plan, decisions): not Google.
+- **Stuur sends it straight away** and the form closes back to Instellings,
+  which says thank you. The person needs no account and never sees another
+  site. If sending fails, the form stays open with everything typed.
+- **It becomes an issue** on the public repository, labelled `bug` or
+  `enhancement`, filed by **the same Google Apps Script relay as Leadwood**
+  (`relay/feedback-relay.gs`, `relay/README.md`). Jan's decision of 21 Dec
+  2026: the relay sees only the message and the sender's network address,
+  never anything stored in the app.
 
 **Component counts (from 1.1):**
 

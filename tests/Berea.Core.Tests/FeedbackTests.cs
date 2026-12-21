@@ -1,5 +1,5 @@
-// FEEDBACK TESTS: a message reaches the relay in the agreed shape, every outcome is reported without throwing, and
-// the GitHub fallback address carries the message.
+// FEEDBACK TESTS: a message reaches the relay in the agreed shape, named as Berea's, and every outcome is reported
+// without throwing.
 
 using System.Text;
 using System.Text.Json;
@@ -55,6 +55,7 @@ public sealed class FeedbackTests : IDisposable
 
         Assert.Equal(new FeedbackResult(true, "https://github.com/o/r/issues/7"), result);
         using JsonDocument posted = JsonDocument.Parse(_network.LastPosted!);
+        Assert.Equal("berea", posted.RootElement.GetProperty("app").GetString());
         Assert.Equal("problem", posted.RootElement.GetProperty("kind").GetString());
         Assert.Equal(Report.Title, posted.RootElement.GetProperty("title").GetString());
         Assert.Equal(Report.Body, posted.RootElement.GetProperty("body").GetString());
@@ -80,11 +81,13 @@ public sealed class FeedbackTests : IDisposable
     }
 
     /// <summary>
-    /// Only an https relay counts; without one, sending is not available.
+    /// Only an https relay counts; without one, sending reports "unavailable" instead of throwing.
     /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
     [Fact]
-    public void OnlyAnHttpsRelayCounts()
+    public async Task OnlyAnHttpsRelayCountsAsync()
     {
+        Assert.Equal(new FeedbackResult(false, "unavailable"), await new FeedbackSender(_http, null).SendAsync(Report));
         Assert.True(new FeedbackSender(_http, Relay).IsAvailable);
         Assert.False(new FeedbackSender(_http, new Uri("http://example.test/relay")).IsAvailable);
         Assert.False(new FeedbackSender(_http, null).IsAvailable);
@@ -100,18 +103,5 @@ public sealed class FeedbackTests : IDisposable
         string longTitle = FeedbackMessage.ShortTitle(new string('a', 200));
         Assert.Equal(FeedbackMessage.TitleLength, longTitle.Length);
         Assert.EndsWith("…", longTitle, StringComparison.Ordinal);
-    }
-
-    /// <summary>
-    /// Without a relay, GitHub's "new issue" page opens with the title, text and label filled in.
-    /// </summary>
-    [Fact]
-    public void IssueLinkCarriesTheMessage()
-    {
-        Uri link = Report.ToIssueLink(new Uri("https://github.com/o/r/issues/new"));
-        string decoded = Uri.UnescapeDataString(link.AbsoluteUri);
-        Assert.StartsWith("https://github.com/o/r/issues/new?title=[Soek] Wys meer", decoded, StringComparison.Ordinal);
-        Assert.Contains("&body=### Waar", decoded, StringComparison.Ordinal);
-        Assert.EndsWith("&labels=bug", decoded, StringComparison.Ordinal);
     }
 }

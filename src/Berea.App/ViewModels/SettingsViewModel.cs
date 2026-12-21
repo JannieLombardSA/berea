@@ -53,6 +53,10 @@ public sealed partial class SettingsViewModel : ViewModelBase
         nameof(IsTextLarge), nameof(IsTextLarger), nameof(TextScale))]
     private AppSettings _current;
 
+    /// <summary>Gets or sets the thank-you shown on the feedback card after a message was sent; empty otherwise.</summary>
+    [ObservableProperty]
+    private string _feedbackNotice = string.Empty;
+
     /// <summary>Gets or sets the line under the update buttons: checking, up to date, failed, and so on.</summary>
     [ObservableProperty]
     private string _updateStatus = string.Empty;

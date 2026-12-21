@@ -3,6 +3,7 @@
 // says a new version is available.
 
 using System.ComponentModel;
+using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.Core.Feedback;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -58,9 +59,14 @@ public sealed partial class ShellViewModel : ViewModelBase
         settings.PropertyChanged += OnSettingsChanged;
         settings.FeedbackRequested += (_, kind) =>
         {
-            // A new, empty form each time; leaving it returns to Instellings, where it was opened from.
+            // A new, empty form each time; leaving it returns to Instellings, where it was opened from, which
+            // thanks the person when the message went.
             FeedbackViewModel form = newFeedback(kind);
-            form.Closed += (_, _) => CurrentPage = settings;
+            form.Closed += (_, sent) =>
+            {
+                settings.FeedbackNotice = sent ? Strings.Feedback_Thanks : string.Empty;
+                CurrentPage = settings;
+            };
             CurrentPage = form;
         };
     }

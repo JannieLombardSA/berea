@@ -79,6 +79,8 @@
                   Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Problem}" />
           <Button Classes="link" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Suggest}"
                   Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Suggestion}" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FeedbackNotice}"
+                     IsVisible="{Binding FeedbackNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         </StackPanel>
       </Border>
 

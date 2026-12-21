@@ -96,9 +96,8 @@ public sealed record PersonSource(
 /// Where feedback goes (Assets/Feedback/feedback.json).
 /// </summary>
 /// <param name="RelayUrl">The feedback relay's https address; empty when there is none.</param>
-/// <param name="NewIssuePage">The project's GitHub "new issue" page, used when there is no relay.</param>
 /// <param name="Areas">The parts of Berea a problem can be reported on: names of words in the words files.</param>
-public sealed record FeedbackFile(string RelayUrl, Uri NewIssuePage, IReadOnlyList<string> Areas);
+public sealed record FeedbackFile(string RelayUrl, IReadOnlyList<string> Areas);
 
 /// <summary>
 /// The content files' JSON shapes, generated at build time so Android trimming keeps them working.

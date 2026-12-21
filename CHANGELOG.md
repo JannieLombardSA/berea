@@ -16,8 +16,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - The menu bar shows icons in the style of a 16th-century woodcut instead of words: a scroll (Stroom), a book
   on a lectern (Biblioteek), a reading glass (Soek) and a key (Instellings). Screen readers still hear each name.
 - Report a problem and Suggest something (Instellings → Terugvoer), the same as Leadwood: fill in, check exactly
-  what will be sent, then send. It becomes an issue on Berea's GitHub page. Until the feedback relay is set up,
-  the app opens GitHub with the message filled in.
+  what will be sent, then Stuur sends it straight away with no account, closes the form and says thank you. It
+  goes through the feedback relay shared with Leadwood.
 - A daily feed of 9 to 12 cards that changes every day: the day's Sondag of the Heidelberg Catechism, the person of
   the day, three "Weet jy?" facts, a timeline and, every third day, the map. The end card leads deeper: the day's
   Sondag in the Biblioteek, the Persone, or search.

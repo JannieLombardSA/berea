@@ -2,9 +2,10 @@
 // project's own key. People need no GitHub account, and the key never leaves the relay, so it cannot be copied out
 // of the open-source app. Nothing is sent but the message itself: no identifier, no settings, no reading history.
 //
-// What the app posts (JSON):    { "kind": "problem" | "suggestion", "title": "…", "body": "…", "version": "…" }
+// What the app posts (JSON):    { "app": "berea", "kind": "problem" | "suggestion", "title": "…", "body": "…",
+//                                 "version": "…" }
 // What the relay answers:       { "ok": true, "url": "<issue address>" }  or  { "ok": false, "error": "<code>" }
-// The same contract as Leadwood's relay, so the two relays stay alike.
+// The relay is the one Leadwood uses (relay/feedback-relay.gs); "app" tells it to file in Berea's repository.
 
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -18,7 +19,7 @@ namespace Berea.Core.Feedback;
 /// <param name="Sent">True when the issue was created.</param>
 /// <param name="Detail">
 /// When sent: the issue's web address. When not: a reason code, "network" (no connection or no answer), "answer"
-/// (an answer that could not be read), or the relay's own code such as "busy".
+/// (an answer that could not be read), "unavailable" (no relay set up), or the relay's own code such as "busy".
 /// </param>
 public sealed record FeedbackResult(bool Sent, string Detail);
 
@@ -34,9 +35,12 @@ public sealed class FeedbackSender(HttpClient http, Uri? relay)
     /// </summary>
     private static readonly TimeSpan SendTimeLimit = TimeSpan.FromSeconds(30);
 
+    /// <summary>The name this app gives the relay, so the message goes to Berea's repository.</summary>
+    private const string AppName = "berea";
+
     /// <summary>
-    /// Gets a value indicating whether there is a relay to send to. Without one, the app opens GitHub instead.
-    /// Only an https address counts, so the text never travels in the clear.
+    /// Gets a value indicating whether there is a relay to send to. Only an https address counts, so the text never
+    /// travels in the clear.
     /// </summary>
     public bool IsAvailable => relay?.Scheme == Uri.UriSchemeHttps;
 
@@ -45,16 +49,16 @@ public sealed class FeedbackSender(HttpClient http, Uri? relay)
     /// </summary>
     /// <param name="message">The report or suggestion.</param>
     /// <returns>How it went. Never throws for network or format problems.</returns>
-    /// <exception cref="InvalidOperationException">There is no relay (check <see cref="IsAvailable"/> first).</exception>
     public async Task<FeedbackResult> SendAsync(FeedbackMessage message)
     {
         ArgumentNullException.ThrowIfNull(message);
         if (!IsAvailable)
         {
-            throw new InvalidOperationException("No feedback relay is set up.");
+            return new FeedbackResult(false, "unavailable");
         }
 
         RelayRequest request = new(
+            AppName,
             message.Kind == FeedbackKind.Problem ? "problem" : "suggestion", message.Title, message.Body, message.Version);
         using CancellationTokenSource limit = new(SendTimeLimit);
         RelayAnswer? answer;
@@ -91,11 +95,12 @@ public sealed class FeedbackSender(HttpClient http, Uri? relay)
 /// <summary>
 /// What is posted to the relay.
 /// </summary>
+/// <param name="App">Which app sent it: "berea".</param>
 /// <param name="Kind">"problem" or "suggestion".</param>
 /// <param name="Title">The issue's title.</param>
 /// <param name="Body">The issue's text.</param>
 /// <param name="Version">The app version.</param>
-internal sealed record RelayRequest(string Kind, string Title, string Body, string Version);
+internal sealed record RelayRequest(string App, string Kind, string Title, string Body, string Version);
 
 /// <summary>
 /// The relay's answer.

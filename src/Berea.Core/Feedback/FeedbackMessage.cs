@@ -1,8 +1,5 @@
-// FEEDBACK MESSAGE: one problem report or suggestion, exactly as it will be filed as a GitHub issue. The same message
-// goes either to the feedback relay (no account needed) or, without a relay, into the address of GitHub's
-// "new issue" page, so the text is put together once, in the app, and never twice.
-
-using System.Text;
+// FEEDBACK MESSAGE: one problem report or suggestion, exactly as the person checked it before sending. The relay
+// files it as an issue on Berea's public project page; the person needs no account and never leaves the app.
 
 namespace Berea.Core.Feedback;
 
@@ -31,12 +28,6 @@ public sealed record FeedbackMessage(FeedbackKind Kind, string Title, string Bod
     public const int TitleLength = 70;
 
     /// <summary>
-    /// GitHub refuses "new issue" addresses longer than about 8,000 characters; this leaves room for the rest of the
-    /// address. A hand-typed message nearly always fits; if not, the text is cut and the person is told.
-    /// </summary>
-    private const int MaxLinkTextLength = 7000;
-
-    /// <summary>
     /// Make a title: one line, cut to <see cref="TitleLength"/> characters with "…" when it is longer.
     /// </summary>
     /// <param name="text">The text the title is made from.</param>
@@ -46,24 +37,5 @@ public sealed record FeedbackMessage(FeedbackKind Kind, string Title, string Bod
         ArgumentNullException.ThrowIfNull(text);
         string line = string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
         return line.Length <= TitleLength ? line : line[..(TitleLength - 1)].TrimEnd() + "…";
-    }
-
-    /// <summary>
-    /// Build the address of GitHub's "new issue" page with this message filled in, for when there is no relay.
-    /// The person signs in to GitHub there and submits it; nothing is sent before that.
-    /// </summary>
-    /// <param name="newIssuePage">The project's "new issue" page, e.g. https://github.com/owner/repo/issues/new.</param>
-    /// <returns>The address.</returns>
-    public Uri ToIssueLink(Uri newIssuePage)
-    {
-        ArgumentNullException.ThrowIfNull(newIssuePage);
-        string body = Body.Length <= MaxLinkTextLength ? Body : Body[..MaxLinkTextLength] + "…";
-        StringBuilder address = new(newIssuePage.AbsoluteUri);
-        address.Append("?title=").Append(Uri.EscapeDataString(Title));
-        address.Append("&body=").Append(Uri.EscapeDataString(body));
-
-        // GitHub applies the label only for people who may label issues; for everyone else it is ignored.
-        address.Append("&labels=").Append(Kind == FeedbackKind.Problem ? "bug" : "enhancement");
-        return new Uri(address.ToString());
     }
 }

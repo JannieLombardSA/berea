@@ -1,6 +1,6 @@
 <!--
   FEEDBACK SCREEN: "Meld ’n probleem aan" and "Stel iets voor" share this one view. Step 1 shows the boxes for the
-  kind of feedback; step 2 shows exactly what will be sent, with Stuur (relay) or Maak op GitHub oop (no relay).
+  kind of feedback; step 2 shows exactly what will be sent, and Stuur sends it.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -56,16 +56,9 @@
               <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Preview}" />
             </Border>
 
-            <StackPanel Spacing="8" IsVisible="{Binding CanSendDirect}">
-              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_HowDirect}" />
-              <Button Classes="primary" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Send}"
-                      Command="{Binding SendCommand}" />
-            </StackPanel>
-            <StackPanel Spacing="8" IsVisible="{Binding OpensGitHub}">
-              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_HowGitHub}" />
-              <HyperlinkButton Classes="link" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_OpenGitHub}"
-                               NavigateUri="{Binding IssueLink}" />
-            </StackPanel>
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_HowDirect}" />
+            <Button Classes="primary" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Send}"
+                    Command="{Binding SendCommand}" />
             <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Status}" />
           </StackPanel>
         </StackPanel>

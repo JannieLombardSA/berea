@@ -1,9 +1,8 @@
 // FEEDBACK: "Meld 'n probleem aan" and "Stel iets voor", one screen for both, the way Leadwood does it. Two steps:
-// the person fills it in, then sees exactly what will be sent before anything goes. With the feedback relay set up,
-// Stuur files it as a GitHub issue with no account needed; without it, the screen opens GitHub with the text filled
-// in and the person submits it there.
+// the person fills it in, then sees exactly what will be sent before anything goes. Stuur sends it straight away
+// through the feedback relay, with no account and no other site; once sent, the screen closes and Instellings
+// says thank you. If sending fails, the screen stays open with everything typed, and says why.
 
-using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 using Berea.App.Feed;
@@ -29,17 +28,11 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     /// </summary>
     public const int TextLength = 2000;
 
-    /// <summary>"Gestuur. Dankie. … {0}", prepared once.</summary>
-    private static readonly CompositeFormat SentFormat = CompositeFormat.Parse(Strings.Feedback_Sent);
-
     /// <summary>The area keys from the feedback file, in the order shown; they go into the report for the developer.</summary>
     private readonly IReadOnlyList<string> _areaKeys;
 
     /// <summary>Posts the message to the relay.</summary>
     private readonly FeedbackSender _sender;
-
-    /// <summary>The project's GitHub "new issue" page, for when there is no relay.</summary>
-    private readonly Uri _newIssuePage;
 
     /// <summary>This installation's version, which goes with every message.</summary>
     private readonly string _version;
@@ -75,7 +68,7 @@ public sealed partial class FeedbackViewModel : ViewModelBase
 
     /// <summary>Gets or sets the message as it will be sent, once the person goes to the check step.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Preview), nameof(IssueLink))]
+    [NotifyPropertyChangedFor(nameof(Preview))]
     private FeedbackMessage? _message;
 
     /// <summary>Gets or sets the line under the send button: sending, sent, failed.</summary>
@@ -86,11 +79,6 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SendCommand))]
     private bool _isBusy;
-
-    /// <summary>Gets or sets a value indicating whether the message has been sent.</summary>
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SendCommand))]
-    private bool _isSent;
 
     /// <summary>
     /// Start an empty report or suggestion.
@@ -107,7 +95,6 @@ public sealed partial class FeedbackViewModel : ViewModelBase
         Kind = kind;
         _areaKeys = file.Areas;
         _sender = sender;
-        _newIssuePage = file.NewIssuePage;
         _version = version.Display;
         Areas = [.. file.Areas.Select(Word)];
         Frequencies = [Strings.Report_Always, Strings.Report_Sometimes, Strings.Report_Once];
@@ -115,8 +102,8 @@ public sealed partial class FeedbackViewModel : ViewModelBase
             + RuntimeInformation.OSDescription;
     }
 
-    /// <summary>Raised when the person leaves the screen.</summary>
-    public event EventHandler? Closed;
+    /// <summary>Raised when the screen closes: true once the message was sent, false when the person went back.</summary>
+    public event EventHandler<bool>? Closed;
 
     /// <summary>Gets whether this is a problem report or a suggestion.</summary>
     public FeedbackKind Kind { get; }
@@ -151,17 +138,8 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     /// <summary>Gets "Stap 1 van 2" or "Stap 2 van 2".</summary>
     public string StepText => IsChecking ? Strings.Feedback_Step2 : Strings.Feedback_Step1;
 
-    /// <summary>Gets a value indicating whether Stuur sends straight to the relay (otherwise GitHub opens).</summary>
-    public bool CanSendDirect => _sender.IsAvailable;
-
-    /// <summary>Gets a value indicating whether the message goes through GitHub in the browser instead.</summary>
-    public bool OpensGitHub => !_sender.IsAvailable;
-
-    /// <summary>Gets the message exactly as GitHub will receive it: the title, a blank line, then the text.</summary>
+    /// <summary>Gets the message exactly as it will be sent: the title, a blank line, then the text.</summary>
     public string Preview => Message is null ? string.Empty : Message.Title + "\n\n" + Message.Body;
-
-    /// <summary>Gets the address of GitHub's "new issue" page with the message filled in.</summary>
-    public Uri? IssueLink => Message?.ToIssueLink(_newIssuePage);
 
     /// <summary>
     /// Go to the check step, if the required boxes are filled in.
@@ -180,48 +158,52 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Go back a step; from the first step, or once sent, leave the screen. Nothing typed is lost going back.
+    /// Go back a step; from the first step, leave the screen. Nothing typed is lost going back.
     /// </summary>
     [RelayCommand]
     private void Back()
     {
-        if (IsChecking && !IsSent)
+        if (IsChecking)
         {
             IsChecking = false;
             Status = string.Empty;
         }
         else
         {
-            Closed?.Invoke(this, EventArgs.Empty);
+            Closed?.Invoke(this, false);
         }
     }
 
     /// <summary>
-    /// Send the message to the relay.
+    /// Send the message. Once sent, the screen closes; if not, it stays open and says why.
     /// </summary>
-    /// <returns>A task that finishes when the outcome is shown.</returns>
+    /// <returns>A task that finishes when the outcome is known.</returns>
     [RelayCommand(CanExecute = nameof(CanSend))]
     private async Task SendAsync()
     {
         IsBusy = true;
         Status = Strings.Feedback_Sending;
         FeedbackResult result = await _sender.SendAsync(Message!).ConfigureAwait(true);
-        IsSent = result.Sent;
-        Status = result switch
+        IsBusy = false;
+        if (result.Sent)
         {
-            { Sent: true } => string.Format(CultureInfo.CurrentCulture, SentFormat, result.Detail),
-            { Detail: "network" } => Strings.Feedback_FailedNetwork,
-            { Detail: "busy" } => Strings.Feedback_FailedBusy,
+            Closed?.Invoke(this, true);
+            return;
+        }
+
+        Status = result.Detail switch
+        {
+            "network" => Strings.Feedback_FailedNetwork,
+            "busy" => Strings.Feedback_FailedBusy,
             _ => Strings.Feedback_FailedOther,
         };
-        IsBusy = false;
     }
 
     /// <summary>Whether Stuur may be pressed now.</summary>
-    /// <returns>True when there is a relay, nothing is running and it has not been sent yet.</returns>
+    /// <returns>True when nothing is being sent.</returns>
     private bool CanSend()
     {
-        return CanSendDirect && !IsBusy && !IsSent;
+        return !IsBusy;
     }
 
     /// <summary>
