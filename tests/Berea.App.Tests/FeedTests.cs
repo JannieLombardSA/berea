@@ -2,6 +2,7 @@
 // into the Biblioteek and search.
 
 using Avalonia.Headless.XUnit;
+using Berea.App.Feed;
 using Berea.App.Services;
 using Berea.App.ViewModels;
 using Berea.Core.Platform;
@@ -15,8 +16,8 @@ namespace Berea.App.Tests;
 public sealed class FeedTests
 {
     /// <summary>
-    /// A day's feed starts with the day's Sondag, then a person, facts, a timeline and the map, and ends with
-    /// the end card: about ten cards, not four.
+    /// A day's feed starts with the day's Sondag, then a day from the faith history, a person, facts, a timeline and
+    /// the map, and ends with the end card: about ten cards, not four.
     /// </summary>
     [AvaloniaFact]
     public void DayHasItsSondagThenTheOtherKinds()
@@ -27,12 +28,13 @@ public sealed class FeedTests
 
         Assert.InRange(questions, 2, 4);
         Assert.All(feed.Cards.Take(questions), card => Assert.IsType<CatechismCardViewModel>(card));
-        Assert.IsType<PersonCardViewModel>(feed.Cards[questions]);
+        Assert.IsType<HistoryDayCardViewModel>(feed.Cards[questions]);
+        Assert.IsType<PersonCardViewModel>(feed.Cards[questions + 1]);
         Assert.Equal(3, feed.Cards.OfType<FactCardViewModel>().Count());
         Assert.Single(feed.Cards.OfType<TimelineCardViewModel>());
         Assert.Single(feed.Cards.OfType<MapCardViewModel>());
         Assert.IsType<EndCardViewModel>(feed.Cards[^1]);
-        Assert.InRange(feed.Cards.Count, 9, 12);
+        Assert.InRange(feed.Cards.Count, 10, 13);
     }
 
     /// <summary>
@@ -165,5 +167,45 @@ public sealed class FeedTests
         {
             return true;
         }
+    }
+
+    /// <summary>
+    /// The history card shows the entry on today's date with "Op hierdie dag"; on other dates the next entry in the
+    /// calendar, going round to January after December.
+    /// </summary>
+    [AvaloniaFact]
+    public void HistoryCardFindsTodayOrTheNextDay()
+    {
+        using ServiceProvider services = Build(FixedTime.MapDay);
+        DailyFeedPlanner planner = services.GetRequiredService<DailyFeedPlanner>();
+
+        DailyPlan onTheDay = planner.Plan(new DateOnly(2027, 5, 27));
+        Assert.True(onTheDay.IsToday);
+        Assert.Equal(1853, onTheDay.HistoryDay!.Year);
+
+        DailyPlan between = planner.Plan(new DateOnly(2027, 5, 28));
+        Assert.False(between.IsToday);
+        Assert.Equal((7, 13), (between.HistoryDay!.Month, between.HistoryDay.Day));
+
+        DailyPlan yearEnd = planner.Plan(new DateOnly(2027, 12, 31));
+        Assert.Equal((2, 8), (yearEnd.HistoryDay!.Month, yearEnd.HistoryDay.Day));
+    }
+
+    /// <summary>
+    /// Every history entry has a title, text and source, and a date that exists.
+    /// </summary>
+    [AvaloniaFact]
+    public void EveryHistoryDayIsComplete()
+    {
+        using ServiceProvider services = Build(FixedTime.MapDay);
+        FeedContent content = services.GetRequiredService<FeedContent>();
+        Assert.NotEmpty(content.Days);
+        Assert.All(content.Days, day =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(day.Title));
+            Assert.False(string.IsNullOrWhiteSpace(day.Text));
+            Assert.False(string.IsNullOrWhiteSpace(day.Source));
+            _ = day.Date;
+        });
     }
 }

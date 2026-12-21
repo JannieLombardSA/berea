@@ -9,6 +9,13 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- "Op hierdie dag": a card a day from the faith history of the Christian Afrikaner (13 dated entries to start:
+  the Voortrekkers' first kerkraad, Erasmus Smit, the school and deaths on Tregardt's trek, ds. Van der Hoff,
+  Andries Pretorius's farewell letter, the Gelofte and others), each with its source.
+- Icons on every button, in the same woodcut style as the menu: sealed letter (Deel), ribbon (Boekmerk), facing
+  pages (Wys Engels), pointing hand (Terug), bell and candle (feedback), printing press (updates).
+- A short first-start tutorial, which can be skipped and opened again from Instellings.
+- Full screen on Android; the side edges no longer trigger the back gesture, and back moves back inside Berea.
 - Boekmerk under every question (feed, reader, search) and a Boekmerke page in the Biblioteek. Bookmarks are
   kept on the device only and survive pack updates.
 - Teksgrootte in Instellings: Gewoon, Groot or Groter. It works at once and enlarges the pages, text and
@@ -32,6 +39,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
   inside the app through the trial channel.
 
 ### Changed
+- Berea now checks for a new version every time it opens; the switch is gone. A new version shows a pop-up that
+  leads to the update card; a failed check shows a notice with the way to report it.
 - Opening a search result (Wys meer) shows the whole passage once, as a card shows it, with its references, note,
   English and Deel; before, the answer appeared twice.
 - Text can no longer be selected on cards (it worked poorly on phones); Deel replaces it.

@@ -1,0 +1,159 @@
+// SHELL TESTS: the first-start tutorial, the pop-ups after the start-up update check, and the phone's back moving
+// back inside Berea. No test reaches the internet: the update channel is a stand-in that answers like it.
+
+using System.Net;
+using System.Text;
+using Avalonia.Headless.XUnit;
+using Berea.App.Resources;
+using Berea.App.Services;
+using Berea.App.ViewModels;
+using Berea.Core.Settings;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Berea.App.Tests;
+
+/// <summary>
+/// Tests for <see cref="ShellViewModel"/>.
+/// </summary>
+public sealed class ShellTests
+{
+    /// <summary>
+    /// The tour goes step by step to "Begin", is remembered as seen, and opens again from Instellings.
+    /// </summary>
+    [AvaloniaFact]
+    public void TutorialRunsOnceAndOpensAgain()
+    {
+        using ServiceProvider services = Build(null);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { TutorialSeen = false });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+
+        TutorialViewModel tour = Assert.IsType<TutorialViewModel>(shell.Tutorial);
+        Assert.True(tour.IsFirst);
+        Assert.NotNull(tour.Icon);
+        Assert.Equal(Strings.Tour_Welcome_Title, tour.Title);
+        while (tour.NextLabel != Strings.Tour_Done)
+        {
+            tour.NextCommand.Execute(null);
+        }
+
+        tour.NextCommand.Execute(null);
+        Assert.Null(shell.Tutorial);
+        Assert.True(store.Load().TutorialSeen);
+
+        shell.Settings.ShowTutorialCommand.Execute(null);
+        Assert.NotNull(shell.Tutorial);
+        shell.Tutorial!.SkipCommand.Execute(null);
+        Assert.Null(shell.Tutorial);
+    }
+
+    /// <summary>
+    /// A failed start-up check shows the notice in Jan's exact words, with "Meld aan" opening the problem report.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task FailedCheckShowsTheOfflineNoticeAsync()
+    {
+        using ServiceProvider services = Build(null);
+        ShellViewModel shell = Seen(services);
+
+        await shell.StartAsync();
+
+        Assert.Equal(Strings.Update_Offline, shell.NoticeText);
+        Assert.StartsWith("Ons het probeer om te kyk vir nuwe weergawes", Strings.Update_Offline, StringComparison.Ordinal);
+        shell.NoticeActCommand.Execute(null);
+        Assert.False(shell.HasNotice);
+        Assert.IsType<FeedbackViewModel>(shell.CurrentPage);
+    }
+
+    /// <summary>
+    /// A newer version brings the pop-up; "Kyk" opens Instellings, which asks its view to show the update card.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task NewVersionPopUpOpensTheUpdateCardAsync()
+    {
+        const string NewVersion = """
+            {"versionCode": 999999, "version": "9.9.9", "apkUrl": "https://example.test/b.apk",
+             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 1}
+            """;
+        using ServiceProvider services = Build(NewVersion);
+        ShellViewModel shell = Seen(services);
+        bool focused = false;
+        shell.Settings.FocusUpdatesRequested += (_, _) => focused = true;
+
+        await shell.StartAsync();
+
+        Assert.True(shell.HasNotice);
+        Assert.Equal(Strings.Notice_Look, shell.NoticeActionLabel);
+        shell.NoticeActCommand.Execute(null);
+        Assert.Same(shell.Settings, shell.CurrentPage);
+        Assert.True(focused);
+    }
+
+    /// <summary>
+    /// Back goes back inside Berea step by step, and only on the feed's first card is it left to the phone.
+    /// </summary>
+    [AvaloniaFact]
+    public void BackStaysInsideBerea()
+    {
+        using ServiceProvider services = Build(null);
+        ShellViewModel shell = Seen(services);
+        shell.Feed.NextCommand.Execute(null);
+
+        shell.Library.OpenPeopleCommand.Execute(null);
+        shell.ShowLibraryCommand.Execute(null);
+        Assert.True(shell.GoBack());
+        Assert.True(shell.Library.IsHome);
+        Assert.True(shell.GoBack());
+        Assert.Same(shell.Feed, shell.CurrentPage);
+        Assert.True(shell.GoBack());
+        Assert.Equal(0, shell.Feed.SelectedIndex);
+        Assert.False(shell.GoBack());
+    }
+
+    /// <summary>
+    /// Build the app with a stand-in update channel.
+    /// </summary>
+    /// <param name="channelAnswer">What the channel answers; null for no connection.</param>
+    /// <returns>The services.</returns>
+    private static ServiceProvider Build(string? channelAnswer)
+    {
+        return AppServices.Build(s =>
+        {
+            s.AddSingleton<TimeProvider>(new FixedTime(FixedTime.MapDay));
+            s.AddSingleton(new HttpClient(new StandInChannel(channelAnswer)));
+        });
+    }
+
+    /// <summary>
+    /// Get the shell with the tour already seen, so it does not stand in the way.
+    /// </summary>
+    /// <param name="services">The services.</param>
+    /// <returns>The shell.</returns>
+    private static ShellViewModel Seen(ServiceProvider services)
+    {
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { TutorialSeen = true });
+        return services.GetRequiredService<ShellViewModel>();
+    }
+
+    /// <summary>
+    /// A stand-in for the update channel: answers with the given JSON, or fails as if there were no connection.
+    /// </summary>
+    /// <param name="answer">The JSON; null for no connection.</param>
+    private sealed class StandInChannel(string? answer) : HttpMessageHandler
+    {
+        /// <inheritdoc />
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            return answer is null
+                ? throw new HttpRequestException("No connection (test).")
+                : Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(answer, Encoding.UTF8, "application/json"),
+                });
+        }
+    }
+}

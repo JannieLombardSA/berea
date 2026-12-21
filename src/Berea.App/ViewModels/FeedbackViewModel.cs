@@ -96,7 +96,7 @@ public sealed partial class FeedbackViewModel : ViewModelBase
         _areaKeys = file.Areas;
         _sender = sender;
         _version = version.Display;
-        Areas = [.. file.Areas.Select(Word)];
+        Areas = [.. file.Areas.Select(Words.Get)];
         Frequencies = [Strings.Report_Always, Strings.Report_Sometimes, Strings.Report_Once];
         DeviceText = "Berea " + _version + ", " + RuntimeInformation.RuntimeIdentifier + ", "
             + RuntimeInformation.OSDescription;
@@ -247,15 +247,5 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     private static void Section(StringBuilder body, string heading, string text)
     {
         body.Append("### ").Append(heading).Append("\n\n").Append(text.Trim()).Append("\n\n");
-    }
-
-    /// <summary>
-    /// Look up a word by its name in the words file, for the areas listed in the feedback file.
-    /// </summary>
-    /// <param name="key">The word's name, e.g. "Area_Feed".</param>
-    /// <returns>The word in the chosen language; the name itself if the words file lacks it.</returns>
-    private static string Word(string key)
-    {
-        return Strings.ResourceManager.GetString(key, Strings.Culture) ?? key;
     }
 }

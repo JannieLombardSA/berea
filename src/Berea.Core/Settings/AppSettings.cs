@@ -52,15 +52,12 @@ public enum TextSizeChoice
 /// <param name="Motion">Whether to animate.</param>
 /// <param name="TextSize">How large to draw the text.</param>
 /// <param name="Bookmarks">The marked passages' keys, the most recently marked first; null before any.</param>
+/// <param name="TutorialSeen">Whether the first-start tutorial has been finished or skipped.</param>
 /// <param name="CatechismSection">The Sondag the reader had open last, e.g. "Sondag 3"; null before any reading.</param>
-/// <param name="CheckForUpdatesAtStart">
-/// Whether Berea asks for the newest version number each time it opens. Off by default: the check is a request
-/// to the internet, and Berea sends nothing unless the user chooses to (docs/STANDARD.md, section 10).
-/// </param>
 public sealed record AppSettings(
     LanguageChoice Language = LanguageChoice.Afrikaans,
     MotionChoice Motion = MotionChoice.FollowSystem,
-    bool CheckForUpdatesAtStart = false,
     string? CatechismSection = null,
     TextSizeChoice TextSize = TextSizeChoice.Normal,
-    IReadOnlyList<string>? Bookmarks = null);
+    IReadOnlyList<string>? Bookmarks = null,
+    bool TutorialSeen = false);

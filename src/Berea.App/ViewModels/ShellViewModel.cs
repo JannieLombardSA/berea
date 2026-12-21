@@ -3,9 +3,12 @@
 // says a new version is available.
 
 using System.ComponentModel;
+using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.Core.Feedback;
+using Berea.Core.Settings;
+using Berea.Core.Updates;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -20,8 +23,29 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// Gets or sets the screen being shown.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsSearchShown), nameof(IsSettingsShown), nameof(ShowUpdateBanner))]
+    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsSearchShown), nameof(IsSettingsShown))]
     private ViewModelBase _currentPage;
+
+    /// <summary>Gets or sets the tutorial when it is showing; null otherwise.</summary>
+    [ObservableProperty]
+    private TutorialViewModel? _tutorial;
+
+    /// <summary>Gets or sets the notice's text; null when no notice is showing.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNotice))]
+    private string? _noticeText;
+
+    /// <summary>Gets or sets the notice's action button word; null for a notice without one.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoticeAction))]
+    private string? _noticeActionLabel;
+
+    /// <summary>Gets or sets the notice's close button word.</summary>
+    [ObservableProperty]
+    private string _noticeCloseLabel = string.Empty;
+
+    /// <summary>What the notice's action button does.</summary>
+    private Action? _noticeAction;
 
     /// <summary>
     /// Create the shell with its screens.
@@ -32,14 +56,19 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <param name="settings">The settings screen.</param>
     /// <param name="motion">Whether animations should play.</param>
     /// <param name="newFeedback">Makes an empty problem report or suggestion form.</param>
+    /// <param name="tutorial">The first-start tutorial's steps.</param>
+    /// <param name="store">Where the settings are kept, to remember that the tutorial was seen.</param>
     public ShellViewModel(
         FeedViewModel feed,
         LibraryViewModel library,
         SearchViewModel search,
         SettingsViewModel settings,
         MotionPolicy motion,
-        Func<FeedbackKind, FeedbackViewModel> newFeedback)
+        Func<FeedbackKind, FeedbackViewModel> newFeedback,
+        TutorialFile tutorial,
+        SettingsStore store)
     {
+        ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(feed);
         ArgumentNullException.ThrowIfNull(library);
         ArgumentNullException.ThrowIfNull(search);
@@ -56,7 +85,24 @@ public sealed partial class ShellViewModel : ViewModelBase
         feed.ReaderRequested += (_, section) => ShowInLibrary(() => library.OpenReaderAt(section));
         feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));
         feed.PersonRequested += (_, id) => ShowInLibrary(() => library.OpenPerson(id));
-        settings.PropertyChanged += OnSettingsChanged;
+        // The tour shows by itself the first time Berea opens, and again whenever Instellings asks for it.
+        void OpenTutorial()
+        {
+            TutorialViewModel tour = new(tutorial);
+            tour.Closed += (_, _) =>
+            {
+                store.Save(store.Load() with { TutorialSeen = true });
+                Tutorial = null;
+            };
+            Tutorial = tour;
+        }
+
+        settings.TutorialRequested += (_, _) => OpenTutorial();
+        if (!store.Load().TutorialSeen)
+        {
+            OpenTutorial();
+        }
+
         settings.FeedbackRequested += (_, kind) =>
         {
             // A new, empty form each time; leaving it returns to Instellings, where it was opened from, which
@@ -101,19 +147,110 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// </summary>
     public bool IsSettingsShown => CurrentPage == Settings || CurrentPage is FeedbackViewModel;
 
-    /// <summary>
-    /// Gets a value indicating whether to show the "new version" banner: an update was found and the settings
-    /// screen, which already says so, is not on screen.
-    /// </summary>
-    public bool ShowUpdateBanner => Settings.IsUpdateAvailable && !IsSettingsShown;
+    /// <summary>Gets a value indicating whether a notice (pop-up) is on screen.</summary>
+    public bool HasNotice => NoticeText is not null;
+
+    /// <summary>Gets a value indicating whether the notice has an action button besides closing.</summary>
+    public bool HasNoticeAction => NoticeActionLabel is not null;
 
     /// <summary>
-    /// Do what is due once the app is on screen: the update check, if the user switched it on.
+    /// Do what is due once the app is on screen: look for a new version, every time Berea opens. A new version
+    /// brings a pop-up whose "Kyk" opens Instellings at the update card; a failed check brings a notice.
     /// </summary>
     /// <returns>A task that finishes when the check is done.</returns>
-    public Task StartAsync()
+    public async Task StartAsync()
     {
-        return Settings.CheckAtStartIfWantedAsync();
+        UpdateCheckStatus status = await Settings.CheckAtStartAsync().ConfigureAwait(true);
+        if (status == UpdateCheckStatus.UpdateAvailable)
+        {
+            ShowNotice(Settings.UpdateStatus, Strings.Notice_Look, Strings.Notice_Later, () =>
+            {
+                CurrentPage = Settings;
+                Settings.FocusUpdates();
+            });
+        }
+        else if (status == UpdateCheckStatus.Failed)
+        {
+            ShowNotice(Strings.Update_Offline, Strings.Notice_Report, Strings.Notice_Ok, () =>
+                Settings.OpenFeedbackCommand.Execute(FeedbackKind.Problem));
+        }
+    }
+
+    /// <summary>
+    /// Go back one step inside Berea, for the phone's back button or gesture: close a pop-up, leave a form or an
+    /// open library page, return to the feed, or turn back a card. Only on the feed's first card is there nothing
+    /// left to go back to.
+    /// </summary>
+    /// <returns>True when Berea went back; false when the phone may do its own back (leave the app).</returns>
+    public bool GoBack()
+    {
+        if (Tutorial is not null)
+        {
+            Tutorial.SkipCommand.Execute(null);
+        }
+        else if (HasNotice)
+        {
+            CloseNotice();
+        }
+        else if (CurrentPage is FeedbackViewModel form)
+        {
+            form.BackCommand.Execute(null);
+        }
+        else if (CurrentPage == Library && !Library.IsHome)
+        {
+            Library.BackCommand.Execute(null);
+        }
+        else if (CurrentPage != Feed)
+        {
+            CurrentPage = Feed;
+        }
+        else if (Feed.PreviousCommand.CanExecute(null))
+        {
+            Feed.PreviousCommand.Execute(null);
+        }
+        else
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Show a notice over the screen.
+    /// </summary>
+    /// <param name="text">What it says.</param>
+    /// <param name="actionLabel">The action button's word, e.g. "Kyk".</param>
+    /// <param name="closeLabel">The close button's word, e.g. "Later".</param>
+    /// <param name="action">What the action button does; the notice closes first.</param>
+    private void ShowNotice(string text, string actionLabel, string closeLabel, Action action)
+    {
+        _noticeAction = action;
+        NoticeActionLabel = actionLabel;
+        NoticeCloseLabel = closeLabel;
+        NoticeText = text;
+    }
+
+    /// <summary>
+    /// Close the notice and do what its action button stands for.
+    /// </summary>
+    [RelayCommand]
+    private void NoticeAct()
+    {
+        Action? action = _noticeAction;
+        CloseNotice();
+        action?.Invoke();
+    }
+
+    /// <summary>
+    /// Close the notice.
+    /// </summary>
+    [RelayCommand]
+    private void CloseNotice()
+    {
+        NoticeText = null;
+        NoticeActionLabel = null;
+        _noticeAction = null;
     }
 
     /// <summary>
@@ -165,18 +302,5 @@ public sealed partial class ShellViewModel : ViewModelBase
     private void ShowSettings()
     {
         CurrentPage = Settings;
-    }
-
-    /// <summary>
-    /// Show or hide the banner when an update is found.
-    /// </summary>
-    /// <param name="sender">The settings screen.</param>
-    /// <param name="e">Which property changed.</param>
-    private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(SettingsViewModel.IsUpdateAvailable))
-        {
-            OnPropertyChanged(nameof(ShowUpdateBanner));
-        }
     }
 }

@@ -1,0 +1,37 @@
+{
+  "_about": "The first-start tutorial, step by step: the icon each step shows (a geometry in Styles/Berea.axaml) and the name of its words in Resources/Strings.resx; '<name>_Title' and '<name>_Text' are looked up.",
+  "steps": [
+    {
+      "icon": "IconSuggest",
+      "words": "Tour_Welcome"
+    },
+    {
+      "icon": "IconFeed",
+      "words": "Tour_Feed"
+    },
+    {
+      "icon": "IconLibrary",
+      "words": "Tour_Library"
+    },
+    {
+      "icon": "IconSearch",
+      "words": "Tour_Search"
+    },
+    {
+      "icon": "IconEnglish",
+      "words": "Tour_English"
+    },
+    {
+      "icon": "IconBookmark",
+      "words": "Tour_Bookmark"
+    },
+    {
+      "icon": "IconShare",
+      "words": "Tour_Share"
+    },
+    {
+      "icon": "IconSettings",
+      "words": "Tour_Settings"
+    }
+  ]
+}

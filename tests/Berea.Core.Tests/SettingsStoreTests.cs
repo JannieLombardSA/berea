@@ -33,7 +33,7 @@ public sealed class SettingsStoreTests : IDisposable
         AppSettings settings = new SettingsStore(_folder).Load();
         Assert.Equal(LanguageChoice.Afrikaans, settings.Language);
         Assert.Equal(MotionChoice.FollowSystem, settings.Motion);
-        Assert.False(settings.CheckForUpdatesAtStart);
+        Assert.Equal(TextSizeChoice.Normal, settings.TextSize);
     }
 
     /// <summary>
@@ -43,7 +43,7 @@ public sealed class SettingsStoreTests : IDisposable
     public void SavedSettingsLoadAgain()
     {
         SettingsStore store = new(_folder);
-        AppSettings chosen = new(LanguageChoice.English, MotionChoice.Off, CheckForUpdatesAtStart: true);
+        AppSettings chosen = new(LanguageChoice.English, MotionChoice.Off, TextSize: TextSizeChoice.Larger);
         store.Save(chosen);
         Assert.Equal(chosen, new SettingsStore(_folder).Load());
     }

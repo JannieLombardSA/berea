@@ -304,6 +304,33 @@ classes. There are never separate views per platform.
   removes transitions and shows each animated card's final frame. Short
   opacity fades may stay.
 
+**Icons** (`Styles/Berea.axaml`, one geometry each, drawn as woodcut-style line work on a 48 × 48 grid; every
+object is one a reader of the 1500s would know):
+
+| Action | Icon |
+|---|---|
+| Stroom, Biblioteek, Soek, Instellings (menu) | scroll, book on a lectern, reading glass, key |
+| Deel | sealed letter |
+| Boekmerk | ribbon in a closed book |
+| Wys Engels | facing pages, A and E |
+| Terug | printers' pointing hand |
+| Meld 'n probleem aan, Stel iets voor | bell, candle |
+| Opdatering | printing press |
+
+Icon-only buttons carry their name for screen readers (`AutomationProperties.Name`) and as a tooltip.
+
+**On Android** Berea runs full screen (sticky immersive). Both side edges are kept from the back gesture
+(`MainActivity`), so turning a card never closes the app; the swipe home from the bottom always works. The
+phone's back moves back inside Berea (`ShellViewModel.GoBack`) and only leaves the app from the feed's first
+card.
+
+**Start-up:**
+
+- **The first time,** a short tutorial (`Assets/Tutorial/tutorial.json`) shows the menu icons, swiping,
+  Wys Engels, Boekmerk, Deel and Instellings. It can be skipped and opened again from Instellings.
+- **Every time,** Berea checks for a new version. A new version shows a pop-up whose *Kyk* opens Instellings
+  at the update card. A failed check shows Jan's notice word for word (`Update_Offline`), with *Meld aan*.
+
 **The feed:**
 
 - 10–20 cards a day, paged one per sideways swipe, with previous and next
@@ -373,7 +400,7 @@ classes. There are never separate views per platform.
 | What | When | Where to |
 |---|---|---|
 | Pack downloads (request only, no identifier) | When the user downloads a work | The pack host |
-| Update check: a plain download of `version.json`, then of the APK (no identifier) | When the user taps *Kyk vir opdaterings*, or at start-up if they switched *Kyk self wanneer Berea oopmaak* on (off by default) | GitHub Releases |
+| Update check: a plain download of `version.json`, then of the APK (no identifier) | Every time Berea opens (always on, Jan's decision of 21 Dec 2026), and when the user taps *Kyk vir opdaterings*. The check sends nothing about the user. | GitHub Releases |
 | A problem report or suggestion | Only when the user presses Send | Berea's feedback endpoint |
 | Weekly component counts | Only if the user switched them on (off by default) | Berea's counter endpoint |
 | Encrypted sync data | Only if the user chose that sync method (1.1) | The chosen folder, the other device, or the sync server |
@@ -441,7 +468,8 @@ These are the plan's principles, written as rules for whoever prepares a text.
 4. **No Bible text.** Scripture references only.
 5. **History comes from primary sources,** and every person is described by
    their own church and convictions. Commentary and later opinion are not
-   sources.
+   sources. Wikipedia and Britannica are never a source for history or
+   science: they may only lead to sources (and to period portraits).
 6. **Copyright is checked before a text goes in a pack.** The pack records
    the licence or permission.
    - Engelbrecht (1953) is under copyright until the end of 2027. It is used
@@ -465,6 +493,13 @@ These are the plan's principles, written as rules for whoever prepares a text.
     - a portrait only if it is a period likeness in the public domain (a
       painting, engraving or old photograph), with its source and licence
       recorded; otherwise a plain frame with the name, never an invented face
+11. **"Op hierdie dag" entries** (`Assets/Feed/feed.json`, `days`) are only about
+    the faith and church life of the Christian Afrikaner: worship, baptism,
+    schooling in the faith, ministers, burial and comfort, vows, letters of
+    faith. Each one states plainly what the source says and no more (for
+    example, Louis Tregardt's diary records no services, so no card claims
+    one). Quotations are a few words from a public-domain original, in its own
+    spelling. Each entry has its source with page numbers.
 
 ## 12. Testing
 

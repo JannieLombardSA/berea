@@ -1,6 +1,7 @@
 // SETTINGS SCREEN (Instellings): language, text size, animations, updates, and the way to report a problem or
 // suggest something. Every choice is saved on the device the moment it is made. Text size works at once; language
-// and animations take effect the next time Berea opens, which the screen says plainly.
+// and animations take effect the next time Berea opens, which the screen says plainly. Berea always looks for a
+// new version when it opens (the shell asks this screen to); there is no switch for it.
 
 using System.Globalization;
 using System.Text;
@@ -49,7 +50,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>Gets or sets the settings as they are now.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAfrikaans), nameof(IsEnglish), nameof(IsMotionSystem), nameof(IsMotionOn),
-        nameof(IsMotionOff), nameof(CheckForUpdatesAtStart), nameof(RestartNeeded), nameof(IsTextNormal),
+        nameof(IsMotionOff), nameof(RestartNeeded), nameof(IsTextNormal),
         nameof(IsTextLarge), nameof(IsTextLarger), nameof(TextScale))]
     private AppSettings _current;
 
@@ -181,23 +182,27 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _ => 1.0,
     };
 
-    /// <summary>Gets or sets a value indicating whether Berea checks for updates each time it opens.</summary>
-    public bool CheckForUpdatesAtStart
+    /// <summary>Raised when the person wants to see the tutorial again; the shell shows it.</summary>
+    public event EventHandler? TutorialRequested;
+
+    /// <summary>Raised when the update card should be brought into view, e.g. after "Kyk" on the pop-up.</summary>
+    public event EventHandler? FocusUpdatesRequested;
+
+    /// <summary>
+    /// Look for a new version; called once by the shell each time Berea opens.
+    /// </summary>
+    /// <returns>How the check went, so the shell can show the pop-up or the notice.</returns>
+    public Task<UpdateCheckStatus> CheckAtStartAsync()
     {
-        get => Current.CheckForUpdatesAtStart;
-        set => Choose(Current with { CheckForUpdatesAtStart = value });
+        return CheckForUpdatesAsync();
     }
 
     /// <summary>
-    /// Check for an update when Berea opens, if the user switched that on. Called once by the shell.
+    /// Ask the view to bring the update card into view.
     /// </summary>
-    /// <returns>A task that finishes when the check is done.</returns>
-    public async Task CheckAtStartIfWantedAsync()
+    public void FocusUpdates()
     {
-        if (Current.CheckForUpdatesAtStart)
-        {
-            await CheckForUpdatesAsync().ConfigureAwait(true);
-        }
+        FocusUpdatesRequested?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
@@ -212,17 +217,16 @@ public sealed partial class SettingsViewModel : ViewModelBase
         {
             Language = value.Language,
             Motion = value.Motion,
-            CheckForUpdatesAtStart = value.CheckForUpdatesAtStart,
             TextSize = value.TextSize,
         });
     }
 
     /// <summary>
-    /// Ask the update channel whether a newer version exists.
+    /// Ask the update channel whether a newer version exists, and show the answer on the update card.
     /// </summary>
-    /// <returns>A task that finishes when the answer is shown.</returns>
+    /// <returns>How the check went.</returns>
     [RelayCommand(CanExecute = nameof(CanCheck))]
-    private async Task CheckForUpdatesAsync()
+    private async Task<UpdateCheckStatus> CheckForUpdatesAsync()
     {
         IsBusy = true;
         UpdateStatus = Strings.Update_Checking;
@@ -248,6 +252,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
             _ => Strings.Update_Failed,
         };
         IsBusy = false;
+        return result.Status;
     }
 
     /// <summary>
@@ -278,6 +283,15 @@ public sealed partial class SettingsViewModel : ViewModelBase
             _ => Strings.Update_Failed,
         };
         IsBusy = false;
+    }
+
+    /// <summary>
+    /// Show the first-start tutorial again.
+    /// </summary>
+    [RelayCommand]
+    private void ShowTutorial()
+    {
+        TutorialRequested?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>

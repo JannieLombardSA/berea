@@ -1,0 +1,27 @@
+<!--
+  HISTORY DAY CARD ("Op hierdie dag"): the date, the title, what happened, any words from the original in their
+  own spelling, and the source.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:controls="using:Berea.App.Controls"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.HistoryDayCardView"
+             x:DataType="vm:HistoryDayCardViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border Classes="card" VerticalAlignment="Top">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="heading" Text="{Binding Heading}" />
+        <TextBlock Classes="label" Text="{Binding DateText}" />
+        <Border Classes="rule" />
+        <TextBlock Classes="title" Text="{Binding Entry.Title}" Margin="0,6,0,0" />
+        <TextBlock Classes="body" Text="{Binding Entry.Text}" />
+        <TextBlock Classes="english" IsVisible="{Binding HasQuote}" Text="{Binding Entry.Quote}" />
+        <TextBlock Classes="credit" Text="{Binding Entry.Source}" />
+        <controls:ShareButton Classes="link icon" HorizontalAlignment="Left" Margin="0,8,0,0" ShareText="{Binding ShareText}" />
+        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

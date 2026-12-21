@@ -1,6 +1,6 @@
 <!--
-  THE SHELL: the current screen, with the bottom navigation under it and, when a new version was found at start-up,
-  a banner above it. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
+  THE SHELL: the current screen, with the bottom navigation under it, and above everything the notice (pop-up)
+  when there is one: a new version found at start-up, or a failed check. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -10,14 +10,6 @@
              x:DataType="vm:ShellViewModel">
   <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}">
     <Grid RowDefinitions="Auto,*,Auto">
-      <!-- New version banner: opens Instellings, where the update is installed. -->
-      <Border Grid.Row="0" Classes="banner" IsVisible="{Binding ShowUpdateBanner}">
-        <Grid ColumnDefinitions="*,Auto">
-          <TextBlock Grid.Column="0" Classes="banner" Text="{x:Static res:Strings.Update_Banner}" />
-          <Button Grid.Column="1" Classes="link" Content="{x:Static res:Strings.Update_BannerShow}"
-                  Command="{Binding ShowSettingsCommand}" />
-        </Grid>
-      </Border>
 
       <!-- The pages, drawn at the chosen text size (Instellings, Teksgrootte); the menu bar keeps its size. -->
       <LayoutTransformControl Grid.Row="1">
@@ -34,24 +26,56 @@
           <Button Grid.Column="0" Classes="nav" Classes.selected="{Binding IsFeedShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Feed}" ToolTip.Tip="{x:Static res:Strings.Nav_Feed}"
                   Command="{Binding ShowFeedCommand}">
-            <Path Data="{StaticResource IconFeed}" />
+            <Path Classes="icon" Data="{StaticResource IconFeed}" />
           </Button>
           <Button Grid.Column="1" Classes="nav" Classes.selected="{Binding IsLibraryShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Library}" ToolTip.Tip="{x:Static res:Strings.Nav_Library}"
                   Command="{Binding ShowLibraryCommand}">
-            <Path Data="{StaticResource IconLibrary}" />
+            <Path Classes="icon" Data="{StaticResource IconLibrary}" />
           </Button>
           <Button Grid.Column="2" Classes="nav" Classes.selected="{Binding IsSearchShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Search}" ToolTip.Tip="{x:Static res:Strings.Nav_Search}"
                   Command="{Binding ShowSearchCommand}">
-            <Path Data="{StaticResource IconSearch}" />
+            <Path Classes="icon" Data="{StaticResource IconSearch}" />
           </Button>
           <Button Grid.Column="3" Classes="nav" Classes.selected="{Binding IsSettingsShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}" ToolTip.Tip="{x:Static res:Strings.Nav_Settings}"
                   Command="{Binding ShowSettingsCommand}">
-            <Path Data="{StaticResource IconSettings}" />
+            <Path Classes="icon" Data="{StaticResource IconSettings}" />
           </Button>
         </Grid>
+      </Border>
+
+      <!-- The first-start tutorial, over the screen. -->
+      <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding Tutorial, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Border Classes="card notice" DataContext="{Binding Tutorial}" x:DataType="vm:TutorialViewModel">
+          <StackPanel Spacing="12">
+            <Path Classes="tour" Data="{Binding Icon}" />
+            <TextBlock Classes="heading" HorizontalAlignment="Center" Text="{Binding Title}" />
+            <TextBlock Classes="body" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Text}" />
+            <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Position}" />
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+              <Button Grid.Column="0" Classes="link" Content="{x:Static res:Strings.Tour_Skip}" Command="{Binding SkipCommand}" />
+              <Button Grid.Column="2" Classes="link" Margin="0,0,8,0" IsVisible="{Binding !IsFirst}"
+                      Content="{x:Static res:Strings.Tour_Previous}" Command="{Binding PreviousCommand}" />
+              <Button Grid.Column="3" Classes="primary" Content="{Binding NextLabel}" Command="{Binding NextCommand}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Border>
+
+      <!-- The notice (pop-up), over everything. -->
+      <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding HasNotice}">
+        <Border Classes="card notice">
+          <StackPanel Spacing="14">
+            <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding NoticeText}" />
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+              <Button Classes="link" Content="{Binding NoticeCloseLabel}" Command="{Binding CloseNoticeCommand}" />
+              <Button Classes="primary" IsVisible="{Binding HasNoticeAction}" Content="{Binding NoticeActionLabel}"
+                      Command="{Binding NoticeActCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
       </Border>
     </Grid>
   </Border>

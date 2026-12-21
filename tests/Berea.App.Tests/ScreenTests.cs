@@ -15,6 +15,7 @@ using Berea.App.ViewModels;
 using Berea.App.Views;
 using Berea.Core.Feedback;
 using Berea.Core.Platform;
+using Berea.Core.Settings;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Berea.App.Tests;
@@ -39,6 +40,8 @@ public sealed class ScreenTests
     public void EveryScreenDraws()
     {
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { TutorialSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         Window window = Show(shell);
 
@@ -90,6 +93,12 @@ public sealed class ScreenTests
         Run(0.3);
         Save(window, "feedback-3-suggest");
 
+        // The first-start tutorial, opened again from Instellings.
+        shell.Settings.ShowTutorialCommand.Execute(null);
+        Run(0.3);
+        Save(window, "tutorial");
+        shell.Tutorial!.SkipCommand.Execute(null);
+
         // The largest text size, on the day's first card, then back to normal for the other tests.
         shell.Settings.IsTextLarger = true;
         shell.ShowFeedCommand.Execute(null);
@@ -109,6 +118,8 @@ public sealed class ScreenTests
     public void DeelMakesAPictureOfTheCard()
     {
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { TutorialSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         RecordingShareService sharer = new();
         Controls.ShareButton.Service = sharer;

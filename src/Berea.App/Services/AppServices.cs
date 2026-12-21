@@ -45,7 +45,8 @@ public static class AppServices
         services.AddSingleton<Bookmarks>();
 
         // One HTTP client for the whole app. It sends the app's name and version and nothing else about the user.
-        services.AddSingleton(provider => CreateHttpClient(provider.GetRequiredService<AppVersion>()));
+        // TryAdd: the tests give their own, which never touches the internet.
+        services.TryAddSingleton(provider => CreateHttpClient(provider.GetRequiredService<AppVersion>()));
         services.AddSingleton(provider => new UpdateChecker(
             provider.GetRequiredService<HttpClient>(), UpdateChecker.TrialChannel));
         services.AddSingleton(provider => new UpdateDownloader(provider.GetRequiredService<HttpClient>()));
@@ -75,6 +76,7 @@ public static class AppServices
             provider.GetRequiredService<FeedbackSender>(),
             provider.GetRequiredService<AppVersion>()));
 
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadTutorial());
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();
         services.AddSingleton<LibraryViewModel>();

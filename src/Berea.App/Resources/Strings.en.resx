@@ -39,8 +39,6 @@
   <data name="Settings_Updates" xml:space="preserve"><value>Updates</value><comment>Heading: updates.</comment></data>
   <data name="Settings_Version" xml:space="preserve"><value>Version {0}</value><comment>{0} = this installation's version, e.g. 0.1.0-proef.12.</comment></data>
   <data name="Settings_CheckNow" xml:space="preserve"><value>Check for updates</value><comment>Button: ask whether a newer version exists.</comment></data>
-  <data name="Settings_AutoCheck" xml:space="preserve"><value>Check by itself when Berea opens</value><comment>Switch: check for updates at start-up. Off by default.</comment></data>
-  <data name="Settings_AutoCheckHint" xml:space="preserve"><value>Berea only asks which version is the newest. Nothing about you is sent.</value><comment>Explains what the update check sends.</comment></data>
   <data name="Update_Checking" xml:space="preserve"><value>Checking …</value><comment>Shown while checking for updates.</comment></data>
   <data name="Update_UpToDate" xml:space="preserve"><value>You have the newest version.</value><comment>Result of an update check.</comment></data>
   <data name="Update_Available" xml:space="preserve"><value>Version {0} is available.</value><comment>{0} = the new version.</comment></data>
@@ -50,8 +48,6 @@
   <data name="Update_Permission" xml:space="preserve"><value>Allow Berea to install apps, come back and tap ‘Download and install’ again.</value><comment>Android must allow Berea to install apps; its setting has been opened.</comment></data>
   <data name="Update_Opened" xml:space="preserve"><value>Follow the steps on the screen to install the update.</value><comment>The phone's installer is open.</comment></data>
   <data name="Update_NotSupported" xml:space="preserve"><value>On the computer Berea cannot update itself yet. That comes later.</value><comment>Desktop: installing from inside the app is not available yet.</comment></data>
-  <data name="Update_Banner" xml:space="preserve"><value>A new version of Berea is available.</value><comment>Banner at the top of the app when an update is found at start-up.</comment></data>
-  <data name="Update_BannerShow" xml:space="preserve"><value>Show</value><comment>Banner button: opens Instellings.</comment></data>
   <data name="Nav_Library" xml:space="preserve"><value>Library</value><comment>Bottom navigation: the library.</comment></data>
   <data name="Library_CatechismHint" xml:space="preserve"><value>Read Sunday by Sunday, with the English source and the Scripture references.</value><comment>Library home: what the Catechism reader offers.</comment></data>
   <data name="Library_People" xml:space="preserve"><value>People</value><comment>Library home and gallery heading.</comment></data>
@@ -126,4 +122,36 @@
   <data name="Library_BookmarksHint" xml:space="preserve"><value>The questions you have marked, to read again.</value><comment>Library home: what the bookmarks page offers.</comment></data>
   <data name="Bookmarks_Empty" xml:space="preserve"><value>Nothing marked yet. Press Bookmark under a question, and it is kept here.</value><comment>Bookmarks page when empty.</comment></data>
   <data name="Feedback_Thanks" xml:space="preserve"><value>Thank you! Your message has been sent.</value><comment>Shown on the feedback card in Instellings once a report or suggestion was sent.</comment></data>
+  <data name="Day_Today" xml:space="preserve"><value>On this day</value><comment>Heading of the history card when the entry fell on today's date.</comment></data>
+  <data name="Day_Other" xml:space="preserve"><value>From our history of faith</value><comment>Heading of the history card on other days.</comment></data>
+  <data name="Day_Culture" xml:space="preserve"><value>en-ZA</value><comment>Culture used to write the history card's date; not shown.</comment></data>
+  <data name="Update_Offline" xml:space="preserve"><value>We tried to check for new versions, but it seems the internet is down or there is a connection error. If your internet does work and the problem continues, please report it so that the production team can look into it. Sorry for the inconvenience.</value><comment>Notice when the start-up update check fails. Afrikaans wording as Jan gave it; do not change.</comment></data>
+  <data name="Notice_Look" xml:space="preserve"><value>Look</value><comment>Pop-up button: opens Instellings at the update card.</comment></data>
+  <data name="Notice_Later" xml:space="preserve"><value>Later</value><comment>Pop-up button: closes it.</comment></data>
+  <data name="Notice_Ok" xml:space="preserve"><value>OK</value><comment>Notice button: closes it.</comment></data>
+  <data name="Notice_Report" xml:space="preserve"><value>Report it</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea checks for a new version every time it opens. Only the version number is asked for; nothing about you is sent.</value><comment>Under the update card's heading.</comment></data>
+  <data name="Nav_Back" xml:space="preserve"><value>Back</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
+  <data name="Tour_Welcome_Title" xml:space="preserve"><value>Welcome to Berea</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Welcome_Text" xml:space="preserve"><value>A Bible study guide to use with your own Bible: the Heidelberg Catechism, the people of the Reformation and our history of faith. Here is a short tour.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Feed_Text" xml:space="preserve"><value>Every day brings new cards. Swipe left or right to turn them, or press the buttons under the card.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Library_Title" xml:space="preserve"><value>Biblioteek (library)</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Library_Text" xml:space="preserve"><value>Read the Catechism Sunday by Sunday, meet the people, and find your bookmarks again.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Search_Title" xml:space="preserve"><value>Search</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Search_Text" xml:space="preserve"><value>Search everything, in Afrikaans or in the English source.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_English_Title" xml:space="preserve"><value>Show English</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_English_Text" xml:space="preserve"><value>The open pages under a question show the English source next to the Afrikaans, so you can compare for yourself.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Bookmark_Title" xml:space="preserve"><value>Bookmark</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Bookmark_Text" xml:space="preserve"><value>The ribbon marks a question. Your bookmarks stay on your device only.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Share_Title" xml:space="preserve"><value>Share</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Share_Text" xml:space="preserve"><value>The sealed letter shares a card as a picture, just as it looks, on WhatsApp or Facebook.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Settings_Title" xml:space="preserve"><value>Settings</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Settings_Text" xml:space="preserve"><value>Here you choose the text size and language, see new versions, and report a problem or suggest something. You can see this tour again here.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Next" xml:space="preserve"><value>Next</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Previous" xml:space="preserve"><value>Back</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Skip" xml:space="preserve"><value>Skip</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Done" xml:space="preserve"><value>Start</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Position" xml:space="preserve"><value>{0} of {1}</value><comment>First-start tutorial.</comment></data>
+  <data name="Settings_Tour" xml:space="preserve"><value>Show the tour again</value><comment>First-start tutorial.</comment></data>
 </root>

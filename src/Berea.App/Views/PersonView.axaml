@@ -38,8 +38,7 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <controls:ShareButton Classes="link" HorizontalAlignment="Left" Margin="0,12,0,0"
-                              Content="{x:Static res:Strings.Card_Share}" ShareText="{Binding ShareText}" />
+        <controls:ShareButton Classes="link icon" HorizontalAlignment="Left" Margin="0,12,0,0" ShareText="{Binding ShareText}" />
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
     </Border>

@@ -12,7 +12,9 @@ namespace Berea.App.Feed;
 /// <param name="Map">The journey drawn on an old map.</param>
 /// <param name="Timelines">Timelines of key years; one is shown each day, in turn.</param>
 /// <param name="Facts">Short, sourced facts for the "Weet jy?" cards; two are shown each day, in turn.</param>
-public sealed record FeedContent(CardSource Map, IReadOnlyList<CardSource> Timelines, IReadOnlyList<FactSource> Facts);
+/// <param name="Days">The dated entries for "Op hierdie dag", in calendar order.</param>
+public sealed record FeedContent(
+    CardSource Map, IReadOnlyList<CardSource> Timelines, IReadOnlyList<FactSource> Facts, IReadOnlyList<DaySource> Days);
 
 /// <summary>
 /// The content of a map or timeline card.
@@ -63,6 +65,25 @@ public sealed record TimelineEntrySource(string Year, string Text);
 public sealed record FactSource(string Text, string Source);
 
 /// <summary>
+/// One day in the faith history of the Christian Afrikaner, for the "Op hierdie dag" card. Every entry names its
+/// source; a quotation, if any, is from a public-domain original and stays in its own spelling.
+/// </summary>
+/// <param name="Month">The month, 1 to 12.</param>
+/// <param name="Day">The day of the month.</param>
+/// <param name="Year">The year it happened.</param>
+/// <param name="Title">A short title.</param>
+/// <param name="Text">What happened, in a few sentences, in Berea's own words.</param>
+/// <param name="Quote">A few words from the original, or null.</param>
+/// <param name="Source">Where it comes from, with page numbers.</param>
+public sealed record DaySource(int Month, int Day, int Year, string Title, string Text, string? Quote, string Source)
+{
+    /// <summary>
+    /// Gets the date it happened. Used for showing it; 29 February does not occur in the entries.
+    /// </summary>
+    public DateOnly Date => new(Year, Month, Day);
+}
+
+/// <summary>
 /// The Persone file.
 /// </summary>
 /// <param name="Note">A note about the profiles as a whole, shown at the top of the gallery.</param>
@@ -100,12 +121,26 @@ public sealed record PersonSource(
 public sealed record FeedbackFile(string RelayUrl, IReadOnlyList<string> Areas);
 
 /// <summary>
+/// The first-start tutorial (Assets/Tutorial/tutorial.json).
+/// </summary>
+/// <param name="Steps">The steps, in order.</param>
+public sealed record TutorialFile(IReadOnlyList<TutorialStepSource> Steps);
+
+/// <summary>
+/// One tutorial step.
+/// </summary>
+/// <param name="Icon">The name of the icon's geometry in the style file, e.g. "IconFeed".</param>
+/// <param name="Words">The name of its words: "<c>Words</c>_Title" and "<c>Words</c>_Text" in the words file.</param>
+public sealed record TutorialStepSource(string Icon, string Words);
+
+/// <summary>
 /// The content files' JSON shapes, generated at build time so Android trimming keeps them working.
 /// </summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(FeedContent))]
 [JsonSerializable(typeof(PeopleFile))]
 [JsonSerializable(typeof(FeedbackFile))]
+[JsonSerializable(typeof(TutorialFile))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext
 {
 }

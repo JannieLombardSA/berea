@@ -35,10 +35,15 @@
     </StackPanel>
 
     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
-      <Button Classes="link" Content="{x:Static res:Strings.Card_ShowEnglish}" Command="{Binding ToggleEnglishCommand}" />
-      <Button Classes="link" Classes.marked="{Binding IsMarked}" Content="{Binding MarkLabel}"
-              Command="{Binding ToggleMarkCommand}" />
-      <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}" ShareText="{Binding ShareText}" />
+      <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
+              AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}" ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
+        <Path Classes="icon" Data="{StaticResource IconEnglish}" />
+      </Button>
+      <Button Classes="link icon" Classes.marked="{Binding IsMarked}" Command="{Binding ToggleMarkCommand}"
+              AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
+        <Path Classes="icon" Data="{StaticResource IconBookmark}" />
+      </Button>
+      <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
     </StackPanel>
     <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
   </StackPanel>

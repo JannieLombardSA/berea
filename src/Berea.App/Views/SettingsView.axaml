@@ -55,14 +55,17 @@
                  IsVisible="{Binding RestartNeeded}" Text="{x:Static res:Strings.Settings_RestartNotice}" />
 
       <!-- Updates. -->
-      <Border Classes="card">
+      <Border x:Name="UpdatesCard" Classes="card">
         <StackPanel Spacing="8">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Updates}" />
           <TextBlock Classes="body" Text="{Binding VersionText}" />
-          <CheckBox Content="{x:Static res:Strings.Settings_AutoCheck}" IsChecked="{Binding CheckForUpdatesAtStart}" />
-          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_AutoCheckHint}" />
-          <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0"
-                  Content="{x:Static res:Strings.Settings_CheckNow}" Command="{Binding CheckForUpdatesCommand}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_UpdatesHint}" />
+          <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0" Command="{Binding CheckForUpdatesCommand}">
+            <StackPanel Classes="iconText">
+              <Path Classes="icon" Data="{StaticResource IconUpdate}" />
+              <TextBlock Text="{x:Static res:Strings.Settings_CheckNow}" />
+            </StackPanel>
+          </Button>
           <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding UpdateStatus}" />
           <ProgressBar Minimum="0" Maximum="100" Value="{Binding DownloadPercent}" IsVisible="{Binding IsDownloading}" />
           <Button Classes="primary" HorizontalAlignment="Left" IsVisible="{Binding IsUpdateAvailable}"
@@ -75,10 +78,26 @@
         <StackPanel Spacing="8">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Feedback_Heading}" />
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_Intro}" />
-          <Button Classes="link" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Report}"
-                  Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Problem}" />
-          <Button Classes="link" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Suggest}"
-                  Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Suggestion}" />
+          <Button Classes="link" HorizontalAlignment="Left"
+                  Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Problem}">
+            <StackPanel Classes="iconText">
+              <Path Classes="icon" Data="{StaticResource IconReport}" />
+              <TextBlock Text="{x:Static res:Strings.Feedback_Report}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="link" HorizontalAlignment="Left"
+                  Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Suggestion}">
+            <StackPanel Classes="iconText">
+              <Path Classes="icon" Data="{StaticResource IconSuggest}" />
+              <TextBlock Text="{x:Static res:Strings.Feedback_Suggest}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="link" HorizontalAlignment="Left" Command="{Binding ShowTutorialCommand}">
+            <StackPanel Classes="iconText">
+              <Path Classes="icon" Data="{StaticResource IconSuggest}" />
+              <TextBlock Text="{x:Static res:Strings.Settings_Tour}" />
+            </StackPanel>
+          </Button>
           <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FeedbackNotice}"
                      IsVisible="{Binding FeedbackNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         </StackPanel>

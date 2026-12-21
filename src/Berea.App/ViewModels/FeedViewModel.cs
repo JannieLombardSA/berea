@@ -64,6 +64,11 @@ public sealed partial class FeedViewModel : ViewModelBase
             Cards.Add(new CatechismCardViewModel(catechism.Title, question, bookmarks));
         }
 
+        if (plan.HistoryDay is not null)
+        {
+            Cards.Add(new HistoryDayCardViewModel(plan.HistoryDay, plan.IsToday));
+        }
+
         Cards.Add(new PersonCardViewModel(plan.Person, id => PersonRequested?.Invoke(this, id)));
         Cards.Add(new FactCardViewModel(plan.Facts[0]));
         Cards.Add(new TimelineCardViewModel(plan.Timeline));

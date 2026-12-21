@@ -39,8 +39,6 @@
   <data name="Settings_Updates" xml:space="preserve"><value>Opdaterings</value><comment>Heading: updates.</comment></data>
   <data name="Settings_Version" xml:space="preserve"><value>Weergawe {0}</value><comment>{0} = this installation's version, e.g. 0.1.0-proef.12.</comment></data>
   <data name="Settings_CheckNow" xml:space="preserve"><value>Kyk vir opdaterings</value><comment>Button: ask whether a newer version exists.</comment></data>
-  <data name="Settings_AutoCheck" xml:space="preserve"><value>Kyk self wanneer Berea oopmaak</value><comment>Switch: check for updates at start-up. Off by default.</comment></data>
-  <data name="Settings_AutoCheckHint" xml:space="preserve"><value>Berea vra net watter weergawe die nuutste is. Niks oor jou word gestuur nie.</value><comment>Explains what the update check sends.</comment></data>
   <data name="Update_Checking" xml:space="preserve"><value>Kyk …</value><comment>Shown while checking for updates.</comment></data>
   <data name="Update_UpToDate" xml:space="preserve"><value>Jy het die nuutste weergawe.</value><comment>Result of an update check.</comment></data>
   <data name="Update_Available" xml:space="preserve"><value>Weergawe {0} is beskikbaar.</value><comment>{0} = the new version.</comment></data>
@@ -50,8 +48,6 @@
   <data name="Update_Permission" xml:space="preserve"><value>Laat Berea toe om programme te installeer, kom terug en tik weer op ‘Laai af en installeer’.</value><comment>Android must allow Berea to install apps; its setting has been opened.</comment></data>
   <data name="Update_Opened" xml:space="preserve"><value>Volg die stappe op die skerm om die opdatering te installeer.</value><comment>The phone's installer is open.</comment></data>
   <data name="Update_NotSupported" xml:space="preserve"><value>Op die rekenaar kan Berea homself nog nie opdateer nie. Dit kom later.</value><comment>Desktop: installing from inside the app is not available yet.</comment></data>
-  <data name="Update_Banner" xml:space="preserve"><value>’n Nuwe weergawe van Berea is beskikbaar.</value><comment>Banner at the top of the app when an update is found at start-up.</comment></data>
-  <data name="Update_BannerShow" xml:space="preserve"><value>Wys</value><comment>Banner button: opens Instellings.</comment></data>
   <data name="Nav_Library" xml:space="preserve"><value>Biblioteek</value><comment>Bottom navigation: the library.</comment></data>
   <data name="Library_CatechismHint" xml:space="preserve"><value>Lees Sondag vir Sondag, met die Engelse bron en die Skrifverwysings.</value><comment>Library home: what the Catechism reader offers.</comment></data>
   <data name="Library_People" xml:space="preserve"><value>Persone</value><comment>Library home and gallery heading.</comment></data>
@@ -126,4 +122,36 @@
   <data name="Library_BookmarksHint" xml:space="preserve"><value>Die vrae wat jy gemerk het, om weer te lees.</value><comment>Library home: what the bookmarks page offers.</comment></data>
   <data name="Bookmarks_Empty" xml:space="preserve"><value>Nog niks gemerk nie. Druk Boekmerk onder ’n vraag, en dit word hier gebêre.</value><comment>Bookmarks page when empty.</comment></data>
   <data name="Feedback_Thanks" xml:space="preserve"><value>Dankie! Jou boodskap is gestuur.</value><comment>Shown on the feedback card in Instellings once a report or suggestion was sent.</comment></data>
+  <data name="Day_Today" xml:space="preserve"><value>Op hierdie dag</value><comment>Heading of the history card when the entry fell on today's date.</comment></data>
+  <data name="Day_Other" xml:space="preserve"><value>Uit ons geloofsgeskiedenis</value><comment>Heading of the history card on other days.</comment></data>
+  <data name="Day_Culture" xml:space="preserve"><value>af-ZA</value><comment>Culture used to write the history card's date; not shown.</comment></data>
+  <data name="Update_Offline" xml:space="preserve"><value>Ons het probeer om te kyk vir nuwe weergawes, maar dit blyk dat die internet af is of dat daar 'n koppelingsfout is. As jou internet wel werk en die probleem duur voort, meld dit asb aan sodat die produksie span daarna kan kyk. Jammer vir die ongerief.</value><comment>Notice when the start-up update check fails. Afrikaans wording as Jan gave it; do not change.</comment></data>
+  <data name="Notice_Look" xml:space="preserve"><value>Kyk</value><comment>Pop-up button: opens Instellings at the update card.</comment></data>
+  <data name="Notice_Later" xml:space="preserve"><value>Later</value><comment>Pop-up button: closes it.</comment></data>
+  <data name="Notice_Ok" xml:space="preserve"><value>Goed</value><comment>Notice button: closes it.</comment></data>
+  <data name="Notice_Report" xml:space="preserve"><value>Meld aan</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie.</value><comment>Under the update card's heading.</comment></data>
+  <data name="Nav_Back" xml:space="preserve"><value>Terug</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
+  <data name="Tour_Welcome_Title" xml:space="preserve"><value>Welkom by Berea</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Welcome_Text" xml:space="preserve"><value>’n Bybelstudiegids om saam met jou eie Bybel te gebruik: die Heidelbergse Kategismus, die mense van die Hervorming en ons geloofsgeskiedenis. Hier is ’n kort rondleiding.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Feed_Text" xml:space="preserve"><value>Elke dag bring nuwe kaarte. Swiep links of regs om te blaai, of druk die knoppies onder die kaart.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Library_Title" xml:space="preserve"><value>Biblioteek</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Library_Text" xml:space="preserve"><value>Lees die Kategismus Sondag vir Sondag, ontmoet die Persone, en vind jou boekmerke terug.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Search_Title" xml:space="preserve"><value>Soek</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Search_Text" xml:space="preserve"><value>Soek in alles, in Afrikaans of in die Engelse bron.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_English_Title" xml:space="preserve"><value>Wys Engels</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_English_Text" xml:space="preserve"><value>Die oop bladsye onder ’n vraag wys die Engelse bron langs die Afrikaans, sodat jy self kan vergelyk.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Bookmark_Title" xml:space="preserve"><value>Boekmerk</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Bookmark_Text" xml:space="preserve"><value>Die lint merk ’n vraag. Jou boekmerke bly net op jou toestel.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Share_Title" xml:space="preserve"><value>Deel</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Share_Text" xml:space="preserve"><value>Die verseëlde brief deel ’n kaart as ’n prentjie, net soos dit lyk, op WhatsApp of Facebook.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Settings_Title" xml:space="preserve"><value>Instellings</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Settings_Text" xml:space="preserve"><value>Hier kies jy die teksgrootte en taal, sien jy nuwe weergawes, en meld jy ’n probleem aan of stel iets voor. Jy kan hierdie rondleiding hier weer sien.</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Next" xml:space="preserve"><value>Volgende</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Previous" xml:space="preserve"><value>Terug</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Skip" xml:space="preserve"><value>Slaan oor</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Done" xml:space="preserve"><value>Begin</value><comment>First-start tutorial.</comment></data>
+  <data name="Tour_Position" xml:space="preserve"><value>{0} van {1}</value><comment>First-start tutorial.</comment></data>
+  <data name="Settings_Tour" xml:space="preserve"><value>Wys die rondleiding weer</value><comment>First-start tutorial.</comment></data>
 </root>

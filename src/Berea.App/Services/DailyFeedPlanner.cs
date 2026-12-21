@@ -1,5 +1,6 @@
-// DAILY FEED PLANNER: decides what today's cards are. Every day brings the next Sondag of the Catechism, a person,
-// three facts and a timeline, in turn, so the feed is different each day and over the weeks covers everything. The
+// DAILY FEED PLANNER: decides what today's cards are. Every day brings the next Sondag of the Catechism, the nearest
+// day in the faith history ("Op hierdie dag"), a person, three facts and a timeline, in turn, so the feed is
+// different each day and over the weeks covers everything. The
 // plan depends only on the date: the same day always gives the same feed, with no tracking of what was read.
 
 using Berea.App.Feed;
@@ -16,13 +17,17 @@ namespace Berea.App.Services;
 /// <param name="Facts">The day's three facts.</param>
 /// <param name="Timeline">The day's timeline.</param>
 /// <param name="IncludeMap">Whether the map card is shown today (every third day, so it stays special).</param>
+/// <param name="HistoryDay">The entry for today, or else the next one in the calendar; null if there are none.</param>
+/// <param name="IsToday">Whether <paramref name="HistoryDay"/> fell on today's date.</param>
 public sealed record DailyPlan(
     string Section,
     IReadOnlyList<Passage> Questions,
     PersonSource Person,
     IReadOnlyList<FactSource> Facts,
     CardSource Timeline,
-    bool IncludeMap);
+    bool IncludeMap,
+    DaySource? HistoryDay,
+    bool IsToday);
 
 /// <summary>
 /// Plans each day's feed.
@@ -79,6 +84,20 @@ public sealed class DailyFeedPlanner
             _people[n % _people.Count],
             facts,
             _content.Timelines[n % _content.Timelines.Count],
-            n % MapEveryNthDay == 0);
+            n % MapEveryNthDay == 0,
+            NextHistoryDay(day),
+            _content.Days.Any(d => d.Month == day.Month && d.Day == day.Day));
+    }
+
+    /// <summary>
+    /// Find the history entry for a date: the one on that date, or else the next one in the calendar, going round
+    /// to January after December, so every day shows one even while there are few entries.
+    /// </summary>
+    /// <param name="day">The date.</param>
+    /// <returns>The entry; null if there are no entries at all.</returns>
+    private DaySource? NextHistoryDay(DateOnly day)
+    {
+        int today = (day.Month * 100) + day.Day;
+        return _content.Days.FirstOrDefault(d => (d.Month * 100) + d.Day >= today) ?? (_content.Days.Count > 0 ? _content.Days[0] : null);
     }
 }

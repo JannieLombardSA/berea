@@ -7,6 +7,7 @@
 // share service is given to the button once at start-up (App.axaml.cs), as views are created by XAML.
 
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
@@ -14,6 +15,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Berea.App.Resources;
 using Berea.Core.Platform;
+using IconShape = Avalonia.Controls.Shapes.Path;
 
 namespace Berea.App.Controls;
 
@@ -59,6 +61,19 @@ public class ShareButton : Button
     {
         get => GetValue(ShareTextProperty);
         set => SetValue(ShareTextProperty, value);
+    }
+
+    /// <summary>
+    /// Create the button with its icon, the sealed letter, and its name "Deel" for screen readers and as a tooltip,
+    /// so a view only says what to share.
+    /// </summary>
+    public ShareButton()
+    {
+        IconShape icon = new() { Classes = { "icon" } };
+        icon.Bind(IconShape.DataProperty, icon.GetResourceObservable("IconShare"));
+        Content = icon;
+        AutomationProperties.SetName(this, Strings.Card_Share);
+        ToolTip.SetTip(this, Strings.Card_Share);
     }
 
     /// <summary>Gets the type used for styling: a share button looks like any other button of its class.</summary>
