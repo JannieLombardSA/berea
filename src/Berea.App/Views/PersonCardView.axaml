@@ -1,5 +1,5 @@
 <!--
-  PERSON CARD: the person of the day, in a frame with their initial (no invented faces), with their name, years,
+  PERSON CARD: the person of the day, in a frame with their period portrait or initial (no invented faces), with their name, years,
   role and a short factual summary. "Lees meer" opens the full profile in the Biblioteek.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
@@ -10,13 +10,11 @@
              x:Class="Berea.App.Views.PersonCardView"
              x:DataType="vm:PersonCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="8">
         <TextBlock Classes="heading" Text="{x:Static res:Strings.Card_PersonLabel}" />
         <Border Classes="rule" />
-        <Border Classes="frame" HorizontalAlignment="Center" Margin="0,6,0,4">
-          <TextBlock Classes="initial" Text="{Binding Initial}" />
-        </Border>
+        <controls:PortraitFrame Classes="frame" HorizontalAlignment="Center" Margin="0,6,0,4" Person="{Binding Person}" />
         <TextBlock Classes="title" TextAlignment="Center" Text="{Binding Person.FullName}" />
         <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Person.Dates}" />
         <TextBlock Classes="caption" TextAlignment="Center" Text="{Binding Person.Role}" />
@@ -28,6 +26,6 @@
         </StackPanel>
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
-    </Border>
+    </controls:CardFrame>
   </ScrollViewer>
 </UserControl>

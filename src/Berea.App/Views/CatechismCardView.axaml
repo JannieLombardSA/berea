@@ -6,10 +6,11 @@
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:views="using:Berea.App.Views"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.CatechismCardView"
              x:DataType="vm:CatechismCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
       <StackPanel Spacing="6">
         <TextBlock Classes="heading" Text="{Binding Passage.WorkTitle}" />
         <StackPanel Orientation="Horizontal" Spacing="10">
@@ -22,6 +23,6 @@
         <views:PassageView DataContext="{Binding Passage}" />
 
       </StackPanel>
-    </Border>
+    </controls:CardFrame>
   </ScrollViewer>
 </UserControl>

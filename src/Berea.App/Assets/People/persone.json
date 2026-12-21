@@ -15,7 +15,11 @@
         "1521 – Voor die keiser in Worms",
         "1522 – Die Nuwe Testament in Duits",
         "1534 – Die hele Bybel in Duits"
-      ]
+      ],
+      "portrait": {
+        "file": "luther.jpg",
+        "credit": "Gravure, tussen 1610 en 1668, uitgegee deur Balthasar Moncornet. Rijksmuseum, Amsterdam, RP-P-1907-5668. Publieke domein (CC0)."
+      }
     },
     {
       "id": "calvyn",
@@ -30,7 +34,11 @@
         "1536 – Eerste uitgawe van die Institusie",
         "1541 – Terug in Genève",
         "1559 – Laaste uitgawe van die Institusie"
-      ]
+      ],
+      "portrait": {
+        "file": "calvyn.jpg",
+        "credit": "Mezzotint deur Pieter Schenk, tussen 1670 en 1713. Rijksmuseum, Amsterdam, RP-P-1908-3230. Publieke domein (CC0)."
+      }
     },
     {
       "id": "zwingli",
@@ -45,7 +53,11 @@
         "1519 – Predikant aan die Grossmünster",
         "1523 – Die 67 artikels",
         "1531 – Sterf by Kappel"
-      ]
+      ],
+      "portrait": {
+        "file": "zwingli.jpg",
+        "credit": "Gravure, 1597–1599, uit ’n reeks portrette van 15de- en 16de-eeuse geleerdes. Rijksmuseum, Amsterdam, RP-P-1908-2634. Publieke domein (CC0)."
+      }
     },
     {
       "id": "knox",
@@ -59,7 +71,11 @@
       "highlights": [
         "1556–1559 – Predikant in Genève",
         "1560 – Die Skotse Belydenis"
-      ]
+      ],
+      "portrait": {
+        "file": "knox.jpg",
+        "credit": "Houtsnee uit Theodorus Beza, Icones (Genève, 1580). Publieke domein."
+      }
     },
     {
       "id": "ursinus",
@@ -73,7 +89,11 @@
       "highlights": [
         "1561 – Na Heidelberg",
         "1563 – Die Heidelbergse Kategismus"
-      ]
+      ],
+      "portrait": {
+        "file": "ursinus.jpg",
+        "credit": "Ets, tussen 1582 en 1658. Rijksmuseum, Amsterdam, RP-P-1908-1817. Publieke domein (CC0)."
+      }
     },
     {
       "id": "olevianus",
@@ -86,7 +106,11 @@
       "summary": "Predikant in Heidelberg. Hy word tradisioneel saam met Ursinus as opsteller van die Heidelbergse Kategismus genoem.",
       "highlights": [
         "1563 – Die Heidelbergse Kategismus"
-      ]
+      ],
+      "portrait": {
+        "file": "olevianus.jpg",
+        "credit": "Gravure deur J. Lamsveld, tussen 1696 en 1743. Rijksmuseum, Amsterdam, RP-P-1905-3789. Publieke domein (CC0)."
+      }
     },
     {
       "id": "frederik",
@@ -100,7 +124,11 @@
       "highlights": [
         "1559 – Keurvors van die Palts",
         "1563 – Die Heidelbergse Kategismus"
-      ]
+      ],
+      "portrait": {
+        "file": "frederik.jpg",
+        "credit": "Olieverfskildery, onbekende kunstenaar, laat 16de eeu (Sotheby’s, Londen, 2015). Publieke domein."
+      }
     },
     {
       "id": "debres",
@@ -129,7 +157,11 @@
         "1652 – Land in Tafelbaai",
         "1654 – ’n Vaste dank- en biddag op 6 April",
         "1662 – Vertrek van die Kaap"
-      ]
+      ],
+      "portrait": {
+        "file": "vanriebeeck.jpg",
+        "credit": "Olieverfskildery, onbekende kunstenaar, 1660. Rijksmuseum, Amsterdam, SK-A-805. Publieke domein (CC0)."
+      }
     },
     {
       "id": "vanderhoff",
@@ -143,7 +175,11 @@
       "highlights": [
         "1853 – Aankoms in Potchefstroom",
         "1881 – Sterf in Potchefstroom"
-      ]
+      ],
+      "portrait": {
+        "file": "vanderhoff.jpg",
+        "credit": "Foto, onbekende fotograaf, voor 1881; in die Eeufees-Album van die Nederduitsch Hervormde Kerk (1842–1942). Publieke domein."
+      }
     },
     {
       "id": "kruger",
@@ -157,7 +193,11 @@
       "highlights": [
         "1883 – Staatspresident",
         "1904 – Sterf in Switserland"
-      ]
+      ],
+      "portrait": {
+        "file": "kruger.jpg",
+        "credit": "Litografie deur Paul Berthon, tussen 1896 en 1909. Rijksmuseum, Amsterdam, RP-P-1984-226. Publieke domein (CC0)."
+      }
     }
   ]
 }

@@ -10,7 +10,7 @@
              x:Class="Berea.App.Views.HistoryDayCardView"
              x:DataType="vm:HistoryDayCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="10">
         <TextBlock Classes="heading" Text="{Binding Heading}" />
         <TextBlock Classes="label" Text="{Binding DateText}" />
@@ -22,6 +22,6 @@
         <controls:ShareButton Classes="link icon" HorizontalAlignment="Left" Margin="0,8,0,0" ShareText="{Binding ShareText}" />
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
-    </Border>
+    </controls:CardFrame>
   </ScrollViewer>
 </UserControl>

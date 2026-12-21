@@ -10,11 +10,13 @@
              x:Class="Berea.App.Views.PersonView"
              x:DataType="vm:PersonViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="8">
-        <Border Classes="frame" HorizontalAlignment="Center">
-          <TextBlock Classes="initial" Text="{Binding Initial}" />
-        </Border>
+        <controls:PortraitFrame Classes="frame" HorizontalAlignment="Center" Person="{Binding Person}" />
+        <!-- Where the portrait comes from, and its licence (STANDARD 11, rule 10). -->
+        <TextBlock Classes="credit" TextAlignment="Center" TextWrapping="Wrap" Margin="12,0"
+                   IsVisible="{Binding Person.Portrait, Converter={x:Static ObjectConverters.IsNotNull}}"
+                   Text="{Binding Person.Portrait.Credit}" />
         <TextBlock Classes="title" TextAlignment="Center" Text="{Binding Person.FullName}" />
         <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Person.Dates}" />
         <TextBlock Classes="caption" TextAlignment="Center" Text="{Binding Person.Role}" />
@@ -41,6 +43,6 @@
         <controls:ShareButton Classes="link icon" HorizontalAlignment="Left" Margin="0,12,0,0" ShareText="{Binding ShareText}" />
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
-    </Border>
+    </controls:CardFrame>
   </ScrollViewer>
 </UserControl>

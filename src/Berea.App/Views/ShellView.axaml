@@ -1,16 +1,23 @@
 <!--
   THE SHELL: the current screen, with the bottom navigation under it, and above everything the notice (pop-up)
-  when there is one: what changed after an update, a new version found at start-up, or a failed check. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
+  when there is one. TopLevel.AutoSafeAreaPadding is off: Avalonia would otherwise pad the whole app by the status
+  bar's height even while the bar is hidden (it is on by default in Avalonia 12). Only the camera cut-out, measured
+  by the phone, is kept clear (ScreenPadding).
+  The notices: what changed after an update, a new version found at start-up, or a failed check. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.ShellView"
              x:DataType="vm:ShellViewModel"
-             Background="{DynamicResource ParchmentBrush}">
+             Background="{DynamicResource ParchmentBrush}"
+             TopLevel.AutoSafeAreaPadding="False">
   <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}" Padding="{Binding ScreenPadding}">
     <Grid RowDefinitions="Auto,*,Auto">
+      <!-- The paper or leather grain over the page, behind everything else. -->
+      <Border Grid.Row="0" Grid.RowSpan="3" Classes="grain" />
 
       <!-- The pages, drawn at the chosen text size (Instellings, Teksgrootte); the menu bar keeps its size. -->
       <LayoutTransformControl Grid.Row="1">
@@ -49,7 +56,7 @@
 
       <!-- The first-start tutorial, over the screen. -->
       <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding Tutorial, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <Border Classes="card notice" DataContext="{Binding Tutorial}" x:DataType="vm:TutorialViewModel">
+        <controls:CardFrame Classes="card notice" DataContext="{Binding Tutorial}" x:DataType="vm:TutorialViewModel">
           <StackPanel Spacing="12">
             <Path Classes="tour" Data="{Binding Icon}" />
             <TextBlock Classes="heading" HorizontalAlignment="Center" Text="{Binding Title}" />
@@ -62,12 +69,12 @@
               <Button Grid.Column="3" Classes="primary" Content="{Binding NextLabel}" Command="{Binding NextCommand}" />
             </Grid>
           </StackPanel>
-        </Border>
+        </controls:CardFrame>
       </Border>
 
       <!-- The notice (pop-up), over everything. -->
       <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding HasNotice}">
-        <Border Classes="card notice">
+        <controls:CardFrame Classes="card notice">
           <StackPanel Spacing="14">
             <TextBlock Classes="heading" TextWrapping="Wrap" IsVisible="{Binding HasNoticeTitle}" Text="{Binding NoticeTitle}" />
             <!-- A long list (what changed) scrolls inside the card, so the buttons always stay on screen. -->
@@ -80,7 +87,7 @@
                       Command="{Binding NoticeActCommand}" />
             </StackPanel>
           </StackPanel>
-        </Border>
+        </controls:CardFrame>
       </Border>
     </Grid>
   </Border>

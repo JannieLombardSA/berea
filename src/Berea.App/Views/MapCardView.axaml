@@ -9,7 +9,7 @@
              x:Class="Berea.App.Views.MapCardView"
              x:DataType="vm:MapCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="6">
         <TextBlock Classes="heading" Text="{Binding Heading}" />
         <TextBlock Classes="title" Text="{Binding Title}" />
@@ -31,6 +31,6 @@
         </StackPanel>
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
-    </Border>
+    </controls:CardFrame>
   </ScrollViewer>
 </UserControl>

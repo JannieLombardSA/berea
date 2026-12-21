@@ -102,6 +102,8 @@ public sealed record PeopleFile(string Note, IReadOnlyList<PersonSource> People)
 /// <param name="Role">One line saying who they were.</param>
 /// <param name="Summary">A short, factual paragraph.</param>
 /// <param name="Highlights">Key years, each "year – what happened".</param>
+/// <param name="Portrait">A period likeness in the public domain; null where none is known (the frame then shows the
+/// person's initial, never an invented face).</param>
 public sealed record PersonSource(
     string Id,
     string Name,
@@ -111,7 +113,15 @@ public sealed record PersonSource(
     string Died,
     string Role,
     string Summary,
-    IReadOnlyList<string> Highlights);
+    IReadOnlyList<string> Highlights,
+    PortraitSource? Portrait = null);
+
+/// <summary>
+/// A person's portrait (Assets/People/Portraits), cropped to head and shoulders and toned sepia.
+/// </summary>
+/// <param name="File">The picture's file name, e.g. <c>calvyn.jpg</c>.</param>
+/// <param name="Credit">What the picture is, who made it, when, where it is kept and its licence.</param>
+public sealed record PortraitSource(string File, string Credit);
 
 /// <summary>
 /// Where feedback goes (Assets/Feedback/feedback.json).

@@ -5,11 +5,12 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Berea.App.Controls"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:views="using:Berea.App.Views"
              x:Class="Berea.App.Views.PassageCardView"
              x:DataType="vm:PassageViewModel">
-  <Border Classes="card revealed">
+  <controls:CardFrame Classes="card revealed">
     <StackPanel Spacing="6">
       <StackPanel Orientation="Horizontal" Spacing="10">
         <TextBlock Classes="label" Text="{Binding Section}" />
@@ -18,5 +19,5 @@
       </StackPanel>
       <views:PassageView />
     </StackPanel>
-  </Border>
+  </controls:CardFrame>
 </UserControl>

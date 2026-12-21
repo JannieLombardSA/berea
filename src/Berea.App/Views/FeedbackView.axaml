@@ -6,12 +6,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.FeedbackView"
              x:DataType="vm:FeedbackViewModel">
   <Grid RowDefinitions="Auto,*">
     <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" />
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-      <Border Classes="card" Margin="12,4,12,16">
+      <controls:CardFrame Classes="card" Margin="12,4,12,16">
         <StackPanel Spacing="8">
           <TextBlock Classes="heading" Text="{Binding Heading}" />
           <TextBlock Classes="label" Text="{Binding StepText}" />
@@ -62,7 +63,7 @@
             <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Status}" />
           </StackPanel>
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
     </ScrollViewer>
   </Grid>
 </UserControl>

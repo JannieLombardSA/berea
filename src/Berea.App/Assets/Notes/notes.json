@@ -2,6 +2,21 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 2,
+      "af": [
+        "Persone het nou portrette: gravures, houtsneë en skilderye uit die tyd self, uit die publieke domein, met die bron by elke profiel. Vir De Brès is geen ware afbeelding bekend nie; sy raam hou sy voorletter.",
+        "Nuwe voorkoms soos ’n ou gedrukte boek: goue dubbele lyne, hoekstukke en ’n kopstuk op die kaartjies, en ’n rooi beginletter by elke antwoord.",
+        "Die donker tema is nou ’n leerband by kerslig.",
+        "Die leë strook bo-aan die skerm is weg; net die kamera se plek word oopgelaat."
+      ],
+      "en": [
+        "Persone now has portraits: engravings, woodcuts and paintings from the time itself, in the public domain, with the source on each profile. No true likeness of De Brès is known; his frame keeps his initial.",
+        "A new look like an old printed book: gilt double rules, corner pieces and a headpiece on the cards, and a red initial on each answer.",
+        "The dark theme is now a leather binding by candlelight.",
+        "The empty band at the top of the screen is gone; only the camera’s place is left open."
+      ]
+    },
+    {
       "id": 1,
       "af": [
         "Berea gebruik nou die hele skerm. Net die strokie waar die kamera in die skerm sit, word bo oopgelaat.",

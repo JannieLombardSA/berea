@@ -7,6 +7,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:Berea.App.Controls"
+        xmlns:views="using:Berea.App.Views"
         xmlns:res="using:Berea.App.Resources">
 
   <Styles.Resources>
@@ -39,29 +40,64 @@
             <SolidColorBrush x:Key="OnRedBrush" Color="#FDF5E6" />
             <!-- A filled red button while touched or pressed. -->
             <SolidColorBrush x:Key="RedPressedBrush" Color="#8C2525" />
+            <!-- The page: parchment, lighter in the middle as if held to the light. -->
+            <RadialGradientBrush x:Key="PageBrush" Center="50%,34%" GradientOrigin="50%,34%" RadiusX="85%" RadiusY="60%">
+              <GradientStop Offset="0" Color="#FDF3E2" />
+              <GradientStop Offset="0.6" Color="#F6E6C8" />
+              <GradientStop Offset="1" Color="#E9D3AA" />
+            </RadialGradientBrush>
+            <!-- A card's face: clean paper, a touch darker towards the foot. -->
+            <LinearGradientBrush x:Key="CardFaceBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+              <GradientStop Offset="0" Color="#FDF6E9" />
+              <GradientStop Offset="1" Color="#F8ECD5" />
+            </LinearGradientBrush>
+            <!-- Paper grain: fine dark flecks and fibres, tiled. -->
+            <ImageBrush x:Key="GrainBrush" Source="/Assets/Images/grain-light.png" TileMode="Tile"
+                        Stretch="None" DestinationRect="0,0,256,256" />
+            <!-- Which logo shows: blue on parchment. -->
+            <x:Double x:Key="LogoBlueOpacity">1</x:Double>
+            <x:Double x:Key="LogoGiltOpacity">0</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-            <SolidColorBrush x:Key="ParchmentBrush" Color="#2B2116" />
-            <SolidColorBrush x:Key="CardBrush" Color="#3A2C1D" />
-            <SolidColorBrush x:Key="InkBrush" Color="#F3E6CC" />
-            <SolidColorBrush x:Key="InkSoftBrush" Color="#D3B98F" />
-            <SolidColorBrush x:Key="RedBrush" Color="#E89580" />
-            <SolidColorBrush x:Key="TealBrush" Color="#86C9AE" />
-            <SolidColorBrush x:Key="GoldBrush" Color="#D9A04A" />
+            <SolidColorBrush x:Key="ParchmentBrush" Color="#2A1209" />
+            <SolidColorBrush x:Key="CardBrush" Color="#251610" />
+            <SolidColorBrush x:Key="InkBrush" Color="#F2E2C0" />
+            <SolidColorBrush x:Key="InkSoftBrush" Color="#CDB084" />
+            <SolidColorBrush x:Key="RedBrush" Color="#EE8A6C" />
+            <SolidColorBrush x:Key="TealBrush" Color="#DCC08A" />
+            <SolidColorBrush x:Key="GoldBrush" Color="#DBA64E" />
             <SolidColorBrush x:Key="GoldLightBrush" Color="#F2C77E" />
-            <SolidColorBrush x:Key="NavBrush" Color="#1C140C" />
+            <SolidColorBrush x:Key="NavBrush" Color="#140705" />
             <!-- Behind a search match, with strong contrast to bold ink on it. -->
-            <SolidColorBrush x:Key="MarkBrush" Color="#6B4E26" />
+            <SolidColorBrush x:Key="MarkBrush" Color="#6B4426" />
             <!-- Behind a touched or pressed button, and the rule between common questions. -->
-            <SolidColorBrush x:Key="HoverBrush" Color="#4C3A25" />
+            <SolidColorBrush x:Key="HoverBrush" Color="#4A2A1C" />
             <!-- Behind a touched library tile or portrait frame. -->
-            <SolidColorBrush x:Key="TileHoverBrush" Color="#44331F" />
+            <SolidColorBrush x:Key="TileHoverBrush" Color="#3E2418" />
             <!-- The menu icons on the dark menu bar. -->
-            <SolidColorBrush x:Key="NavInkBrush" Color="#F3E6CC" />
+            <SolidColorBrush x:Key="NavInkBrush" Color="#ECD3A0" />
             <!-- Words on a filled red button. -->
-            <SolidColorBrush x:Key="OnRedBrush" Color="#2A1A0E" />
+            <SolidColorBrush x:Key="OnRedBrush" Color="#2A1208" />
             <!-- A filled red button while touched or pressed. -->
-            <SolidColorBrush x:Key="RedPressedBrush" Color="#D67F6B" />
+            <SolidColorBrush x:Key="RedPressedBrush" Color="#D9785C" />
+            <!-- The page: oxblood leather by candlelight, warm in the middle and dark in the corners. -->
+            <RadialGradientBrush x:Key="PageBrush" Center="50%,34%" GradientOrigin="50%,34%" RadiusX="80%" RadiusY="58%">
+              <GradientStop Offset="0" Color="#6E3A22" />
+              <GradientStop Offset="0.48" Color="#42190F" />
+              <GradientStop Offset="1" Color="#170806" />
+            </RadialGradientBrush>
+            <!-- A card's face: the inside of the binding, lit from above by the candle. -->
+            <RadialGradientBrush x:Key="CardFaceBrush" Center="50%,28%" GradientOrigin="50%,28%" RadiusX="90%" RadiusY="70%">
+              <GradientStop Offset="0" Color="#4A2C1C" />
+              <GradientStop Offset="0.7" Color="#2A170F" />
+              <GradientStop Offset="1" Color="#1D0F09" />
+            </RadialGradientBrush>
+            <!-- Leather grain: worn highlights and fibres, tiled. -->
+            <ImageBrush x:Key="GrainBrush" Source="/Assets/Images/grain-dark.png" TileMode="Tile"
+                        Stretch="None" DestinationRect="0,0,256,256" />
+            <!-- Which logo shows: gilt on leather. -->
+            <x:Double x:Key="LogoBlueOpacity">0</x:Double>
+            <x:Double x:Key="LogoGiltOpacity">1</x:Double>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
 
@@ -126,6 +162,8 @@
       <StreamGeometry x:Key="IconPeople">M38,24 A14,18 0 1 1 10,24 A14,18 0 1 1 38,24 Z M29,19 A5,6 0 1 1 19,19 A5,6 0 1 1 29,19 Z M14.5,35 C16,29 20,27 24,27 C28,27 32,29 33.5,35</StreamGeometry>
       <!-- Vrae (Soek): a question in the margin, drawn as a quill's question mark. -->
       <StreamGeometry x:Key="IconQuestion">M17,16 C17,10 21,7 25,7 C30,7 33,10.5 33,15 C33,20 28,22 25.5,25 C24.5,26.2 24,28 24,31 M26,38 A2,2 0 1 1 22,38 A2,2 0 1 1 26,38 Z</StreamGeometry>
+      <!-- A headpiece for the feed's cards: a hedera leaf between two scroll curls, as printers used above a text. -->
+      <StreamGeometry x:Key="Headpiece">M32,12 C28,9 26,5 29,3 C30.5,2 32,3 32,5 C32,3 33.5,2 35,3 C38,5 36,9 32,12 Z M27,7 C20,7 16,3 11,5 C8,6.5 9,10 12,9.5 C14,9 13.5,7 12,7.5 M37,7 C44,7 48,3 53,5 C56,6.5 55,10 52,9.5 C50,9 50.5,7 52,7.5 M4,7 m-1.2,0 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M60,7 m-1.2,0 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0</StreamGeometry>
       <!-- Opdatering: a printing press, for a new edition. -->
       <StreamGeometry x:Key="IconUpdate">M10,41 V7 H38 V41 M24,7 V18 M17,12 H31 M15,18 H33 V23 H15 Z M12,31 H36 V36 H12 Z M8,41 H40</StreamGeometry>
     </ResourceDictionary>
@@ -137,17 +175,34 @@
   </Style>
 
   <Style Selector="Border.page">
-    <Setter Property="Background" Value="{DynamicResource ParchmentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource PageBrush}" />
   </Style>
 
-  <Style Selector="Border.card">
-    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+  <!-- The paper or leather grain over the whole page, behind the cards. -->
+  <Style Selector="Border.grain">
+    <Setter Property="Background" Value="{DynamicResource GrainBrush}" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+
+  <Style Selector="controls|CardFrame.card">
+    <Setter Property="Background" Value="{DynamicResource CardFaceBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="2" />
     <Setter Property="CornerRadius" Value="{StaticResource CardCorner}" />
     <Setter Property="Padding" Value="{StaticResource CardPadding}" />
     <Setter Property="Margin" Value="{StaticResource CardMargin}" />
     <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
+  </Style>
+
+  <!-- Every card's old-book frame (Controls/CardFrame): gilt ornaments over the grain. -->
+  <Style Selector="controls|CardFrame">
+    <Setter Property="OrnamentBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="GrainBrush" Value="{DynamicResource GrainBrush}" />
+  </Style>
+  <!-- The feed's cards also carry a headpiece, with room for it above the text. -->
+  <Style Selector="views|FeedView controls|CardFrame.card">
+    <Setter Property="Headpiece" Value="{StaticResource Headpiece}" />
+    <Setter Property="Padding" Value="22,36,22,22" />
   </Style>
 
   <Style Selector="Border.rule">
@@ -164,7 +219,7 @@
   </Style>
 
   <!-- ===== Text ===== -->
-  <Style Selector="TextBlock, SelectableTextBlock">
+  <Style Selector="TextBlock, SelectableTextBlock, controls|InitialTextBlock">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
     <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
@@ -188,9 +243,22 @@
     <Setter Property="LineHeight" Value="34" />
   </Style>
 
-  <Style Selector="TextBlock.body, SelectableTextBlock.body">
+  <Style Selector="TextBlock.body, SelectableTextBlock.body, controls|InitialTextBlock.body">
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
     <Setter Property="LineHeight" Value="27" />
+  </Style>
+
+  <!-- An answer's first letter: a large red initial, as in the printed catechisms of the period. -->
+  <Style Selector="controls|InitialTextBlock">
+    <Setter Property="InitialBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="InitialFontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="InitialFontSize" Value="40" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <!-- Lines take their natural height here, so the first line grows with the initial instead of running into it. -->
+  <Style Selector="controls|InitialTextBlock.body">
+    <Setter Property="LineHeight" Value="NaN" />
+    <Setter Property="LineSpacing" Value="5" />
   </Style>
 
   <Style Selector="TextBlock.english, SelectableTextBlock.english">
@@ -307,7 +375,7 @@
   <Style Selector="Border.scrim">
     <Setter Property="Background" Value="#99201206" />
   </Style>
-  <Style Selector="Border.card.notice">
+  <Style Selector="controls|CardFrame.card.notice">
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
   </Style>
@@ -474,7 +542,8 @@
     <Setter Property="Padding" Value="6,10" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
   </Style>
-  <!-- The portrait frame: an arch with the person's initial; never an invented face (STANDARD 11, rule 10). -->
+  <!-- The portrait frame (Controls/PortraitFrame): an arch with the period portrait, or the initial where none is
+       known; never an invented face (STANDARD 11, rule 10). ":is(Border)" takes in the PortraitFrame control. -->
   <!-- Text shown exactly as it will be sent, e.g. a problem report before Stuur. -->
   <Style Selector="Border.preview">
     <Setter Property="Background" Value="{DynamicResource ParchmentBrush}" />
@@ -484,7 +553,7 @@
     <Setter Property="Padding" Value="12,8" />
   </Style>
 
-  <Style Selector="Border.frame">
+  <Style Selector=":is(Border).frame">
     <Setter Property="Width" Value="110" />
     <Setter Property="Height" Value="130" />
     <Setter Property="CornerRadius" Value="55,55,10,10" />
@@ -492,7 +561,7 @@
     <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="3" />
   </Style>
-  <Style Selector="Border.frame.small">
+  <Style Selector=":is(Border).frame.small">
     <Setter Property="Width" Value="70" />
     <Setter Property="Height" Value="84" />
     <Setter Property="CornerRadius" Value="35,35,8,8" />
@@ -505,7 +574,7 @@
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Border.frame.small TextBlock.initial">
+  <Style Selector=":is(Border).frame.small TextBlock.initial">
     <Setter Property="FontSize" Value="34" />
   </Style>
   <!-- Scripture references under a passage: references only, to look up in one's own Bible. -->

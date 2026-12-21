@@ -6,6 +6,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
              xmlns:fb="using:Berea.Core.Feedback"
              x:Class="Berea.App.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
@@ -13,7 +14,7 @@
     <StackPanel Margin="0,8,0,16">
 
       <!-- Language of buttons and messages. -->
-      <Border Classes="card">
+      <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Language}" />
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_LanguageHint}" />
@@ -22,10 +23,10 @@
           <RadioButton GroupName="language" Content="{x:Static res:Strings.Settings_English}"
                        IsChecked="{Binding IsEnglish}" />
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
 
       <!-- Animations. -->
-      <Border Classes="card">
+      <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_TextSize}" />
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_TextSizeHint}" />
@@ -36,9 +37,9 @@
           <RadioButton GroupName="textsize" Content="{x:Static res:Strings.Settings_TextLarger}"
                        IsChecked="{Binding IsTextLarger}" />
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
 
-      <Border Classes="card">
+      <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Motion}" />
           <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionSystem}"
@@ -48,10 +49,10 @@
           <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionOff}"
                        IsChecked="{Binding IsMotionOff}" />
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
 
       <!-- Theme: parchment by day, or the same old book by candlelight. -->
-      <Border Classes="card">
+      <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Theme}" />
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_ThemeHint}" />
@@ -62,14 +63,14 @@
           <RadioButton GroupName="theme" Content="{x:Static res:Strings.Settings_ThemeDark}"
                        IsChecked="{Binding IsThemeDark}" />
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
 
       <!-- Shown once a change to the language or animations needs Berea to open again; text size works at once. -->
       <TextBlock Classes="caption" TextWrapping="Wrap" TextAlignment="Center" Margin="24,0,24,6"
                  IsVisible="{Binding RestartNeeded}" Text="{x:Static res:Strings.Settings_RestartNotice}" />
 
       <!-- Updates. -->
-      <Border x:Name="UpdatesCard" Classes="card">
+      <controls:CardFrame x:Name="UpdatesCard" Classes="card">
         <StackPanel Spacing="8">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Updates}" />
           <TextBlock Classes="body" Text="{Binding VersionText}" />
@@ -85,10 +86,10 @@
           <Button Classes="primary" HorizontalAlignment="Left" IsVisible="{Binding IsUpdateAvailable}"
                   Content="{x:Static res:Strings.Update_Install}" Command="{Binding InstallUpdateCommand}" />
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
 
       <!-- Feedback: report a problem or suggest something. -->
-      <Border Classes="card">
+      <controls:CardFrame Classes="card">
         <StackPanel Spacing="8">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Feedback_Heading}" />
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_Intro}" />
@@ -115,7 +116,7 @@
           <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FeedbackNotice}"
                      IsVisible="{Binding FeedbackNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
 
     </StackPanel>
   </ScrollViewer>

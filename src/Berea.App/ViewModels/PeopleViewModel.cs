@@ -1,7 +1,6 @@
 // PERSONE GALLERY: a grid of frames, each with a person's initial, name and years (no invented faces: docs/
 // STANDARD.md, section 11, rule 10). A tap opens the full profile.
 
-using System.Globalization;
 using Berea.App.Feed;
 using CommunityToolkit.Mvvm.Input;
 
@@ -41,9 +40,6 @@ public sealed partial class PersonTileViewModel(PersonSource person, Action<stri
 {
     /// <summary>Gets the profile.</summary>
     public PersonSource Person { get; } = person;
-
-    /// <summary>Gets the first letter shown in the frame.</summary>
-    public string Initial => Person.Name[..1].ToUpper(CultureInfo.CurrentCulture);
 
     /// <summary>Open the full profile.</summary>
     [RelayCommand]

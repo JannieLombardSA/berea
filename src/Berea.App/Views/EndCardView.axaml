@@ -6,13 +6,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.EndCardView"
              x:DataType="vm:EndCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="14" HorizontalAlignment="Center">
-        <Image Source="avares://Berea.App/Assets/Images/berea-logo.png" Width="190"
+        <!-- The logo in blue on parchment and in gilt on leather; the theme decides which shows. -->
+        <Panel HorizontalAlignment="Center">
+          <Image Opacity="{DynamicResource LogoBlueOpacity}" Source="avares://Berea.App/Assets/Images/berea-logo.png" Width="190"
                HorizontalAlignment="Center" Margin="0,10,0,4" />
+          <Image Opacity="{DynamicResource LogoGiltOpacity}" Source="avares://Berea.App/Assets/Images/berea-logo-gilt.png" Width="190"
+               HorizontalAlignment="Center" Margin="0,10,0,4" />
+        </Panel>
         <TextBlock Classes="title" Text="{x:Static res:Strings.End_Title}" TextAlignment="Center" />
         <TextBlock Classes="body" Text="{x:Static res:Strings.End_Body}" TextAlignment="Center" />
         <Button Classes="primary" HorizontalAlignment="Center" Margin="0,6,0,0"
@@ -22,6 +28,6 @@
         <Button Classes="link" HorizontalAlignment="Center" Margin="0,0,0,10"
                 Content="{x:Static res:Strings.End_Search}" Command="{Binding OpenSearchCommand}" />
       </StackPanel>
-    </Border>
+    </controls:CardFrame>
   </ScrollViewer>
 </UserControl>

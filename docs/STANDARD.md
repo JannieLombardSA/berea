@@ -234,6 +234,32 @@ Any part that is not obvious gets a comment.
   colours and sizes in the style file, texts in content packs, and lists that
   change in data files.
 
+**Checked against the two architecture guides Jan named (21 Dec 2026):** the
+Avalonia guide *Architecture* (v11 docs, "Building cross-platform
+applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
+(Medium, C# Programming).
+
+- **Already followed:** the domain and business code (`Berea.Core`) knows
+  nothing of the UI; platform features sit behind interfaces with an
+  implementation per head (the Avalonia guide's provider pattern: share,
+  update installer, reduced motion, screen cut-out); one DI container built at
+  start-up, with lifetimes chosen deliberately; compiled bindings with
+  `x:DataType`; long work runs asynchronously and updates the screen when done.
+- **Chosen differently, on purpose:** CommunityToolkit.Mvvm, not ReactiveUI
+  (the article itself calls the Toolkit the simpler choice; Berea's view models
+  need nothing reactive); views paired by hand in `App.axaml` rather than a
+  name-based ViewLocator (safe under Android trimming).
+- **Known gaps, to fix next:**
+  - three view models still touch Avalonia: `SettingsViewModel` switches the
+    theme (`ThemeSwitch`), `ShellViewModel` exposes a `Thickness` for the
+    cut-out, `TutorialViewModel` looks up its icon in the app's resources;
+    each moves behind a small interface or into the view;
+  - the `INavigationService` above was never built: the shell navigates through
+    events from the screens; navigation moves into that one service;
+  - each project registers its own services through one `Add…` extension
+    method (`AddBereaCore`, `AddBereaApp`, and one per head), as the article
+    does, instead of one long list in `AppServices`.
+
 ## 8. User interface
 
 **One style file.**
@@ -322,10 +348,17 @@ object is one a reader of the 1500s would know):
 Icon-only buttons carry their name for screen readers (`AutomationProperties.Name`) and as a tooltip.
 
 **Themes.** Every colour is a brush in the style file's `ThemeDictionaries`, once for *Light* (parchment) and once
-for *Dark* (the same old book by candlelight: walnut and aged-leather pages, cream ink, vermilion rubrics, gilt
-edges; never a plain black screen), and is used through `DynamicResource`, so *Instellings > Tema* (lig, donker,
+for *Dark* ("Leerband by kerslig": an oxblood leather page lit by a candle, cream ink, vermilion rubrics, gilt
+edges; never a plain black screen; Jan's choice of 21 Dec 2026, mix of options A and B), and is used through `DynamicResource`, so *Instellings > Tema* (lig, donker,
 volg die toestel) works at once. A colour that serves both as a background and as text gets two keys (for example
 `HoverBrush` beside `GoldLightBrush`), so each theme can keep its contrast.
+
+**The old-book look is the same in both themes.** Every card is a `Controls/CardFrame`, which draws the face, the
+paper or leather grain (`Assets/Images/grain-*.png`), a gilt double rule, a gold-tooled dotted line and a corner
+piece in each corner; the feed's cards also get a headpiece (the `Headpiece` geometry). Answers open with a large
+red initial (`Controls/InitialTextBlock`). The page has the grain and a candlelit gradient (`PageBrush`). The logo
+is blue on parchment and gilt on leather (`berea-logo-gilt.png`). Ornaments are shapes in code and geometries in the
+style file; their colours come from the style file only.
 
 **Every button style sets its hovered and pressed colours and border** (`:pointerover` and `:pressed` on the
 template's ContentPresenter). On a phone a tapped button stays "hovered", so a missing state shows Fluent's grey
@@ -518,6 +551,11 @@ These are the plan's principles, written as rules for whoever prepares a text.
     - a portrait only if it is a period likeness in the public domain (a
       painting, engraving or old photograph), with its source and licence
       recorded; otherwise a plain frame with the name, never an invented face
+    - portraits live in `Assets/People/Portraits`, cropped to head and
+      shoulders and toned sepia so they read as one set of old prints; the
+      credit (what, who, when, where it is kept, licence) is in
+      `persone.json` and shown on the profile; Wikimedia Commons is used only
+      to find pictures (project rule), mostly the Rijksmuseum's CC0 prints
 11. **"Op hierdie dag" entries** (`Assets/Feed/feed.json`, `days`) are only about
     the faith and church life of the Christian Afrikaner: worship, baptism,
     schooling in the faith, ministers, burial and comfort, vows, letters of

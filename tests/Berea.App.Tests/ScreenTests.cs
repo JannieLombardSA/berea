@@ -152,6 +152,10 @@ public sealed class ScreenTests
             Run(1.5);
             Controls.ShareButton deel = window.GetVisualDescendants().OfType<Controls.ShareButton>()
                 .First(button => button.IsEffectivelyVisible);
+
+            // Scroll to the button first, as a person would on a long card.
+            deel.BringIntoView();
+            Run(0.3);
             Point centre = deel.TranslatePoint(new Point(deel.Bounds.Width / 2, deel.Bounds.Height / 2), window)!.Value;
             window.MouseDown(centre, MouseButton.Left);
             window.MouseUp(centre, MouseButton.Left);

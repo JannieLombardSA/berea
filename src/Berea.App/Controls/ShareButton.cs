@@ -48,7 +48,7 @@ public class ShareButton : Button
 
     /// <summary>
     /// Gets or sets the control to take a picture of. Left empty, the button takes the card it sits in: the nearest
-    /// enclosing border with the class "card". So a view needs no extra wiring to share its card.
+    /// enclosing control with the class "card" (a CardFrame). So a view needs no extra wiring to share its card.
     /// </summary>
     public Control? Target
     {
@@ -110,14 +110,14 @@ public class ShareButton : Button
     /// <summary>
     /// Find the card this button sits in.
     /// </summary>
-    /// <returns>The nearest enclosing border with the class "card"; null if there is none.</returns>
-    private Border? EnclosingCard()
+    /// <returns>The nearest enclosing control with the class "card"; null if there is none.</returns>
+    private Control? EnclosingCard()
     {
         for (StyledElement? parent = Parent; parent is not null; parent = parent.Parent)
         {
-            if (parent is Border border && border.Classes.Contains("card"))
+            if (parent is Control card && card.Classes.Contains("card"))
             {
-                return border;
+                return card;
             }
         }
 

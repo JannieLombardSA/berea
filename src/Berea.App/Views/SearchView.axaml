@@ -20,7 +20,7 @@
 
     <!-- Before anything is typed: questions people often ask. Each opens the Catechism's own answer. -->
     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsEmpty}">
-      <Border Classes="card">
+      <controls:CardFrame Classes="card">
         <StackPanel Spacing="4">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Search_Questions}" />
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Search_QuestionsHint}"
@@ -39,14 +39,14 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </StackPanel>
-      </Border>
+      </controls:CardFrame>
     </ScrollViewer>
 
     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" IsVisible="{Binding !IsEmpty}">
       <ItemsControl ItemsSource="{Binding Results}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:SearchResultViewModel">
-            <Border Classes="card">
+            <controls:CardFrame Classes="card">
               <StackPanel Spacing="6">
                 <TextBlock Classes="label" Text="{Binding Title}" />
                 <StackPanel Spacing="6" IsVisible="{Binding IsCollapsed}">
@@ -65,7 +65,7 @@
                 <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0"
                         Content="{Binding ExpandLabel}" Command="{Binding ToggleExpandedCommand}" />
               </StackPanel>
-            </Border>
+            </controls:CardFrame>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>

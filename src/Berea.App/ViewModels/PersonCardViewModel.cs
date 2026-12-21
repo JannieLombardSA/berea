@@ -1,6 +1,5 @@
 // PERSON CARD: the person of the day, with a way to the full profile in the Biblioteek.
 
-using System.Globalization;
 using System.Text;
 using Berea.App.Feed;
 using Berea.App.Resources;
@@ -17,9 +16,6 @@ public sealed partial class PersonCardViewModel(PersonSource person, Action<stri
 {
     /// <summary>Gets the profile shown.</summary>
     public PersonSource Person { get; } = person;
-
-    /// <summary>Gets the person's first letter, shown in the portrait frame (no invented faces).</summary>
-    public string Initial => Person.Name[..1].ToUpper(CultureInfo.CurrentCulture);
 
     /// <summary>Gets the text that goes with a shared picture, formatted for WhatsApp.</summary>
     public string ShareText => PersonViewModel.BuildShareText(Person);
@@ -52,9 +48,6 @@ public sealed class PersonViewModel(PersonSource person) : ViewModelBase
 {
     /// <summary>Gets the profile shown.</summary>
     public PersonSource Person { get; } = person;
-
-    /// <summary>Gets the person's first letter, shown in the portrait frame (no invented faces).</summary>
-    public string Initial => Person.Name[..1].ToUpper(CultureInfo.CurrentCulture);
 
     /// <summary>Gets the text that goes with a shared picture, formatted for WhatsApp.</summary>
     public string ShareText => BuildShareText(Person);

@@ -9,6 +9,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Portraits in Persone (issue #1): period engravings, woodcuts, paintings and a photograph, public domain, with the
+  source on each profile; De Brès keeps his initial, as no true likeness is known.
+- The old-book look in both themes: gilt double rules, gold tooling, corner pieces, headpieces on the feed's cards,
+  a red initial on each answer, paper and leather grain.
 - Tema in Instellings: lig (parchment), donker (the same old book by candlelight), or follow the device.
 - "Wat het verander of bygekom": a pop-up after each update showing what is new, once.
 - Soek shows questions people often ask before anything is typed; tapping one opens the Catechism's own answer.
@@ -43,6 +47,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
   inside the app through the trial channel.
 
 ### Fixed
+- The empty band at the top: Avalonia's automatic safe-area padding is off; only the camera cut-out is kept clear.
 - The top of the screen was lost on Android: only the camera cut-out, measured by the phone, is now kept clear.
 - *Kyk* on the new-version pop-up now opens Instellings with the update card in the middle, also the first time.
 - The offline notice no longer appears just after an update: a failed start-up check is tried twice more first.
@@ -51,6 +56,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - The feedback form said "Stuur stuur"; it now says "Berea stuur dit dadelik".
 
 ### Changed
+- The dark theme is now "Leerband by kerslig": oxblood leather by candlelight, with a gilt logo.
 - Berea now checks for a new version every time it opens; the switch is gone. A new version shows a pop-up that
   leads to the update card; a failed check shows a notice with the way to report it.
 - Opening a search result (Wys meer) shows the whole passage once, as a card shows it, with its references, note,

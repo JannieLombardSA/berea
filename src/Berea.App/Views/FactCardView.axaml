@@ -9,7 +9,7 @@
              x:Class="Berea.App.Views.FactCardView"
              x:DataType="vm:FactCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border Classes="card" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="10">
         <TextBlock Classes="heading" Text="{x:Static res:Strings.Fact_Heading}" />
         <Border Classes="rule" />
@@ -18,6 +18,6 @@
         <controls:ShareButton Classes="link icon" HorizontalAlignment="Left" Margin="0,8,0,0" ShareText="{Binding ShareText}" />
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
-    </Border>
+    </controls:CardFrame>
   </ScrollViewer>
 </UserControl>

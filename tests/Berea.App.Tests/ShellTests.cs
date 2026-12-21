@@ -157,7 +157,7 @@ public sealed class ShellTests
 
         SettingsView view = window.GetVisualDescendants().OfType<SettingsView>().Single();
         ScrollViewer scroller = view.GetControl<ScrollViewer>("Scroller");
-        Border card = view.GetControl<Border>("UpdatesCard");
+        Control card = view.GetControl<Control>("UpdatesCard");
         Point? top = card.TranslatePoint(default, scroller);
         Assert.NotNull(top);
         double middle = top.Value.Y + (card.Bounds.Height / 2);
