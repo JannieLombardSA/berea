@@ -1,5 +1,5 @@
 // WORDS BY NAME: looks up a word in the words files (Resources/Strings.resx) by its name, for data files that name
-// their words instead of holding them, such as the feedback areas and the tutorial steps. The data stays the same
+// their words instead of holding them, such as the feedback areas and the guide steps. The data stays the same
 // in every language; the words follow the language chosen in Instellings.
 
 using Berea.App.Resources;

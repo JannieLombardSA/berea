@@ -1,5 +1,6 @@
 <!--
-  THE FEED: one card per page. Swipe sideways or use the buttons underneath. Paged, not scrolled: kinetic scrolling stutters on Android (Avalonia #22749), and paging gives the feed its natural end.
+  THE FEED: one card per page; on a wide window two cards side by side, like an open book (the style file shows the
+  'spread' and hides the carousel; the code-behind then tells the view model to turn two cards at a time). Swipe sideways or use the buttons underneath. Paged, not scrolled: kinetic scrolling stutters on Android (Avalonia #22749), and paging gives the feed its natural end.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -9,7 +10,7 @@
              x:DataType="vm:FeedViewModel">
   <Grid RowDefinitions="*,Auto">
     <!-- Sideways paging: each card scrolls up and down inside itself, so up/down stays free for long texts. -->
-    <Carousel Grid.Row="0"
+    <Carousel Grid.Row="0" Classes="single"
               ItemsSource="{Binding Cards}"
               SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
               IsSwipeEnabled="True">
@@ -17,6 +18,12 @@
         <PageSlide Duration="0:0:0.35" Orientation="Horizontal" />
       </Carousel.PageTransition>
     </Carousel>
+
+    <!-- The open book: the current card on the left, the next on the right. -->
+    <Grid Grid.Row="0" x:Name="Spread" Classes="spread" ColumnDefinitions="*,*">
+      <ContentControl Grid.Column="0" Content="{Binding LeftCard}" />
+      <ContentControl Grid.Column="1" Content="{Binding RightCard}" />
+    </Grid>
 
     <Grid Classes="pagers" Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
       <Button Grid.Column="0" Classes="pager" Content="‹" Command="{Binding PreviousCommand}"

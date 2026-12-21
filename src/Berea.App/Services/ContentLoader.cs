@@ -1,4 +1,4 @@
-// CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery, feedback, the tutorial, the
+// CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery, feedback, the guide, the
 // questions on the search screen and the notes on what changed.
 
 using System.Text.Json;
@@ -44,12 +44,12 @@ public sealed class ContentLoader
     }
 
     /// <summary>
-    /// Read the first-start tutorial.
+    /// Read the first-start guide.
     /// </summary>
     /// <returns>Its steps.</returns>
-    public TutorialFile LoadTutorial()
+    public GuideFile LoadGuide()
     {
-        return Load("Tutorial/tutorial.json", ContentJsonContext.Default.TutorialFile);
+        return Load("Guide/guide.json", ContentJsonContext.Default.GuideFile);
     }
 
     /// <summary>

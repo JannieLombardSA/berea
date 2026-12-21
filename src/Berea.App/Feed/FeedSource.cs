@@ -131,17 +131,17 @@ public sealed record PortraitSource(string File, string Credit);
 public sealed record FeedbackFile(string RelayUrl, IReadOnlyList<string> Areas);
 
 /// <summary>
-/// The first-start tutorial (Assets/Tutorial/tutorial.json).
+/// The first-start guide (Assets/Guide/guide.json).
 /// </summary>
 /// <param name="Steps">The steps, in order.</param>
-public sealed record TutorialFile(IReadOnlyList<TutorialStepSource> Steps);
+public sealed record GuideFile(IReadOnlyList<GuideStepSource> Steps);
 
 /// <summary>
-/// One tutorial step.
+/// One guide step.
 /// </summary>
 /// <param name="Icon">The name of the icon's geometry in the style file, e.g. "IconFeed".</param>
 /// <param name="Words">The name of its words: "<c>Words</c>_Title" and "<c>Words</c>_Text" in the words file.</param>
-public sealed record TutorialStepSource(string Icon, string Words);
+public sealed record GuideStepSource(string Icon, string Words);
 
 /// <summary>
 /// The questions people often ask, on the search screen (Assets/Search/questions.json).
@@ -178,7 +178,7 @@ public sealed record NoteSource(int Id, IReadOnlyList<string> Af, IReadOnlyList<
 [JsonSerializable(typeof(FeedContent))]
 [JsonSerializable(typeof(PeopleFile))]
 [JsonSerializable(typeof(FeedbackFile))]
-[JsonSerializable(typeof(TutorialFile))]
+[JsonSerializable(typeof(GuideFile))]
 [JsonSerializable(typeof(QuestionsFile))]
 [JsonSerializable(typeof(NotesFile))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext

@@ -42,7 +42,7 @@ public sealed class ScreenTests
     {
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = true });
+        store.Save(store.Load() with { GuideSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         Window window = Show(shell);
 
@@ -117,11 +117,11 @@ public sealed class ScreenTests
         Run(0.3);
         Save(window, "feedback-3-suggest");
 
-        // The first-start tutorial, opened again from Instellings.
-        shell.Settings.ShowTutorialCommand.Execute(null);
+        // The first-start guide, opened again from Instellings.
+        shell.Settings.ShowGuideCommand.Execute(null);
         Run(0.3);
-        Save(window, "tutorial");
-        shell.Tutorial!.SkipCommand.Execute(null);
+        Save(window, "guide");
+        shell.Guide!.SkipCommand.Execute(null);
 
         // The largest text size, on the day's first card, then back to normal for the other tests.
         shell.Settings.IsTextLarger = true;
@@ -144,11 +144,12 @@ public sealed class ScreenTests
     [InlineData(720, 900)]
     [InlineData(1000, 720)]
     [InlineData(1440, 900)]
+    [InlineData(1920, 1050)]
     public void LayoutFollowsTheWindowWidth(double width, double height)
     {
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = true });
+        store.Save(store.Load() with { GuideSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         Window window = Show(shell, width, height);
         Run(1.5);
@@ -157,6 +158,9 @@ public sealed class ScreenTests
         // The navigation: along the bottom (row 1) on a phone, a rail on the left (row 0) from 600 wide.
         Border nav = window.GetVisualDescendants().OfType<Border>().First(border => border.Classes.Contains("nav"));
         Assert.Equal(width >= 600 ? 0 : 1, Grid.GetRow(nav));
+
+        // The feed: one card at a time, or two side by side like an open book from 1200 wide.
+        Assert.Equal(width >= 1200 ? 2 : 1, shell.Feed.PageSize);
 
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
@@ -176,6 +180,11 @@ public sealed class ScreenTests
         Run(0.3);
         Save(window, $"width-{width}-4-people");
         shell.ShowSettingsCommand.Execute(null);
+        shell.Settings.OpenFeedbackCommand.Execute(FeedbackKind.Problem);
+        ((FeedbackViewModel)shell.CurrentPage).NextCommand.Execute(null);
+        Run(0.3);
+        Save(window, $"width-{width}-6-report-missing");
+        shell.ShowSettingsCommand.Execute(null);
         Run(0.3);
         Save(window, $"width-{width}-5-settings");
         window.Close();
@@ -191,7 +200,7 @@ public sealed class ScreenTests
     {
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = true });
+        store.Save(store.Load() with { GuideSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         RecordingShareService sharer = new();
         Controls.ShareButton.Service = sharer;

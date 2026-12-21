@@ -1,4 +1,5 @@
-// FEED: the day's cards, one per page. Swiping (or the previous and next buttons) moves between them; the card on
+// FEED: the day's cards, one per page, or two side by side like an open book when the window is wide enough
+// (PageSize, set by the view from the layout the style file chose). Swiping (or the previous and next buttons) moves between them; the card on
 // screen plays its animation and the one that left goes back to its start. Which cards appear is decided by the
 // DailyFeedPlanner from the date, so each day brings the next Sondag, a person, facts and a timeline.
 
@@ -21,14 +22,29 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <summary>"{0} van {1}", prepared once.</summary>
     private static readonly CompositeFormat PositionFormat = CompositeFormat.Parse(Strings.Feed_Position);
 
+    /// <summary>"{0}–{1} van {2}" for an open book, prepared once.</summary>
+    private static readonly CompositeFormat SpreadPositionFormat = CompositeFormat.Parse(Strings.Feed_SpreadPosition);
+
     /// <summary>Whether animations are kept to a minimum.</summary>
     private readonly bool _reducedMotion;
 
     /// <summary>Gets or sets the index of the card on screen; -1 when there are no cards.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Position))]
+    [NotifyPropertyChangedFor(nameof(Position), nameof(LeftCard), nameof(RightCard))]
     [NotifyCanExecuteChangedFor(nameof(PreviousCommand), nameof(NextCommand))]
     private int _selectedIndex = -1;
+
+    /// <summary>
+    /// Gets or sets how many cards show at once: 1, or 2 side by side (an open book) on a wide window. The view sets
+    /// it from the layout the style file chose, so this class knows nothing about widths or screens.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Position), nameof(RightCard))]
+    [NotifyCanExecuteChangedFor(nameof(PreviousCommand), nameof(NextCommand))]
+    private int _pageSize = 1;
+
+    /// <summary>The cards on screen now, whose animations are running.</summary>
+    private readonly List<CardViewModel> _shown = [];
 
     /// <summary>
     /// Build today's cards.
@@ -113,38 +129,68 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <summary>Gets the position shown between the buttons, e.g. "2 van 9".</summary>
     public string Position => SelectedIndex < 0
         ? string.Empty
-        : string.Format(CultureInfo.CurrentCulture, PositionFormat, SelectedIndex + 1, Cards.Count);
+        : RightCard is null
+            ? string.Format(CultureInfo.CurrentCulture, PositionFormat, SelectedIndex + 1, Cards.Count)
+            : string.Format(CultureInfo.CurrentCulture, SpreadPositionFormat, SelectedIndex + 1, SelectedIndex + 2, Cards.Count);
+
+    /// <summary>Gets the card on the left of an open book (the current card).</summary>
+    public CardViewModel? LeftCard => SelectedIndex >= 0 && SelectedIndex < Cards.Count ? Cards[SelectedIndex] : null;
+
+    /// <summary>Gets the card on the right of an open book, or null when one card shows or this is the last.</summary>
+    public CardViewModel? RightCard => PageSize > 1 && SelectedIndex >= 0 && SelectedIndex + 1 < Cards.Count
+        ? Cards[SelectedIndex + 1]
+        : null;
 
     /// <summary>
-    /// Start the card that arrived and reset the one that left.
+    /// Start the cards that arrived and reset the ones that left.
     /// </summary>
-    /// <param name="oldValue">The card that was on screen.</param>
-    /// <param name="newValue">The card now on screen.</param>
-    partial void OnSelectedIndexChanged(int oldValue, int newValue)
+    /// <param name="value">The index of the card now on screen (the left one of an open book).</param>
+    partial void OnSelectedIndexChanged(int value)
     {
-        if (oldValue >= 0 && oldValue < Cards.Count)
+        ShowCards();
+    }
+
+    /// <summary>
+    /// Start the animations of the cards now on screen, and put the ones that left back to their start.
+    /// </summary>
+    /// <param name="value">The new number of cards per page.</param>
+    partial void OnPageSizeChanged(int value)
+    {
+        ShowCards();
+    }
+
+    /// <summary>
+    /// Bring the running animations in line with the cards on screen: a card that stays on screen keeps going.
+    /// </summary>
+    private void ShowCards()
+    {
+        List<CardViewModel> now = [.. new[] { LeftCard, RightCard }.OfType<CardViewModel>()];
+        foreach (CardViewModel card in _shown.Except(now))
         {
-            Cards[oldValue].Deactivate();
+            card.Deactivate();
         }
 
-        if (newValue >= 0 && newValue < Cards.Count)
+        foreach (CardViewModel card in now.Except(_shown))
         {
-            Cards[newValue].Activate(_reducedMotion);
+            card.Activate(_reducedMotion);
         }
+
+        _shown.Clear();
+        _shown.AddRange(now);
     }
 
     /// <summary>Go to the previous card.</summary>
     [RelayCommand(CanExecute = nameof(CanGoPrevious))]
     private void Previous()
     {
-        SelectedIndex--;
+        SelectedIndex = Math.Max(0, SelectedIndex - PageSize);
     }
 
     /// <summary>Go to the next card.</summary>
     [RelayCommand(CanExecute = nameof(CanGoNext))]
     private void Next()
     {
-        SelectedIndex++;
+        SelectedIndex = Math.Min(Cards.Count - 1, SelectedIndex + PageSize);
     }
 
     /// <summary>Whether there is a card before this one.</summary>
@@ -158,6 +204,6 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <returns>True when this is not the last card.</returns>
     private bool CanGoNext()
     {
-        return SelectedIndex < Cards.Count - 1;
+        return SelectedIndex + PageSize < Cards.Count;
     }
 }

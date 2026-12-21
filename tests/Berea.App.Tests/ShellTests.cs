@@ -1,4 +1,4 @@
-// SHELL TESTS: the first-start tutorial, the pop-ups after the start-up update check, and the phone's back moving
+// SHELL TESTS: the first-start guide, the pop-ups after the start-up update check, and the phone's back moving
 // back inside Berea. No test reaches the internet: the update channel is a stand-in that answers like it.
 
 using System.Net;
@@ -27,30 +27,30 @@ public sealed class ShellTests
     /// The tour goes step by step to "Begin", is remembered as seen, and opens again from Instellings.
     /// </summary>
     [AvaloniaFact]
-    public void TutorialRunsOnceAndOpensAgain()
+    public void GuideRunsOnceAndOpensAgain()
     {
         using ServiceProvider services = Build(null);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = false });
+        store.Save(store.Load() with { GuideSeen = false });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
 
-        TutorialViewModel tour = Assert.IsType<TutorialViewModel>(shell.Tutorial);
+        GuideViewModel tour = Assert.IsType<GuideViewModel>(shell.Guide);
         Assert.True(tour.IsFirst);
         Assert.True(Application.Current!.TryGetResource(tour.IconKey, null, out _));
-        Assert.Equal(Strings.Tour_Welcome_Title, tour.Title);
-        while (tour.NextLabel != Strings.Tour_Done)
+        Assert.Equal(Strings.Guide_Welcome_Title, tour.Title);
+        while (tour.NextLabel != Strings.Guide_Done)
         {
             tour.NextCommand.Execute(null);
         }
 
         tour.NextCommand.Execute(null);
-        Assert.Null(shell.Tutorial);
-        Assert.True(store.Load().TutorialSeen);
+        Assert.Null(shell.Guide);
+        Assert.True(store.Load().GuideSeen);
 
-        shell.Settings.ShowTutorialCommand.Execute(null);
-        Assert.NotNull(shell.Tutorial);
-        shell.Tutorial!.SkipCommand.Execute(null);
-        Assert.Null(shell.Tutorial);
+        shell.Settings.ShowGuideCommand.Execute(null);
+        Assert.NotNull(shell.Guide);
+        shell.Guide!.SkipCommand.Execute(null);
+        Assert.Null(shell.Guide);
     }
 
     /// <summary>
@@ -81,7 +81,7 @@ public sealed class ShellTests
     {
         using ServiceProvider services = Build(null);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = true, NotesSeen = 0 });
+        store.Save(store.Load() with { GuideSeen = true, NotesSeen = 0 });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         shell.StartRetryWaits = [];
 
@@ -96,14 +96,14 @@ public sealed class ShellTests
     }
 
     /// <summary>
-    /// A new installation gets the tutorial, not the notes on what changed.
+    /// A new installation gets the guide, not the notes on what changed.
     /// </summary>
     [AvaloniaFact]
     public void NewInstallationGetsNoChangeNotes()
     {
         using ServiceProvider services = Build(null);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = false, NotesSeen = 0 });
+        store.Save(store.Load() with { GuideSeen = false, NotesSeen = 0 });
 
         Assert.Null(services.GetRequiredService<ReleaseNotes>().TakeUnseen());
         Assert.True(store.Load().NotesSeen > 0);
@@ -232,7 +232,7 @@ public sealed class ShellTests
     private static ShellViewModel Seen(ServiceProvider services)
     {
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = true, NotesSeen = int.MaxValue });
+        store.Save(store.Load() with { GuideSeen = true, NotesSeen = int.MaxValue });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         shell.StartRetryWaits = [];
         return shell;

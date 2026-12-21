@@ -30,9 +30,18 @@ public sealed class FeedbackFormTests
         FeedbackViewModel form = Assert.IsType<FeedbackViewModel>(shell.CurrentPage);
         Assert.True(shell.IsSettingsShown);
 
+        // Nothing marked before Volgende; after it, each empty required field is marked at its own place.
+        Assert.False(form.IsAreaMissing);
         form.NextCommand.Execute(null);
         Assert.True(form.ShowMissing);
+        Assert.True(form.IsAreaMissing);
+        Assert.True(form.IsTextMissing);
         Assert.True(form.IsFilling);
+
+        // Choosing the area clears its mark at once, while the empty text stays marked.
+        form.AreaIndex = 0;
+        Assert.False(form.IsAreaMissing);
+        Assert.True(form.IsTextMissing);
 
         form.AreaIndex = form.Areas.Count - 1;
         form.Text = "Wys meer wys die antwoord twee keer.";

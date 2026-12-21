@@ -1,4 +1,4 @@
-// TUTORIAL: the short tour shown the first time Berea opens, one step at a time: an icon from the app, a title and
+// STEP-BY-STEP GUIDE: the short step-by-step guide shown the first time Berea opens, one step at a time: an icon from the app, a title and
 // a sentence or two. It can be skipped at any step, and opened again from Instellings.
 
 using System.Globalization;
@@ -12,15 +12,15 @@ using CommunityToolkit.Mvvm.Input;
 namespace Berea.App.ViewModels;
 
 /// <summary>
-/// The first-start tutorial.
+/// The first-start guide.
 /// </summary>
-public sealed partial class TutorialViewModel : ViewModelBase
+public sealed partial class GuideViewModel : ViewModelBase
 {
     /// <summary>"{0} van {1}", prepared once.</summary>
-    private static readonly CompositeFormat PositionFormat = CompositeFormat.Parse(Strings.Tour_Position);
+    private static readonly CompositeFormat PositionFormat = CompositeFormat.Parse(Strings.Guide_Position);
 
     /// <summary>The steps, in order.</summary>
-    private readonly IReadOnlyList<TutorialStepSource> _steps;
+    private readonly IReadOnlyList<GuideStepSource> _steps;
 
     /// <summary>Gets or sets the step showing, counted from 0.</summary>
     [ObservableProperty]
@@ -29,16 +29,16 @@ public sealed partial class TutorialViewModel : ViewModelBase
     private int _index;
 
     /// <summary>
-    /// Start the tour at its first step.
+    /// Start the guide at its first step.
     /// </summary>
     /// <param name="file">The steps.</param>
-    public TutorialViewModel(TutorialFile file)
+    public GuideViewModel(GuideFile file)
     {
         ArgumentNullException.ThrowIfNull(file);
         _steps = file.Steps;
     }
 
-    /// <summary>Raised when the tour is finished or skipped.</summary>
+    /// <summary>Raised when the guide is finished or skipped.</summary>
     public event EventHandler? Closed;
 
     /// <summary>
@@ -60,10 +60,10 @@ public sealed partial class TutorialViewModel : ViewModelBase
     public bool IsFirst => Index == 0;
 
     /// <summary>Gets "Volgende", or "Begin" on the last step.</summary>
-    public string NextLabel => Index == _steps.Count - 1 ? Strings.Tour_Done : Strings.Tour_Next;
+    public string NextLabel => Index == _steps.Count - 1 ? Strings.Guide_Done : Strings.Guide_Next;
 
     /// <summary>
-    /// Go to the next step; after the last, close the tour.
+    /// Go to the next step; after the last, close the guide.
     /// </summary>
     [RelayCommand]
     private void Next()
@@ -88,7 +88,7 @@ public sealed partial class TutorialViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Close the tour now.
+    /// Close the guide now.
     /// </summary>
     [RelayCommand]
     private void Skip()

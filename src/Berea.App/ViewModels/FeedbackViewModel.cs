@@ -36,6 +36,7 @@ public sealed partial class FeedbackViewModel : ViewModelBase
 
     /// <summary>Gets or sets which area the problem is in: an index into <see cref="Areas"/>, -1 for none yet.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsAreaMissing), nameof(ShowMissing))]
     private int _areaIndex = -1;
 
     /// <summary>Gets or sets how often the problem happens: an index into <see cref="Frequencies"/>.</summary>
@@ -44,10 +45,12 @@ public sealed partial class FeedbackViewModel : ViewModelBase
 
     /// <summary>Gets or sets the suggestion's short name.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTitleMissing), nameof(ShowMissing))]
     private string _title = string.Empty;
 
     /// <summary>Gets or sets the main text: what happened, or what the idea should do.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTextMissing), nameof(ShowMissing))]
     private string _text = string.Empty;
 
     /// <summary>Gets or sets how the suggestion would help (optional).</summary>
@@ -59,9 +62,13 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsFilling), nameof(StepText))]
     private bool _isChecking;
 
-    /// <summary>Gets or sets a value indicating whether to say that a required box is still empty.</summary>
+    /// <summary>
+    /// Gets or sets a value indicating whether Volgende has been pressed. Only then are empty required fields
+    /// marked, each at its own place, so nobody is scolded before they have started.
+    /// </summary>
     [ObservableProperty]
-    private bool _showMissing;
+    [NotifyPropertyChangedFor(nameof(IsAreaMissing), nameof(IsTitleMissing), nameof(IsTextMissing), nameof(ShowMissing))]
+    private bool _triedNext;
 
     /// <summary>Gets or sets the message as it will be sent, once the person goes to the check step.</summary>
     [ObservableProperty]
@@ -134,6 +141,18 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     /// <summary>Gets "Stap 1 van 2" or "Stap 2 van 2".</summary>
     public string StepText => IsChecking ? Strings.Feedback_Step2 : Strings.Feedback_Step1;
 
+    /// <summary>Gets a value indicating whether the problem's area must still be chosen (marked under the list).</summary>
+    public bool IsAreaMissing => TriedNext && IsProblem && AreaIndex < 0;
+
+    /// <summary>Gets a value indicating whether the suggestion's name must still be filled in.</summary>
+    public bool IsTitleMissing => TriedNext && IsSuggestion && string.IsNullOrWhiteSpace(Title);
+
+    /// <summary>Gets a value indicating whether the main text must still be filled in.</summary>
+    public bool IsTextMissing => TriedNext && string.IsNullOrWhiteSpace(Text);
+
+    /// <summary>Gets a value indicating whether anything required is still missing (the line by Volgende).</summary>
+    public bool ShowMissing => IsAreaMissing || IsTitleMissing || IsTextMissing;
+
     /// <summary>Gets the message exactly as it will be sent: the title, a blank line, then the text.</summary>
     public string Preview => Message is null ? string.Empty : Message.Title + "\n\n" + Message.Body;
 
@@ -143,10 +162,8 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     [RelayCommand]
     private void Next()
     {
-        bool complete = !string.IsNullOrWhiteSpace(Text)
-            && (IsProblem ? AreaIndex >= 0 : !string.IsNullOrWhiteSpace(Title));
-        ShowMissing = !complete;
-        if (complete)
+        TriedNext = true;
+        if (!ShowMissing)
         {
             Message = Compose();
             IsChecking = true;

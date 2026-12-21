@@ -93,7 +93,7 @@ public static class AppServices
     }
 
     /// <summary>
-    /// The bundled content: the feed, the people, feedback areas, the tutorial, the common questions and the notes
+    /// The bundled content: the feed, the people, feedback areas, the guide, the common questions and the notes
     /// on what changed, each read once from its data file.
     /// </summary>
     /// <param name="services">The registrations so far.</param>
@@ -104,7 +104,7 @@ public static class AppServices
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeed());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPeople());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeedback());
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadTutorial());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadGuide());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadNotes());
         services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));

@@ -125,6 +125,8 @@
       <x:Double x:Key="ContentMaxWidth">640</x:Double>
       <!-- Two languages side by side (wide windows, Engels on): two reading measures and the gap between them. -->
       <x:Double x:Key="BilingualMaxWidth">1180</x:Double>
+      <!-- The open book on wide windows: two reading measures and the gutter between them. -->
+      <x:Double x:Key="SpreadMaxWidth">1380</x:Double>
       <!-- The navigation rail's width on wider windows: Material's rail, 80 dp. -->
       <x:Double x:Key="RailWidth">80</x:Double>
       <!-- Touch targets at least 48 dp (docs/STANDARD.md, section 8). -->
@@ -394,8 +396,8 @@
     <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
   </Style>
 
-  <!-- The tutorial's large icon, in the app's red. -->
-  <Style Selector="Path.tour">
+  <!-- The guide's large icon, in the app's red. -->
+  <Style Selector="Path.guide">
     <Setter Property="Width" Value="64" />
     <Setter Property="Height" Value="64" />
     <Setter Property="Stretch" Value="Uniform" />
@@ -519,6 +521,18 @@
   <Style Selector="UniformGrid.tiles > Button.tile">
     <Setter Property="VerticalAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <!-- The feed: one card at a time (the carousel), unless the window is wide enough for the open book (below). -->
+  <Style Selector="Grid.spread">
+    <Setter Property="IsVisible" Value="False" />
+    <!-- The two pages of the open book stay together in the middle, as in a real book. -->
+    <Setter Property="MaxWidth" Value="{StaticResource SpreadMaxWidth}" />
+  </Style>
+  <!-- A choice's round mark, level with its words. -->
+  <Style Selector="RadioButton.mark">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MinHeight" Value="40" />
   </Style>
   <!-- The page buttons under the feed and the reader: under the card, not at the far edges of a wide window. -->
   <Style Selector="Grid.pagers">
@@ -695,6 +709,32 @@
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="AcceptsReturn" Value="True" />
   </Style>
+  <!--
+    A list to choose one from (the report's areas): each line has a round option mark in Berea's red, the same as
+    the option buttons in Instellings. The line's own highlight is left out, so the mark alone shows the choice.
+  -->
+  <Style Selector="ListBox.options ListBoxItem">
+    <Setter Property="Padding" Value="4,0" />
+  </Style>
+  <Style Selector="ListBox.options ListBoxItem:selected /template/ ContentPresenter, ListBox.options ListBoxItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TileHoverBrush}" />
+  </Style>
+  <!-- A required field still empty after Volgende: a red frame round it and a red line under it. -->
+  <Style Selector="ListBox.options.missing">
+    <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="12" />
+  </Style>
+  <Style Selector="TextBox.field.missing">
+    <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="TextBlock.missing">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
   <Style Selector="ListBox.choices, ComboBox.choices">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
@@ -830,8 +870,31 @@
     </Style>
   </ContainerQuery>
 
-  <!-- Large and wider: with Engels on, Afrikaans and English stand side by side on a wider card. -->
+  <!--
+    Large and wider: the feed opens like a book, two cards side by side; the settings' cards stand two by two;
+    with Engels on, Afrikaans and English stand side by side on a wider card.
+  -->
   <ContainerQuery Name="shell" Query="min-width:1200">
+    <Style Selector="Grid.spread">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Carousel.single">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Grid.pagers">
+      <Setter Property="MaxWidth" Value="{StaticResource BilingualMaxWidth}" />
+    </Style>
+    <Style Selector="ItemsControl.cardflow">
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <WrapPanel HorizontalAlignment="Center" />
+        </ItemsPanelTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ItemsControl.cardflow controls|CardFrame.card">
+      <Setter Property="Width" Value="{StaticResource ContentMaxWidth}" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
     <Style Selector="controls|CardFrame.card.bilingual">
       <Setter Property="MaxWidth" Value="{StaticResource BilingualMaxWidth}" />
     </Style>
@@ -840,6 +903,18 @@
     </Style>
     <Style Selector="controls|CardFrame.bilingual StackPanel.english">
       <Setter Property="Margin" Value="28,0,0,0" />
+    </Style>
+  </ContainerQuery>
+
+  <!--
+    Extra-large (1600 and wider, a desktop monitor): everything is drawn 15 % larger, so text is easy to read from
+    the distance people sit from a big screen, and the room is used rather than left empty.
+  -->
+  <ContainerQuery Name="shell" Query="min-width:1600">
+    <Style Selector="LayoutTransformControl.fluid">
+      <Setter Property="LayoutTransform">
+        <ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+      </Setter>
     </Style>
   </ContainerQuery>
 </Styles>

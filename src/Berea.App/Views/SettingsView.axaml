@@ -11,7 +11,8 @@
              x:Class="Berea.App.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
   <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="0,8,0,16">
+    <!-- The cards one under the other; on a wide window two by two (style file, 'cardflow'). -->
+    <ItemsControl Classes="cardflow" Margin="0,8,0,16">
 
       <!-- Language of buttons and messages. -->
       <controls:CardFrame Classes="card">
@@ -107,10 +108,10 @@
               <TextBlock Text="{x:Static res:Strings.Feedback_Suggest}" />
             </StackPanel>
           </Button>
-          <Button Classes="link" HorizontalAlignment="Left" Command="{Binding ShowTutorialCommand}">
+          <Button Classes="link" HorizontalAlignment="Left" Command="{Binding ShowGuideCommand}">
             <StackPanel Classes="iconText">
               <Path Classes="icon" Data="{StaticResource IconQuestion}" />
-              <TextBlock Text="{x:Static res:Strings.Settings_Tour}" />
+              <TextBlock Text="{x:Static res:Strings.Settings_Guide}" />
             </StackPanel>
           </Button>
           <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FeedbackNotice}"
@@ -118,6 +119,6 @@
         </StackPanel>
       </controls:CardFrame>
 
-    </StackPanel>
+    </ItemsControl>
   </ScrollViewer>
 </UserControl>

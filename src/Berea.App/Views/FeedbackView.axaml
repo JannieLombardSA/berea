@@ -12,7 +12,7 @@
   <Grid RowDefinitions="Auto,*">
     <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" />
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-      <controls:CardFrame Classes="card" Margin="12,4,12,16">
+      <controls:CardFrame Classes="card" VerticalAlignment="Top" Margin="12,4,12,16">
         <StackPanel Spacing="8">
           <TextBlock Classes="heading" Text="{Binding Heading}" />
           <TextBlock Classes="label" Text="{Binding StepText}" />
@@ -21,17 +21,30 @@
           <StackPanel Spacing="8" IsVisible="{Binding IsFilling}">
             <StackPanel Spacing="6" IsVisible="{Binding IsProblem}">
               <TextBlock Classes="body" Text="{x:Static res:Strings.Report_Where}" />
-              <ListBox Classes="choices" ItemsSource="{Binding Areas}" SelectedIndex="{Binding AreaIndex}" />
+              <!-- Each area with a round option mark, so it is plain that one must be chosen. The mark follows the
+                   list's own selection; a tap anywhere on the line chooses it. -->
+              <ListBox Classes="choices options" Classes.missing="{Binding IsAreaMissing}"
+                       ItemsSource="{Binding Areas}" SelectedIndex="{Binding AreaIndex}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <RadioButton Classes="mark" Content="{Binding}" IsHitTestVisible="False" Focusable="False"
+                                 IsChecked="{Binding $parent[ListBoxItem].IsSelected}" />
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock Classes="missing" IsVisible="{Binding IsAreaMissing}" Text="{x:Static res:Strings.Report_WhereMissing}" />
             </StackPanel>
             <StackPanel Spacing="6" IsVisible="{Binding IsSuggestion}">
               <TextBlock Classes="body" Text="{x:Static res:Strings.Suggest_Title}" />
               <TextBox Classes="field" MaxLength="{x:Static vm:FeedbackViewModel.TitleLength}" Text="{Binding Title}"
                        PlaceholderText="{x:Static res:Strings.Suggest_TitleHint}" />
+              <TextBlock Classes="missing" IsVisible="{Binding IsTitleMissing}" Text="{x:Static res:Strings.Feedback_FieldMissing}" />
             </StackPanel>
 
             <TextBlock Classes="body" Text="{Binding TextLabel}" />
-            <TextBox Classes="field long" MinHeight="120" MaxLength="{x:Static vm:FeedbackViewModel.TextLength}"
-                     Text="{Binding Text}" />
+            <TextBox Classes="field long" Classes.missing="{Binding IsTextMissing}" MinHeight="120"
+                     MaxLength="{x:Static vm:FeedbackViewModel.TextLength}" Text="{Binding Text}" />
+            <TextBlock Classes="missing" IsVisible="{Binding IsTextMissing}" Text="{x:Static res:Strings.Feedback_FieldMissing}" />
             <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding TextHint}" />
 
             <StackPanel Spacing="6" IsVisible="{Binding IsProblem}">
@@ -44,8 +57,7 @@
                        Text="{Binding Reason}" />
             </StackPanel>
 
-            <TextBlock Classes="caption" Foreground="{DynamicResource RedBrush}" IsVisible="{Binding ShowMissing}"
-                       Text="{x:Static res:Strings.Feedback_Missing}" />
+            <TextBlock Classes="missing" IsVisible="{Binding ShowMissing}" Text="{x:Static res:Strings.Feedback_Missing}" />
             <Button Classes="primary" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Next}"
                     Command="{Binding NextCommand}" />
           </StackPanel>

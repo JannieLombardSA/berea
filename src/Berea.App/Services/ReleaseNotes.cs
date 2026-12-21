@@ -1,5 +1,5 @@
 // RELEASE NOTES: "Wat het verander of bygekom", shown once after an update (Assets/Notes/notes.json). A new
-// installation does not get them: the tutorial introduces Berea instead, and the notes so far count as seen.
+// installation does not get them: the guide introduces Berea instead, and the notes so far count as seen.
 
 using System.Text;
 using Berea.App.Feed;
@@ -30,9 +30,9 @@ public sealed class ReleaseNotes(NotesFile file, SettingsStore store)
         }
 
         store.Save(settings with { NotesSeen = newest });
-        if (!settings.TutorialSeen)
+        if (!settings.GuideSeen)
         {
-            // A new installation: the tutorial shows instead.
+            // A new installation: the guide shows instead.
             return null;
         }
 

@@ -209,8 +209,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _ => 1.0,
     };
 
-    /// <summary>Raised when the person wants to see the tutorial again; the shell shows it.</summary>
-    public event EventHandler? TutorialRequested;
+    /// <summary>Raised when the person wants to see the guide again; the shell shows it.</summary>
+    public event EventHandler? GuideRequested;
 
     /// <summary>
     /// Gets or sets a value indicating whether the update card should be brought to the middle of the screen,
@@ -325,12 +325,12 @@ public sealed partial class SettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Show the first-start tutorial again.
+    /// Show the first-start guide again.
     /// </summary>
     [RelayCommand]
-    private void ShowTutorial()
+    private void ShowGuide()
     {
-        TutorialRequested?.Invoke(this, EventArgs.Empty);
+        GuideRequested?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>

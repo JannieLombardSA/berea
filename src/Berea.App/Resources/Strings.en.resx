@@ -78,7 +78,7 @@
   <data name="Feedback_Suggest" xml:space="preserve"><value>Suggest something</value><comment>Button and screen heading.</comment></data>
   <data name="Feedback_Step1" xml:space="preserve"><value>Step 1 of 2: Fill in</value><comment>Feedback screen, first step.</comment></data>
   <data name="Feedback_Step2" xml:space="preserve"><value>Step 2 of 2: Check and send</value><comment>Feedback screen, second step.</comment></data>
-  <data name="Feedback_Missing" xml:space="preserve"><value>Fill in the boxes marked * first.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
+  <data name="Feedback_Missing" xml:space="preserve"><value>Something is not filled in yet: look at the red lines above.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
   <data name="Feedback_Next" xml:space="preserve"><value>Next</value><comment>Feedback button: to the check step.</comment></data>
   <data name="Feedback_CheckIntro" xml:space="preserve"><value>This is exactly what will be sent. Nothing has been sent yet.</value><comment>Check step, above the preview.</comment></data>
   <data name="Feedback_HowDirect" xml:space="preserve"><value>Berea sends it straight away. You need no account, and nothing but the text above is sent. It is posted on Berea's public project page, so don't include anything private.</value><comment>Check step, with a relay.</comment></data>
@@ -133,28 +133,28 @@
   <data name="Notice_Report" xml:space="preserve"><value>Report it</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
   <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea checks for a new version every time it opens. Only the version number is asked for; nothing about you is sent.</value><comment>Under the update card's heading.</comment></data>
   <data name="Nav_Back" xml:space="preserve"><value>Back</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
-  <data name="Tour_Welcome_Title" xml:space="preserve"><value>Welcome to Berea</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Welcome_Text" xml:space="preserve"><value>A Bible study guide to use with your own Bible: the Heidelberg Catechism, the people of the Reformation and our history of faith. Here is a short tour.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Feed_Text" xml:space="preserve"><value>Every day brings new cards. Swipe left or right to turn them, or press the buttons under the card.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Library_Title" xml:space="preserve"><value>Biblioteek (library)</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Library_Text" xml:space="preserve"><value>Read the Catechism Sunday by Sunday, meet the people, and find your bookmarks again.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Search_Title" xml:space="preserve"><value>Search</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Search_Text" xml:space="preserve"><value>Search everything, in Afrikaans or in the English source.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_English_Title" xml:space="preserve"><value>Show English</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_English_Text" xml:space="preserve"><value>The open pages under a question show the English source next to the Afrikaans, so you can compare for yourself.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Bookmark_Title" xml:space="preserve"><value>Bookmark</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Bookmark_Text" xml:space="preserve"><value>The ribbon marks a question. Your bookmarks stay on your device only.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Share_Title" xml:space="preserve"><value>Share</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Share_Text" xml:space="preserve"><value>The sealed letter shares a card as a picture, just as it looks, on WhatsApp or Facebook.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Settings_Title" xml:space="preserve"><value>Settings</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Settings_Text" xml:space="preserve"><value>Here you choose the text size and language, see new versions, and report a problem or suggest something. You can see this tour again here.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Next" xml:space="preserve"><value>Next</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Previous" xml:space="preserve"><value>Back</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Skip" xml:space="preserve"><value>Skip</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Done" xml:space="preserve"><value>Start</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Position" xml:space="preserve"><value>{0} of {1}</value><comment>First-start tutorial.</comment></data>
-  <data name="Settings_Tour" xml:space="preserve"><value>Show the tour again</value><comment>First-start tutorial.</comment></data>
+  <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welcome to Berea</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Welcome_Text" xml:space="preserve"><value>A Bible study guide to use with your own Bible: the Heidelberg Catechism, the people of the Reformation and our history of faith. Here is a short step-by-step guide.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Feed_Text" xml:space="preserve"><value>Every day brings new cards. Swipe left or right to turn them, or press the buttons under the card.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Library_Title" xml:space="preserve"><value>Biblioteek (library)</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Library_Text" xml:space="preserve"><value>Read the Catechism Sunday by Sunday, meet the people, and find your bookmarks again.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Search_Title" xml:space="preserve"><value>Search</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Search_Text" xml:space="preserve"><value>Search everything, in Afrikaans or in the English source.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_English_Title" xml:space="preserve"><value>Show English</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_English_Text" xml:space="preserve"><value>The open pages under a question show the English source next to the Afrikaans, so you can compare for yourself.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Bookmark_Title" xml:space="preserve"><value>Bookmark</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Bookmark_Text" xml:space="preserve"><value>The ribbon marks a question. Your bookmarks stay on your device only.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Share_Title" xml:space="preserve"><value>Share</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Share_Text" xml:space="preserve"><value>The sealed letter shares a card as a picture, just as it looks, on WhatsApp or Facebook.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Settings_Title" xml:space="preserve"><value>Settings</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Settings_Text" xml:space="preserve"><value>Here you choose the text size and language, see new versions, and report a problem or suggest something. You can see this step-by-step guide again here.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Next" xml:space="preserve"><value>Next</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Previous" xml:space="preserve"><value>Back</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Skip" xml:space="preserve"><value>Skip</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Done" xml:space="preserve"><value>Start</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Position" xml:space="preserve"><value>{0} of {1}</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Settings_Guide" xml:space="preserve"><value>Show the step-by-step guide again</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Search_Questions" xml:space="preserve"><value>Frequently asked questions</value><comment>Heading above the questions on the search screen.</comment></data>
   <data name="Search_QuestionsHint" xml:space="preserve"><value>Tap a question to read the Catechism’s own answer.</value><comment>Under that heading.</comment></data>
   <data name="Faq_Comfort" xml:space="preserve"><value>Where do I find comfort when life is hard?</value><comment>Common question; answered by Catechism Q1.</comment></data>
@@ -176,4 +176,7 @@
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value><comment>Theme option.</comment></data>
   <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>This version of Berea cannot send feedback yet; the next update puts that right. Nothing you typed is lost.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
   <data name="Reader_Sections" xml:space="preserve"><value>Sundays</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
+  <data name="Report_WhereMissing" xml:space="preserve"><value>Choose where the problem is: tap one of the lines above.</value><comment>Under the list of areas when Volgende is pressed without one chosen.</comment></data>
+  <data name="Feedback_FieldMissing" xml:space="preserve"><value>Fill in this field.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
+  <data name="Feed_SpreadPosition" xml:space="preserve"><value>{0}–{1} of {2}</value><comment>Under two cards side by side (wide windows): the first, the second, and how many cards there are.</comment></data>
 </root>

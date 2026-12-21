@@ -188,7 +188,7 @@ public sealed class FeedTests
         Assert.Equal((7, 13), (between.HistoryDay!.Month, between.HistoryDay.Day));
 
         DailyPlan yearEnd = planner.Plan(new DateOnly(2027, 12, 31));
-        Assert.Equal((2, 8), (yearEnd.HistoryDay!.Month, yearEnd.HistoryDay.Day));
+        Assert.Equal((1, 27), (yearEnd.HistoryDay!.Month, yearEnd.HistoryDay.Day));
     }
 
     /// <summary>

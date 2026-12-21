@@ -162,6 +162,39 @@
           "text": "Ds. Dirk van der Hoff, eerste vaste predikant in Transvaal"
         }
       ]
+    },
+    {
+      "heading": "Die Hervormde Kerk in Transvaal",
+      "entries": [
+        {
+          "year": "1837",
+          "text": "Die Voortrekkers stel ’n eie kerkraad aan"
+        },
+        {
+          "year": "1842",
+          "text": "Die eerste kerkraad noord van die Vaal, op Potchefstroom"
+        },
+        {
+          "year": "1853",
+          "text": "Ds. Van der Hoff kom aan; eerste Algemene Kerkvergadering"
+        },
+        {
+          "year": "1857",
+          "text": "Die eerste kerk in Pretoria ingewy"
+        },
+        {
+          "year": "1861",
+          "text": "Di. Begemann en Smits bevestig in Pretoria en Rustenburg"
+        },
+        {
+          "year": "1863",
+          "text": "Die Volksraad bekragtig die Kerk se Reglemente"
+        },
+        {
+          "year": "1864",
+          "text": "Lydenburg sluit by die Hervormde Kerk aan"
+        }
+      ]
     }
   ],
   "facts": [
@@ -220,9 +253,38 @@
     {
       "text": "Ds. Dirk van der Hoff het in 1853 in Potchefstroom aangekom as die eerste vaste predikant in Transvaal.",
       "source": "NHKA, Grepe uit die geskiedenis: ds. Dirk van der Hoff"
+    },
+    {
+      "text": "Agt jaar lank, van 1853 tot 1861, was ds. Dirk van der Hoff die enigste predikant in Transvaal. Hy het per ossewa tussen gemeentes ver uitmekaar gereis.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205."
+    },
+    {
+      "text": "Ds. Van der Hoff het die gemeente Pretoria in 1854 gestig en dit Pretoria Philadelphia genoem: “Pretorius-broederskap”, na generaal A.W.J. Pretorius.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 154."
+    },
+    {
+      "text": "Die eerste kerk in Pretoria, ingewy op 22 Februarie 1857, is in 1882 deur ’n brand vernietig.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 154."
+    },
+    {
+      "text": "Die Voortrekkers het in 1837 nog sonder ’n predikant hulle eie kerkraad aangestel en ’n kollektelys geopen vir ’n predikant se salaris.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 53."
+    },
+    {
+      "text": "Ds. Van der Hoff en ds. Begemann is albei deur dieselfde Kommissie vir die Indiese Protestantse Kerk in Nederland georden, agt jaar uitmekaar.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205."
     }
   ],
   "days": [
+    {
+      "month": 1,
+      "day": 27,
+      "year": 1861,
+      "title": "Ds. Begemann bevestig in Pretoria",
+      "text": "Ds. A.J. Begemann, uit ’n Nederlandse predikantefamilie, word deur ds. Van der Hoff as predikant van Pretoria bevestig. Ná agt jaar het die Hervormde Kerk in Transvaal nou meer as een predikant.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205."
+    },
     {
       "month": 2,
       "day": 8,
@@ -233,6 +295,24 @@
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 53."
     },
     {
+      "month": 2,
+      "day": 22,
+      "year": 1857,
+      "title": "Die eerste kerk in Pretoria ingewy",
+      "text": "Die eerste kerkgebou in Pretoria word ingewy. Ds. Van der Hoff het die gemeente in 1854 gestig. Meer as 200 waens en baie mense te perd kom vir die dag; die kerk is te klein en party mense sit selfs op die balke. Ds. Van der Hoff doop 114 kinders en stel 100 nuwe lidmate voor.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 154."
+    },
+    {
+      "month": 2,
+      "day": 23,
+      "year": 1842,
+      "title": "Die eerste kerkraad in Transvaal",
+      "text": "Die Volksraad stel die eerste kerkraad vir Potchefstroom aan. Potchefstroom omvat toe die hele Voortrekkergebied noord van die Vaal, en dit is dus die eerste kerkraad in Transvaal.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 75."
+    },
+    {
       "month": 4,
       "day": 21,
       "year": 1838,
@@ -240,6 +320,15 @@
       "text": "By Delagoabaai sterf Daniel Pfeffer, die skoolmeester van Louis Tregardt (Trichardt) se trek, vroeg in die oggend, 78 jaar oud. Tregardt laat hom begrawe en teken dit in sy dagboek aan.",
       "quote": "Met hane kraaij is ouwe Daniel overleden.",
       "source": "Dagboek van Louis Trichardt (1836–1838), red. G.S. Preller (2de uitg., 1938), bl. 314."
+    },
+    {
+      "month": 4,
+      "day": 21,
+      "year": 1861,
+      "title": "Rustenburg kry sy eie predikant",
+      "text": "Ná jare se wag word ds. G.W. Smits op Rustenburg deur ds. Van der Hoff bevestig. Die gemeente het lank gesoek na ’n predikant van sy eie.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 207."
     },
     {
       "month": 4,
@@ -267,6 +356,15 @@
       "text": "Op Piet Retief se aandrang word die 58-jarige oud-sendeling Erasmus Smit as leraar onder die Voortrekkers bevestig; hy lees self die bevestigingsformulier. Omdat hy nooit bewys van sy ordening kon lewer nie, wou baie hom nie as predikant erken nie. Op Sondae het hy gewoonlik twee keer gepreek, in ’n groot tent tussen twee waens.",
       "quote": null,
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 60–61."
+    },
+    {
+      "month": 5,
+      "day": 24,
+      "year": 1855,
+      "title": "Die enigste predikant breek sy been",
+      "text": "Op een van sy lang ampsreise moet ds. Van der Hoff op ’n gevaarlike oomblik van die ossewa afspring en breek sy been. Hy word lank op ’n boereplaas verpleeg en doop selfs kinders terwyl hy in die bed lê. Agt jaar lank was hy die enigste predikant in Transvaal.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205."
     },
     {
       "month": 5,
@@ -305,6 +403,24 @@
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 54–55."
     },
     {
+      "month": 8,
+      "day": 8,
+      "year": 1853,
+      "title": "Die eerste Algemene Kerkvergadering",
+      "text": "Op Rustenburg kom die eerste Algemene Kerkvergadering van die Hervormde Kerk in Transvaal byeen, skaars twee maande nadat ds. Van der Hoff op Potchefstroom aangekom het.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 172."
+    },
+    {
+      "month": 9,
+      "day": 12,
+      "year": 1864,
+      "title": "Lydenburg sluit by die Hervormde Kerk aan",
+      "text": "By die veertiende Algemene Kerkvergadering in Pretoria vra ds. Van Heyningen namens die kerkraad van Lydenburg om voortaan onder die Kerkwet van die Hervormde Kerk te val. Die Vergadering aanvaar dit eenparig.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 232."
+    },
+    {
       "month": 10,
       "day": 4,
       "year": 1836,
@@ -321,6 +437,24 @@
       "text": "Ds. George Morgan, predikant van Somerset, doop Louis Tregardt se seun Jeremias Josias op die plaas van J.D. Nel aan die Kaga. Tregardt teken die doop self agter in sy dagboek aan.",
       "quote": "door de Eerwaarde heer Georg Morgen",
       "source": "Dagboek van Louis Trichardt (1836–1838), red. G.S. Preller (2de uitg., 1938), bl. 6."
+    },
+    {
+      "month": 10,
+      "day": 24,
+      "year": 1863,
+      "title": "Die Kerk se Reglemente bekragtig",
+      "text": "Die Volksraad keur die Reglemente van die Nederduitsch Hervormde Kerk goed en bekragtig dit. Di. Van der Hoff, Begemann en Smits het dit elk met een van hulle ouderlinge saamgestel.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 164."
+    },
+    {
+      "month": 11,
+      "day": 1,
+      "year": 1841,
+      "title": "’n Kollektelys vir ’n kerk",
+      "text": "Daar is nog geen kerkraad noord van die Vaal nie, maar Hendrik Potgieter en ’n paar ander stuur ’n kollektelys rond aan hulle “broeders en medelidmate” om geld in te samel vir ’n kerkgebou op Potchefstroom.",
+      "quote": null,
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 75."
     },
     {
       "month": 12,

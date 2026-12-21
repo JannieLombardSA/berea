@@ -2,6 +2,21 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 6,
+      "af": [
+        "Op ’n groot skerm gaan die stroom oop soos ’n boek: twee kaarte langs mekaar. Op ’n rekenaarskerm is alles ook ’n bietjie groter.",
+        "Meld ’n probleem aan wys nou ronde merkies by elke keuse, en as iets nog nie ingevul is nie, sê die vorm presies waar.",
+        "Die rondleiding heet nou die stap-vir-stap gids.",
+        "Nuwe inhoud: nege nuwe dae vir Op hierdie dag uit die geskiedenis van die Hervormde Kerk in Transvaal, nuwe feite en ’n nuwe tydlyn."
+      ],
+      "en": [
+        "On a large screen the feed opens like a book: two cards side by side. On a computer screen everything is also a little larger.",
+        "Report a problem now shows round marks by each choice, and if something is not filled in yet, the form says exactly where.",
+        "The tour is now called the step-by-step guide.",
+        "New content: nine new days for On this day from the history of the Hervormde Kerk in Transvaal, new facts and a new timeline."
+      ]
+    },
+    {
       "id": 5,
       "af": [
         "Berea pas nou by enige skerm aan. Op ’n tablet of rekenaar staan die kieslys aan die linkerkant, die Biblioteek se teëls langs mekaar, en die Kategismus wys sy Sondae langs die teks.",

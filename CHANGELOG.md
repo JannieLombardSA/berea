@@ -9,6 +9,13 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- On wide windows (1,200 dp and up) the feed opens like a book, two cards side by side; from 1,600 dp everything is
+  drawn 15 % larger; Instellings' cards stand two by two.
+- The report form marks each choice with a round option mark, and names each empty required field where it is.
+- Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
+
+### Changed
+- "Rondleiding" is now the "stap-vir-stap gids" everywhere (the setting keeps its stored name).
 - Layout that follows the window's width, on Android and the desktop alike (Google's window size classes): a
   navigation rail from 600 dp, the Biblioteek's tiles side by side and the Catechism's Sondae beside the text from
   840 dp, Afrikaans and English side by side from 1,200 dp. The desktop window opens at a share of the screen

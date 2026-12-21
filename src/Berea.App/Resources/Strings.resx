@@ -78,7 +78,7 @@
   <data name="Feedback_Suggest" xml:space="preserve"><value>Stel iets voor</value><comment>Button and screen heading.</comment></data>
   <data name="Feedback_Step1" xml:space="preserve"><value>Stap 1 van 2: Vul in</value><comment>Feedback screen, first step.</comment></data>
   <data name="Feedback_Step2" xml:space="preserve"><value>Stap 2 van 2: Kontroleer en stuur</value><comment>Feedback screen, second step.</comment></data>
-  <data name="Feedback_Missing" xml:space="preserve"><value>Vul eers die velde met ’n * in.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
+  <data name="Feedback_Missing" xml:space="preserve"><value>Iets is nog nie ingevul nie: kyk na die rooi lyne hierbo.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
   <data name="Feedback_Next" xml:space="preserve"><value>Volgende</value><comment>Feedback button: to the check step.</comment></data>
   <data name="Feedback_CheckIntro" xml:space="preserve"><value>Dit is presies wat gestuur sal word. Niks is nog gestuur nie.</value><comment>Check step, above the preview.</comment></data>
   <data name="Feedback_HowDirect" xml:space="preserve"><value>Berea stuur dit dadelik. Jy het geen rekening nodig nie, en niks behalwe die teks hierbo word gestuur nie. Dit word op Berea se openbare projekbladsy geplaas, so moet niks privaats insluit nie.</value><comment>Check step, with a relay.</comment></data>
@@ -133,28 +133,28 @@
   <data name="Notice_Report" xml:space="preserve"><value>Meld aan</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
   <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie.</value><comment>Under the update card's heading.</comment></data>
   <data name="Nav_Back" xml:space="preserve"><value>Terug</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
-  <data name="Tour_Welcome_Title" xml:space="preserve"><value>Welkom by Berea</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Welcome_Text" xml:space="preserve"><value>’n Bybelstudiegids om saam met jou eie Bybel te gebruik: die Heidelbergse Kategismus, die mense van die Hervorming en ons geloofsgeskiedenis. Hier is ’n kort rondleiding.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Feed_Text" xml:space="preserve"><value>Elke dag bring nuwe kaarte. Swiep links of regs om te blaai, of druk die knoppies onder die kaart.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Library_Title" xml:space="preserve"><value>Biblioteek</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Library_Text" xml:space="preserve"><value>Lees die Kategismus Sondag vir Sondag, ontmoet die Persone, en vind jou boekmerke terug.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Search_Title" xml:space="preserve"><value>Soek</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Search_Text" xml:space="preserve"><value>Soek in alles, in Afrikaans of in die Engelse bron.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_English_Title" xml:space="preserve"><value>Wys Engels</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_English_Text" xml:space="preserve"><value>Die oop bladsye onder ’n vraag wys die Engelse bron langs die Afrikaans, sodat jy self kan vergelyk.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Bookmark_Title" xml:space="preserve"><value>Boekmerk</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Bookmark_Text" xml:space="preserve"><value>Die lint merk ’n vraag. Jou boekmerke bly net op jou toestel.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Share_Title" xml:space="preserve"><value>Deel</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Share_Text" xml:space="preserve"><value>Die verseëlde brief deel ’n kaart as ’n prentjie, net soos dit lyk, op WhatsApp of Facebook.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Settings_Title" xml:space="preserve"><value>Instellings</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Settings_Text" xml:space="preserve"><value>Hier kies jy die teksgrootte en taal, sien jy nuwe weergawes, en meld jy ’n probleem aan of stel iets voor. Jy kan hierdie rondleiding hier weer sien.</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Next" xml:space="preserve"><value>Volgende</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Previous" xml:space="preserve"><value>Terug</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Skip" xml:space="preserve"><value>Slaan oor</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Done" xml:space="preserve"><value>Begin</value><comment>First-start tutorial.</comment></data>
-  <data name="Tour_Position" xml:space="preserve"><value>{0} van {1}</value><comment>First-start tutorial.</comment></data>
-  <data name="Settings_Tour" xml:space="preserve"><value>Wys die rondleiding weer</value><comment>First-start tutorial.</comment></data>
+  <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welkom by Berea</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Welcome_Text" xml:space="preserve"><value>’n Bybelstudiegids om saam met jou eie Bybel te gebruik: die Heidelbergse Kategismus, die mense van die Hervorming en ons geloofsgeskiedenis. Hier is ’n kort stap-vir-stap gids.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Feed_Text" xml:space="preserve"><value>Elke dag bring nuwe kaarte. Swiep links of regs om te blaai, of druk die knoppies onder die kaart.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Library_Title" xml:space="preserve"><value>Biblioteek</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Library_Text" xml:space="preserve"><value>Lees die Kategismus Sondag vir Sondag, ontmoet die Persone, en vind jou boekmerke terug.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Search_Title" xml:space="preserve"><value>Soek</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Search_Text" xml:space="preserve"><value>Soek in alles, in Afrikaans of in die Engelse bron.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_English_Title" xml:space="preserve"><value>Wys Engels</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_English_Text" xml:space="preserve"><value>Die oop bladsye onder ’n vraag wys die Engelse bron langs die Afrikaans, sodat jy self kan vergelyk.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Bookmark_Title" xml:space="preserve"><value>Boekmerk</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Bookmark_Text" xml:space="preserve"><value>Die lint merk ’n vraag. Jou boekmerke bly net op jou toestel.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Share_Title" xml:space="preserve"><value>Deel</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Share_Text" xml:space="preserve"><value>Die verseëlde brief deel ’n kaart as ’n prentjie, net soos dit lyk, op WhatsApp of Facebook.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Settings_Title" xml:space="preserve"><value>Instellings</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Settings_Text" xml:space="preserve"><value>Hier kies jy die teksgrootte en taal, sien jy nuwe weergawes, en meld jy ’n probleem aan of stel iets voor. Jy kan hierdie stap-vir-stap gids hier weer sien.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Next" xml:space="preserve"><value>Volgende</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Previous" xml:space="preserve"><value>Terug</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Skip" xml:space="preserve"><value>Slaan oor</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Done" xml:space="preserve"><value>Begin</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Position" xml:space="preserve"><value>{0} van {1}</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Settings_Guide" xml:space="preserve"><value>Wys die stap-vir-stap gids weer</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Search_Questions" xml:space="preserve"><value>Vrae wat dikwels gevra word</value><comment>Heading above the questions on the search screen.</comment></data>
   <data name="Search_QuestionsHint" xml:space="preserve"><value>Tik op ’n vraag om die Kategismus se eie antwoord te lees.</value><comment>Under that heading.</comment></data>
   <data name="Faq_Comfort" xml:space="preserve"><value>Waar vind ek troos as dit swaar gaan?</value><comment>Common question; answered by Catechism Q1.</comment></data>
@@ -176,4 +176,7 @@
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Donker</value><comment>Theme option.</comment></data>
   <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>Hierdie weergawe van Berea kan nog nie terugvoer stuur nie; die volgende opdatering maak dit reg. Niks wat jy getik het, is verlore nie.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
   <data name="Reader_Sections" xml:space="preserve"><value>Sondae</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
+  <data name="Report_WhereMissing" xml:space="preserve"><value>Kies hier waar die probleem is: tik op een van die lyne hierbo.</value><comment>Under the list of areas when Volgende is pressed without one chosen.</comment></data>
+  <data name="Feedback_FieldMissing" xml:space="preserve"><value>Vul hierdie veld in.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
+  <data name="Feed_SpreadPosition" xml:space="preserve"><value>{0}–{1} van {2}</value><comment>Under two cards side by side (wide windows): the first, the second, and how many cards there are.</comment></data>
 </root>

@@ -28,9 +28,9 @@ public sealed partial class ShellViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsSearchShown), nameof(IsSettingsShown))]
     private ViewModelBase _currentPage;
 
-    /// <summary>Gets or sets the tutorial when it is showing; null otherwise.</summary>
+    /// <summary>Gets or sets the guide when it is showing; null otherwise.</summary>
     [ObservableProperty]
-    private TutorialViewModel? _tutorial;
+    private GuideViewModel? _guide;
 
     /// <summary>Gets or sets the notice's heading; null for a notice without one.</summary>
     [ObservableProperty]
@@ -76,8 +76,8 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <param name="settings">The settings screen.</param>
     /// <param name="motion">Whether animations should play.</param>
     /// <param name="newFeedback">Makes an empty problem report or suggestion form.</param>
-    /// <param name="tutorial">The first-start tutorial's steps.</param>
-    /// <param name="store">Where the settings are kept, to remember that the tutorial was seen.</param>
+    /// <param name="guide">The first-start guide's steps.</param>
+    /// <param name="store">Where the settings are kept, to remember that the guide was seen.</param>
     /// <param name="cutout">The screen's camera cut-out, kept clear at the top.</param>
     /// <param name="notes">The "what changed" notes, shown once after an update.</param>
     public ShellViewModel(
@@ -87,7 +87,7 @@ public sealed partial class ShellViewModel : ViewModelBase
         SettingsViewModel settings,
         MotionPolicy motion,
         Func<FeedbackKind, FeedbackViewModel> newFeedback,
-        TutorialFile tutorial,
+        GuideFile guide,
         SettingsStore store,
         IScreenCutout cutout,
         ReleaseNotes notes)
@@ -114,22 +114,22 @@ public sealed partial class ShellViewModel : ViewModelBase
         feed.ReaderRequested += (_, section) => ShowInLibrary(() => library.OpenReaderAt(section));
         feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));
         feed.PersonRequested += (_, id) => ShowInLibrary(() => library.OpenPerson(id));
-        // The tour shows by itself the first time Berea opens, and again whenever Instellings asks for it.
-        void OpenTutorial()
+        // The guide shows by itself the first time Berea opens, and again whenever Instellings asks for it.
+        void OpenGuide()
         {
-            TutorialViewModel tour = new(tutorial);
-            tour.Closed += (_, _) =>
+            GuideViewModel steps = new(guide);
+            steps.Closed += (_, _) =>
             {
-                store.Save(store.Load() with { TutorialSeen = true });
-                Tutorial = null;
+                store.Save(store.Load() with { GuideSeen = true });
+                Guide = null;
             };
-            Tutorial = tour;
+            Guide = steps;
         }
 
-        settings.TutorialRequested += (_, _) => OpenTutorial();
-        if (!store.Load().TutorialSeen)
+        settings.GuideRequested += (_, _) => OpenGuide();
+        if (!store.Load().GuideSeen)
         {
-            OpenTutorial();
+            OpenGuide();
         }
 
         settings.FeedbackRequested += (_, kind) =>
@@ -241,9 +241,9 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <returns>True when Berea went back; false when the phone may do its own back (leave the app).</returns>
     public bool GoBack()
     {
-        if (Tutorial is not null)
+        if (Guide is not null)
         {
-            Tutorial.SkipCommand.Execute(null);
+            Guide.SkipCommand.Execute(null);
         }
         else if (HasNotice)
         {

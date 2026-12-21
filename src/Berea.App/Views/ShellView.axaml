@@ -27,7 +27,10 @@
         <LayoutTransformControl.LayoutTransform>
           <ScaleTransform ScaleX="{Binding Settings.TextScale}" ScaleY="{Binding Settings.TextScale}" />
         </LayoutTransformControl.LayoutTransform>
-        <ContentControl Content="{Binding CurrentPage}" />
+        <!-- On a desktop monitor the style file draws the pages larger (class 'fluid'). -->
+        <LayoutTransformControl Classes="fluid">
+          <ContentControl Content="{Binding CurrentPage}" />
+        </LayoutTransformControl>
       </LayoutTransformControl>
 
       <!-- The navigation: at the bottom on a phone, within thumb reach; a rail on the left when wider (style file). -->
@@ -57,18 +60,18 @@
         </UniformGrid>
       </Border>
 
-      <!-- The first-start tutorial, over the screen. -->
-      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="scrim" IsVisible="{Binding Tutorial, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <controls:CardFrame Classes="card notice" DataContext="{Binding Tutorial}" x:DataType="vm:TutorialViewModel">
+      <!-- The first-start guide, over the screen. -->
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="scrim" IsVisible="{Binding Guide, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <controls:CardFrame Classes="card notice" DataContext="{Binding Guide}" x:DataType="vm:GuideViewModel">
           <StackPanel Spacing="12">
-            <Path Classes="tour" Data="{Binding IconKey, Converter={x:Static conv:ResourceKeyConverter.Instance}}" />
+            <Path Classes="guide" Data="{Binding IconKey, Converter={x:Static conv:ResourceKeyConverter.Instance}}" />
             <TextBlock Classes="heading" HorizontalAlignment="Center" Text="{Binding Title}" />
             <TextBlock Classes="body" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Text}" />
             <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Position}" />
             <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-              <Button Grid.Column="0" Classes="link" Content="{x:Static res:Strings.Tour_Skip}" Command="{Binding SkipCommand}" />
+              <Button Grid.Column="0" Classes="link" Content="{x:Static res:Strings.Guide_Skip}" Command="{Binding SkipCommand}" />
               <Button Grid.Column="2" Classes="link" Margin="0,0,8,0" IsVisible="{Binding !IsFirst}"
-                      Content="{x:Static res:Strings.Tour_Previous}" Command="{Binding PreviousCommand}" />
+                      Content="{x:Static res:Strings.Guide_Previous}" Command="{Binding PreviousCommand}" />
               <Button Grid.Column="3" Classes="primary" Content="{Binding NextLabel}" Command="{Binding NextCommand}" />
             </Grid>
           </StackPanel>

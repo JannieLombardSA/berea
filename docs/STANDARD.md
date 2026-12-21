@@ -255,7 +255,7 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
 - **Fixed (21 Dec 2026, proef.16):** no view model touches Avalonia any more:
   the theme goes through `IThemeSwitch` (Avalonia's version in
   `AvaloniaThemeSwitch`), the shell gives the cut-out as a number
-  (`CutoutTop`, made into padding by `TopInsetConverter`), and the tutorial
+  (`CutoutTop`, made into padding by `TopInsetConverter`), and the step-by-step guide
   names its icon (`IconKey`, looked up by `ResourceKeyConverter`). Services are
   registered in groups, one method each (`AddPlatformDefaults`,
   `AddBereaCore`, `AddBereaContent`, `AddBereaScreens`); they stay in
@@ -338,7 +338,8 @@ desktop get the same rules, so a tablet in either orientation gets them too.
 | Under 600 dp (compact) | One column, navigation along the bottom. English under the Afrikaans. |
 | 600–840 dp (medium) | Navigation becomes a rail down the left (80 dp). |
 | 840–1,200 dp (expanded) | The Biblioteek's tiles side by side; the Catechism's Sondae listed beside the text. |
-| 1,200 dp and wider (large) | With Engels on, Afrikaans and English side by side on a wider card. |
+| 1,200 dp and wider (large) | The feed opens like a book, two cards side by side (the view model turns two at a time); Instellings' cards stand two by two; with Engels on, Afrikaans and English side by side on a wider card. |
+| 1,600 dp and wider (extra-large) | Everything is drawn 15 % larger, for the distance people sit from a monitor. |
 
 - **The desktop window** opens at a share of the screen it is on (75 % of the
   free width, 85 % of the free height) and can be resized freely. Its only
@@ -393,7 +394,7 @@ object is one a reader of the 1500s would know):
 | Terug | printers' pointing hand |
 | Meld 'n probleem aan, Stel iets voor | bell, candle |
 | Kategismus, Persone (Biblioteek tiles; Boekmerke uses the ribbon) | clasped book, portrait in an oval frame |
-| A common question (Soek), the tutorial | quill question mark |
+| A common question (Soek), the step-by-step guide | quill question mark |
 | Opdatering | printing press |
 
 Icon-only buttons carry their name for screen readers (`AutomationProperties.Name`) and as a tooltip.
@@ -429,10 +430,10 @@ card.
 
 **Start-up:**
 
-- **The first time,** a short tutorial (`Assets/Tutorial/tutorial.json`) shows the menu icons, swiping,
+- **The first time,** a short step-by-step guide (`Assets/Guide/guide.json`) shows the menu icons, swiping,
   Wys Engels, Boekmerk, Deel and Instellings. It can be skipped and opened again from Instellings.
 - **After an update,** a pop-up shows *Wat het verander of bygekom* (`Assets/Notes/notes.json`, one numbered
-  note per build, Afrikaans and English), once. A new installation gets the tutorial instead. Pop-ups wait their
+  note per build, Afrikaans and English), once. A new installation gets the guide instead. Pop-ups wait their
   turn, one at a time, so a notice never replaces another unseen.
 - **Every time,** Berea checks for a new version. A new version shows a pop-up whose *Kyk* opens Instellings
   with the update card in the middle of the screen (a waiting request, `IsUpdateCardWanted`, which the settings
