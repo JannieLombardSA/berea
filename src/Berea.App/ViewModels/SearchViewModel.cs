@@ -3,6 +3,7 @@
 
 using System.Collections.ObjectModel;
 using Berea.App.Resources;
+using Berea.App.Services;
 using Berea.Core.Search;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -12,7 +13,8 @@ namespace Berea.App.ViewModels;
 /// The search screen.
 /// </summary>
 /// <param name="search">Searches the installed packs.</param>
-public sealed partial class SearchViewModel(SearchService search) : ViewModelBase
+/// <param name="bookmarks">The marked passages, for the results' bookmark buttons.</param>
+public sealed partial class SearchViewModel(SearchService search, Bookmarks bookmarks) : ViewModelBase
 {
     /// <summary>
     /// How long to wait after the last key press before searching, in milliseconds, so the app does not search
@@ -85,7 +87,7 @@ public sealed partial class SearchViewModel(SearchService search) : ViewModelBas
         Results.Clear();
         foreach (SearchHit hit in hits)
         {
-            Results.Add(new SearchResultViewModel(hit));
+            Results.Add(new SearchResultViewModel(hit, bookmarks));
         }
 
         if (string.IsNullOrWhiteSpace(text))

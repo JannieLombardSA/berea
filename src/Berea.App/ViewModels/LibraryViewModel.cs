@@ -1,5 +1,5 @@
 // BIBLIOTEEK: the way deeper. The home page lists what can be read; from there the Catechism reader (Sondag by
-// Sondag) and the Persone gallery open inside the same tab, with a back button.
+// Sondag), the Persone gallery and the reader's bookmarks open inside the same tab, with a back button.
 
 using Berea.App.Feed;
 using Berea.App.Services;
@@ -25,12 +25,14 @@ public sealed partial class LibraryViewModel : ViewModelBase
     /// <param name="catechism">The Catechism.</param>
     /// <param name="people">The Persone profiles.</param>
     /// <param name="settings">Where the reading position is kept.</param>
-    public LibraryViewModel(CatechismSource catechism, PeopleFile people, SettingsStore settings)
+    /// <param name="bookmarks">The marked passages.</param>
+    public LibraryViewModel(CatechismSource catechism, PeopleFile people, SettingsStore settings, Bookmarks bookmarks)
     {
         ArgumentNullException.ThrowIfNull(catechism);
         ArgumentNullException.ThrowIfNull(people);
         CatechismTitle = catechism.Title;
-        Reader = new ReaderViewModel(catechism, settings);
+        Reader = new ReaderViewModel(catechism, settings, bookmarks);
+        Bookmarks = new BookmarksViewModel(catechism, bookmarks);
         People = new PeopleViewModel(people, OpenPerson);
     }
 
@@ -39,6 +41,9 @@ public sealed partial class LibraryViewModel : ViewModelBase
 
     /// <summary>Gets the Catechism reader.</summary>
     public ReaderViewModel Reader { get; }
+
+    /// <summary>Gets the bookmarks page.</summary>
+    public BookmarksViewModel Bookmarks { get; }
 
     /// <summary>Gets the Persone gallery.</summary>
     public PeopleViewModel People { get; }
@@ -71,6 +76,14 @@ public sealed partial class LibraryViewModel : ViewModelBase
     private void OpenReader()
     {
         Page = Reader;
+    }
+
+    /// <summary>Open the bookmarks, read afresh.</summary>
+    [RelayCommand]
+    private void OpenBookmarks()
+    {
+        Bookmarks.Refresh();
+        Page = Bookmarks;
     }
 
     /// <summary>Open the Persone gallery.</summary>

@@ -1,5 +1,5 @@
 <!--
-  BIBLIOTEEK: on its home page, what can be read (the Catechism, the Persone). Anything opened shows inside this
+  BIBLIOTEEK: on its home page, what can be read (the Catechism, the Persone, the reader's bookmarks). Anything opened shows inside this
   tab, under a back button, so the bottom navigation stays where it is.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
@@ -17,6 +17,12 @@
             <TextBlock Classes="heading" Text="{Binding CatechismTitle}" />
             <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_CatechismHint}" />
             <TextBlock Classes="label" Text="{Binding Reader.Section}" />
+          </StackPanel>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenBookmarksCommand}">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_Bookmarks}" />
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_BookmarksHint}" />
           </StackPanel>
         </Button>
         <Button Classes="tile" Command="{Binding OpenPeopleCommand}">

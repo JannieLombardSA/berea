@@ -5,6 +5,7 @@
 using System.Globalization;
 using System.Text;
 using Berea.App.Resources;
+using Berea.App.Services;
 using Berea.Core.Search;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -32,14 +33,15 @@ public sealed partial class SearchResultViewModel : ViewModelBase
     /// Create the result for one hit.
     /// </summary>
     /// <param name="hit">What the search found.</param>
-    public SearchResultViewModel(SearchHit hit)
+    /// <param name="bookmarks">The marked passages.</param>
+    public SearchResultViewModel(SearchHit hit, Bookmarks bookmarks)
     {
         ArgumentNullException.ThrowIfNull(hit);
         Title = string.Format(CultureInfo.CurrentCulture, TitleFormat, hit.Passage.Number, hit.PackTitle);
         Question = hit.MarkedQuestion;
         Snippet = hit.Snippet;
         FoundInEnglish = hit.Language == SearchLanguage.English;
-        Passage = new PassageViewModel(hit.PackTitle, hit.Passage);
+        Passage = new PassageViewModel(hit.PackId, hit.PackTitle, hit.Passage, bookmarks);
     }
 
     /// <summary>Gets the result's heading, e.g. "Vraag 1 · Die Heidelbergse Kategismus (1563)".</summary>

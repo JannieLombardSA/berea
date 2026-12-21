@@ -9,6 +9,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Boekmerk under every question (feed, reader, search) and a Boekmerke page in the Biblioteek. Bookmarks are
+  kept on the device only and survive pack updates.
 - Teksgrootte in Instellings: Gewoon, Groot or Groter. It works at once and enlarges the pages, text and
   buttons together.
 - The menu bar shows icons in the style of a 16th-century woodcut instead of words: a scroll (Stroom), a book

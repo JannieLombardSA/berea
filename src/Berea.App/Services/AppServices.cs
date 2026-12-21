@@ -42,6 +42,7 @@ public static class AppServices
         LanguageSetup.Apply(settings.Load().Language);
         services.AddSingleton(settings);
         services.AddSingleton<AppVersion>();
+        services.AddSingleton<Bookmarks>();
 
         // One HTTP client for the whole app. It sends the app's name and version and nothing else about the user.
         services.AddSingleton(provider => CreateHttpClient(provider.GetRequiredService<AppVersion>()));

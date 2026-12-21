@@ -84,7 +84,7 @@ public sealed class SearchService
                 continue;
             }
 
-            byPassage[passageId] = (rank, new SearchHit(pack.TitleAf, passage, question, snippet, language));
+            byPassage[passageId] = (rank, new SearchHit(pack.Id, pack.TitleAf, passage, question, snippet, language));
         }
     }
 }

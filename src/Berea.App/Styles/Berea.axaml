@@ -178,6 +178,10 @@
     <Setter Property="CornerRadius" Value="20" />
     <Setter Property="Padding" Value="16,6" />
   </Style>
+  <!-- A marked passage's Boekmerk button ("Gemerk"): filled, so the mark shows at a glance. -->
+  <Style Selector=":is(Button).link.marked">
+    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+  </Style>
   <Style Selector=":is(Button).link:pointerover /template/ ContentPresenter">
     <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />

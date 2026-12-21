@@ -123,4 +123,9 @@
   <data name="Settings_TextNormal" xml:space="preserve"><value>Normal</value><comment>Text size option.</comment></data>
   <data name="Settings_TextLarge" xml:space="preserve"><value>Large</value><comment>Text size option.</comment></data>
   <data name="Settings_TextLarger" xml:space="preserve"><value>Larger</value><comment>Text size option.</comment></data>
+  <data name="Card_Bookmark" xml:space="preserve"><value>Bookmark</value><comment>Button under a passage: mark it.</comment></data>
+  <data name="Card_Bookmarked" xml:space="preserve"><value>Marked</value><comment>The same button once the passage is marked; pressing it removes the mark.</comment></data>
+  <data name="Library_Bookmarks" xml:space="preserve"><value>Bookmarks</value><comment>Library home tile and page heading.</comment></data>
+  <data name="Library_BookmarksHint" xml:space="preserve"><value>The questions you have marked, to read again.</value><comment>Library home: what the bookmarks page offers.</comment></data>
+  <data name="Bookmarks_Empty" xml:space="preserve"><value>Nothing marked yet. Press Bookmark under a question, and it is kept here.</value><comment>Bookmarks page when empty.</comment></data>
 </root>

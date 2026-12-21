@@ -1,6 +1,5 @@
 <!--
-  READER: one Sondag at a time. Each question and answer is a card of its own, with the English source on request
-  and a Deel button; the previous and next buttons move between Sondae, as the feed's buttons move between cards.
+  READER: one Sondag at a time. Each question and answer is a card of its own (PassageCardView, through App.axaml); the previous and next buttons move between Sondae, as the feed's buttons move between cards.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -16,19 +15,7 @@
     </StackPanel>
 
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-      <ItemsControl ItemsSource="{Binding Passages}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="vm:PassageViewModel">
-            <!-- 'revealed' always: the reader shows its text at once, without the feed's animation. -->
-            <Border Classes="card revealed">
-              <StackPanel Spacing="6">
-                <TextBlock Classes="label" Text="{Binding Label}" />
-                <views:PassageView />
-              </StackPanel>
-            </Border>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
+      <ItemsControl ItemsSource="{Binding Passages}" />
     </ScrollViewer>
 
     <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">

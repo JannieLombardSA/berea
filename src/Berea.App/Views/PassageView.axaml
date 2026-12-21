@@ -2,7 +2,8 @@
   PASSAGE: one question and answer, used inside the catechism card and the reader. The question and answer carry
   the classes 'reveal' and 'late', so they rise into place when their card is 'revealed'. Below them: the
   Catechism's own Scripture references (references only, never Bible text), any editorial note and, on request,
-  the English source, then the buttons to show the English and to share the card as a picture (Deel), and Berea's
+  the English source, then the buttons to show the English, to mark the passage (Boekmerk) and to share the card
+  as a picture (Deel), and Berea's
   name, which only the picture shows. Plain text blocks: text is shared as a picture, not selected. The feed card,
   the reader and search all show a passage through this one view.
 -->
@@ -35,6 +36,8 @@
 
     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
       <Button Classes="link" Content="{x:Static res:Strings.Card_ShowEnglish}" Command="{Binding ToggleEnglishCommand}" />
+      <Button Classes="link" Classes.marked="{Binding IsMarked}" Content="{Binding MarkLabel}"
+              Command="{Binding ToggleMarkCommand}" />
       <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}" ShareText="{Binding ShareText}" />
     </StackPanel>
     <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />

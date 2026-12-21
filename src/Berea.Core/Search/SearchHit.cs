@@ -19,6 +19,7 @@ public enum SearchLanguage
 /// <summary>
 /// One passage found by a search.
 /// </summary>
+/// <param name="PackId">The id of the pack the passage belongs to, e.g. "heidelberg".</param>
 /// <param name="PackTitle">Title of the work the passage belongs to, in Afrikaans.</param>
 /// <param name="Passage">The passage itself.</param>
 /// <param name="MarkedQuestion">
@@ -28,7 +29,7 @@ public enum SearchLanguage
 /// <param name="Snippet">A few words of the answer around the match, marked the same way.</param>
 /// <param name="Language">The language the match was found in.</param>
 public sealed record SearchHit(
-    string PackTitle, Passage Passage, string MarkedQuestion, string Snippet, SearchLanguage Language)
+    string PackId, string PackTitle, Passage Passage, string MarkedQuestion, string Snippet, SearchLanguage Language)
 {
     /// <summary>
     /// Marks the start of a matched word in <see cref="Snippet"/>. A control character, so it can never occur in a

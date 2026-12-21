@@ -38,8 +38,14 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <param name="content">The feed content, for the map.</param>
     /// <param name="time">The clock; a fixed one in tests.</param>
     /// <param name="motion">Whether animations should play.</param>
+    /// <param name="bookmarks">The marked passages.</param>
     public FeedViewModel(
-        DailyFeedPlanner planner, CatechismSource catechism, FeedContent content, TimeProvider time, MotionPolicy motion)
+        DailyFeedPlanner planner,
+        CatechismSource catechism,
+        FeedContent content,
+        TimeProvider time,
+        MotionPolicy motion,
+        Bookmarks bookmarks)
     {
         ArgumentNullException.ThrowIfNull(planner);
         ArgumentNullException.ThrowIfNull(catechism);
@@ -55,7 +61,7 @@ public sealed partial class FeedViewModel : ViewModelBase
         // The order mixes the kinds, so no two cards of the same kind follow each other after the questions.
         foreach (Core.Packs.Passage question in plan.Questions)
         {
-            Cards.Add(new CatechismCardViewModel(catechism.Title, question));
+            Cards.Add(new CatechismCardViewModel(catechism.Title, question, bookmarks));
         }
 
         Cards.Add(new PersonCardViewModel(plan.Person, id => PersonRequested?.Invoke(this, id)));

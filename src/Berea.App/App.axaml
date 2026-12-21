@@ -55,6 +55,12 @@
     <DataTemplate DataType="vm:PersonViewModel">
       <views:PersonView />
     </DataTemplate>
+    <DataTemplate DataType="vm:PassageViewModel">
+      <views:PassageCardView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:BookmarksViewModel">
+      <views:BookmarksView />
+    </DataTemplate>
     <DataTemplate DataType="vm:FeedbackViewModel">
       <views:FeedbackView />
     </DataTemplate>

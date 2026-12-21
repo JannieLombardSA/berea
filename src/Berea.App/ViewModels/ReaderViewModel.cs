@@ -17,6 +17,9 @@ namespace Berea.App.ViewModels;
 /// </summary>
 public sealed partial class ReaderViewModel : ViewModelBase
 {
+    /// <summary>The marked passages.</summary>
+    private readonly Bookmarks _bookmarks;
+
     /// <summary>"{0} van {1}", prepared once.</summary>
     private static readonly CompositeFormat PositionFormat = CompositeFormat.Parse(Strings.Feed_Position);
 
@@ -40,8 +43,11 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// </summary>
     /// <param name="catechism">The Catechism.</param>
     /// <param name="settings">Where the reading position is kept.</param>
-    public ReaderViewModel(CatechismSource catechism, SettingsStore settings)
+    /// <param name="bookmarks">The marked passages.</param>
+    public ReaderViewModel(CatechismSource catechism, SettingsStore settings, Bookmarks bookmarks)
     {
+        ArgumentNullException.ThrowIfNull(bookmarks);
+        _bookmarks = bookmarks;
         ArgumentNullException.ThrowIfNull(catechism);
         ArgumentNullException.ThrowIfNull(settings);
         _title = catechism.Title;
@@ -62,7 +68,7 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// <summary>Gets the Sondag's questions and answers.</summary>
     public IReadOnlyList<PassageViewModel> Passages => _sections.Count == 0
         ? []
-        : _sections[Index].Select(passage => new PassageViewModel(_title, passage)).ToList();
+        : _sections[Index].Select(passage => new PassageViewModel(CatechismSource.PackId, _title, passage, _bookmarks)).ToList();
 
     /// <summary>
     /// Open a Sondag by name; an unknown name leaves the reader where it is.

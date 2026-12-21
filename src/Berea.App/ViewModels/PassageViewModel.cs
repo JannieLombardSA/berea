@@ -5,9 +5,11 @@
 using System.Globalization;
 using System.Text;
 using Berea.App.Resources;
+using Berea.App.Services;
 using Berea.Core.Packs;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 
 namespace Berea.App.ViewModels;
 
@@ -29,14 +31,35 @@ public sealed partial class PassageViewModel : ViewModelBase
     [ObservableProperty]
     private bool _showEnglish;
 
+    /// <summary>The marked passages, shared by every view.</summary>
+    private readonly Bookmarks _bookmarks;
+
+    /// <summary>This passage's bookmark key.</summary>
+    private readonly string _key;
+
     /// <summary>
     /// Prepare a passage for showing.
     /// </summary>
+    /// <param name="packId">The pack the passage comes from, e.g. "heidelberg".</param>
     /// <param name="workTitle">The work's title, e.g. "Die Heidelbergse Kategismus (1563)".</param>
     /// <param name="passage">The passage from its pack.</param>
-    public PassageViewModel(string workTitle, Passage passage)
+    /// <param name="bookmarks">The marked passages.</param>
+    public PassageViewModel(string packId, string workTitle, Passage passage, Bookmarks bookmarks)
     {
         ArgumentNullException.ThrowIfNull(passage);
+        ArgumentNullException.ThrowIfNull(bookmarks);
+        _bookmarks = bookmarks;
+        _key = Bookmarks.KeyOf(packId, passage);
+
+        // When this passage is marked or unmarked anywhere (the feed, the reader, search), show it here too.
+        WeakReferenceMessenger.Default.Register<PassageViewModel, BookmarkChanged>(this, static (self, changed) =>
+        {
+            if (changed.Key == self._key)
+            {
+                self.OnPropertyChanged(nameof(IsMarked));
+                self.OnPropertyChanged(nameof(MarkLabel));
+            }
+        });
         WorkTitle = workTitle;
         Label = string.Format(CultureInfo.CurrentCulture, QuestionFormat, passage.Number);
         Section = passage.Section;
@@ -48,6 +71,12 @@ public sealed partial class PassageViewModel : ViewModelBase
         Note = passage.NoteAf ?? string.Empty;
         ShareText = BuildShareText(passage);
     }
+
+    /// <summary>Gets a value indicating whether the reader has marked this passage.</summary>
+    public bool IsMarked => _bookmarks.Contains(_key);
+
+    /// <summary>Gets the bookmark button's label: "Boekmerk", or "Gemerk" once marked.</summary>
+    public string MarkLabel => IsMarked ? Strings.Card_Bookmarked : Strings.Card_Bookmark;
 
     /// <summary>Gets the work's title.</summary>
     public string WorkTitle { get; }
@@ -92,6 +121,15 @@ public sealed partial class PassageViewModel : ViewModelBase
     private void ToggleEnglish()
     {
         ShowEnglish = !ShowEnglish;
+    }
+
+    /// <summary>
+    /// Mark the passage, or remove its mark.
+    /// </summary>
+    [RelayCommand]
+    private void ToggleMark()
+    {
+        _bookmarks.Toggle(_key);
     }
 
     /// <summary>

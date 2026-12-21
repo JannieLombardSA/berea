@@ -1,6 +1,7 @@
 // CATECHISM CARD: one question and answer of the day's Sondag. The question appears first, then the answer; the
 // English source, the Scripture references and any note come with it (PassageViewModel).
 
+using Berea.App.Services;
 using Berea.Core.Packs;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -23,9 +24,10 @@ public sealed partial class CatechismCardViewModel : CardViewModel
     /// </summary>
     /// <param name="workTitle">The work's title.</param>
     /// <param name="passage">The question and answer.</param>
-    public CatechismCardViewModel(string workTitle, Passage passage)
+    /// <param name="bookmarks">The marked passages.</param>
+    public CatechismCardViewModel(string workTitle, Passage passage, Bookmarks bookmarks)
     {
-        Passage = new PassageViewModel(workTitle, passage);
+        Passage = new PassageViewModel(CatechismSource.PackId, workTitle, passage, bookmarks);
     }
 
     /// <summary>Gets the question and answer as shown.</summary>
