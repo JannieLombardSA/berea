@@ -87,9 +87,10 @@ for the source texts the packs are built from.
 
 **Platform differences sit behind interfaces in `Berea.Core`,** implemented
 once per head and chosen at start-up. The rest of the code never asks which
-platform it runs on. The first interfaces:
+platform it runs on. The interfaces so far:
 
-- `IReducedMotionSource` (in the trial build)
+- `IReducedMotionSource`, `IUpdateInstaller`, `IShareService` and `IScreenCutout` (in Alpha 1); `IThemeSwitch`
+  sits in `Berea.App` instead, because what it switches is Avalonia's theme
 - `ILocalNetworkPermission` (1.2, for Wi-Fi sync)
 
 Where .NET already works the same on every platform, no interface is made: the
@@ -456,8 +457,8 @@ card.
 
 **Content packs.**
 
-- **One SQLite file per work and language edition,** for example
-  `heidelberg-af-1.0.0.berea`, built by `tools/Berea.PackBuilder` from the source texts
+- **One SQLite file per work,** for example
+  `heidelberg-1.0.0.berea`, built by `tools/Berea.PackBuilder` from the source texts
   in `content/`.
 - **Each pack holds:**
   - a `pack_info` table with id, title, version, `pack_schema`, licence and
@@ -640,7 +641,8 @@ These are the plan's principles, written as rules for whoever prepares a text.
   - bindings resolving
   - navigation
   - the `reduced-motion` class removing transitions
-  - the feed ending on its end card
+  - the feed carrying on past today's cards without repeats
+  - the layout at one width per window size class
 - **Manual tests on every alpha and beta:**
   - both test phones
   - TalkBack on Android, Orca on Linux, NVDA on Windows
@@ -719,6 +721,6 @@ Play's targetSdk floor rises each August.
 | Heading levels not passed to TalkBack | Open (Avalonia 12.2.1) | Fix |
 | Avalonia #19405: system reduced-motion setting | Open | Avalonia support, so our own detection can go |
 | Android 17 (API 37): local network permission | Applies only when targeting API 37 | Needed for Wi-Fi sync (1.2); stay on targetSdk 36 until then |
-| Google Android developer verification | Worldwide on certified phones in 2027 (month not announced) | **Jan's decision:** register (US$25 and ID, or the free hobbyist account) or accept the warning steps for users |
+| Google Android developer verification | Worldwide on certified phones in 2027 (month not announced) | Jan registered and paid on 21 Dec 2026; verification in progress (`docs/STATUS.md`) |
 | .NET 11 CoreCLR on Android | Default from .NET 11 | Measure start-up before moving off .NET 10 |
 | F-Droid and .NET | No .NET app on F-Droid | A from-source .NET build on F-Droid |
