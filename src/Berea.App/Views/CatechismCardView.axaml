@@ -1,18 +1,15 @@
 <!--
-  CATECHISM CARD: the work, the Sondag and question number, then the passage (PassageView). Under it: show the
-  English source, and share the card as a picture (Deel). While the picture is taken, the buttons are hidden and
-  Berea's name is shown at the bottom (classes 'capturing' and 'captureOnly' in the style file).
+  CATECHISM CARD: the work, the Sondag and question number, then the passage with its buttons (PassageView).
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:views="using:Berea.App.Views"
-             xmlns:controls="using:Berea.App.Controls"
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.CatechismCardView"
              x:DataType="vm:CatechismCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border x:Name="Card" Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
+    <Border Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
       <StackPanel Spacing="6">
         <TextBlock Classes="heading" Text="{Binding Passage.WorkTitle}" />
         <StackPanel Orientation="Horizontal" Spacing="10">
@@ -24,13 +21,6 @@
 
         <views:PassageView DataContext="{Binding Passage}" />
 
-        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
-          <Button Classes="link" Content="{x:Static res:Strings.Card_ShowEnglish}"
-                  Command="{Binding Passage.ToggleEnglishCommand}" />
-          <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}"
-                                Target="{Binding #Card}" ShareText="{Binding Passage.ShareText}" />
-        </StackPanel>
-        <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
     </Border>
   </ScrollViewer>

@@ -2,12 +2,15 @@
   PASSAGE: one question and answer, used inside the catechism card and the reader. The question and answer carry
   the classes 'reveal' and 'late', so they rise into place when their card is 'revealed'. Below them: the
   Catechism's own Scripture references (references only, never Bible text), any editorial note and, on request,
-  the English source. Plain text blocks: text is shared as a picture with the Deel button, not selected.
+  the English source, then the buttons to show the English and to share the card as a picture (Deel), and Berea's
+  name, which only the picture shows. Plain text blocks: text is shared as a picture, not selected. The feed card,
+  the reader and search all show a passage through this one view.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.PassageView"
              x:DataType="vm:PassageViewModel">
   <StackPanel Spacing="6">
@@ -29,5 +32,11 @@
       <TextBlock Classes="english" Text="{Binding QuestionEn}" />
       <TextBlock Classes="english" Text="{Binding AnswerEn}" />
     </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
+      <Button Classes="link" Content="{x:Static res:Strings.Card_ShowEnglish}" Command="{Binding ToggleEnglishCommand}" />
+      <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}" ShareText="{Binding ShareText}" />
+    </StackPanel>
+    <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
   </StackPanel>
 </UserControl>

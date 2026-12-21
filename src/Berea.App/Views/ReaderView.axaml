@@ -6,7 +6,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:views="using:Berea.App.Views"
-             xmlns:controls="using:Berea.App.Controls"
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.ReaderView"
              x:DataType="vm:ReaderViewModel">
@@ -21,17 +20,10 @@
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:PassageViewModel">
             <!-- 'revealed' always: the reader shows its text at once, without the feed's animation. -->
-            <Border x:Name="Card" Classes="card revealed">
+            <Border Classes="card revealed">
               <StackPanel Spacing="6">
                 <TextBlock Classes="label" Text="{Binding Label}" />
                 <views:PassageView />
-                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,12,0,0">
-                  <Button Classes="link" Content="{x:Static res:Strings.Card_ShowEnglish}"
-                          Command="{Binding ToggleEnglishCommand}" />
-                  <controls:ShareButton Classes="link" Content="{x:Static res:Strings.Card_Share}"
-                                        Target="{Binding #Card}" ShareText="{Binding ShareText}" />
-                </StackPanel>
-                <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
               </StackPanel>
             </Border>
           </DataTemplate>

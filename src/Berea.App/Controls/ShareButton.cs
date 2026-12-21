@@ -44,7 +44,10 @@ public class ShareButton : Button
     /// </summary>
     public static IShareService? Service { get; set; }
 
-    /// <summary>Gets or sets the control to take a picture of, usually the card's border.</summary>
+    /// <summary>
+    /// Gets or sets the control to take a picture of. Left empty, the button takes the card it sits in: the nearest
+    /// enclosing border with the class "card". So a view needs no extra wiring to share its card.
+    /// </summary>
     public Control? Target
     {
         get => GetValue(TargetProperty);
@@ -67,7 +70,8 @@ public class ShareButton : Button
     protected override async void OnClick()
     {
         base.OnClick();
-        if (Target is null)
+        Control? target = Target ?? EnclosingCard();
+        if (target is null)
         {
             return;
         }
@@ -75,7 +79,7 @@ public class ShareButton : Button
         try
         {
             IsEnabled = false;
-            await ShareAsync(Target).ConfigureAwait(true);
+            await ShareAsync(target).ConfigureAwait(true);
         }
         catch (IOException)
         {
@@ -86,6 +90,23 @@ public class ShareButton : Button
         {
             IsEnabled = true;
         }
+    }
+
+    /// <summary>
+    /// Find the card this button sits in.
+    /// </summary>
+    /// <returns>The nearest enclosing border with the class "card"; null if there is none.</returns>
+    private Border? EnclosingCard()
+    {
+        for (StyledElement? parent = Parent; parent is not null; parent = parent.Parent)
+        {
+            if (parent is Border border && border.Classes.Contains("card"))
+            {
+                return border;
+            }
+        }
+
+        return null;
     }
 
     /// <summary>

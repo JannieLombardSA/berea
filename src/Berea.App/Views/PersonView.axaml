@@ -10,7 +10,7 @@
              x:Class="Berea.App.Views.PersonView"
              x:DataType="vm:PersonViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <Border x:Name="Card" Classes="card" VerticalAlignment="Top">
+    <Border Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="8">
         <Border Classes="frame" HorizontalAlignment="Center">
           <TextBlock Classes="initial" Text="{Binding Initial}" />
@@ -39,8 +39,7 @@
         </ItemsControl>
 
         <controls:ShareButton Classes="link" HorizontalAlignment="Left" Margin="0,12,0,0"
-                              Content="{x:Static res:Strings.Card_Share}"
-                              Target="{Binding #Card}" ShareText="{Binding ShareText}" />
+                              Content="{x:Static res:Strings.Card_Share}" ShareText="{Binding ShareText}" />
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
     </Border>

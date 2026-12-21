@@ -1,5 +1,6 @@
-// SEARCH RESULT: one passage found by a search. Shows the snippet with the matched words marked; opens to show
-// the whole answer and its English source.
+// SEARCH RESULT: one passage found by a search. Closed, it shows the question and a snippet with the matched words
+// marked; opened, the snippet makes way for the whole passage, exactly as a card shows it (PassageViewModel), with
+// its references, note, English source and Deel.
 
 using System.Globalization;
 using System.Text;
@@ -24,7 +25,7 @@ public sealed partial class SearchResultViewModel : ViewModelBase
     /// Gets or sets a value indicating whether the whole answer is shown.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ExpandLabel))]
+    [NotifyPropertyChangedFor(nameof(ExpandLabel), nameof(IsCollapsed))]
     private bool _isExpanded;
 
     /// <summary>
@@ -38,8 +39,7 @@ public sealed partial class SearchResultViewModel : ViewModelBase
         Question = hit.MarkedQuestion;
         Snippet = hit.Snippet;
         FoundInEnglish = hit.Language == SearchLanguage.English;
-        Answer = hit.Passage.AnswerAf;
-        AnswerEn = hit.Passage.AnswerEn;
+        Passage = new PassageViewModel(hit.PackTitle, hit.Passage);
     }
 
     /// <summary>Gets the result's heading, e.g. "Vraag 1 · Die Heidelbergse Kategismus (1563)".</summary>
@@ -54,11 +54,11 @@ public sealed partial class SearchResultViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the match was in the English source.</summary>
     public bool FoundInEnglish { get; }
 
-    /// <summary>Gets the whole answer in Afrikaans.</summary>
-    public string Answer { get; }
+    /// <summary>Gets the whole passage, shown when the result is opened.</summary>
+    public PassageViewModel Passage { get; }
 
-    /// <summary>Gets the whole answer in the English source.</summary>
-    public string AnswerEn { get; }
+    /// <summary>Gets a value indicating whether only the question and snippet are shown.</summary>
+    public bool IsCollapsed => !IsExpanded;
 
     /// <summary>Gets the label of the open/close button.</summary>
     public string ExpandLabel => IsExpanded ? Strings.Search_ShowLess : Strings.Search_ShowAll;

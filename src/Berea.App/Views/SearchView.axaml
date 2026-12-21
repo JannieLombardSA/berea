@@ -1,10 +1,12 @@
 <!--
-  SEARCH: a search box and the passages found, with the matched words marked. Each result opens to show the whole answer and its English source.
+  SEARCH: a search box and the passages found, with the matched words marked. Opening a result replaces its
+  snippet with the whole passage, shown by the same view as the cards (PassageView).
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:controls="using:Berea.App.Controls"
+             xmlns:views="using:Berea.App.Views"
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.SearchView"
              x:DataType="vm:SearchViewModel">
@@ -22,18 +24,18 @@
             <Border Classes="card">
               <StackPanel Spacing="6">
                 <TextBlock Classes="label" Text="{Binding Title}" />
-                <controls:MarkedTextBlock Classes="question" MarkedText="{Binding Question}" />
-                <Border Classes="badge" IsVisible="{Binding FoundInEnglish}">
-                  <TextBlock Text="{x:Static res:Strings.Search_FoundInEnglish}" />
-                </Border>
-                <controls:MarkedTextBlock MarkedText="{Binding Snippet}" />
-
-                <StackPanel IsVisible="{Binding IsExpanded}" Spacing="8" Margin="0,6,0,0">
-                  <Border Classes="rule" Margin="0,2,0,2" />
-                  <TextBlock Classes="body" Text="{Binding Answer}" />
-                  <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
-                  <TextBlock Classes="english" Text="{Binding AnswerEn}" />
+                <StackPanel Spacing="6" IsVisible="{Binding IsCollapsed}">
+                  <controls:MarkedTextBlock Classes="question" MarkedText="{Binding Question}" />
+                  <Border Classes="badge" IsVisible="{Binding FoundInEnglish}">
+                    <TextBlock Text="{x:Static res:Strings.Search_FoundInEnglish}" />
+                  </Border>
+                  <controls:MarkedTextBlock MarkedText="{Binding Snippet}" />
                 </StackPanel>
+
+                <!-- 'revealed': the passage shows at once, without the feed's animation. -->
+                <Border Classes="revealed" IsVisible="{Binding IsExpanded}">
+                  <views:PassageView DataContext="{Binding Passage}" />
+                </Border>
 
                 <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0"
                         Content="{Binding ExpandLabel}" Command="{Binding ToggleExpandedCommand}" />
