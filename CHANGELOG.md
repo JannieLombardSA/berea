@@ -9,6 +9,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Layout that follows the window's width, on Android and the desktop alike (Google's window size classes): a
+  navigation rail from 600 dp, the Biblioteek's tiles side by side and the Catechism's Sondae beside the text from
+  840 dp, Afrikaans and English side by side from 1,200 dp. The desktop window opens at a share of the screen
+  instead of a fixed phone size.
 - Linux: a download with its own installer (double-click `install.sh`, no password), and in-app updates that work
   as on the phone: Berea downloads the new version, checks it, puts it in place and starts again.
 - Portraits in Persone (issue #1): period engravings, woodcuts, paintings and a photograph, public domain, with the

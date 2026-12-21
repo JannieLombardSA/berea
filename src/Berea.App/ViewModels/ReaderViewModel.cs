@@ -34,7 +34,7 @@ public sealed partial class ReaderViewModel : ViewModelBase
 
     /// <summary>Gets or sets the index of the Sondag being read.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Section), nameof(Position), nameof(Passages))]
+    [NotifyPropertyChangedFor(nameof(Section), nameof(Position))]
     [NotifyCanExecuteChangedFor(nameof(PreviousCommand), nameof(NextCommand))]
     private int _index;
 
@@ -54,6 +54,7 @@ public sealed partial class ReaderViewModel : ViewModelBase
         _settings = settings;
         _sections = catechism.Passages.GroupBy(passage => passage.Section).ToList();
         _index = Math.Max(0, IndexOf(settings.Load().CatechismSection));
+        _passages = MakePassages();
     }
 
     /// <summary>Gets the Catechism's title.</summary>
@@ -62,13 +63,18 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// <summary>Gets the Sondag being read, e.g. "Sondag 3"; empty if the Catechism is missing.</summary>
     public string Section => _sections.Count == 0 ? string.Empty : _sections[Index].Key;
 
+    /// <summary>Gets every Sondag's name in order, for the list beside the text on wide windows.</summary>
+    public IReadOnlyList<string> Sections => _sections.Select(section => section.Key).ToList();
+
     /// <summary>Gets the position, e.g. "3 van 6".</summary>
     public string Position => string.Format(CultureInfo.CurrentCulture, PositionFormat, Index + 1, _sections.Count);
 
-    /// <summary>Gets the Sondag's questions and answers.</summary>
-    public IReadOnlyList<PassageViewModel> Passages => _sections.Count == 0
-        ? []
-        : _sections[Index].Select(passage => new PassageViewModel(CatechismSource.PackId, _title, passage, _bookmarks)).ToList();
+    /// <summary>
+    /// Gets the Sondag's questions and answers. Made once per Sondag (when the Sondag changes), so the screen and
+    /// anything else asking get the same passages, and nothing is rebuilt each time the list is read.
+    /// </summary>
+    [ObservableProperty]
+    private IReadOnlyList<PassageViewModel> _passages = [];
 
     /// <summary>
     /// Open a Sondag by name; an unknown name leaves the reader where it is.
@@ -89,7 +95,19 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// <param name="value">The new index.</param>
     partial void OnIndexChanged(int value)
     {
+        Passages = MakePassages();
         _settings.Save(_settings.Load() with { CatechismSection = Section });
+    }
+
+    /// <summary>
+    /// Make the view models for the current Sondag's questions and answers.
+    /// </summary>
+    /// <returns>The passages; empty if the Catechism is missing.</returns>
+    private List<PassageViewModel> MakePassages()
+    {
+        return _sections.Count == 0
+            ? []
+            : _sections[Index].Select(passage => new PassageViewModel(CatechismSource.PackId, _title, passage, _bookmarks)).ToList();
     }
 
     /// <summary>Go to the previous Sondag.</summary>

@@ -15,6 +15,9 @@
              x:Class="Berea.App.Views.PassageView"
              x:DataType="vm:PassageViewModel">
   <StackPanel Spacing="6">
+    <!-- Afrikaans, and English when asked for: one under the other, or side by side on a wide window (style file). -->
+    <UniformGrid Classes="languages">
+    <StackPanel Spacing="6">
     <TextBlock Classes="title reveal" Text="{Binding Question}" />
     <!-- The answer opens with a large red initial (Controls/InitialTextBlock). -->
     <controls:InitialTextBlock Classes="body reveal late" Paragraph="{Binding Answer}" Margin="0,8,0,0" />
@@ -29,11 +32,14 @@
       <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding Note}" />
     </StackPanel>
 
-    <StackPanel IsVisible="{Binding ShowEnglish}" Spacing="6" Margin="0,8,0,0">
+    </StackPanel>
+
+    <StackPanel Classes="english" IsVisible="{Binding ShowEnglish}" Spacing="6">
       <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
       <TextBlock Classes="english" Text="{Binding QuestionEn}" />
       <TextBlock Classes="english" Text="{Binding AnswerEn}" />
     </StackPanel>
+    </UniformGrid>
 
     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
       <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"

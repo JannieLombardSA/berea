@@ -118,7 +118,15 @@
       <Thickness x:Key="CardMargin">14,10,14,10</Thickness>
       <Thickness x:Key="CardPadding">22,22,22,20</Thickness>
       <CornerRadius x:Key="CardCorner">18</CornerRadius>
+      <!--
+        Reading measures, not screen sizes: the widest a column of text may grow so lines stay easy to read
+        (about 65 to 75 characters at the body size). The window itself is never given a fixed size.
+      -->
       <x:Double x:Key="ContentMaxWidth">640</x:Double>
+      <!-- Two languages side by side (wide windows, Engels on): two reading measures and the gap between them. -->
+      <x:Double x:Key="BilingualMaxWidth">1180</x:Double>
+      <!-- The navigation rail's width on wider windows: Material's rail, 80 dp. -->
+      <x:Double x:Key="RailWidth">80</x:Double>
       <!-- Touch targets at least 48 dp (docs/STANDARD.md, section 8). -->
       <x:Double x:Key="TouchTarget">48</x:Double>
 
@@ -319,9 +327,15 @@
     <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
 
-  <!-- Bottom navigation. -->
+  <!-- The navigation: by default a bar along the bottom (a phone); the container queries below make it a rail. -->
   <Style Selector="Border.nav">
     <Setter Property="Background" Value="{DynamicResource NavBrush}" />
+    <Setter Property="Grid.Row" Value="1" />
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="Grid.ColumnSpan" Value="2" />
+  </Style>
+  <Style Selector="UniformGrid.nav">
+    <Setter Property="Rows" Value="1" />
   </Style>
   <Style Selector="Button.nav">
     <Setter Property="Background" Value="Transparent" />
@@ -496,6 +510,51 @@
 
   <!-- ===== Biblioteek ===== -->
   <!-- A whole card that is a button, on the library's home page. -->
+  <!-- The Biblioteek's tiles: one under the other on a phone (three side by side when wide, below). -->
+  <Style Selector="UniformGrid.tiles">
+    <Setter Property="Columns" Value="1" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <!-- Every tile in a row or column of tiles is as tall as the tallest, so they line up evenly at any width. -->
+  <Style Selector="UniformGrid.tiles > Button.tile">
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <!-- The page buttons under the feed and the reader: under the card, not at the far edges of a wide window. -->
+  <Style Selector="Grid.pagers">
+    <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
+  </Style>
+  <!-- The list of Sondae: plain lines in the book's ink, the open Sondag in red on the gold of a bookmark. -->
+  <Style Selector="ListBox.sections">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.sections ListBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="ListBox.sections ListBoxItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+  </Style>
+  <Style Selector="ListBox.sections ListBoxItem:selected /template/ ContentPresenter, ListBox.sections ListBoxItem:selected:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource MarkBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+  </Style>
+  <!-- The Catechism's list of Sondae: only on wide windows (below), where there is room beside the text. -->
+  <Style Selector="Border.sections">
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="Width" Value="220" />
+    <Setter Property="Margin" Value="12,0,0,10" />
+  </Style>
+  <!-- Afrikaans and English: one under the other, unless the window is wide enough for both side by side. -->
+  <Style Selector="UniformGrid.languages">
+    <Setter Property="Columns" Value="1" />
+  </Style>
+  <Style Selector="StackPanel.english">
+    <Setter Property="Margin" Value="0,8,0,0" />
+  </Style>
   <Style Selector="Button.tile">
     <Setter Property="Background" Value="{DynamicResource CardBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
@@ -735,4 +794,52 @@
   <Style Selector=".reduced-motion Carousel">
     <Setter Property="PageTransition" Value="{x:Null}" />
   </Style>
+
+  <!--
+    RESPONSIVE LAYOUT. One set of screens for every window; only these rules change with the width of the shell
+    (the container "shell" in ShellView.axaml), never with the device or a fixed screen size. The widths are
+    Google's window size classes: compact under 600, medium 600 to 840, expanded 840 to 1200, large 1200 and up.
+  -->
+
+  <!-- Medium and wider: the navigation becomes a rail down the left, its icons from the top. -->
+  <ContainerQuery Name="shell" Query="min-width:600">
+    <Style Selector="Border.nav">
+      <Setter Property="Grid.Row" Value="0" />
+      <Setter Property="Grid.RowSpan" Value="2" />
+      <Setter Property="Grid.ColumnSpan" Value="1" />
+      <Setter Property="Width" Value="{StaticResource RailWidth}" />
+    </Style>
+    <Style Selector="UniformGrid.nav">
+      <Setter Property="Rows" Value="0" />
+      <Setter Property="Columns" Value="1" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="0,16,0,0" />
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="Padding" Value="0,14" />
+    </Style>
+  </ContainerQuery>
+
+  <!-- Expanded and wider: the Biblioteek's tiles stand side by side, and the Catechism shows its Sondae beside the text. -->
+  <ContainerQuery Name="shell" Query="min-width:840">
+    <Style Selector="UniformGrid.tiles">
+      <Setter Property="Columns" Value="3" />
+    </Style>
+    <Style Selector="Border.sections">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ContainerQuery>
+
+  <!-- Large and wider: with Engels on, Afrikaans and English stand side by side on a wider card. -->
+  <ContainerQuery Name="shell" Query="min-width:1200">
+    <Style Selector="controls|CardFrame.card.bilingual">
+      <Setter Property="MaxWidth" Value="{StaticResource BilingualMaxWidth}" />
+    </Style>
+    <Style Selector="controls|CardFrame.bilingual UniformGrid.languages">
+      <Setter Property="Columns" Value="2" />
+    </Style>
+    <Style Selector="controls|CardFrame.bilingual StackPanel.english">
+      <Setter Property="Margin" Value="28,0,0,0" />
+    </Style>
+  </ContainerQuery>
 </Styles>

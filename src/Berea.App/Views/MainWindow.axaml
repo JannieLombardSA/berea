@@ -1,5 +1,7 @@
 <!--
   THE DESKTOP WINDOW: shows the shell. On Android there is no window; the shell view is shown directly.
+  No fixed size: the window opens at a share of the screen it is on (code-behind) and can be resized freely; the
+  shell's layout follows its width. The minimum is the narrowest phone layout, below which nothing fits.
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -10,6 +12,7 @@
         x:DataType="vm:ShellViewModel"
         Title="{x:Static res:Strings.App_Title}"
         Icon="avares://Berea.App/Assets/Images/berea-icon.png"
-        Width="440" Height="900" MinWidth="360" MinHeight="560">
+        WindowStartupLocation="CenterScreen"
+        MinWidth="360" MinHeight="560">
   <views:ShellView />
 </Window>

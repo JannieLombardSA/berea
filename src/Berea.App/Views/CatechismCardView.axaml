@@ -10,7 +10,8 @@
              x:Class="Berea.App.Views.CatechismCardView"
              x:DataType="vm:CatechismCardViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <controls:CardFrame Classes="card" Classes.revealed="{Binding IsRevealed}" VerticalAlignment="Top">
+    <controls:CardFrame Classes="card" Classes.revealed="{Binding IsRevealed}" Classes.bilingual="{Binding Passage.ShowEnglish}"
+                        VerticalAlignment="Top">
       <StackPanel Spacing="6">
         <TextBlock Classes="heading" Text="{Binding Passage.WorkTitle}" />
         <StackPanel Orientation="Horizontal" Spacing="10">

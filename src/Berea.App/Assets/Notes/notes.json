@@ -2,6 +2,19 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 5,
+      "af": [
+        "Berea pas nou by enige skerm aan. Op ’n tablet of rekenaar staan die kieslys aan die linkerkant, die Biblioteek se teëls langs mekaar, en die Kategismus wys sy Sondae langs die teks.",
+        "Op ’n wye skerm staan Afrikaans en Engels langs mekaar wanneer jy Engels aanskakel.",
+        "Berea is nou ook vir Linux beskikbaar, en dateer homself daar op soos op die foon."
+      ],
+      "en": [
+        "Berea now fits any screen. On a tablet or computer the menu stands on the left, the Library’s tiles side by side, and the Catechism shows its Sundays beside the text.",
+        "On a wide screen Afrikaans and English stand side by side when you switch English on.",
+        "Berea is now also available for Linux, and updates itself there as on the phone."
+      ]
+    },
+    {
       "id": 4,
       "af": [
         "Meld ’n probleem aan en Stel iets voor stuur nou na Berea se eie bediener, sonder enige rekening."

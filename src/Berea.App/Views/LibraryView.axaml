@@ -11,7 +11,8 @@
   <Grid>
     <!-- Home page. -->
     <ScrollViewer IsVisible="{Binding IsHome}" VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="0,8,0,16">
+      <!-- One under the other on a phone, side by side on a wide window (style file). -->
+      <UniformGrid Classes="tiles" Margin="0,8,0,16">
         <Button Classes="tile" Command="{Binding OpenReaderCommand}">
           <Grid ColumnDefinitions="Auto,*">
             <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconCatechism}" />
@@ -40,7 +41,7 @@
             </StackPanel>
           </Grid>
         </Button>
-      </StackPanel>
+      </UniformGrid>
     </ScrollViewer>
 
     <!-- An open page, with the way back above it. -->

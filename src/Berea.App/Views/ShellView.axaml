@@ -1,6 +1,8 @@
 <!--
-  THE SHELL: the current screen, with the bottom navigation under it, and above everything the notice (pop-up)
-  when there is one. TopLevel.AutoSafeAreaPadding is off: Avalonia would otherwise pad the whole app by the status
+  THE SHELL: the current screen, with the navigation, and above everything the notice (pop-up) when there is one.
+  The layout follows the window's width, never a fixed screen size: the shell's grid is the container "shell", and
+  the style file's container queries move the navigation from the bottom (narrow) to a rail down the left side
+  (600 and wider), as Google's window size classes advise (docs/STANDARD.md, section 8). TopLevel.AutoSafeAreaPadding is off: Avalonia would otherwise pad the whole app by the status
   bar's height even while the bar is hidden (it is on by default in Avalonia 12). Only the camera cut-out, measured
   by the phone, is kept clear (CutoutTop).
   The notices: what changed after an update, a new version found at start-up, or a failed check. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
@@ -16,47 +18,47 @@
              Background="{DynamicResource ParchmentBrush}"
              TopLevel.AutoSafeAreaPadding="False">
   <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}" Padding="{Binding CutoutTop, Converter={x:Static conv:TopInsetConverter.Instance}}">
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="Auto,*" Container.Name="shell" Container.Sizing="Width">
       <!-- The paper or leather grain over the page, behind everything else. -->
-      <Border Grid.Row="0" Grid.RowSpan="3" Classes="grain" />
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="grain" />
 
-      <!-- The pages, drawn at the chosen text size (Instellings, Teksgrootte); the menu bar keeps its size. -->
-      <LayoutTransformControl Grid.Row="1">
+      <!-- The pages, drawn at the chosen text size (Instellings, Teksgrootte); the menu keeps its size. -->
+      <LayoutTransformControl Grid.Row="0" Grid.Column="1">
         <LayoutTransformControl.LayoutTransform>
           <ScaleTransform ScaleX="{Binding Settings.TextScale}" ScaleY="{Binding Settings.TextScale}" />
         </LayoutTransformControl.LayoutTransform>
         <ContentControl Content="{Binding CurrentPage}" />
       </LayoutTransformControl>
 
-      <!-- Bottom navigation: always within thumb reach on a phone. -->
-      <Border Grid.Row="2" Classes="nav">
-        <Grid ColumnDefinitions="*,*,*,*">
+      <!-- The navigation: at the bottom on a phone, within thumb reach; a rail on the left when wider (style file). -->
+      <Border Classes="nav">
+        <UniformGrid Classes="nav">
           <!-- Icons only; each keeps its name for screen readers and as a tooltip on the desktop. -->
-          <Button Grid.Column="0" Classes="nav" Classes.selected="{Binding IsFeedShown}"
+          <Button Classes="nav" Classes.selected="{Binding IsFeedShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Feed}" ToolTip.Tip="{x:Static res:Strings.Nav_Feed}"
                   Command="{Binding ShowFeedCommand}">
             <Path Classes="icon" Data="{StaticResource IconFeed}" />
           </Button>
-          <Button Grid.Column="1" Classes="nav" Classes.selected="{Binding IsLibraryShown}"
+          <Button Classes="nav" Classes.selected="{Binding IsLibraryShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Library}" ToolTip.Tip="{x:Static res:Strings.Nav_Library}"
                   Command="{Binding ShowLibraryCommand}">
             <Path Classes="icon" Data="{StaticResource IconLibrary}" />
           </Button>
-          <Button Grid.Column="2" Classes="nav" Classes.selected="{Binding IsSearchShown}"
+          <Button Classes="nav" Classes.selected="{Binding IsSearchShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Search}" ToolTip.Tip="{x:Static res:Strings.Nav_Search}"
                   Command="{Binding ShowSearchCommand}">
             <Path Classes="icon" Data="{StaticResource IconSearch}" />
           </Button>
-          <Button Grid.Column="3" Classes="nav" Classes.selected="{Binding IsSettingsShown}"
+          <Button Classes="nav" Classes.selected="{Binding IsSettingsShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}" ToolTip.Tip="{x:Static res:Strings.Nav_Settings}"
                   Command="{Binding ShowSettingsCommand}">
             <Path Classes="icon" Data="{StaticResource IconSettings}" />
           </Button>
-        </Grid>
+        </UniformGrid>
       </Border>
 
       <!-- The first-start tutorial, over the screen. -->
-      <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding Tutorial, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="scrim" IsVisible="{Binding Tutorial, Converter={x:Static ObjectConverters.IsNotNull}}">
         <controls:CardFrame Classes="card notice" DataContext="{Binding Tutorial}" x:DataType="vm:TutorialViewModel">
           <StackPanel Spacing="12">
             <Path Classes="tour" Data="{Binding IconKey, Converter={x:Static conv:ResourceKeyConverter.Instance}}" />
@@ -74,7 +76,7 @@
       </Border>
 
       <!-- The notice (pop-up), over everything. -->
-      <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding HasNotice}">
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="scrim" IsVisible="{Binding HasNotice}">
         <controls:CardFrame Classes="card notice">
           <StackPanel Spacing="14">
             <TextBlock Classes="heading" TextWrapping="Wrap" IsVisible="{Binding HasNoticeTitle}" Text="{Binding NoticeTitle}" />

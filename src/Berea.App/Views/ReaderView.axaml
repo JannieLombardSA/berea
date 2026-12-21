@@ -1,5 +1,6 @@
 <!--
-  READER: one Sondag at a time. Each question and answer is a card of its own (PassageCardView, through App.axaml); the previous and next buttons move between Sondae, as the feed's buttons move between cards.
+  READER: one Sondag at a time. Each question and answer is a card of its own (PassageCardView, through App.axaml); the previous and next buttons move between Sondae, as the feed's buttons move between cards. On a wide window the
+  list of Sondae stands on the left (style file), so any Sondag is one click away.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -8,7 +9,12 @@
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.ReaderView"
              x:DataType="vm:ReaderViewModel">
-  <Grid RowDefinitions="Auto,*,Auto">
+  <Grid ColumnDefinitions="Auto,*">
+  <Border Grid.Column="0" Classes="sections">
+    <ListBox Classes="sections" ItemsSource="{Binding Sections}" SelectedIndex="{Binding Index}"
+             AutomationProperties.Name="{x:Static res:Strings.Reader_Sections}" />
+  </Border>
+  <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
     <StackPanel Grid.Row="0" Margin="20,0,20,4" Spacing="2">
       <TextBlock Classes="heading" Text="{Binding Title}" />
       <TextBlock Classes="title" Text="{Binding Section}" />
@@ -18,7 +24,7 @@
       <ItemsControl ItemsSource="{Binding Passages}" />
     </ScrollViewer>
 
-    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
+    <Grid Classes="pagers" Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
       <Button Grid.Column="0" Classes="pager" Content="‹" Command="{Binding PreviousCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Reader_Previous}"
               ToolTip.Tip="{x:Static res:Strings.Reader_Previous}" />
@@ -28,5 +34,6 @@
               AutomationProperties.Name="{x:Static res:Strings.Reader_Next}"
               ToolTip.Tip="{x:Static res:Strings.Reader_Next}" />
     </Grid>
+  </Grid>
   </Grid>
 </UserControl>

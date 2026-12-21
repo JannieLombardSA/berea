@@ -326,14 +326,28 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
   *kodebeskrywings*, *kode-opmerkings*, *versyfer*.
 - **The apostrophe in ’n** is the typographic ’ (U+2019).
 
-**Responsive layout** uses one shell with three widths, switched by style
-classes. There are never separate views per platform.
+**Responsive layout** uses one shell whose layout follows the window's width,
+never a fixed screen size and never a check for phone, tablet or computer. The
+shell's grid is the container `shell`; container queries at the end of
+`Styles/Berea.axaml` switch the layout. The widths are Google's window size
+classes. There are never separate views per platform, and Android and the
+desktop get the same rules, so a tablet in either orientation gets them too.
 
-| Width | Layout |
+| Width (window size class) | Layout |
 |---|---|
-| Under 600 dp (phone) | One column, bottom navigation. English and Afrikaans as a toggle or stacked. |
-| 600–1,000 dp (tablet) | List and detail side by side |
-| Over 1,000 dp (desktop) | Library with English and Afrikaans side by side |
+| Under 600 dp (compact) | One column, navigation along the bottom. English under the Afrikaans. |
+| 600–840 dp (medium) | Navigation becomes a rail down the left (80 dp). |
+| 840–1,200 dp (expanded) | The Biblioteek's tiles side by side; the Catechism's Sondae listed beside the text. |
+| 1,200 dp and wider (large) | With Engels on, Afrikaans and English side by side on a wider card. |
+
+- **The desktop window** opens at a share of the screen it is on (75 % of the
+  free width, 85 % of the free height) and can be resized freely. Its only
+  size rule is a minimum, the narrowest layout below which nothing fits.
+- **Reading measures:** text columns keep a maximum width (`ContentMaxWidth`,
+  `BilingualMaxWidth`) so lines stay readable on a wide window. These are
+  typographic limits, not screen sizes.
+- **Tested:** `LayoutFollowsTheWindowWidth` draws the main screens at one
+  width per class and checks the navigation and the Sondae list move.
 
 **Accessibility,** checked on every screen:
 

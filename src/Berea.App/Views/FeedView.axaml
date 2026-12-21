@@ -18,7 +18,7 @@
       </Carousel.PageTransition>
     </Carousel>
 
-    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
+    <Grid Classes="pagers" Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
       <Button Grid.Column="0" Classes="pager" Content="‹" Command="{Binding PreviousCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Feed_Previous}"
               ToolTip.Tip="{x:Static res:Strings.Feed_Previous}" />

@@ -175,4 +175,5 @@
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Light</value><comment>Theme option.</comment></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value><comment>Theme option.</comment></data>
   <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>This version of Berea cannot send feedback yet; the next update puts that right. Nothing you typed is lost.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
+  <data name="Reader_Sections" xml:space="preserve"><value>Sundays</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
 </root>

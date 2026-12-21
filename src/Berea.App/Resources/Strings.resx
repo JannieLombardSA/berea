@@ -175,4 +175,5 @@
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Lig</value><comment>Theme option.</comment></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Donker</value><comment>Theme option.</comment></data>
   <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>Hierdie weergawe van Berea kan nog nie terugvoer stuur nie; die volgende opdatering maak dit reg. Niks wat jy getik het, is verlore nie.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
+  <data name="Reader_Sections" xml:space="preserve"><value>Sondae</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
 </root>

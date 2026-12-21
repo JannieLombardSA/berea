@@ -1,4 +1,5 @@
-// SCREEN TESTS: shows every screen at a phone's size and lets its animations run. Each screen must draw without
+// SCREEN TESTS: shows every screen at a phone's size and lets its animations run; the main screens are also drawn
+// at the widths of each window size class, to check the layout follows the window. Each screen must draw without
 // an error. With the environment variable BEREA_SCREENSHOTS set to a folder, a picture of each moment is saved
 // there, for checking the look by eye.
 
@@ -133,6 +134,54 @@ public sealed class ScreenTests
     }
 
     /// <summary>
+    /// The layout follows the window's width: a bottom bar under 600, a rail from 600; the Sondae beside the text from
+    /// 840; Afrikaans and English side by side from 1200. Each width class is drawn with its main screens.
+    /// </summary>
+    /// <param name="width">The window's width, one per window size class.</param>
+    /// <param name="height">The window's height.</param>
+    [AvaloniaTheory]
+    [InlineData(412, 892)]
+    [InlineData(720, 900)]
+    [InlineData(1000, 720)]
+    [InlineData(1440, 900)]
+    public void LayoutFollowsTheWindowWidth(double width, double height)
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { TutorialSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        Window window = Show(shell, width, height);
+        Run(1.5);
+        Save(window, $"width-{width}-1-feed");
+
+        // The navigation: along the bottom (row 1) on a phone, a rail on the left (row 0) from 600 wide.
+        Border nav = window.GetVisualDescendants().OfType<Border>().First(border => border.Classes.Contains("nav"));
+        Assert.Equal(width >= 600 ? 0 : 1, Grid.GetRow(nav));
+
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        Save(window, $"width-{width}-2-library");
+        shell.Library.OpenReaderAt("Sondag 4");
+        Run(0.5);
+        Border sections = window.GetVisualDescendants().OfType<Border>().First(border => border.Classes.Contains("sections"));
+        Assert.Equal(width >= 840, sections.IsVisible);
+
+        // Engels on for the first question: under the Afrikaans on narrow windows, beside it from 1200.
+        PassageViewModel first = shell.Library.Reader.Passages[0];
+        first.ToggleEnglishCommand.Execute(null);
+        Run(0.5);
+        Save(window, $"width-{width}-3-reader-english");
+
+        shell.Library.OpenPeopleCommand.Execute(null);
+        Run(0.3);
+        Save(window, $"width-{width}-4-people");
+        shell.ShowSettingsCommand.Execute(null);
+        Run(0.3);
+        Save(window, $"width-{width}-5-settings");
+        window.Close();
+    }
+
+    /// <summary>
     /// Pressing Deel on the first card writes a picture of the card and hands it, with its text, to the share
     /// service. The picture is saved with the screenshots, to check by eye that buttons are hidden and Berea's
     /// name is shown.
@@ -187,10 +236,22 @@ public sealed class ScreenTests
     /// <returns>The window.</returns>
     private static Window Show(ShellViewModel shell)
     {
+        return Show(shell, PhoneWidth, PhoneHeight);
+    }
+
+    /// <summary>
+    /// Show the shell in a window of the given size.
+    /// </summary>
+    /// <param name="shell">The shell.</param>
+    /// <param name="width">The window's width in device-independent pixels.</param>
+    /// <param name="height">The window's height in device-independent pixels.</param>
+    /// <returns>The window.</returns>
+    private static Window Show(ShellViewModel shell, double width, double height)
+    {
         Window window = new()
         {
-            Width = PhoneWidth,
-            Height = PhoneHeight,
+            Width = width,
+            Height = height,
             Content = new ShellView { DataContext = shell },
         };
         window.Show();
