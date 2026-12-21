@@ -46,6 +46,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
   inside the app through the trial channel.
 
 ### Fixed
+- Report and Suggest send to Berea's own relay ("Berea terugvoer", Apps Script), now deployed and in the app.
 - Feedback no longer goes to another project's relay: Berea has its own (`relay/berea-relay.gs`) with its own key.
   Until its address is in the app, Stuur says this version cannot send feedback yet.
 - Problem reports no longer show internal names such as `Area_Other`.

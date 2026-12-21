@@ -2,6 +2,15 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 4,
+      "af": [
+        "Meld ’n probleem aan en Stel iets voor stuur nou na Berea se eie bediener, sonder enige rekening."
+      ],
+      "en": [
+        "Report a problem and Suggest something now send to Berea’s own server, with no account needed."
+      ]
+    },
+    {
       "id": 3,
       "af": [
         "Meld ’n probleem aan en Stel iets voor kry Berea se eie bediener. Tot dit gereed is, sê die vorm eerlik dat hierdie weergawe nog nie kan stuur nie.",
