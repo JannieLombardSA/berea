@@ -9,6 +9,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- The menu bar shows icons in the style of a 16th-century woodcut instead of words: a scroll (Stroom), a book
+  on a lectern (Biblioteek), a reading glass (Soek) and a key (Instellings). Screen readers still hear each name.
 - Report a problem and Suggest something (Instellings → Terugvoer), the same as Leadwood: fill in, check exactly
   what will be sent, then send. It becomes an issue on Berea's GitHub page. Until the feedback relay is set up,
   the app opens GitHub with the message filled in.

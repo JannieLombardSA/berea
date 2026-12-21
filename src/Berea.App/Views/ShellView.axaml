@@ -24,14 +24,27 @@
       <!-- Bottom navigation: always within thumb reach on a phone. -->
       <Border Grid.Row="2" Classes="nav">
         <Grid ColumnDefinitions="*,*,*,*">
+          <!-- Icons only; each keeps its name for screen readers and as a tooltip on the desktop. -->
           <Button Grid.Column="0" Classes="nav" Classes.selected="{Binding IsFeedShown}"
-                  Content="{x:Static res:Strings.Nav_Feed}" Command="{Binding ShowFeedCommand}" />
+                  AutomationProperties.Name="{x:Static res:Strings.Nav_Feed}" ToolTip.Tip="{x:Static res:Strings.Nav_Feed}"
+                  Command="{Binding ShowFeedCommand}">
+            <Path Data="{StaticResource IconFeed}" />
+          </Button>
           <Button Grid.Column="1" Classes="nav" Classes.selected="{Binding IsLibraryShown}"
-                  Content="{x:Static res:Strings.Nav_Library}" Command="{Binding ShowLibraryCommand}" />
+                  AutomationProperties.Name="{x:Static res:Strings.Nav_Library}" ToolTip.Tip="{x:Static res:Strings.Nav_Library}"
+                  Command="{Binding ShowLibraryCommand}">
+            <Path Data="{StaticResource IconLibrary}" />
+          </Button>
           <Button Grid.Column="2" Classes="nav" Classes.selected="{Binding IsSearchShown}"
-                  Content="{x:Static res:Strings.Nav_Search}" Command="{Binding ShowSearchCommand}" />
+                  AutomationProperties.Name="{x:Static res:Strings.Nav_Search}" ToolTip.Tip="{x:Static res:Strings.Nav_Search}"
+                  Command="{Binding ShowSearchCommand}">
+            <Path Data="{StaticResource IconSearch}" />
+          </Button>
           <Button Grid.Column="3" Classes="nav" Classes.selected="{Binding IsSettingsShown}"
-                  Content="{x:Static res:Strings.Nav_Settings}" Command="{Binding ShowSettingsCommand}" />
+                  AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}" ToolTip.Tip="{x:Static res:Strings.Nav_Settings}"
+                  Command="{Binding ShowSettingsCommand}">
+            <Path Data="{StaticResource IconSettings}" />
+          </Button>
         </Grid>
       </Border>
     </Grid>
