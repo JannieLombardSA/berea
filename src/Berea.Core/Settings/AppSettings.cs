@@ -46,6 +46,22 @@ public enum TextSizeChoice
 }
 
 /// <summary>
+/// Berea's colours (the setting "Tema"). Both themes keep the old-book look: parchment by day, the same book by
+/// candlelight at night.
+/// </summary>
+public enum ThemeChoice
+{
+    /// <summary>Follow the device's own light or dark setting (the default).</summary>
+    FollowSystem,
+
+    /// <summary>Always light: parchment.</summary>
+    Light,
+
+    /// <summary>Always dark: the book by candlelight.</summary>
+    Dark,
+}
+
+/// <summary>
 /// Everything the user can set. A new setting is added with a default, so older settings files still load.
 /// </summary>
 /// <param name="Language">The language of buttons and messages.</param>
@@ -53,6 +69,8 @@ public enum TextSizeChoice
 /// <param name="TextSize">How large to draw the text.</param>
 /// <param name="Bookmarks">The marked passages' keys, the most recently marked first; null before any.</param>
 /// <param name="TutorialSeen">Whether the first-start tutorial has been finished or skipped.</param>
+/// <param name="Theme">Light, dark, or the device's own setting.</param>
+/// <param name="NotesSeen">The newest "what changed" note already shown; 0 before any.</param>
 /// <param name="CatechismSection">The Sondag the reader had open last, e.g. "Sondag 3"; null before any reading.</param>
 public sealed record AppSettings(
     LanguageChoice Language = LanguageChoice.Afrikaans,
@@ -60,4 +78,6 @@ public sealed record AppSettings(
     string? CatechismSection = null,
     TextSizeChoice TextSize = TextSizeChoice.Normal,
     IReadOnlyList<string>? Bookmarks = null,
-    bool TutorialSeen = false);
+    bool TutorialSeen = false,
+    ThemeChoice Theme = ThemeChoice.FollowSystem,
+    int NotesSeen = 0);

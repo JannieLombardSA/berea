@@ -51,7 +51,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAfrikaans), nameof(IsEnglish), nameof(IsMotionSystem), nameof(IsMotionOn),
         nameof(IsMotionOff), nameof(RestartNeeded), nameof(IsTextNormal),
-        nameof(IsTextLarge), nameof(IsTextLarger), nameof(TextScale))]
+        nameof(IsTextLarge), nameof(IsTextLarger), nameof(TextScale), nameof(IsThemeSystem), nameof(IsThemeLight),
+        nameof(IsThemeDark))]
     private AppSettings _current;
 
     /// <summary>Gets or sets the thank-you shown on the feedback card after a message was sent; empty otherwise.</summary>
@@ -150,6 +151,27 @@ public sealed partial class SettingsViewModel : ViewModelBase
         set => ChooseIf(value, Current with { Motion = MotionChoice.Off });
     }
 
+    /// <summary>Gets or sets a value indicating whether the theme follows the device.</summary>
+    public bool IsThemeSystem
+    {
+        get => Current.Theme == ThemeChoice.FollowSystem;
+        set => ChooseIf(value, Current with { Theme = ThemeChoice.FollowSystem });
+    }
+
+    /// <summary>Gets or sets a value indicating whether the theme is always light.</summary>
+    public bool IsThemeLight
+    {
+        get => Current.Theme == ThemeChoice.Light;
+        set => ChooseIf(value, Current with { Theme = ThemeChoice.Light });
+    }
+
+    /// <summary>Gets or sets a value indicating whether the theme is always dark.</summary>
+    public bool IsThemeDark
+    {
+        get => Current.Theme == ThemeChoice.Dark;
+        set => ChooseIf(value, Current with { Theme = ThemeChoice.Dark });
+    }
+
     /// <summary>Gets or sets a value indicating whether text is drawn at its designed size.</summary>
     public bool IsTextNormal
     {
@@ -225,7 +247,11 @@ public sealed partial class SettingsViewModel : ViewModelBase
             Language = value.Language,
             Motion = value.Motion,
             TextSize = value.TextSize,
+            Theme = value.Theme,
         });
+
+        // The theme works at once, like the text size.
+        ThemeSwitch.Apply(value.Theme);
     }
 
     /// <summary>

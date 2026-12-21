@@ -49,7 +49,11 @@ public sealed class MainActivity : AvaloniaMainActivity
         View? decor = Window?.DecorView;
         if (decor is not null)
         {
-            decor.LayoutChange += (_, _) => KeepSideEdges(decor);
+            decor.LayoutChange += (_, _) =>
+            {
+                KeepSideEdges(decor);
+                MeasureCutout(decor);
+            };
         }
     }
 
@@ -85,6 +89,24 @@ public sealed class MainActivity : AvaloniaMainActivity
             new AndroidRect(0, 0, edge, view.Height),
             new AndroidRect(view.Width - edge, 0, view.Width, view.Height),
         ];
+    }
+
+    /// <summary>
+    /// Measure how far a camera cut-out reaches down from the top, and pass it to the app, which keeps only that
+    /// strip clear. Android 9 (API 28) and later; older phones have no cut-out support and get 0.
+    /// </summary>
+    /// <param name="view">The window's top view.</param>
+    private void MeasureCutout(View view)
+    {
+        if (Application is not BereaApplication app || view.Resources?.DisplayMetrics is not { } metrics)
+        {
+            return;
+        }
+
+        int pixels = OperatingSystem.IsAndroidVersionAtLeast(28)
+            ? view.RootWindowInsets?.DisplayCutout?.SafeInsetTop ?? 0
+            : 0;
+        app.Cutout.Update(pixels / metrics.Density);
     }
 
     /// <summary>

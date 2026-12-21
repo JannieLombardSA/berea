@@ -1,0 +1,18 @@
+{
+  "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
+  "notes": [
+    {
+      "id": 1,
+      "af": [
+        "Berea gebruik nou die hele skerm. Net die strokie waar die kamera in die skerm sit, word bo oopgelaat.",
+        "Nuwe instelling, Tema: lig (perkament), donker (dieselfde ou boek by kerslig), of volg die toestel.",
+        "Ná elke opdatering wys hierdie venster wat verander of bygekom het."
+      ],
+      "en": [
+        "Berea now uses the whole screen. Only the strip where the camera sits in the screen is left open at the top.",
+        "New setting, Theme: light (parchment), dark (the same old book by candlelight), or follow the device.",
+        "After every update this window shows what changed or was added."
+      ]
+    }
+  ]
+}

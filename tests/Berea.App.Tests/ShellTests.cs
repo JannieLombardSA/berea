@@ -73,6 +73,43 @@ public sealed class ShellTests
     }
 
     /// <summary>
+    /// After an update, "what changed" shows first and once; a notice that comes while it is open waits its turn.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task WhatChangedShowsOnceAfterAnUpdateAsync()
+    {
+        using ServiceProvider services = Build(null);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { TutorialSeen = true, NotesSeen = 0 });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        shell.StartRetryWaits = [];
+
+        await shell.StartAsync();
+
+        Assert.Equal(Strings.Notes_Title, shell.NoticeTitle);
+        Assert.StartsWith("• ", shell.NoticeText, StringComparison.Ordinal);
+        shell.CloseNoticeCommand.Execute(null);
+        Assert.Null(shell.NoticeTitle);
+        Assert.Equal(Strings.Update_Offline, shell.NoticeText);
+        Assert.Null(services.GetRequiredService<ReleaseNotes>().TakeUnseen());
+    }
+
+    /// <summary>
+    /// A new installation gets the tutorial, not the notes on what changed.
+    /// </summary>
+    [AvaloniaFact]
+    public void NewInstallationGetsNoChangeNotes()
+    {
+        using ServiceProvider services = Build(null);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { TutorialSeen = false, NotesSeen = 0 });
+
+        Assert.Null(services.GetRequiredService<ReleaseNotes>().TakeUnseen());
+        Assert.True(store.Load().NotesSeen > 0);
+    }
+
+    /// <summary>
     /// A first try that finds no connection, e.g. just after an update was installed, is tried again; when the
     /// next try works, no offline notice appears.
     /// </summary>
@@ -195,7 +232,7 @@ public sealed class ShellTests
     private static ShellViewModel Seen(ServiceProvider services)
     {
         SettingsStore store = services.GetRequiredService<SettingsStore>();
-        store.Save(store.Load() with { TutorialSeen = true });
+        store.Save(store.Load() with { TutorialSeen = true, NotesSeen = int.MaxValue });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         shell.StartRetryWaits = [];
         return shell;

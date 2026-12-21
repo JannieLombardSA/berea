@@ -1,6 +1,6 @@
 <!--
   THE SHELL: the current screen, with the bottom navigation under it, and above everything the notice (pop-up)
-  when there is one: a new version found at start-up, or a failed check. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
+  when there is one: what changed after an update, a new version found at start-up, or a failed check. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -8,8 +8,8 @@
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.ShellView"
              x:DataType="vm:ShellViewModel"
-             Background="{StaticResource ParchmentBrush}">
-  <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}">
+             Background="{DynamicResource ParchmentBrush}">
+  <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}" Padding="{Binding ScreenPadding}">
     <Grid RowDefinitions="Auto,*,Auto">
 
       <!-- The pages, drawn at the chosen text size (Instellings, Teksgrootte); the menu bar keeps its size. -->
@@ -69,7 +69,11 @@
       <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding HasNotice}">
         <Border Classes="card notice">
           <StackPanel Spacing="14">
-            <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding NoticeText}" />
+            <TextBlock Classes="heading" TextWrapping="Wrap" IsVisible="{Binding HasNoticeTitle}" Text="{Binding NoticeTitle}" />
+            <!-- A long list (what changed) scrolls inside the card, so the buttons always stay on screen. -->
+            <ScrollViewer Classes="notice" VerticalScrollBarVisibility="Auto">
+              <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding NoticeText}" />
+            </ScrollViewer>
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
               <Button Classes="link" Content="{Binding NoticeCloseLabel}" Command="{Binding CloseNoticeCommand}" />
               <Button Classes="primary" IsVisible="{Binding HasNoticeAction}" Content="{Binding NoticeActionLabel}"

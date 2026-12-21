@@ -50,6 +50,20 @@
         </StackPanel>
       </Border>
 
+      <!-- Theme: parchment by day, or the same old book by candlelight. -->
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Theme}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_ThemeHint}" />
+          <RadioButton GroupName="theme" Content="{x:Static res:Strings.Settings_ThemeSystem}"
+                       IsChecked="{Binding IsThemeSystem}" />
+          <RadioButton GroupName="theme" Content="{x:Static res:Strings.Settings_ThemeLight}"
+                       IsChecked="{Binding IsThemeLight}" />
+          <RadioButton GroupName="theme" Content="{x:Static res:Strings.Settings_ThemeDark}"
+                       IsChecked="{Binding IsThemeDark}" />
+        </StackPanel>
+      </Border>
+
       <!-- Shown once a change to the language or animations needs Berea to open again; text size works at once. -->
       <TextBlock Classes="caption" TextWrapping="Wrap" TextAlignment="Center" Margin="24,0,24,6"
                  IsVisible="{Binding RestartNeeded}" Text="{x:Static res:Strings.Settings_RestartNotice}" />

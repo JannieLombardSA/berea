@@ -148,6 +148,20 @@ public sealed record QuestionsFile(IReadOnlyList<QuestionSource> Questions);
 public sealed record QuestionSource(string Words, string Search, int Number);
 
 /// <summary>
+/// What changed in each build (Assets/Notes/notes.json).
+/// </summary>
+/// <param name="Notes">One note per build that changed something.</param>
+public sealed record NotesFile(IReadOnlyList<NoteSource> Notes);
+
+/// <summary>
+/// What changed in one build.
+/// </summary>
+/// <param name="Id">The note's number; each new note gets the next one.</param>
+/// <param name="Af">The changes in Afrikaans, one line each.</param>
+/// <param name="En">The same changes in English.</param>
+public sealed record NoteSource(int Id, IReadOnlyList<string> Af, IReadOnlyList<string> En);
+
+/// <summary>
 /// The content files' JSON shapes, generated at build time so Android trimming keeps them working.
 /// </summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
@@ -156,6 +170,7 @@ public sealed record QuestionSource(string Words, string Search, int Number);
 [JsonSerializable(typeof(FeedbackFile))]
 [JsonSerializable(typeof(TutorialFile))]
 [JsonSerializable(typeof(QuestionsFile))]
+[JsonSerializable(typeof(NotesFile))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext
 {
 }

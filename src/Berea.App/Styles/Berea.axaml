@@ -10,106 +10,139 @@
         xmlns:res="using:Berea.App.Resources">
 
   <Styles.Resources>
-    <!-- Colours. -->
-    <Color x:Key="ParchmentColour">#FAEEDA</Color>
-    <Color x:Key="CardColour">#FDF5E6</Color>
-    <Color x:Key="InkColour">#412402</Color>
-    <Color x:Key="InkSoftColour">#7A5A30</Color>
-    <Color x:Key="RedColour">#A32D2D</Color>
-    <Color x:Key="TealColour">#0F6E56</Color>
-    <Color x:Key="GoldColour">#BA7517</Color>
-    <Color x:Key="GoldLightColour">#FAC775</Color>
-    <Color x:Key="NavColour">#412402</Color>
+    <ResourceDictionary>
+      <!--
+        Colours, as brushes, once for the light theme (parchment by day) and once for the dark theme (the same book by
+        lamplight). Every view and style uses them through DynamicResource, so the whole app changes at once when the
+        theme changes (Instellings, Tema). Dark colours keep at least 4.5 : 1 contrast for text on the card.
+      -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="ParchmentBrush" Color="#FAEEDA" />
+            <SolidColorBrush x:Key="CardBrush" Color="#FDF5E6" />
+            <SolidColorBrush x:Key="InkBrush" Color="#412402" />
+            <SolidColorBrush x:Key="InkSoftBrush" Color="#7A5A30" />
+            <SolidColorBrush x:Key="RedBrush" Color="#A32D2D" />
+            <SolidColorBrush x:Key="TealBrush" Color="#0F6E56" />
+            <SolidColorBrush x:Key="GoldBrush" Color="#BA7517" />
+            <SolidColorBrush x:Key="GoldLightBrush" Color="#FAC775" />
+            <SolidColorBrush x:Key="NavBrush" Color="#412402" />
+            <!-- Behind a search match, with strong contrast to bold ink on it. -->
+            <SolidColorBrush x:Key="MarkBrush" Color="#F6DDA8" />
+            <!-- Behind a touched or pressed button, and the rule between common questions. -->
+            <SolidColorBrush x:Key="HoverBrush" Color="#FAC775" />
+            <!-- Behind a touched library tile or portrait frame. -->
+            <SolidColorBrush x:Key="TileHoverBrush" Color="#F6E7C8" />
+            <!-- The menu icons on the dark menu bar. -->
+            <SolidColorBrush x:Key="NavInkBrush" Color="#FAEEDA" />
+            <!-- Words on a filled red button. -->
+            <SolidColorBrush x:Key="OnRedBrush" Color="#FDF5E6" />
+            <!-- A filled red button while touched or pressed. -->
+            <SolidColorBrush x:Key="RedPressedBrush" Color="#8C2525" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="ParchmentBrush" Color="#2B2116" />
+            <SolidColorBrush x:Key="CardBrush" Color="#3A2C1D" />
+            <SolidColorBrush x:Key="InkBrush" Color="#F3E6CC" />
+            <SolidColorBrush x:Key="InkSoftBrush" Color="#D3B98F" />
+            <SolidColorBrush x:Key="RedBrush" Color="#E89580" />
+            <SolidColorBrush x:Key="TealBrush" Color="#86C9AE" />
+            <SolidColorBrush x:Key="GoldBrush" Color="#D9A04A" />
+            <SolidColorBrush x:Key="GoldLightBrush" Color="#F2C77E" />
+            <SolidColorBrush x:Key="NavBrush" Color="#1C140C" />
+            <!-- Behind a search match, with strong contrast to bold ink on it. -->
+            <SolidColorBrush x:Key="MarkBrush" Color="#6B4E26" />
+            <!-- Behind a touched or pressed button, and the rule between common questions. -->
+            <SolidColorBrush x:Key="HoverBrush" Color="#4C3A25" />
+            <!-- Behind a touched library tile or portrait frame. -->
+            <SolidColorBrush x:Key="TileHoverBrush" Color="#44331F" />
+            <!-- The menu icons on the dark menu bar. -->
+            <SolidColorBrush x:Key="NavInkBrush" Color="#F3E6CC" />
+            <!-- Words on a filled red button. -->
+            <SolidColorBrush x:Key="OnRedBrush" Color="#2A1A0E" />
+            <!-- A filled red button while touched or pressed. -->
+            <SolidColorBrush x:Key="RedPressedBrush" Color="#D67F6B" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
 
-    <SolidColorBrush x:Key="ParchmentBrush" Color="{StaticResource ParchmentColour}" />
-    <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardColour}" />
-    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColour}" />
-    <SolidColorBrush x:Key="InkSoftBrush" Color="{StaticResource InkSoftColour}" />
-    <SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColour}" />
-    <SolidColorBrush x:Key="TealBrush" Color="{StaticResource TealColour}" />
-    <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource GoldColour}" />
-    <SolidColorBrush x:Key="GoldLightBrush" Color="{StaticResource GoldLightColour}" />
-    <SolidColorBrush x:Key="NavBrush" Color="{StaticResource NavColour}" />
-    <!-- Behind a search match: light gold, so bold ink on it still has strong contrast. -->
-    <SolidColorBrush x:Key="MarkBrush" Color="#F6DDA8" />
+      <!-- Fonts, bundled with the app (SIL Open Font Licence; licences in Assets/Fonts). -->
+      <FontFamily x:Key="ReadingFont">avares://Berea.App/Assets/Fonts#EB Garamond</FontFamily>
+      <FontFamily x:Key="ReadingSemiBoldFont">avares://Berea.App/Assets/Fonts#EB Garamond SemiBold</FontFamily>
+      <FontFamily x:Key="DisplayFont">avares://Berea.App/Assets/Fonts#IM FELL English SC</FontFamily>
 
-    <!-- Fonts, bundled with the app (SIL Open Font Licence; licences in Assets/Fonts). -->
-    <FontFamily x:Key="ReadingFont">avares://Berea.App/Assets/Fonts#EB Garamond</FontFamily>
-    <FontFamily x:Key="ReadingSemiBoldFont">avares://Berea.App/Assets/Fonts#EB Garamond SemiBold</FontFamily>
-    <FontFamily x:Key="DisplayFont">avares://Berea.App/Assets/Fonts#IM FELL English SC</FontFamily>
+      <!-- Type sizes, in device-independent pixels. Body text 19 reads like a printed book page on a phone. -->
+      <x:Double x:Key="SizeSmall">14</x:Double>
+      <x:Double x:Key="SizeCaption">16</x:Double>
+      <x:Double x:Key="SizeBody">19</x:Double>
+      <x:Double x:Key="SizeHeading">20</x:Double>
+      <x:Double x:Key="SizeTitle">27</x:Double>
+      <x:Double x:Key="SizeYear">30</x:Double>
 
-    <!-- Type sizes, in device-independent pixels. Body text 19 reads like a printed book page on a phone. -->
-    <x:Double x:Key="SizeSmall">14</x:Double>
-    <x:Double x:Key="SizeCaption">16</x:Double>
-    <x:Double x:Key="SizeBody">19</x:Double>
-    <x:Double x:Key="SizeHeading">20</x:Double>
-    <x:Double x:Key="SizeTitle">27</x:Double>
-    <x:Double x:Key="SizeYear">30</x:Double>
+      <!-- Spacing and shapes. -->
+      <Thickness x:Key="CardMargin">14,10,14,10</Thickness>
+      <Thickness x:Key="CardPadding">22,22,22,20</Thickness>
+      <CornerRadius x:Key="CardCorner">18</CornerRadius>
+      <x:Double x:Key="ContentMaxWidth">640</x:Double>
+      <!-- Touch targets at least 48 dp (docs/STANDARD.md, section 8). -->
+      <x:Double x:Key="TouchTarget">48</x:Double>
 
-    <!-- Spacing and shapes. -->
-    <Thickness x:Key="CardMargin">14,10,14,10</Thickness>
-    <Thickness x:Key="CardPadding">22,22,22,20</Thickness>
-    <CornerRadius x:Key="CardCorner">18</CornerRadius>
-    <x:Double x:Key="ContentMaxWidth">640</x:Double>
-    <!-- Touch targets at least 48 dp (docs/STANDARD.md, section 8). -->
-    <x:Double x:Key="TouchTarget">48</x:Double>
+      <!-- Fluent's own controls (option buttons, switches, progress bar) take Berea's red instead of Fluent blue. -->
+      <Color x:Key="SystemAccentColor">#A32D2D</Color>
+      <Color x:Key="SystemAccentColorDark1">#8C2525</Color>
+      <Color x:Key="SystemAccentColorLight1">#B84444</Color>
 
-    <!-- Fluent's own controls (option buttons, switches, progress bar) take Berea's red instead of Fluent blue. -->
-    <Color x:Key="SystemAccentColor">#A32D2D</Color>
-    <Color x:Key="SystemAccentColorDark1">#8C2525</Color>
-    <Color x:Key="SystemAccentColorLight1">#B84444</Color>
-
-    <!--
-      Menu icons, drawn in the manner of a 16th-century woodcut: line work only, on a 48 by 48 grid, so each one
-      takes the colour of the button it sits in. Each object was in daily use in the 1500s.
-    -->
-    <!-- Stroom: a scroll, the day's readings unrolled one after another. -->
-    <StreamGeometry x:Key="IconFeed">M11.5,7 H36.5 A3.5,3.5 0 0 1 36.5,14 H11.5 A3.5,3.5 0 0 1 11.5,7 Z M11.5,34 H36.5 A3.5,3.5 0 0 1 36.5,41 H11.5 A3.5,3.5 0 0 1 11.5,34 Z M12,14 V34 M36,14 V34 M16,19 H32 M16,23 H30 M16,27 H32 M16,31 H26</StreamGeometry>
-    <!-- Biblioteek: an open book on a lectern. -->
-    <StreamGeometry x:Key="IconLibrary">M24,15 C18,11 11,11 6,13 V30 C11,28 18,28 24,32 Z M24,15 C30,11 37,11 42,13 V30 C37,28 30,28 24,32 Z M10,17 C14,16 18,16.5 21,18 M10,21 C14,20 18,20.5 21,22 M27,18 C30,16.5 34,16 38,17 M27,22 C30,20.5 34,20 38,21 M24,32 V42 M16,42 H32 M20,36 H28</StreamGeometry>
-    <!-- Soek: a reading glass with a turned handle. -->
-    <StreamGeometry x:Key="IconSearch">M32,20 A12,12 0 1 1 8,20 A12,12 0 1 1 32,20 Z M14,16 A7,7 0 0 1 19,12.5 M28.5,28.5 L31.5,31.5 M29.7,33.3 L33.3,29.7 L42.8,39.2 L39.2,42.8 Z</StreamGeometry>
-    <!-- Instellings: a hand-forged key, laid diagonally so it fills its square like the others. -->
-    <StreamGeometry x:Key="IconSettings">M22.5,32.5 A7,7 0 1 1 8.5,32.5 A7,7 0 1 1 22.5,32.5 Z M18.0,32.5 A2.5,2.5 0 1 1 13.0,32.5 A2.5,2.5 0 1 1 18.0,32.5 Z M10.6,27.5 L8.4,25.4 M20.5,37.4 L22.6,39.6 M10.6,37.4 L9.2,38.8 M20.5,27.5 L36.7,11.3 M20.8,23.6 L24.4,27.2 M31.1,16.9 L36.7,22.6 L38.8,20.5 L36.7,18.3 L38.5,16.6 L40.6,18.7 L42.4,16.9 L36.7,11.3</StreamGeometry>
-    <!--
-      Button icons, in the same woodcut manner, for the actions on cards and screens. Each one is an object a
-      reader of the 1500s would know: a sealed letter to send, a ribbon in a book, facing pages, a printers'
-      pointing hand, a bell to sound, a candle for an idea, and the printing press for a new edition.
-    -->
-    <!-- Deel: a sealed letter. -->
-    <StreamGeometry x:Key="IconShare">M9,13 H39 A1,1 0 0 1 40,14 V34 A1,1 0 0 1 39,35 H9 A1,1 0 0 1 8,34 V14 A1,1 0 0 1 9,13 Z M8,13 L24,26 L40,13 M28,29 A4,4 0 1 1 20,29 A4,4 0 1 1 28,29 Z</StreamGeometry>
-    <!-- Boekmerk: a ribbon in a closed book. -->
-    <StreamGeometry x:Key="IconBookmark">M12,7 H34 A2,2 0 0 1 36,9 V38 A2,2 0 0 1 34,40 H12 A2,2 0 0 1 10,38 V9 A2,2 0 0 1 12,7 Z M14,7 V40 M27,7 V24 L30.5,20.5 L34,24 V7</StreamGeometry>
-    <!-- Wys Engels: facing pages, Afrikaans (A) on the left and English (E) on the right. -->
-    <StreamGeometry x:Key="IconEnglish">M24,14 C18,10 11,10 6,12 V34 C11,32 18,32 24,36 Z M24,14 C30,10 37,10 42,12 V34 C37,32 30,32 24,36 Z M12,28 L15,19 L18,28 M13.2,25 H16.8 M31,19 H35 M31,19 V28 H35 M31,23.5 H34</StreamGeometry>
-    <!-- Terug: a printers' pointing hand (the "manicule" of 16th-century margins), pointing back. -->
-    <StreamGeometry x:Key="IconBack">M43,19 H35 V33 H43 Z M35,21 C31,19 27,19 24,21 H8 C5.5,21 5.5,25 8,25 H22 M24,25 C21,25 21,28.5 24,28.5 M24,28.5 C21,28.5 21,32 24,32 M24,32 C22,32 22,34.5 25,34.5 H30 C33,34.5 35,32 35,32</StreamGeometry>
-    <!-- Meld 'n probleem aan: a bell. -->
-    <StreamGeometry x:Key="IconReport">M15,33 C15,21 17,12 24,12 C31,12 33,21 33,33 Z M11,33 H37 M26.5,37 A2.5,2.5 0 1 1 21.5,37 A2.5,2.5 0 1 1 26.5,37 Z M24,12 V8 M25.5,6.5 A1.5,1.5 0 1 1 22.5,6.5 A1.5,1.5 0 1 1 25.5,6.5 Z</StreamGeometry>
-    <!-- Stel iets voor: a candle, light for a new idea. -->
-    <StreamGeometry x:Key="IconSuggest">M24,5 C19.5,10 20.5,14.5 24,15.5 C27.5,14.5 28.5,10 24,5 Z M15,9 L17.5,10.5 M33,9 L30.5,10.5 M19.5,17 H28.5 V34 H19.5 Z M17,34 H31 L29,37 H19 Z M36,40 A12,3 0 1 1 12,40 A12,3 0 1 1 36,40 Z</StreamGeometry>
-    <!-- Kategismus (Biblioteek): a closed book with a title plate on the cover and two clasps. -->
-    <StreamGeometry x:Key="IconCatechism">M12,7 H36 A2,2 0 0 1 38,9 V39 A2,2 0 0 1 36,41 H12 A2,2 0 0 1 10,39 V9 A2,2 0 0 1 12,7 Z M15,7 V41 M20,13 H33 V21 H20 Z M38,14 H41.5 V19 H38 M38,29 H41.5 V34 H38</StreamGeometry>
-    <!-- Persone (Biblioteek): a portrait in an oval frame, as in the engraved likenesses of the period. -->
-    <StreamGeometry x:Key="IconPeople">M38,24 A14,18 0 1 1 10,24 A14,18 0 1 1 38,24 Z M29,19 A5,6 0 1 1 19,19 A5,6 0 1 1 29,19 Z M14.5,35 C16,29 20,27 24,27 C28,27 32,29 33.5,35</StreamGeometry>
-    <!-- Vrae (Soek): a question in the margin, drawn as a quill's question mark. -->
-    <StreamGeometry x:Key="IconQuestion">M17,16 C17,10 21,7 25,7 C30,7 33,10.5 33,15 C33,20 28,22 25.5,25 C24.5,26.2 24,28 24,31 M26,38 A2,2 0 1 1 22,38 A2,2 0 1 1 26,38 Z</StreamGeometry>
-    <!-- Opdatering: a printing press, for a new edition. -->
-    <StreamGeometry x:Key="IconUpdate">M10,41 V7 H38 V41 M24,7 V18 M17,12 H31 M15,18 H33 V23 H15 Z M12,31 H36 V36 H12 Z M8,41 H40</StreamGeometry>
+      <!--
+        Menu icons, drawn in the manner of a 16th-century woodcut: line work only, on a 48 by 48 grid, so each one
+        takes the colour of the button it sits in. Each object was in daily use in the 1500s.
+      -->
+      <!-- Stroom: a scroll, the day's readings unrolled one after another. -->
+      <StreamGeometry x:Key="IconFeed">M11.5,7 H36.5 A3.5,3.5 0 0 1 36.5,14 H11.5 A3.5,3.5 0 0 1 11.5,7 Z M11.5,34 H36.5 A3.5,3.5 0 0 1 36.5,41 H11.5 A3.5,3.5 0 0 1 11.5,34 Z M12,14 V34 M36,14 V34 M16,19 H32 M16,23 H30 M16,27 H32 M16,31 H26</StreamGeometry>
+      <!-- Biblioteek: an open book on a lectern. -->
+      <StreamGeometry x:Key="IconLibrary">M24,15 C18,11 11,11 6,13 V30 C11,28 18,28 24,32 Z M24,15 C30,11 37,11 42,13 V30 C37,28 30,28 24,32 Z M10,17 C14,16 18,16.5 21,18 M10,21 C14,20 18,20.5 21,22 M27,18 C30,16.5 34,16 38,17 M27,22 C30,20.5 34,20 38,21 M24,32 V42 M16,42 H32 M20,36 H28</StreamGeometry>
+      <!-- Soek: a reading glass with a turned handle. -->
+      <StreamGeometry x:Key="IconSearch">M32,20 A12,12 0 1 1 8,20 A12,12 0 1 1 32,20 Z M14,16 A7,7 0 0 1 19,12.5 M28.5,28.5 L31.5,31.5 M29.7,33.3 L33.3,29.7 L42.8,39.2 L39.2,42.8 Z</StreamGeometry>
+      <!-- Instellings: a hand-forged key, laid diagonally so it fills its square like the others. -->
+      <StreamGeometry x:Key="IconSettings">M22.5,32.5 A7,7 0 1 1 8.5,32.5 A7,7 0 1 1 22.5,32.5 Z M18.0,32.5 A2.5,2.5 0 1 1 13.0,32.5 A2.5,2.5 0 1 1 18.0,32.5 Z M10.6,27.5 L8.4,25.4 M20.5,37.4 L22.6,39.6 M10.6,37.4 L9.2,38.8 M20.5,27.5 L36.7,11.3 M20.8,23.6 L24.4,27.2 M31.1,16.9 L36.7,22.6 L38.8,20.5 L36.7,18.3 L38.5,16.6 L40.6,18.7 L42.4,16.9 L36.7,11.3</StreamGeometry>
+      <!--
+        Button icons, in the same woodcut manner, for the actions on cards and screens. Each one is an object a
+        reader of the 1500s would know: a sealed letter to send, a ribbon in a book, facing pages, a printers'
+        pointing hand, a bell to sound, a candle for an idea, and the printing press for a new edition.
+      -->
+      <!-- Deel: a sealed letter. -->
+      <StreamGeometry x:Key="IconShare">M9,13 H39 A1,1 0 0 1 40,14 V34 A1,1 0 0 1 39,35 H9 A1,1 0 0 1 8,34 V14 A1,1 0 0 1 9,13 Z M8,13 L24,26 L40,13 M28,29 A4,4 0 1 1 20,29 A4,4 0 1 1 28,29 Z</StreamGeometry>
+      <!-- Boekmerk: a ribbon in a closed book. -->
+      <StreamGeometry x:Key="IconBookmark">M12,7 H34 A2,2 0 0 1 36,9 V38 A2,2 0 0 1 34,40 H12 A2,2 0 0 1 10,38 V9 A2,2 0 0 1 12,7 Z M14,7 V40 M27,7 V24 L30.5,20.5 L34,24 V7</StreamGeometry>
+      <!-- Wys Engels: facing pages, Afrikaans (A) on the left and English (E) on the right. -->
+      <StreamGeometry x:Key="IconEnglish">M24,14 C18,10 11,10 6,12 V34 C11,32 18,32 24,36 Z M24,14 C30,10 37,10 42,12 V34 C37,32 30,32 24,36 Z M12,28 L15,19 L18,28 M13.2,25 H16.8 M31,19 H35 M31,19 V28 H35 M31,23.5 H34</StreamGeometry>
+      <!-- Terug: a printers' pointing hand (the "manicule" of 16th-century margins), pointing back. -->
+      <StreamGeometry x:Key="IconBack">M43,19 H35 V33 H43 Z M35,21 C31,19 27,19 24,21 H8 C5.5,21 5.5,25 8,25 H22 M24,25 C21,25 21,28.5 24,28.5 M24,28.5 C21,28.5 21,32 24,32 M24,32 C22,32 22,34.5 25,34.5 H30 C33,34.5 35,32 35,32</StreamGeometry>
+      <!-- Meld 'n probleem aan: a bell. -->
+      <StreamGeometry x:Key="IconReport">M15,33 C15,21 17,12 24,12 C31,12 33,21 33,33 Z M11,33 H37 M26.5,37 A2.5,2.5 0 1 1 21.5,37 A2.5,2.5 0 1 1 26.5,37 Z M24,12 V8 M25.5,6.5 A1.5,1.5 0 1 1 22.5,6.5 A1.5,1.5 0 1 1 25.5,6.5 Z</StreamGeometry>
+      <!-- Stel iets voor: a candle, light for a new idea. -->
+      <StreamGeometry x:Key="IconSuggest">M24,5 C19.5,10 20.5,14.5 24,15.5 C27.5,14.5 28.5,10 24,5 Z M15,9 L17.5,10.5 M33,9 L30.5,10.5 M19.5,17 H28.5 V34 H19.5 Z M17,34 H31 L29,37 H19 Z M36,40 A12,3 0 1 1 12,40 A12,3 0 1 1 36,40 Z</StreamGeometry>
+      <!-- Kategismus (Biblioteek): a closed book with a title plate on the cover and two clasps. -->
+      <StreamGeometry x:Key="IconCatechism">M12,7 H36 A2,2 0 0 1 38,9 V39 A2,2 0 0 1 36,41 H12 A2,2 0 0 1 10,39 V9 A2,2 0 0 1 12,7 Z M15,7 V41 M20,13 H33 V21 H20 Z M38,14 H41.5 V19 H38 M38,29 H41.5 V34 H38</StreamGeometry>
+      <!-- Persone (Biblioteek): a portrait in an oval frame, as in the engraved likenesses of the period. -->
+      <StreamGeometry x:Key="IconPeople">M38,24 A14,18 0 1 1 10,24 A14,18 0 1 1 38,24 Z M29,19 A5,6 0 1 1 19,19 A5,6 0 1 1 29,19 Z M14.5,35 C16,29 20,27 24,27 C28,27 32,29 33.5,35</StreamGeometry>
+      <!-- Vrae (Soek): a question in the margin, drawn as a quill's question mark. -->
+      <StreamGeometry x:Key="IconQuestion">M17,16 C17,10 21,7 25,7 C30,7 33,10.5 33,15 C33,20 28,22 25.5,25 C24.5,26.2 24,28 24,31 M26,38 A2,2 0 1 1 22,38 A2,2 0 1 1 26,38 Z</StreamGeometry>
+      <!-- Opdatering: a printing press, for a new edition. -->
+      <StreamGeometry x:Key="IconUpdate">M10,41 V7 H38 V41 M24,7 V18 M17,12 H31 M15,18 H33 V23 H15 Z M12,31 H36 V36 H12 Z M8,41 H40</StreamGeometry>
+    </ResourceDictionary>
   </Styles.Resources>
 
   <!-- ===== Surfaces ===== -->
   <Style Selector="Window">
-    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource ParchmentBrush}" />
   </Style>
 
   <Style Selector="Border.page">
-    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource ParchmentBrush}" />
   </Style>
 
   <Style Selector="Border.card">
-    <Setter Property="Background" Value="{StaticResource CardBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="2" />
     <Setter Property="CornerRadius" Value="{StaticResource CardCorner}" />
     <Setter Property="Padding" Value="{StaticResource CardPadding}" />
@@ -119,12 +152,12 @@
 
   <Style Selector="Border.rule">
     <Setter Property="Height" Value="2" />
-    <Setter Property="Background" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource GoldBrush}" />
     <Setter Property="Margin" Value="0,10,0,14" />
   </Style>
 
   <Style Selector="Border.mapFrame">
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="2" />
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="Margin" Value="0,12,0,12" />
@@ -133,20 +166,20 @@
   <!-- ===== Text ===== -->
   <Style Selector="TextBlock, SelectableTextBlock">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
   <Style Selector="TextBlock.heading">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeHeading}" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
 
   <Style Selector="TextBlock.label">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
-    <Setter Property="Foreground" Value="{StaticResource TealBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TealBrush}" />
   </Style>
 
   <Style Selector="TextBlock.title, SelectableTextBlock.title">
@@ -163,27 +196,27 @@
   <Style Selector="TextBlock.english, SelectableTextBlock.english">
     <Setter Property="FontStyle" Value="Italic" />
     <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
-    <Setter Property="Foreground" Value="{StaticResource InkSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkSoftBrush}" />
     <Setter Property="LineHeight" Value="23" />
   </Style>
 
   <Style Selector="TextBlock.caption">
     <Setter Property="FontStyle" Value="Italic" />
     <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
-    <Setter Property="Foreground" Value="{StaticResource TealBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TealBrush}" />
     <Setter Property="LineHeight" Value="22" />
   </Style>
 
   <Style Selector="TextBlock.credit">
     <Setter Property="FontStyle" Value="Italic" />
     <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
-    <Setter Property="Foreground" Value="{StaticResource InkSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkSoftBrush}" />
   </Style>
 
   <Style Selector="TextBlock.year">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeYear}" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
 
   <!-- ===== Buttons ===== -->
@@ -198,33 +231,33 @@
        a web address, so both look the same. -->
   <Style Selector=":is(Button).link">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
     <Setter Property="BorderThickness" Value="1.5" />
     <Setter Property="CornerRadius" Value="20" />
     <Setter Property="Padding" Value="16,6" />
   </Style>
   <!-- A marked passage's Boekmerk button ("Gemerk"): filled, so the mark shows at a glance. -->
   <Style Selector=":is(Button).link.marked">
-    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
   </Style>
   <!--
     Hovered and pressed. On a phone a tapped button stays "hovered" until the finger touches elsewhere, so both states
     must have Berea's own colours and border; otherwise Fluent's grey shows through and the border disappears.
   -->
   <Style Selector=":is(Button).link:pointerover /template/ ContentPresenter, :is(Button).link:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
 
   <!-- Bottom navigation. -->
   <Style Selector="Border.nav">
-    <Setter Property="Background" Value="{StaticResource NavBrush}" />
+    <Setter Property="Background" Value="{DynamicResource NavBrush}" />
   </Style>
   <Style Selector="Button.nav">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{StaticResource ParchmentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource NavInkBrush}" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="Padding" Value="2,8" />
@@ -256,13 +289,18 @@
   <Style Selector="Button.tile Path.icon">
     <Setter Property="Width" Value="40" />
     <Setter Property="Height" Value="40" />
-    <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    <Setter Property="Stroke" Value="{DynamicResource RedBrush}" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Margin" Value="0,2,14,0" />
   </Style>
   <Style Selector="Button.back Path.icon">
     <Setter Property="Width" Value="42" />
     <Setter Property="Height" Value="30" />
+  </Style>
+
+  <!-- A notice's text scrolls when long, leaving room on any phone for its heading and buttons. -->
+  <Style Selector="ScrollViewer.notice">
+    <Setter Property="MaxHeight" Value="420" />
   </Style>
 
   <!-- A pop-up over the screen: the page dimmed behind it, the message on a card in the middle. -->
@@ -280,7 +318,7 @@
     <Setter Property="Height" Value="64" />
     <Setter Property="Stretch" Value="Uniform" />
     <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    <Setter Property="Stroke" Value="{DynamicResource RedBrush}" />
     <Setter Property="StrokeThickness" Value="2" />
     <Setter Property="StrokeLineCap" Value="Round" />
     <Setter Property="StrokeJoin" Value="Round" />
@@ -301,20 +339,20 @@
   </Style>
 
   <Style Selector="Button.nav.selected">
-    <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldLightBrush}" />
   </Style>
   <Style Selector="Button.nav:pointerover /template/ ContentPresenter, Button.nav:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="#5A3610" />
   </Style>
   <Style Selector="Button.nav:pointerover">
-    <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldLightBrush}" />
   </Style>
 
   <!-- Previous and next card: round, on the parchment below the card. -->
   <Style Selector="Button.pager">
-    <Setter Property="Background" Value="{StaticResource CardBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="1.5" />
     <Setter Property="CornerRadius" Value="24" />
     <Setter Property="Width" Value="{StaticResource TouchTarget}" />
@@ -327,29 +365,29 @@
   </Style>
   <!-- At the first or last card the button fades instead of turning into Fluent's grey disabled look. -->
   <Style Selector="Button.pager:pointerover /template/ ContentPresenter, Button.pager:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
   <Style Selector="Button.pager:disabled">
     <Setter Property="Opacity" Value="0.35" />
   </Style>
   <Style Selector="Button.pager:disabled /template/ ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource CardBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
 
   <!-- The main action on a screen, e.g. "Laai af en installeer": filled, so it stands out from link buttons. -->
   <Style Selector="Button.primary">
-    <Setter Property="Background" Value="{StaticResource RedBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
+    <Setter Property="Background" Value="{DynamicResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnRedBrush}" />
     <Setter Property="CornerRadius" Value="20" />
     <Setter Property="Padding" Value="18,8" />
   </Style>
   <Style Selector="Button.primary:pointerover /template/ ContentPresenter, Button.primary:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="#8C2525" />
-    <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
+    <Setter Property="Background" Value="{DynamicResource RedPressedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnRedBrush}" />
   </Style>
   <!-- Link buttons fade while they cannot be pressed (for example during a download). -->
   <Style Selector=":is(Button).link:disabled">
@@ -357,16 +395,16 @@
   </Style>
   <Style Selector=":is(Button).link:disabled /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
 
   <!-- ===== Soek ===== -->
   <!-- A question people often ask: a whole line that is a button, with a quiet rule below it. -->
   <Style Selector="Button.question">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource HoverBrush}" />
     <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="CornerRadius" Value="0" />
     <Setter Property="Padding" Value="2,10" />
@@ -376,14 +414,14 @@
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
   </Style>
   <Style Selector="Button.question:pointerover /template/ ContentPresenter, Button.question:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldLightBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
   </Style>
   <Style Selector="Button.question Path.icon">
     <Setter Property="Width" Value="22" />
     <Setter Property="Height" Value="22" />
-    <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    <Setter Property="Stroke" Value="{DynamicResource RedBrush}" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Margin" Value="0,3,10,0" />
   </Style>
@@ -391,8 +429,8 @@
   <!-- ===== Biblioteek ===== -->
   <!-- A whole card that is a button, on the library's home page. -->
   <Style Selector="Button.tile">
-    <Setter Property="Background" Value="{StaticResource CardBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="2" />
     <Setter Property="CornerRadius" Value="{StaticResource CardCorner}" />
     <Setter Property="Padding" Value="{StaticResource CardPadding}" />
@@ -402,18 +440,18 @@
     <Setter Property="HorizontalContentAlignment" Value="Left" />
   </Style>
   <Style Selector="Button.tile:pointerover /template/ ContentPresenter, Button.tile:pressed /template/ ContentPresenter, Button.person:pointerover /template/ ContentPresenter, Button.person:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="#F6E7C8" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource TileHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
   </Style>
   <!-- The way back inside the library: quiet, top left. -->
   <!-- The way back: the pointing hand, the same on every screen, so no view sets its content. -->
   <Style Selector="Button.back:pointerover /template/ ContentPresenter, Button.back:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
   <Style Selector="Button.back">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
     <Setter Property="Margin" Value="8,4,0,0" />
     <Setter Property="Padding" Value="8" />
     <Setter Property="AutomationProperties.Name" Value="{x:Static res:Strings.Nav_Back}" />
@@ -427,8 +465,8 @@
   </Style>
   <!-- One frame in the Persone gallery. -->
   <Style Selector="Button.person">
-    <Setter Property="Background" Value="{StaticResource CardBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="1.5" />
     <Setter Property="CornerRadius" Value="14" />
     <Setter Property="Width" Value="116" />
@@ -439,8 +477,8 @@
   <!-- The portrait frame: an arch with the person's initial; never an invented face (STANDARD 11, rule 10). -->
   <!-- Text shown exactly as it will be sent, e.g. a problem report before Stuur. -->
   <Style Selector="Border.preview">
-    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource ParchmentBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Padding" Value="12,8" />
@@ -450,8 +488,8 @@
     <Setter Property="Width" Value="110" />
     <Setter Property="Height" Value="130" />
     <Setter Property="CornerRadius" Value="55,55,10,10" />
-    <Setter Property="Background" Value="{StaticResource ParchmentBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource ParchmentBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="3" />
   </Style>
   <Style Selector="Border.frame.small">
@@ -463,7 +501,7 @@
   <Style Selector="TextBlock.initial">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontSize" Value="54" />
-    <Setter Property="Foreground" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldBrush}" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
@@ -474,7 +512,7 @@
   <Style Selector="TextBlock.refs">
     <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
-    <Setter Property="Foreground" Value="{StaticResource TealBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TealBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="LineHeight" Value="24" />
   </Style>
@@ -484,7 +522,7 @@
   <Style Selector="TextBlock.footer">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
-    <Setter Property="Foreground" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldBrush}" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="Margin" Value="0,12,0,0" />
   </Style>
@@ -503,37 +541,22 @@
   <Style Selector="RadioButton, CheckBox">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
     <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
   </Style>
   <Style Selector="ProgressBar">
-    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
-    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
     <Setter Property="MinHeight" Value="8" />
-  </Style>
-  <!-- The "new version" banner above the current screen. -->
-  <Style Selector="Border.banner">
-    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
-    <Setter Property="BorderThickness" Value="0,0,0,1.5" />
-    <Setter Property="Padding" Value="16,8" />
-  </Style>
-  <Style Selector="TextBlock.banner">
-    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
-    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="TextWrapping" Value="Wrap" />
-    <Setter Property="Margin" Value="0,0,12,0" />
   </Style>
 
   <!-- ===== Text boxes and choices: the search box and the feedback forms ===== -->
   <Style Selector="TextBox.search, TextBox.field">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
-    <Setter Property="Background" Value="{StaticResource CardBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
     <Setter Property="Padding" Value="14,10" />
@@ -548,27 +571,27 @@
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
   </Style>
 
   <Style Selector="Border.badge">
-    <Setter Property="Background" Value="{StaticResource TealBrush}" />
+    <Setter Property="Background" Value="{DynamicResource TealBrush}" />
     <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Padding" Value="8,2" />
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
   <Style Selector="Border.badge TextBlock">
-    <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnRedBrush}" />
     <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
   </Style>
 
   <!-- MarkedTextBlock is its own type, so the TextBlock styles above do not reach it: it gets its own. -->
   <Style Selector="controls|MarkedTextBlock">
-    <Setter Property="MarkBackground" Value="{StaticResource MarkBrush}" />
+    <Setter Property="MarkBackground" Value="{DynamicResource MarkBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
     <Setter Property="LineHeight" Value="27" />
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="controls|MarkedTextBlock.question">
@@ -577,11 +600,11 @@
 
   <!-- ===== The map card's drawing ===== -->
   <Style Selector="controls|RouteMapControl">
-    <Setter Property="RouteBrush" Value="{StaticResource RedBrush}" />
-    <Setter Property="DotBrush" Value="{StaticResource RedBrush}" />
-    <Setter Property="DotRingBrush" Value="{StaticResource GoldLightBrush}" />
-    <Setter Property="LabelBrush" Value="{StaticResource InkBrush}" />
-    <Setter Property="LabelBackground" Value="{StaticResource CardBrush}" />
+    <Setter Property="RouteBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="DotBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="DotRingBrush" Value="{DynamicResource GoldLightBrush}" />
+    <Setter Property="LabelBrush" Value="{DynamicResource InkBrush}" />
+    <Setter Property="LabelBackground" Value="{DynamicResource CardBrush}" />
     <Setter Property="LabelFontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
   </Style>
 

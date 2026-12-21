@@ -1,5 +1,5 @@
-// CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery, feedback, the tutorial and
-// the questions on the search screen.
+// CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery, feedback, the tutorial, the
+// questions on the search screen and the notes on what changed.
 
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
@@ -59,6 +59,15 @@ public sealed class ContentLoader
     public QuestionsFile LoadQuestions()
     {
         return Load("Search/questions.json", ContentJsonContext.Default.QuestionsFile);
+    }
+
+    /// <summary>
+    /// Read the notes on what changed in each build.
+    /// </summary>
+    /// <returns>The notes.</returns>
+    public NotesFile LoadNotes()
+    {
+        return Load("Notes/notes.json", ContentJsonContext.Default.NotesFile);
     }
 
     /// <summary>

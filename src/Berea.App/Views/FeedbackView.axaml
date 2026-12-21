@@ -43,7 +43,7 @@
                        Text="{Binding Reason}" />
             </StackPanel>
 
-            <TextBlock Classes="caption" Foreground="{StaticResource RedBrush}" IsVisible="{Binding ShowMissing}"
+            <TextBlock Classes="caption" Foreground="{DynamicResource RedBrush}" IsVisible="{Binding ShowMissing}"
                        Text="{x:Static res:Strings.Feedback_Missing}" />
             <Button Classes="primary" HorizontalAlignment="Left" Content="{x:Static res:Strings.Feedback_Next}"
                     Command="{Binding NextCommand}" />

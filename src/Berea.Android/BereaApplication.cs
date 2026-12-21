@@ -28,6 +28,11 @@ public sealed class BereaApplication : AvaloniaAndroidApplication<App.App>
     }
 
     /// <summary>
+    /// Gets the camera cut-out, measured by the activity and read by the shared app.
+    /// </summary>
+    public AndroidScreenCutout Cutout { get; } = new();
+
+    /// <summary>
     /// Register the Android platform services before the shared app starts.
     /// </summary>
     /// <param name="builder">Avalonia's application builder.</param>
@@ -39,6 +44,7 @@ public sealed class BereaApplication : AvaloniaAndroidApplication<App.App>
             services.AddSingleton<IReducedMotionSource, AndroidReducedMotionSource>();
             services.AddSingleton<IUpdateInstaller, AndroidUpdateInstaller>();
             services.AddSingleton<IShareService, AndroidShareService>();
+            services.AddSingleton<IScreenCutout>(Cutout);
         };
         return base.CustomizeAppBuilder(builder);
     }

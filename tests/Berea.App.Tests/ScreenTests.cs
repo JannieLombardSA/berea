@@ -83,6 +83,24 @@ public sealed class ScreenTests
         Run(0.5);
         Save(window, "settings-update-card");
 
+        // The dark theme: the same old book by candlelight.
+        shell.Settings.IsThemeDark = true;
+        shell.ShowFeedCommand.Execute(null);
+        shell.Feed.SelectedIndex = 0;
+        Run(1.5);
+        Save(window, "dark-feed");
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        Save(window, "dark-library");
+        shell.ShowSearchCommand.Execute(null);
+        shell.Search.Query = string.Empty;
+        Run(0.6);
+        Save(window, "dark-search");
+        shell.ShowSettingsCommand.Execute(null);
+        Run(0.3);
+        Save(window, "dark-settings");
+        shell.Settings.IsThemeSystem = true;
+
         shell.Settings.OpenFeedbackCommand.Execute(FeedbackKind.Problem);
         FeedbackViewModel report = (FeedbackViewModel)shell.CurrentPage;
         Run(0.3);

@@ -35,6 +35,7 @@ public static class AppServices
         services.TryAddSingleton<IReducedMotionSource, NoReducedMotionSource>();
         services.TryAddSingleton<IUpdateInstaller, NoUpdateInstaller>();
         services.TryAddSingleton<IShareService, NoShareService>();
+        services.TryAddSingleton<IScreenCutout, NoScreenCutout>();
         services.TryAddSingleton(TimeProvider.System);
 
         // The user's settings come first: the language must be chosen before any screen or word is created.
@@ -78,6 +79,8 @@ public static class AppServices
 
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadTutorial());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadNotes());
+        services.AddSingleton<ReleaseNotes>();
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();
         services.AddSingleton<LibraryViewModel>();

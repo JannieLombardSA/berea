@@ -2,7 +2,9 @@
 // restart.
 
 using System.Globalization;
+using Avalonia;
 using Avalonia.Headless.XUnit;
+using Avalonia.Styling;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.App.ViewModels;
@@ -84,5 +86,28 @@ public sealed class SettingsTests
 
         settings.IsTextNormal = true;
         Assert.Equal(TextSizeChoice.Normal, store.Load().TextSize);
+    }
+
+    /// <summary>
+    /// The theme changes at once, is saved, and can be set back to follow the device.
+    /// </summary>
+    [AvaloniaFact]
+    public void ThemeWorksAtOnce()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsViewModel settings = services.GetRequiredService<SettingsViewModel>();
+        try
+        {
+            settings.IsThemeDark = true;
+            Assert.Equal(ThemeVariant.Dark, Application.Current!.RequestedThemeVariant);
+            Assert.Equal(ThemeChoice.Dark, services.GetRequiredService<SettingsStore>().Load().Theme);
+            Assert.False(settings.RestartNeeded);
+        }
+        finally
+        {
+            settings.IsThemeSystem = true;
+        }
+
+        Assert.Equal(ThemeVariant.Default, Application.Current.RequestedThemeVariant);
     }
 }

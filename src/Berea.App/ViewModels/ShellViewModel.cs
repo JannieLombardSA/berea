@@ -1,12 +1,15 @@
 // SHELL: the frame around every screen, with the bottom navigation (Stroom, Biblioteek, Soek, Instellings). It also carries
-// the reduced-motion setting, which the shell view turns into a style class on the whole app, and the banner that
-// says a new version is available.
+// the reduced-motion setting, which the shell view turns into a style class on the whole app, and the notices
+// (pop-ups): what changed after an update, a new version found, or a failed check. Notices wait their turn, one
+// at a time, so none replaces another unseen.
 
 using System.ComponentModel;
+using Avalonia;
 using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.Core.Feedback;
+using Berea.Core.Platform;
 using Berea.Core.Settings;
 using Berea.Core.Updates;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -30,6 +33,11 @@ public sealed partial class ShellViewModel : ViewModelBase
     [ObservableProperty]
     private TutorialViewModel? _tutorial;
 
+    /// <summary>Gets or sets the notice's heading; null for a notice without one.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoticeTitle))]
+    private string? _noticeTitle;
+
     /// <summary>Gets or sets the notice's text; null when no notice is showing.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNotice))]
@@ -44,8 +52,21 @@ public sealed partial class ShellViewModel : ViewModelBase
     [ObservableProperty]
     private string _noticeCloseLabel = string.Empty;
 
+    /// <summary>
+    /// Gets or sets the room kept clear around the app: only a camera cut-out's height at the top, so Berea uses
+    /// the rest of the screen.
+    /// </summary>
+    [ObservableProperty]
+    private Thickness _screenPadding;
+
     /// <summary>What the notice's action button does.</summary>
     private Action? _noticeAction;
+
+    /// <summary>Notices waiting until the one on screen is closed.</summary>
+    private readonly Queue<Action> _waitingNotices = new();
+
+    /// <summary>The "what changed" notes, shown once after an update.</summary>
+    private readonly ReleaseNotes _notes;
 
     /// <summary>
     /// Create the shell with its screens.
@@ -58,6 +79,8 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <param name="newFeedback">Makes an empty problem report or suggestion form.</param>
     /// <param name="tutorial">The first-start tutorial's steps.</param>
     /// <param name="store">Where the settings are kept, to remember that the tutorial was seen.</param>
+    /// <param name="cutout">The screen's camera cut-out, kept clear at the top.</param>
+    /// <param name="notes">The "what changed" notes, shown once after an update.</param>
     public ShellViewModel(
         FeedViewModel feed,
         LibraryViewModel library,
@@ -66,7 +89,9 @@ public sealed partial class ShellViewModel : ViewModelBase
         MotionPolicy motion,
         Func<FeedbackKind, FeedbackViewModel> newFeedback,
         TutorialFile tutorial,
-        SettingsStore store)
+        SettingsStore store,
+        IScreenCutout cutout,
+        ReleaseNotes notes)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(feed);
@@ -74,6 +99,9 @@ public sealed partial class ShellViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(search);
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(motion);
+        ArgumentNullException.ThrowIfNull(cutout);
+        ArgumentNullException.ThrowIfNull(notes);
+        _notes = notes;
 
         Feed = feed;
         Library = library;
@@ -81,6 +109,8 @@ public sealed partial class ShellViewModel : ViewModelBase
         Settings = settings;
         ReducedMotion = motion.ReducedMotion;
         _currentPage = feed;
+        ScreenPadding = new Thickness(0, cutout.Top, 0, 0);
+        cutout.Changed += (_, _) => ScreenPadding = new Thickness(0, cutout.Top, 0, 0);
         feed.SearchRequested += (_, _) => ShowSearch();
         feed.ReaderRequested += (_, section) => ShowInLibrary(() => library.OpenReaderAt(section));
         feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));
@@ -150,6 +180,9 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether a notice (pop-up) is on screen.</summary>
     public bool HasNotice => NoticeText is not null;
 
+    /// <summary>Gets a value indicating whether the notice has a heading.</summary>
+    public bool HasNoticeTitle => NoticeTitle is not null;
+
     /// <summary>Gets a value indicating whether the notice has an action button besides closing.</summary>
     public bool HasNoticeAction => NoticeActionLabel is not null;
 
@@ -168,6 +201,12 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <returns>A task that finishes when the check is done.</returns>
     public async Task StartAsync()
     {
+        // First what changed in the version just installed, if it is new to this person.
+        if (_notes.TakeUnseen() is { } changes)
+        {
+            ShowNotice(changes, null, Strings.Notice_Ok, null, Strings.Notes_Title);
+        }
+
         UpdateCheckStatus status = await Settings.CheckAtStartAsync().ConfigureAwait(true);
         foreach (TimeSpan wait in StartRetryWaits)
         {
@@ -239,11 +278,20 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// Show a notice over the screen.
     /// </summary>
     /// <param name="text">What it says.</param>
-    /// <param name="actionLabel">The action button's word, e.g. "Kyk".</param>
+    /// <param name="actionLabel">The action button's word, e.g. "Kyk"; null for a notice with only a close button.</param>
     /// <param name="closeLabel">The close button's word, e.g. "Later".</param>
     /// <param name="action">What the action button does; the notice closes first.</param>
-    private void ShowNotice(string text, string actionLabel, string closeLabel, Action action)
+    /// <param name="title">The heading; null for none.</param>
+    private void ShowNotice(string text, string? actionLabel, string closeLabel, Action? action, string? title = null)
     {
+        if (HasNotice)
+        {
+            // One at a time: this one waits until the notice on screen is closed.
+            _waitingNotices.Enqueue(() => ShowNotice(text, actionLabel, closeLabel, action, title));
+            return;
+        }
+
+        NoticeTitle = title;
         _noticeAction = action;
         NoticeActionLabel = actionLabel;
         NoticeCloseLabel = closeLabel;
@@ -268,8 +316,13 @@ public sealed partial class ShellViewModel : ViewModelBase
     private void CloseNotice()
     {
         NoticeText = null;
+        NoticeTitle = null;
         NoticeActionLabel = null;
         _noticeAction = null;
+        if (_waitingNotices.TryDequeue(out Action? next))
+        {
+            next();
+        }
     }
 
     /// <summary>

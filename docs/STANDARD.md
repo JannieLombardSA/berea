@@ -321,6 +321,12 @@ object is one a reader of the 1500s would know):
 
 Icon-only buttons carry their name for screen readers (`AutomationProperties.Name`) and as a tooltip.
 
+**Themes.** Every colour is a brush in the style file's `ThemeDictionaries`, once for *Light* (parchment) and once
+for *Dark* (the same old book by candlelight: walnut and aged-leather pages, cream ink, vermilion rubrics, gilt
+edges; never a plain black screen), and is used through `DynamicResource`, so *Instellings > Tema* (lig, donker,
+volg die toestel) works at once. A colour that serves both as a background and as text gets two keys (for example
+`HoverBrush` beside `GoldLightBrush`), so each theme can keep its contrast.
+
 **Every button style sets its hovered and pressed colours and border** (`:pointerover` and `:pressed` on the
 template's ContentPresenter). On a phone a tapped button stays "hovered", so a missing state shows Fluent's grey
 and loses the border.
@@ -330,8 +336,9 @@ names the Catechism question that answers it; tapping it searches and opens that
 answers in its own words. A test checks that every question opens its own answer.
 
 **On Android** Berea runs full screen (sticky immersive), asked for through Avalonia's insets manager
-(`ShellView`: edge to edge, system bars hidden), so Avalonia keeps no room for the hidden bars; only a camera
-cut-out is kept clear, in parchment. Both side edges are kept from the back gesture
+(`ShellView`: edge to edge, system bars hidden). Avalonia's "safe area" is **not** used: it also counts the hidden
+bars and left a large empty band at the top. The activity measures only the camera cut-out
+(`DisplayCutout.SafeInsetTop`) and passes it through `IScreenCutout`; the shell keeps just that strip clear. Both side edges are kept from the back gesture
 (`MainActivity`), so turning a card never closes the app; the swipe home from the bottom always works. The
 phone's back moves back inside Berea (`ShellViewModel.GoBack`) and only leaves the app from the feed's first
 card.
@@ -340,6 +347,9 @@ card.
 
 - **The first time,** a short tutorial (`Assets/Tutorial/tutorial.json`) shows the menu icons, swiping,
   Wys Engels, Boekmerk, Deel and Instellings. It can be skipped and opened again from Instellings.
+- **After an update,** a pop-up shows *Wat het verander of bygekom* (`Assets/Notes/notes.json`, one numbered
+  note per build, Afrikaans and English), once. A new installation gets the tutorial instead. Pop-ups wait their
+  turn, one at a time, so a notice never replaces another unseen.
 - **Every time,** Berea checks for a new version. A new version shows a pop-up whose *Kyk* opens Instellings
   with the update card in the middle of the screen (a waiting request, `IsUpdateCardWanted`, which the settings
   view answers once laid out). A failed check is tried twice more (after 3 and 8 seconds), because just after

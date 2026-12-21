@@ -167,4 +167,10 @@
   <data name="Faq_Grace" xml:space="preserve"><value>Is there a way back into God’s grace?</value><comment>Common question; Q12.</comment></data>
   <data name="Faq_Pay" xml:space="preserve"><value>Can I pay for my own sin?</value><comment>Common question; Q13.</comment></data>
   <data name="Faq_Mediator" xml:space="preserve"><value>Who is the Mediator?</value><comment>Common question; Q18.</comment></data>
+  <data name="Notes_Title" xml:space="preserve"><value>What changed or was added</value><comment>Heading of the pop-up after an update.</comment></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Theme</value><comment>Heading: light or dark colours.</comment></data>
+  <data name="Settings_ThemeHint" xml:space="preserve"><value>Parchment by day, or the same old book by candlelight. It works at once.</value><comment>Under the heading.</comment></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Follow the device’s setting</value><comment>Theme option.</comment></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>Light</value><comment>Theme option.</comment></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value><comment>Theme option.</comment></data>
 </root>

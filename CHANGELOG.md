@@ -9,6 +9,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Tema in Instellings: lig (parchment), donker (the same old book by candlelight), or follow the device.
+- "Wat het verander of bygekom": a pop-up after each update showing what is new, once.
 - Soek shows questions people often ask before anything is typed; tapping one opens the Catechism's own answer.
 - Icons on the Biblioteek tiles: a clasped book (Kategismus), the ribbon (Boekmerke), a framed portrait (Persone).
 - "Op hierdie dag": a card a day from the faith history of the Christian Afrikaner (13 dated entries to start:
@@ -41,6 +43,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
   inside the app through the trial channel.
 
 ### Fixed
+- The top of the screen was lost on Android: only the camera cut-out, measured by the phone, is now kept clear.
 - *Kyk* on the new-version pop-up now opens Instellings with the update card in the middle, also the first time.
 - The offline notice no longer appears just after an update: a failed start-up check is tried twice more first.
 - Buttons keep their colours and border after being tapped, instead of turning Fluent grey.

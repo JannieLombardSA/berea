@@ -167,4 +167,10 @@
   <data name="Faq_Grace" xml:space="preserve"><value>Is daar ’n weg terug na God se genade?</value><comment>Common question; Q12.</comment></data>
   <data name="Faq_Pay" xml:space="preserve"><value>Kan ek self vir my sonde betaal?</value><comment>Common question; Q13.</comment></data>
   <data name="Faq_Mediator" xml:space="preserve"><value>Wie is die Middelaar?</value><comment>Common question; Q18.</comment></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Wat het verander of bygekom</value><comment>Heading of the pop-up after an update.</comment></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Tema</value><comment>Heading: light or dark colours.</comment></data>
+  <data name="Settings_ThemeHint" xml:space="preserve"><value>Perkament in die dag, of dieselfde ou boek by kerslig. Dit werk dadelik.</value><comment>Under the heading.</comment></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Volg die toestel se instelling</value><comment>Theme option.</comment></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>Lig</value><comment>Theme option.</comment></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>Donker</value><comment>Theme option.</comment></data>
 </root>
