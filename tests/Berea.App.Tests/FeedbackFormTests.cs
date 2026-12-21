@@ -39,7 +39,7 @@ public sealed class FeedbackFormTests
         form.NextCommand.Execute(null);
         Assert.True(form.IsChecking);
         Assert.StartsWith("[" + form.Areas[^1] + "] Wys meer", form.Preview, StringComparison.Ordinal);
-        Assert.Contains("`Area_Other`", form.Preview, StringComparison.Ordinal);
+        Assert.DoesNotContain("Area_", form.Preview, StringComparison.Ordinal);
         Assert.Contains(form.Frequencies[0], form.Preview, StringComparison.Ordinal);
         Assert.Contains(form.DeviceText, form.Preview, StringComparison.Ordinal);
 

@@ -1,6 +1,6 @@
-// FEEDBACK: "Meld 'n probleem aan" and "Stel iets voor", one screen for both, the way Leadwood does it. Two steps:
+// FEEDBACK: "Meld 'n probleem aan" and "Stel iets voor", one screen for both. Two steps:
 // the person fills it in, then sees exactly what will be sent before anything goes. Stuur sends it straight away
-// through the feedback relay, with no account and no other site; once sent, the screen closes and Instellings
+// through Berea's own feedback relay (relay/berea-relay.gs), with no account and no other site; once sent, the screen closes and Instellings
 // says thank you. If sending fails, the screen stays open with everything typed, and says why.
 
 using System.Runtime.InteropServices;
@@ -27,9 +27,6 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     /// message still fits in GitHub's "new issue" address when there is no relay.
     /// </summary>
     public const int TextLength = 2000;
-
-    /// <summary>The area keys from the feedback file, in the order shown; they go into the report for the developer.</summary>
-    private readonly IReadOnlyList<string> _areaKeys;
 
     /// <summary>Posts the message to the relay.</summary>
     private readonly FeedbackSender _sender;
@@ -93,7 +90,6 @@ public sealed partial class FeedbackViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(sender);
         ArgumentNullException.ThrowIfNull(version);
         Kind = kind;
-        _areaKeys = file.Areas;
         _sender = sender;
         _version = version.Display;
         Areas = [.. file.Areas.Select(Words.Get)];
@@ -195,6 +191,7 @@ public sealed partial class FeedbackViewModel : ViewModelBase
         {
             "network" => Strings.Feedback_FailedNetwork,
             "busy" => Strings.Feedback_FailedBusy,
+            "unavailable" => Strings.Feedback_FailedUnavailable,
             _ => Strings.Feedback_FailedOther,
         };
     }
@@ -218,7 +215,7 @@ public sealed partial class FeedbackViewModel : ViewModelBase
         {
             string area = Areas[AreaIndex];
             title = FeedbackMessage.ShortTitle("[" + area + "] " + Text);
-            Section(body, Strings.Report_HeadingWhere, area + " (`" + _areaKeys[AreaIndex] + "`)");
+            Section(body, Strings.Report_HeadingWhere, area);
             Section(body, Strings.Report_HeadingWhat, Text);
             Section(body, Strings.Report_HeadingHowOften, Frequencies[FrequencyIndex]);
         }

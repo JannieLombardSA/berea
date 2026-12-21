@@ -3,8 +3,6 @@
 
 using System.Globalization;
 using System.Text;
-using Avalonia;
-using Avalonia.Media;
 using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
@@ -26,7 +24,7 @@ public sealed partial class TutorialViewModel : ViewModelBase
 
     /// <summary>Gets or sets the step showing, counted from 0.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Icon), nameof(Title), nameof(Text), nameof(Position), nameof(IsFirst),
+    [NotifyPropertyChangedFor(nameof(IconKey), nameof(Title), nameof(Text), nameof(Position), nameof(IsFirst),
         nameof(NextLabel))]
     private int _index;
 
@@ -43,9 +41,11 @@ public sealed partial class TutorialViewModel : ViewModelBase
     /// <summary>Raised when the tour is finished or skipped.</summary>
     public event EventHandler? Closed;
 
-    /// <summary>Gets the step's icon, one of the app's own (the style file's geometries).</summary>
-    public Geometry? Icon =>
-        Application.Current?.TryGetResource(_steps[Index].Icon, null, out object? icon) == true ? icon as Geometry : null;
+    /// <summary>
+    /// Gets the name of the step's icon in the style file, e.g. "IconFeed"; the view looks it up
+    /// (ResourceKeyConverter), so this view model never touches the UI framework.
+    /// </summary>
+    public string IconKey => _steps[Index].Icon;
 
     /// <summary>Gets the step's title.</summary>
     public string Title => Words.Get(_steps[Index].Words + "_Title");

@@ -30,9 +30,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
   buttons together.
 - The menu bar shows icons in the style of a 16th-century woodcut instead of words: a scroll (Stroom), a book
   on a lectern (Biblioteek), a reading glass (Soek) and a key (Instellings). Screen readers still hear each name.
-- Report a problem and Suggest something (Instellings → Terugvoer), the same as Leadwood: fill in, check exactly
-  what will be sent, then Stuur sends it straight away with no account, closes the form and says thank you. It
-  goes through the feedback relay shared with Leadwood.
+- Report a problem and Suggest something (Instellings → Terugvoer): fill in, check exactly what will be sent, then
+  Stuur sends it straight away with no account, closes the form and says thank you, through Berea's own relay.
 - A daily feed of 9 to 12 cards that changes every day: the day's Sondag of the Heidelberg Catechism, the person of
   the day, three "Weet jy?" facts, a timeline and, every third day, the map. The end card leads deeper: the day's
   Sondag in the Biblioteek, the Persone, or search.
@@ -47,6 +46,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
   inside the app through the trial channel.
 
 ### Fixed
+- Feedback no longer goes to another project's relay: Berea has its own (`relay/berea-relay.gs`) with its own key.
+  Until its address is in the app, Stuur says this version cannot send feedback yet.
+- Problem reports no longer show internal names such as `Area_Other`.
+- View models no longer touch the UI framework; services are registered in groups (architecture guides).
 - The empty band at the top: Avalonia's automatic safe-area padding is off; only the camera cut-out is kept clear.
 - The top of the screen was lost on Android: only the camera cut-out, measured by the phone, is now kept clear.
 - *Kyk* on the new-version pop-up now opens Instellings with the update card in the middle, also the first time.

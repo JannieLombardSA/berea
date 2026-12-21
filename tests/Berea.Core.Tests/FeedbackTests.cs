@@ -55,7 +55,7 @@ public sealed class FeedbackTests : IDisposable
 
         Assert.Equal(new FeedbackResult(true, "https://github.com/o/r/issues/7"), result);
         using JsonDocument posted = JsonDocument.Parse(_network.LastPosted!);
-        Assert.Equal("berea", posted.RootElement.GetProperty("app").GetString());
+        Assert.False(posted.RootElement.TryGetProperty("app", out _));
         Assert.Equal("problem", posted.RootElement.GetProperty("kind").GetString());
         Assert.Equal(Report.Title, posted.RootElement.GetProperty("title").GetString());
         Assert.Equal(Report.Body, posted.RootElement.GetProperty("body").GetString());

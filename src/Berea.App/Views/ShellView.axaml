@@ -2,19 +2,20 @@
   THE SHELL: the current screen, with the bottom navigation under it, and above everything the notice (pop-up)
   when there is one. TopLevel.AutoSafeAreaPadding is off: Avalonia would otherwise pad the whole app by the status
   bar's height even while the bar is hidden (it is on by default in Avalonia 12). Only the camera cut-out, measured
-  by the phone, is kept clear (ScreenPadding).
+  by the phone, is kept clear (CutoutTop).
   The notices: what changed after an update, a new version found at start-up, or a failed check. The whole app gets the class 'reduced-motion' when animations are off, which the style file uses to switch every animation off at once.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:conv="using:Berea.App.Converters"
              xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.ShellView"
              x:DataType="vm:ShellViewModel"
              Background="{DynamicResource ParchmentBrush}"
              TopLevel.AutoSafeAreaPadding="False">
-  <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}" Padding="{Binding ScreenPadding}">
+  <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}" Padding="{Binding CutoutTop, Converter={x:Static conv:TopInsetConverter.Instance}}">
     <Grid RowDefinitions="Auto,*,Auto">
       <!-- The paper or leather grain over the page, behind everything else. -->
       <Border Grid.Row="0" Grid.RowSpan="3" Classes="grain" />
@@ -58,7 +59,7 @@
       <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding Tutorial, Converter={x:Static ObjectConverters.IsNotNull}}">
         <controls:CardFrame Classes="card notice" DataContext="{Binding Tutorial}" x:DataType="vm:TutorialViewModel">
           <StackPanel Spacing="12">
-            <Path Classes="tour" Data="{Binding Icon}" />
+            <Path Classes="tour" Data="{Binding IconKey, Converter={x:Static conv:ResourceKeyConverter.Instance}}" />
             <TextBlock Classes="heading" HorizontalAlignment="Center" Text="{Binding Title}" />
             <TextBlock Classes="body" TextWrapping="Wrap" TextAlignment="Center" Text="{Binding Text}" />
             <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Position}" />

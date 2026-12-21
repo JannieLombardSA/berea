@@ -4,7 +4,7 @@
 // On a phone it also asks for the whole screen: the status and navigation bars hidden and Berea drawn edge to edge,
 // through Avalonia's own insets manager. Avalonia's "safe area" is not used: it also counts the hidden bars and
 // left a large empty band at the top. Only a camera cut-out is kept clear, measured by the platform (the shell's
-// ScreenPadding). On the desktop there is no insets manager and nothing changes.
+// CutoutTop). On the desktop there is no insets manager and nothing changes.
 
 using Avalonia;
 using Avalonia.Controls;

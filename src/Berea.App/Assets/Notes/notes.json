@@ -2,6 +2,17 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 3,
+      "af": [
+        "Meld ’n probleem aan en Stel iets voor kry Berea se eie bediener. Tot dit gereed is, sê die vorm eerlik dat hierdie weergawe nog nie kan stuur nie.",
+        "’n Probleemverslag wys nou net die woorde wat jy gesien het, sonder interne name."
+      ],
+      "en": [
+        "Report a problem and Suggest something are getting Berea’s own server. Until it is ready, the form says plainly that this version cannot send yet.",
+        "A problem report now shows only the words you saw, without internal names."
+      ]
+    },
+    {
       "id": 2,
       "af": [
         "Persone het nou portrette: gravures, houtsneë en skilderye uit die tyd self, uit die publieke domein, met die bron by elke profiel. Vir De Brès is geen ware afbeelding bekend nie; sy raam hou sy voorletter.",

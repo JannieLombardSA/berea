@@ -36,7 +36,7 @@ public sealed class ShellTests
 
         TutorialViewModel tour = Assert.IsType<TutorialViewModel>(shell.Tutorial);
         Assert.True(tour.IsFirst);
-        Assert.NotNull(tour.Icon);
+        Assert.True(Application.Current!.TryGetResource(tour.IconKey, null, out _));
         Assert.Equal(Strings.Tour_Welcome_Title, tour.Title);
         while (tour.NextLabel != Strings.Tour_Done)
         {

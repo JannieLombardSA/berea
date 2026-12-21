@@ -1,50 +1,57 @@
-# Feedback relay
+# Berea se terugvoer-aflos (feedback relay)
 
 Berea's **Meld 'n probleem aan** and **Stel iets voor** send straight from
 the app, with no account and without the person ever seeing another site.
-The app posts the text to a small Google Apps Script web app, which files
-it as an issue on Berea's GitHub repository with the project owner's key.
-The key is kept in the script's settings, never in the app, so it can't be
-copied out of the public source code.
+The app posts the text to Berea's own small Google Apps Script web app
+(`berea-relay.gs`), which files it as an issue on Berea's GitHub repository
+with Berea's own key. The key is kept in the script's settings, never in the
+app, so it cannot be copied out of the public source code.
 
-Berea uses **the same relay as Leadwood**: one script, one address.
-`feedback-relay.gs` here is that shared script. Each message says which
-app sent it (`"app": "berea"`); Leadwood sends no app name and keeps
-working exactly as before.
+This relay belongs to Berea alone: its own script, its own key, its own
+address. It shares nothing with any other project.
 
-## Switching the Leadwood relay on for Berea (about 5 minutes, once)
+## Setting it up (about 10 minutes, once)
 
-1. **Let the key reach Berea too.** GitHub → Settings → Developer
-   settings → Personal access tokens → Fine-grained tokens → the relay's
-   token → Edit.
-   - Repository access: *Only select repositories* → add `berea` next to
-     `leadwood`.
-   - Permissions stay as they are: **Issues: Read and write**, nothing else.
-   - Save. The key itself does not change, so nothing needs pasting.
-2. **Replace the script's code.** <https://script.google.com> → the
-   Leadwood feedback relay project → `Code.gs`: delete everything and
-   paste in all of `relay/feedback-relay.gs`. Save.
-3. **Tell it where Berea's issues go.** Project Settings (gear icon) →
-   Script properties → Add script property:
-   - `GITHUB_REPO_BEREA` = `JannieLombardSA/berea`
-   (`GITHUB_TOKEN` and `GITHUB_REPO` stay as they are.)
-4. **Publish the new code at the same address.** Deploy → Manage
-   deployments → edit (pencil) → Version: *New version* → Deploy.
-   The address does not change, so neither app needs updating.
-5. **Check it.** Open the address in a browser: it should show
-   `{"ok":true,"service":"leadwood-feedback","apps":["leadwood","berea"]}`.
+1. **Make Berea's key.** GitHub → Settings → Developer settings → Personal
+   access tokens → Fine-grained tokens → **Generate new token**.
+   - Name: `Berea terugvoer`. Expiry: your choice (a year is sensible; a
+     reminder to renew it goes in your calendar).
+   - Repository access: *Only select repositories* → `berea` only.
+   - Permissions → Repository permissions → **Issues: Read and write**.
+     Nothing else.
+   - Generate, and copy the token. GitHub shows it only once.
+2. **Make the script.** <https://script.google.com> → **New project** →
+   name it `Berea terugvoer`. In `Code.gs`, delete everything and paste in
+   all of `relay/berea-relay.gs`. Save.
+3. **Give it the key and the repository.** Project Settings (gear icon) →
+   Script properties → Add script property, twice:
+   - `GITHUB_TOKEN` = the token from step 1
+   - `GITHUB_REPO` = `JannieLombardSA/berea`
+4. **Publish it.** Deploy → New deployment → type **Web app**.
+   - Execute as: **Me**. Who has access: **Anyone**.
+   - Deploy, allow the permissions Google asks for (it needs to reach
+     GitHub and keep a small hourly count).
+   - Copy the **Web app URL** (it ends in `/exec`).
+5. **Check it.** Open that address in a browser: it should show
+   `{"ok":true,"service":"berea-terugvoer"}`.
+6. **Give the address to the app.** It goes in
+   `src/Berea.App/Assets/Feedback/feedback.json` as `relayUrl`; the next
+   build carries it. Until then the app says that feedback cannot be sent
+   from that version yet.
 
-The address is in `src/Berea.App/Assets/Feedback/feedback.json`
-(`relayUrl`).
+Changing the script later: paste the new code, then Deploy → Manage
+deployments → edit (pencil) → Version: *New version* → Deploy. The address
+stays the same, so the app needs no update.
 
 ## Limits and safety
 
-- Text only: the title (up to 120 characters), the text (up to 60,000),
-  the app version and the app's name. Anything else is refused.
-- At most 30 issues an hour across both apps, so a flood of junk can't
-  bury the issue lists; after that the app says to try again later.
+- Text only: the title (up to 120 characters), the text (up to 60,000) and
+  the app version, which must look like Berea's (`0.1.0` or
+  `0.1.0-proef.16`). Anything else is refused.
+- At most 30 issues an hour, so a flood of junk cannot bury real reports;
+  after that the app says to try again later.
 - Problem reports are labelled `bug`, suggestions `enhancement`, and each
-  Berea issue ends with "Gestuur uit Berea" and the version.
+  issue ends with "Gestuur uit Berea" and the version.
 - The app says above Stuur that the message is posted on Berea's public
   project page, so people leave out anything private. No name, email or
   device identifier is asked for or sent.

@@ -2,10 +2,9 @@
 // project's own key. People need no GitHub account, and the key never leaves the relay, so it cannot be copied out
 // of the open-source app. Nothing is sent but the message itself: no identifier, no settings, no reading history.
 //
-// What the app posts (JSON):    { "app": "berea", "kind": "problem" | "suggestion", "title": "…", "body": "…",
-//                                 "version": "…" }
+// What the app posts (JSON):    { "kind": "problem" | "suggestion", "title": "…", "body": "…", "version": "…" }
 // What the relay answers:       { "ok": true, "url": "<issue address>" }  or  { "ok": false, "error": "<code>" }
-// The relay is the one Leadwood uses (relay/feedback-relay.gs); "app" tells it to file in Berea's repository.
+// The relay is Berea's own (relay/berea-relay.gs), with Berea's own key; it serves no other project.
 
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -35,8 +34,6 @@ public sealed class FeedbackSender(HttpClient http, Uri? relay)
     /// </summary>
     private static readonly TimeSpan SendTimeLimit = TimeSpan.FromSeconds(30);
 
-    /// <summary>The name this app gives the relay, so the message goes to Berea's repository.</summary>
-    private const string AppName = "berea";
 
     /// <summary>
     /// Gets a value indicating whether there is a relay to send to. Only an https address counts, so the text never
@@ -58,7 +55,6 @@ public sealed class FeedbackSender(HttpClient http, Uri? relay)
         }
 
         RelayRequest request = new(
-            AppName,
             message.Kind == FeedbackKind.Problem ? "problem" : "suggestion", message.Title, message.Body, message.Version);
         using CancellationTokenSource limit = new(SendTimeLimit);
         RelayAnswer? answer;
@@ -95,12 +91,11 @@ public sealed class FeedbackSender(HttpClient http, Uri? relay)
 /// <summary>
 /// What is posted to the relay.
 /// </summary>
-/// <param name="App">Which app sent it: "berea".</param>
 /// <param name="Kind">"problem" or "suggestion".</param>
 /// <param name="Title">The issue's title.</param>
 /// <param name="Body">The issue's text.</param>
 /// <param name="Version">The app version.</param>
-internal sealed record RelayRequest(string App, string Kind, string Title, string Body, string Version);
+internal sealed record RelayRequest(string Kind, string Title, string Body, string Version);
 
 /// <summary>
 /// The relay's answer.

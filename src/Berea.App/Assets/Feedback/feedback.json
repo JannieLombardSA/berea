@@ -1,6 +1,6 @@
 {
-  "_about": "Where problem reports and suggestions go. relayUrl: the https address of the feedback relay (relay/feedback-relay.gs, the Google Apps Script web app shared with Leadwood, ending in /exec). areas: the parts of Berea a problem can be reported on, in the order shown; each is the name of its word in Resources/Strings.resx.",
-  "relayUrl": "https://script.google.com/macros/s/AKfycbwr2VIKXBOCuX98fuBf6ybh3T3pCZc2BxY07FNssdsNXyw386ZFJ6z-OWKax_D4zx3b/exec",
+  "_about": "Where problem reports and suggestions go. relayUrl: the https address of Berea's own feedback relay (relay/berea-relay.gs, a Google Apps Script web app ending in /exec; set-up in relay/README.md); empty until it is deployed, and the app then says feedback cannot be sent from this version yet. areas: the parts of Berea a problem can be reported on, in the order shown; each is the name of its word in Resources/Strings.resx.",
+  "relayUrl": "",
   "areas": [
     "Area_Feed",
     "Area_Catechism",

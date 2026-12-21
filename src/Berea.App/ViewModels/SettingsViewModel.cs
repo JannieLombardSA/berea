@@ -44,6 +44,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>This installation's version.</summary>
     private readonly AppVersion _version;
 
+    /// <summary>Puts a chosen theme into effect.</summary>
+    private readonly IThemeSwitch _theme;
+
     /// <summary>The settings as they were when the app opened, to tell whether a restart is needed.</summary>
     private readonly AppSettings _atStart;
 
@@ -89,8 +92,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <param name="checker">Asks the update channel for the newest version.</param>
     /// <param name="installer">Installs an update on this platform.</param>
     /// <param name="version">This installation's version.</param>
+    /// <param name="theme">Puts a chosen theme into effect.</param>
     public SettingsViewModel(
-        SettingsStore store, UpdateChecker checker, IUpdateInstaller installer, AppVersion version)
+        SettingsStore store, UpdateChecker checker, IUpdateInstaller installer, AppVersion version, IThemeSwitch theme)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(version);
@@ -98,6 +102,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _checker = checker;
         _installer = installer;
         _version = version;
+        _theme = theme;
         _atStart = store.Load();
         _current = _atStart;
         VersionText = string.Format(CultureInfo.CurrentCulture, VersionFormat, version.Display);
@@ -251,7 +256,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         });
 
         // The theme works at once, like the text size.
-        ThemeSwitch.Apply(value.Theme);
+        _theme.Apply(value.Theme);
     }
 
     /// <summary>

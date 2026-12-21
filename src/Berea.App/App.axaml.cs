@@ -42,7 +42,7 @@ public partial class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         _services = AppServices.Build(PlatformServices);
-        ThemeSwitch.Apply(_services.GetRequiredService<SettingsStore>().Load().Theme);
+        _services.GetRequiredService<IThemeSwitch>().Apply(_services.GetRequiredService<SettingsStore>().Load().Theme);
 
         // The share button is created by XAML, so it gets the platform's share service here, once.
         Controls.ShareButton.Service = _services.GetRequiredService<Berea.Core.Platform.IShareService>();

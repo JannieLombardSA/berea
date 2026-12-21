@@ -22,7 +22,7 @@ what the app shows its users, which is Afrikaans.
 |---|---|---|
 | Avalonia handover: Windows and Linux only, no Android; use the `avalonia.mvvm` template | Windows, Linux **and Android**; use the `avalonia.xplat` template, keeping only the Desktop and Android heads | Berea is a phone app first. This exception is for Berea only. |
 | Avalonia handover: words files British English first, Afrikaans may follow | **Afrikaans first**: `Strings.resx` is Afrikaans, `Strings.en.resx` is English | Berea is an Afrikaans app. |
-| GPU Dashboard (Leadwood) pattern: Report and Suggest go through a Google Apps Script relay | **The same**: Berea shares Leadwood's relay. It is the one exception to "no Google service handles user data" | Jan's decision, 21 Dec 2026: the person sends only the text they checked. |
+| Report and Suggest go through a Google Apps Script relay | **Berea's own relay** (`relay/berea-relay.gs`), with its own key that reaches only Berea's repository; nothing is shared with another project. It is the one exception to "no Google service handles user data" | Jan's decisions, 21 Dec 2026: the person sends only the text they checked; each project gets its own relay, written for it. |
 | LL standard: constants in UPPER_CASE | Constants in PascalCase | The C# convention; analysers and contributors expect it. |
 
 ## 1. Decisions
@@ -250,15 +250,16 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
   need nothing reactive); views paired by hand in `App.axaml` rather than a
   name-based ViewLocator (safe under Android trimming).
 - **Known gaps, to fix next:**
-  - three view models still touch Avalonia: `SettingsViewModel` switches the
-    theme (`ThemeSwitch`), `ShellViewModel` exposes a `Thickness` for the
-    cut-out, `TutorialViewModel` looks up its icon in the app's resources;
-    each moves behind a small interface or into the view;
   - the `INavigationService` above was never built: the shell navigates through
-    events from the screens; navigation moves into that one service;
-  - each project registers its own services through one `Add…` extension
-    method (`AddBereaCore`, `AddBereaApp`, and one per head), as the article
-    does, instead of one long list in `AppServices`.
+    events from the screens; navigation moves into that one service.
+- **Fixed (21 Dec 2026, proef.16):** no view model touches Avalonia any more:
+  the theme goes through `IThemeSwitch` (Avalonia's version in
+  `AvaloniaThemeSwitch`), the shell gives the cut-out as a number
+  (`CutoutTop`, made into padding by `TopInsetConverter`), and the tutorial
+  names its icon (`IconKey`, looked up by `ResourceKeyConverter`). Services are
+  registered in groups, one method each (`AddPlatformDefaults`,
+  `AddBereaCore`, `AddBereaContent`, `AddBereaScreens`); they stay in
+  `Berea.App` so `Berea.Core` keeps no dependency on a DI package.
 
 ## 8. User interface
 
@@ -468,7 +469,7 @@ what is searched, notes, reading position, a device identifier, or an install
 date.
 
 **No Google, Firebase, crash-reporting or analytics library** may be added.
-The **Report** and **Suggest** buttons work the same way as Leadwood's (Instellings → Terugvoer):
+The **Report** and **Suggest** buttons (Instellings → Terugvoer):
 
 - **The user writes** the message: for a problem, where it is, what happened
   and how often; for a suggestion, a name, the idea and (optionally) why. No
@@ -481,10 +482,16 @@ The **Report** and **Suggest** buttons work the same way as Leadwood's (Instelli
   which says thank you. The person needs no account and never sees another
   site. If sending fails, the form stays open with everything typed.
 - **It becomes an issue** on the public repository, labelled `bug` or
-  `enhancement`, filed by **the same Google Apps Script relay as Leadwood**
-  (`relay/feedback-relay.gs`, `relay/README.md`). Jan's decision of 21 Dec
-  2026: the relay sees only the message and the sender's network address,
-  never anything stored in the app.
+  `enhancement`, filed by **Berea's own Google Apps Script relay**
+  (`relay/berea-relay.gs`, set-up in `relay/README.md`), with Berea's own
+  fine-grained key (the `berea` repository only, Issues only). Jan's decision
+  of 21 Dec 2026: the relay sees only the message and the sender's network
+  address, never anything stored in the app. Code or services from another
+  project are never reused as they are: each project gets its own, adapted.
+- **No relay address yet** (an empty `relayUrl`): Stuur says that this version
+  cannot send feedback yet and that the next update puts it right.
+- **The report shows words, not internal names:** the area is written as the
+  person saw it, never as a words-file key.
 
 **Component counts (from 1.1):**
 

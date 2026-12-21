@@ -4,7 +4,6 @@
 // at a time, so none replaces another unseen.
 
 using System.ComponentModel;
-using Avalonia;
 using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
@@ -53,11 +52,11 @@ public sealed partial class ShellViewModel : ViewModelBase
     private string _noticeCloseLabel = string.Empty;
 
     /// <summary>
-    /// Gets or sets the room kept clear around the app: only a camera cut-out's height at the top, so Berea uses
-    /// the rest of the screen.
+    /// Gets or sets the height kept clear at the top of the screen, in device-independent pixels: only a camera
+    /// cut-out's, so Berea uses the rest of the screen. The view turns it into padding (TopInsetConverter).
     /// </summary>
     [ObservableProperty]
-    private Thickness _screenPadding;
+    private double _cutoutTop;
 
     /// <summary>What the notice's action button does.</summary>
     private Action? _noticeAction;
@@ -109,8 +108,8 @@ public sealed partial class ShellViewModel : ViewModelBase
         Settings = settings;
         ReducedMotion = motion.ReducedMotion;
         _currentPage = feed;
-        ScreenPadding = new Thickness(0, cutout.Top, 0, 0);
-        cutout.Changed += (_, _) => ScreenPadding = new Thickness(0, cutout.Top, 0, 0);
+        CutoutTop = cutout.Top;
+        cutout.Changed += (_, _) => CutoutTop = cutout.Top;
         feed.SearchRequested += (_, _) => ShowSearch();
         feed.ReaderRequested += (_, section) => ShowInLibrary(() => library.OpenReaderAt(section));
         feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));

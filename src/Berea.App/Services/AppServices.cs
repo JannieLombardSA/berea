@@ -20,7 +20,9 @@ namespace Berea.App.Services;
 public static class AppServices
 {
     /// <summary>
-    /// Create every service and view model the app needs.
+    /// Create every service and view model the app needs: the head's own platform services, then the defaults for
+    /// anything it did not give, the core services, the content, and the screens. Each group has its own method, as
+    /// the architecture guides ask, so a change to one part touches one place.
     /// </summary>
     /// <param name="platformServices">
     /// The head's own registrations (Desktop or Android); null in tests, where safe defaults are used.
@@ -30,14 +32,37 @@ public static class AppServices
     {
         ServiceCollection services = new();
         platformServices?.Invoke(services);
+        services.AddPlatformDefaults()
+            .AddBereaCore()
+            .AddBereaContent()
+            .AddBereaScreens();
+        return services.BuildServiceProvider();
+    }
 
-        // Defaults for anything the head did not provide. TryAdd keeps the head's own choice when there is one.
+    /// <summary>
+    /// The platform services a head did not provide: safe defaults. TryAdd keeps the head's own choice.
+    /// </summary>
+    /// <param name="services">The registrations so far.</param>
+    /// <returns>The same registrations, for chaining.</returns>
+    public static IServiceCollection AddPlatformDefaults(this IServiceCollection services)
+    {
         services.TryAddSingleton<IReducedMotionSource, NoReducedMotionSource>();
         services.TryAddSingleton<IUpdateInstaller, NoUpdateInstaller>();
         services.TryAddSingleton<IShareService, NoShareService>();
         services.TryAddSingleton<IScreenCutout, NoScreenCutout>();
+        services.TryAddSingleton<IThemeSwitch, AvaloniaThemeSwitch>();
         services.TryAddSingleton(TimeProvider.System);
+        return services;
+    }
 
+    /// <summary>
+    /// The core services: settings, the network, updates, packs, search and feedback (the business and data layers;
+    /// their code is in Berea.Core, which stays free of any framework).
+    /// </summary>
+    /// <param name="services">The registrations so far.</param>
+    /// <returns>The same registrations, for chaining.</returns>
+    public static IServiceCollection AddBereaCore(this IServiceCollection services)
+    {
         // The user's settings come first: the language must be chosen before any screen or word is created.
         SettingsStore settings = new(SettingsStore.DefaultFolder());
         LanguageSetup.Apply(settings.Load().Language);
@@ -55,39 +80,59 @@ public static class AppServices
         services.AddSingleton(_ => BundledPacks.InstallAndOpen(PackLibrary.DefaultFolder()));
         services.AddSingleton(provider => new SearchService(provider.GetRequiredService<PackLibrary>().Packs));
         services.AddSingleton<MotionPolicy>();
-        services.AddSingleton<ContentLoader>();
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeed());
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPeople());
-        services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));
-        services.AddSingleton(provider => new DailyFeedPlanner(
-            provider.GetRequiredService<CatechismSource>().Passages,
-            provider.GetRequiredService<FeedContent>(),
-            provider.GetRequiredService<PeopleFile>().People));
 
-        // Feedback: the relay's address comes from Assets/Feedback/feedback.json; an empty one means "open GitHub".
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeedback());
+        // Feedback goes to Berea's own relay, whose address is in Assets/Feedback/feedback.json; an empty one means
+        // there is no relay yet, and the form says so.
         services.AddSingleton(provider => new FeedbackSender(
             provider.GetRequiredService<HttpClient>(),
             Uri.TryCreate(provider.GetRequiredService<FeedbackFile>().RelayUrl, UriKind.Absolute, out Uri? relay)
                 ? relay
                 : null));
+        return services;
+    }
+
+    /// <summary>
+    /// The bundled content: the feed, the people, feedback areas, the tutorial, the common questions and the notes
+    /// on what changed, each read once from its data file.
+    /// </summary>
+    /// <param name="services">The registrations so far.</param>
+    /// <returns>The same registrations, for chaining.</returns>
+    public static IServiceCollection AddBereaContent(this IServiceCollection services)
+    {
+        services.AddSingleton<ContentLoader>();
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeed());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPeople());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeedback());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadTutorial());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadNotes());
+        services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));
+        services.AddSingleton(provider => new DailyFeedPlanner(
+            provider.GetRequiredService<CatechismSource>().Passages,
+            provider.GetRequiredService<FeedContent>(),
+            provider.GetRequiredService<PeopleFile>().People));
+        services.AddSingleton<ReleaseNotes>();
+        return services;
+    }
+
+    /// <summary>
+    /// The screens' view models (the presentation layer's logic).
+    /// </summary>
+    /// <param name="services">The registrations so far.</param>
+    /// <returns>The same registrations, for chaining.</returns>
+    public static IServiceCollection AddBereaScreens(this IServiceCollection services)
+    {
         services.AddSingleton<Func<FeedbackKind, FeedbackViewModel>>(provider => kind => new FeedbackViewModel(
             kind,
             provider.GetRequiredService<FeedbackFile>(),
             provider.GetRequiredService<FeedbackSender>(),
             provider.GetRequiredService<AppVersion>()));
-
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadTutorial());
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadNotes());
-        services.AddSingleton<ReleaseNotes>();
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();
         services.AddSingleton<LibraryViewModel>();
         services.AddSingleton<SettingsViewModel>();
         services.AddSingleton<ShellViewModel>();
-
-        return services.BuildServiceProvider();
+        return services;
     }
 
     /// <summary>
