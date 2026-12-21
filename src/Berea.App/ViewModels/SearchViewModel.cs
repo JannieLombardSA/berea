@@ -1,11 +1,14 @@
-// SEARCH SCREEN: searches every installed pack while the user types, in Afrikaans and English.
+// SEARCH SCREEN: searches every installed pack while the user types, in Afrikaans and English. Before anything is
+// typed it shows questions people often ask; tapping one searches for it and opens the Catechism's own answer.
 // Search only finds and shows passages; it never writes an answer of its own.
 
 using System.Collections.ObjectModel;
+using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.Core.Search;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Berea.App.ViewModels;
 
@@ -14,7 +17,9 @@ namespace Berea.App.ViewModels;
 /// </summary>
 /// <param name="search">Searches the installed packs.</param>
 /// <param name="bookmarks">The marked passages, for the results' bookmark buttons.</param>
-public sealed partial class SearchViewModel(SearchService search, Bookmarks bookmarks) : ViewModelBase
+/// <param name="questions">The questions people often ask.</param>
+public sealed partial class SearchViewModel(SearchService search, Bookmarks bookmarks, QuestionsFile questions)
+    : ViewModelBase
 {
     /// <summary>
     /// How long to wait after the last key press before searching, in milliseconds, so the app does not search
@@ -26,6 +31,7 @@ public sealed partial class SearchViewModel(SearchService search, Bookmarks book
     /// Gets or sets what the user typed in the search box.
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsEmpty))]
     private string _query = string.Empty;
 
     /// <summary>
@@ -40,8 +46,31 @@ public sealed partial class SearchViewModel(SearchService search, Bookmarks book
     /// </summary>
     private int _searchNumber;
 
+    /// <summary>
+    /// The Catechism question to open when the next results arrive, after a question was tapped; null otherwise.
+    /// </summary>
+    private int? _openNumber;
+
+    /// <summary>Gets the questions people often ask, shown while the search box is empty.</summary>
+    public IReadOnlyList<CommonQuestionViewModel> Questions { get; } =
+        [.. questions.Questions.Select(q => new CommonQuestionViewModel(Words.Get(q.Words), q))];
+
+    /// <summary>Gets a value indicating whether nothing has been typed, so the questions show.</summary>
+    public bool IsEmpty => string.IsNullOrWhiteSpace(Query);
+
     /// <summary>Gets the results of the last search, best first.</summary>
     public ObservableCollection<SearchResultViewModel> Results { get; } = [];
+
+    /// <summary>
+    /// Search for a question people often ask, and open the passage that answers it.
+    /// </summary>
+    /// <param name="question">The tapped question.</param>
+    [RelayCommand]
+    private void Ask(CommonQuestionViewModel question)
+    {
+        _openNumber = question.Source.Number;
+        Query = question.Source.Search;
+    }
 
     /// <summary>
     /// Run the search once the user pauses typing.
@@ -88,6 +117,15 @@ public sealed partial class SearchViewModel(SearchService search, Bookmarks book
         foreach (SearchHit hit in hits)
         {
             Results.Add(new SearchResultViewModel(hit, bookmarks));
+        }
+
+        // After a tapped question: its answer goes first, already open.
+        SearchResultViewModel? answer = Results.FirstOrDefault(r => r.Number == _openNumber);
+        _openNumber = null;
+        if (answer is not null)
+        {
+            Results.Move(Results.IndexOf(answer), 0);
+            answer.IsExpanded = true;
         }
 
         if (string.IsNullOrWhiteSpace(text))

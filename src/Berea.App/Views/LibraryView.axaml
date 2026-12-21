@@ -13,23 +13,32 @@
     <ScrollViewer IsVisible="{Binding IsHome}" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="0,8,0,16">
         <Button Classes="tile" Command="{Binding OpenReaderCommand}">
-          <StackPanel Spacing="6">
-            <TextBlock Classes="heading" Text="{Binding CatechismTitle}" />
-            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_CatechismHint}" />
-            <TextBlock Classes="label" Text="{Binding Reader.Section}" />
-          </StackPanel>
+          <Grid ColumnDefinitions="Auto,*">
+            <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconCatechism}" />
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Classes="heading" Text="{Binding CatechismTitle}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_CatechismHint}" />
+              <TextBlock Classes="label" Text="{Binding Reader.Section}" />
+            </StackPanel>
+          </Grid>
         </Button>
         <Button Classes="tile" Command="{Binding OpenBookmarksCommand}">
-          <StackPanel Spacing="6">
-            <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_Bookmarks}" />
-            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_BookmarksHint}" />
-          </StackPanel>
+          <Grid ColumnDefinitions="Auto,*">
+            <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconBookmark}" />
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_Bookmarks}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_BookmarksHint}" />
+            </StackPanel>
+          </Grid>
         </Button>
         <Button Classes="tile" Command="{Binding OpenPeopleCommand}">
-          <StackPanel Spacing="6">
-            <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_People}" />
-            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_PeopleHint}" />
-          </StackPanel>
+          <Grid ColumnDefinitions="Auto,*">
+            <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconPeople}" />
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_People}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_PeopleHint}" />
+            </StackPanel>
+          </Grid>
         </Button>
       </StackPanel>
     </ScrollViewer>

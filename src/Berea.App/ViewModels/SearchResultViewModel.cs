@@ -37,12 +37,16 @@ public sealed partial class SearchResultViewModel : ViewModelBase
     public SearchResultViewModel(SearchHit hit, Bookmarks bookmarks)
     {
         ArgumentNullException.ThrowIfNull(hit);
+        Number = hit.Passage.Number;
         Title = string.Format(CultureInfo.CurrentCulture, TitleFormat, hit.Passage.Number, hit.PackTitle);
         Question = hit.MarkedQuestion;
         Snippet = hit.Snippet;
         FoundInEnglish = hit.Language == SearchLanguage.English;
         Passage = new PassageViewModel(hit.PackId, hit.PackTitle, hit.Passage, bookmarks);
     }
+
+    /// <summary>Gets the passage's number, e.g. 1 for the Catechism's first question.</summary>
+    public int Number { get; }
 
     /// <summary>Gets the result's heading, e.g. "Vraag 1 · Die Heidelbergse Kategismus (1563)".</summary>
     public string Title { get; }

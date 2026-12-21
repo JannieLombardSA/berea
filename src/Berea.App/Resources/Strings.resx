@@ -80,7 +80,7 @@
   <data name="Feedback_Missing" xml:space="preserve"><value>Vul eers die velde met ’n * in.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
   <data name="Feedback_Next" xml:space="preserve"><value>Volgende</value><comment>Feedback button: to the check step.</comment></data>
   <data name="Feedback_CheckIntro" xml:space="preserve"><value>Dit is presies wat gestuur sal word. Niks is nog gestuur nie.</value><comment>Check step, above the preview.</comment></data>
-  <data name="Feedback_HowDirect" xml:space="preserve"><value>Stuur stuur dit dadelik. Jy het geen rekening nodig nie, en niks behalwe die teks hierbo word gestuur nie. Dit word op Berea se openbare projekbladsy geplaas, so moet niks privaats insluit nie.</value><comment>Check step, with a relay.</comment></data>
+  <data name="Feedback_HowDirect" xml:space="preserve"><value>Berea stuur dit dadelik. Jy het geen rekening nodig nie, en niks behalwe die teks hierbo word gestuur nie. Dit word op Berea se openbare projekbladsy geplaas, so moet niks privaats insluit nie.</value><comment>Check step, with a relay.</comment></data>
   <data name="Feedback_Send" xml:space="preserve"><value>Stuur</value><comment>Button.</comment></data>
   <data name="Feedback_Sending" xml:space="preserve"><value>Stuur…</value><comment>Status while sending.</comment></data>
   <data name="Feedback_FailedNetwork" xml:space="preserve"><value>Dit kon nie gestuur word nie: daar is geen internetverbinding nie, of die bediener het nie geantwoord nie. Niks wat jy getik het, is verlore nie; probeer oor ’n oomblik weer.</value><comment>Send failed: network.</comment></data>
@@ -154,4 +154,17 @@
   <data name="Tour_Done" xml:space="preserve"><value>Begin</value><comment>First-start tutorial.</comment></data>
   <data name="Tour_Position" xml:space="preserve"><value>{0} van {1}</value><comment>First-start tutorial.</comment></data>
   <data name="Settings_Tour" xml:space="preserve"><value>Wys die rondleiding weer</value><comment>First-start tutorial.</comment></data>
+  <data name="Search_Questions" xml:space="preserve"><value>Vrae wat dikwels gevra word</value><comment>Heading above the questions on the search screen.</comment></data>
+  <data name="Search_QuestionsHint" xml:space="preserve"><value>Tik op ’n vraag om die Kategismus se eie antwoord te lees.</value><comment>Under that heading.</comment></data>
+  <data name="Faq_Comfort" xml:space="preserve"><value>Waar vind ek troos as dit swaar gaan?</value><comment>Common question; answered by Catechism Q1.</comment></data>
+  <data name="Faq_Know" xml:space="preserve"><value>Wat moet ek weet om in daardie troos te lewe en te sterwe?</value><comment>Common question; Q2.</comment></data>
+  <data name="Faq_Sin" xml:space="preserve"><value>Hoe besef ek dat ek ’n sondaar is?</value><comment>Common question; Q3.</comment></data>
+  <data name="Faq_Law" xml:space="preserve"><value>Wat vra God van ons?</value><comment>Common question; Q4.</comment></data>
+  <data name="Faq_Keep" xml:space="preserve"><value>Kan ek God se wet volkome hou?</value><comment>Common question; Q5.</comment></data>
+  <data name="Faq_Origin" xml:space="preserve"><value>Waar kom die kwaad in die mens vandaan?</value><comment>Common question; Q7.</comment></data>
+  <data name="Faq_Unjust" xml:space="preserve"><value>Is dit nie onregverdig dat God eis wat ons nie kan doen nie?</value><comment>Common question; Q9.</comment></data>
+  <data name="Faq_Mercy" xml:space="preserve"><value>Is God dan nie barmhartig nie?</value><comment>Common question; Q11.</comment></data>
+  <data name="Faq_Grace" xml:space="preserve"><value>Is daar ’n weg terug na God se genade?</value><comment>Common question; Q12.</comment></data>
+  <data name="Faq_Pay" xml:space="preserve"><value>Kan ek self vir my sonde betaal?</value><comment>Common question; Q13.</comment></data>
+  <data name="Faq_Mediator" xml:space="preserve"><value>Wie is die Middelaar?</value><comment>Common question; Q18.</comment></data>
 </root>

@@ -67,6 +67,8 @@ public sealed class ScreenTests
         Save(window, "library-4-person");
 
         shell.ShowSearchCommand.Execute(null);
+        Run(0.3);
+        Save(window, "search-0-questions");
         shell.Search.Query = "troos";
         Run(1.0);
         Assert.NotEmpty(shell.Search.Results);
@@ -77,6 +79,9 @@ public sealed class ScreenTests
         shell.ShowSettingsCommand.Execute(null);
         Run(0.3);
         Save(window, "settings");
+        shell.Settings.FocusUpdates();
+        Run(0.5);
+        Save(window, "settings-update-card");
 
         shell.Settings.OpenFeedbackCommand.Execute(FeedbackKind.Problem);
         FeedbackViewModel report = (FeedbackViewModel)shell.CurrentPage;

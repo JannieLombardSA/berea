@@ -185,8 +185,13 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>Raised when the person wants to see the tutorial again; the shell shows it.</summary>
     public event EventHandler? TutorialRequested;
 
-    /// <summary>Raised when the update card should be brought into view, e.g. after "Kyk" on the pop-up.</summary>
-    public event EventHandler? FocusUpdatesRequested;
+    /// <summary>
+    /// Gets or sets a value indicating whether the update card should be brought to the middle of the screen,
+    /// e.g. after "Kyk" on the pop-up. It is a request that waits, not an event, because the settings screen may
+    /// only be created after it is made; the view clears it once the card is in view.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isUpdateCardWanted;
 
     /// <summary>
     /// Look for a new version; called once by the shell each time Berea opens.
@@ -202,7 +207,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// </summary>
     public void FocusUpdates()
     {
-        FocusUpdatesRequested?.Invoke(this, EventArgs.Empty);
+        // Set it afresh, so a second "Kyk" while the request still waits is not lost.
+        IsUpdateCardWanted = false;
+        IsUpdateCardWanted = true;
     }
 
     /// <summary>

@@ -1,4 +1,5 @@
-// CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery, feedback and the tutorial.
+// CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery, feedback, the tutorial and
+// the questions on the search screen.
 
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
@@ -49,6 +50,15 @@ public sealed class ContentLoader
     public TutorialFile LoadTutorial()
     {
         return Load("Tutorial/tutorial.json", ContentJsonContext.Default.TutorialFile);
+    }
+
+    /// <summary>
+    /// Read the questions people often ask.
+    /// </summary>
+    /// <returns>The questions and where the Catechism answers them.</returns>
+    public QuestionsFile LoadQuestions()
+    {
+        return Load("Search/questions.json", ContentJsonContext.Default.QuestionsFile);
     }
 
     /// <summary>

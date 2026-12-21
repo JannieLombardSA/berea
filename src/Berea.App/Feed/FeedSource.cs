@@ -134,6 +134,20 @@ public sealed record TutorialFile(IReadOnlyList<TutorialStepSource> Steps);
 public sealed record TutorialStepSource(string Icon, string Words);
 
 /// <summary>
+/// The questions people often ask, on the search screen (Assets/Search/questions.json).
+/// </summary>
+/// <param name="Questions">The questions, in the Catechism's order.</param>
+public sealed record QuestionsFile(IReadOnlyList<QuestionSource> Questions);
+
+/// <summary>
+/// One question people often ask, and where the Catechism answers it.
+/// </summary>
+/// <param name="Words">The name of the question's words in the words file.</param>
+/// <param name="Search">The search that finds the answering passage.</param>
+/// <param name="Number">The Catechism question that answers it; that result is opened.</param>
+public sealed record QuestionSource(string Words, string Search, int Number);
+
+/// <summary>
 /// The content files' JSON shapes, generated at build time so Android trimming keeps them working.
 /// </summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
@@ -141,6 +155,7 @@ public sealed record TutorialStepSource(string Icon, string Words);
 [JsonSerializable(typeof(PeopleFile))]
 [JsonSerializable(typeof(FeedbackFile))]
 [JsonSerializable(typeof(TutorialFile))]
+[JsonSerializable(typeof(QuestionsFile))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext
 {
 }

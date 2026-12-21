@@ -97,6 +97,14 @@ public sealed class MainActivity : AvaloniaMainActivity
             return;
         }
 
+        // Draw into the camera cut-out's strip too, so no empty band is left at the top; the shell keeps its own
+        // content clear of the cut-out itself (ShellView, safe area). Android 9 (API 28) and later.
+        if (OperatingSystem.IsAndroidVersionAtLeast(28) && window.Attributes is { } attributes)
+        {
+            attributes.LayoutInDisplayCutoutMode = LayoutInDisplayCutoutMode.ShortEdges;
+            window.Attributes = attributes;
+        }
+
         if (OperatingSystem.IsAndroidVersionAtLeast(30))
         {
             if (window.InsetsController is { } controller)

@@ -77,6 +77,7 @@ public static class AppServices
             provider.GetRequiredService<AppVersion>()));
 
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadTutorial());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();
         services.AddSingleton<LibraryViewModel>();

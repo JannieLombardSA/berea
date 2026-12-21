@@ -1,5 +1,6 @@
 <!--
-  SEARCH: a search box and the passages found, with the matched words marked. Opening a result replaces its
+  SEARCH: a search box and the passages found, with the matched words marked. While the box is empty, questions
+  people often ask are shown; tapping one searches for it and opens the Catechism's own answer. Opening a result replaces its
   snippet with the whole passage, shown by the same view as the cards (PassageView).
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
@@ -17,7 +18,31 @@
     <TextBlock Grid.Row="1" Classes="caption" Text="{Binding Status}" Margin="18,2,18,4"
                IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
-    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+    <!-- Before anything is typed: questions people often ask. Each opens the Catechism's own answer. -->
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsEmpty}">
+      <Border Classes="card">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Search_Questions}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Search_QuestionsHint}"
+                     Margin="0,0,0,6" />
+          <ItemsControl ItemsSource="{Binding Questions}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CommonQuestionViewModel">
+                <Button Classes="question" Command="{Binding $parent[ItemsControl].((vm:SearchViewModel)DataContext).AskCommand}"
+                        CommandParameter="{Binding}">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconQuestion}" />
+                    <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding Text}" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" IsVisible="{Binding !IsEmpty}">
       <ItemsControl ItemsSource="{Binding Results}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:SearchResultViewModel">

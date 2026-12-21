@@ -3,10 +3,16 @@
 
 using System.Net;
 using System.Text;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.App.ViewModels;
+using Berea.App.Views;
 using Berea.Core.Settings;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -67,6 +73,63 @@ public sealed class ShellTests
     }
 
     /// <summary>
+    /// A first try that finds no connection, e.g. just after an update was installed, is tried again; when the
+    /// next try works, no offline notice appears.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task FirstFailedTryIsTriedAgainAsync()
+    {
+        const string SameVersion = """
+            {"versionCode": 1, "version": "0.0.1", "apkUrl": "https://example.test/b.apk",
+             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 1}
+            """;
+        using ServiceProvider services = Build(SameVersion, failuresFirst: 1);
+        ShellViewModel shell = Seen(services);
+        shell.StartRetryWaits = [TimeSpan.Zero];
+
+        await shell.StartAsync();
+
+        Assert.False(shell.HasNotice);
+    }
+
+    /// <summary>
+    /// "Kyk" on the pop-up opens Instellings with the update card in the middle of the screen, also the very first
+    /// time Instellings is opened.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task KykCentresTheUpdateCardAsync()
+    {
+        const string NewVersion = """
+            {"versionCode": 999999, "version": "9.9.9", "apkUrl": "https://example.test/b.apk",
+             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 1}
+            """;
+        using ServiceProvider services = Build(NewVersion);
+        ShellViewModel shell = Seen(services);
+        Window window = new() { Width = 412, Height = 892, Content = new ShellView { DataContext = shell } };
+        window.Show();
+        await shell.StartAsync();
+
+        shell.NoticeActCommand.Execute(null);
+        for (int i = 0; i < 10; i++)
+        {
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        SettingsView view = window.GetVisualDescendants().OfType<SettingsView>().Single();
+        ScrollViewer scroller = view.GetControl<ScrollViewer>("Scroller");
+        Border card = view.GetControl<Border>("UpdatesCard");
+        Point? top = card.TranslatePoint(default, scroller);
+        Assert.NotNull(top);
+        double middle = top.Value.Y + (card.Bounds.Height / 2);
+        Assert.True(scroller.Offset.Y > 0);
+        Assert.InRange(middle, scroller.Viewport.Height * 0.3, scroller.Viewport.Height * 0.7);
+        Assert.False(shell.Settings.IsUpdateCardWanted);
+    }
+
+    /// <summary>
     /// A newer version brings the pop-up; "Kyk" opens Instellings, which asks its view to show the update card.
     /// </summary>
     /// <returns>A task that finishes when the test is done.</returns>
@@ -79,16 +142,13 @@ public sealed class ShellTests
             """;
         using ServiceProvider services = Build(NewVersion);
         ShellViewModel shell = Seen(services);
-        bool focused = false;
-        shell.Settings.FocusUpdatesRequested += (_, _) => focused = true;
-
         await shell.StartAsync();
 
         Assert.True(shell.HasNotice);
         Assert.Equal(Strings.Notice_Look, shell.NoticeActionLabel);
         shell.NoticeActCommand.Execute(null);
         Assert.Same(shell.Settings, shell.CurrentPage);
-        Assert.True(focused);
+        Assert.True(shell.Settings.IsUpdateCardWanted);
     }
 
     /// <summary>
@@ -116,13 +176,14 @@ public sealed class ShellTests
     /// Build the app with a stand-in update channel.
     /// </summary>
     /// <param name="channelAnswer">What the channel answers; null for no connection.</param>
+    /// <param name="failuresFirst">How many tries find no connection before the channel answers.</param>
     /// <returns>The services.</returns>
-    private static ServiceProvider Build(string? channelAnswer)
+    private static ServiceProvider Build(string? channelAnswer, int failuresFirst = 0)
     {
         return AppServices.Build(s =>
         {
             s.AddSingleton<TimeProvider>(new FixedTime(FixedTime.MapDay));
-            s.AddSingleton(new HttpClient(new StandInChannel(channelAnswer)));
+            s.AddSingleton(new HttpClient(new StandInChannel(channelAnswer, failuresFirst)));
         });
     }
 
@@ -135,20 +196,26 @@ public sealed class ShellTests
     {
         SettingsStore store = services.GetRequiredService<SettingsStore>();
         store.Save(store.Load() with { TutorialSeen = true });
-        return services.GetRequiredService<ShellViewModel>();
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        shell.StartRetryWaits = [];
+        return shell;
     }
 
     /// <summary>
     /// A stand-in for the update channel: answers with the given JSON, or fails as if there were no connection.
     /// </summary>
     /// <param name="answer">The JSON; null for no connection.</param>
-    private sealed class StandInChannel(string? answer) : HttpMessageHandler
+    /// <param name="failuresFirst">How many requests fail before it answers.</param>
+    private sealed class StandInChannel(string? answer, int failuresFirst) : HttpMessageHandler
     {
+        /// <summary>How many requests are still to fail.</summary>
+        private int _failuresLeft = failuresFirst;
+
         /// <inheritdoc />
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            return answer is null
+            return answer is null || _failuresLeft-- > 0
                 ? throw new HttpRequestException("No connection (test).")
                 : Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
                 {

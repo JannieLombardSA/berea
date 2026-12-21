@@ -80,7 +80,7 @@
   <data name="Feedback_Missing" xml:space="preserve"><value>Fill in the boxes marked * first.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
   <data name="Feedback_Next" xml:space="preserve"><value>Next</value><comment>Feedback button: to the check step.</comment></data>
   <data name="Feedback_CheckIntro" xml:space="preserve"><value>This is exactly what will be sent. Nothing has been sent yet.</value><comment>Check step, above the preview.</comment></data>
-  <data name="Feedback_HowDirect" xml:space="preserve"><value>Send sends it straight away. You need no account, and nothing but the text above is sent. It is posted on Berea's public project page, so don't include anything private.</value><comment>Check step, with a relay.</comment></data>
+  <data name="Feedback_HowDirect" xml:space="preserve"><value>Berea sends it straight away. You need no account, and nothing but the text above is sent. It is posted on Berea's public project page, so don't include anything private.</value><comment>Check step, with a relay.</comment></data>
   <data name="Feedback_Send" xml:space="preserve"><value>Send</value><comment>Button.</comment></data>
   <data name="Feedback_Sending" xml:space="preserve"><value>Sending…</value><comment>Status while sending.</comment></data>
   <data name="Feedback_FailedNetwork" xml:space="preserve"><value>It could not be sent: there is no internet connection, or the server did not answer. Nothing you typed is lost; try again in a moment.</value><comment>Send failed: network.</comment></data>
@@ -154,4 +154,17 @@
   <data name="Tour_Done" xml:space="preserve"><value>Start</value><comment>First-start tutorial.</comment></data>
   <data name="Tour_Position" xml:space="preserve"><value>{0} of {1}</value><comment>First-start tutorial.</comment></data>
   <data name="Settings_Tour" xml:space="preserve"><value>Show the tour again</value><comment>First-start tutorial.</comment></data>
+  <data name="Search_Questions" xml:space="preserve"><value>Frequently asked questions</value><comment>Heading above the questions on the search screen.</comment></data>
+  <data name="Search_QuestionsHint" xml:space="preserve"><value>Tap a question to read the Catechism’s own answer.</value><comment>Under that heading.</comment></data>
+  <data name="Faq_Comfort" xml:space="preserve"><value>Where do I find comfort when life is hard?</value><comment>Common question; answered by Catechism Q1.</comment></data>
+  <data name="Faq_Know" xml:space="preserve"><value>What must I know to live and die in that comfort?</value><comment>Common question; Q2.</comment></data>
+  <data name="Faq_Sin" xml:space="preserve"><value>How do I come to know that I am a sinner?</value><comment>Common question; Q3.</comment></data>
+  <data name="Faq_Law" xml:space="preserve"><value>What does God ask of us?</value><comment>Common question; Q4.</comment></data>
+  <data name="Faq_Keep" xml:space="preserve"><value>Can I keep God’s law perfectly?</value><comment>Common question; Q5.</comment></data>
+  <data name="Faq_Origin" xml:space="preserve"><value>Where does the evil in man come from?</value><comment>Common question; Q7.</comment></data>
+  <data name="Faq_Unjust" xml:space="preserve"><value>Is it not unjust of God to ask what we cannot do?</value><comment>Common question; Q9.</comment></data>
+  <data name="Faq_Mercy" xml:space="preserve"><value>Is God not merciful, then?</value><comment>Common question; Q11.</comment></data>
+  <data name="Faq_Grace" xml:space="preserve"><value>Is there a way back into God’s grace?</value><comment>Common question; Q12.</comment></data>
+  <data name="Faq_Pay" xml:space="preserve"><value>Can I pay for my own sin?</value><comment>Common question; Q13.</comment></data>
+  <data name="Faq_Mediator" xml:space="preserve"><value>Who is the Mediator?</value><comment>Common question; Q18.</comment></data>
 </root>

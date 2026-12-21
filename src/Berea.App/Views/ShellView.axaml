@@ -7,7 +7,8 @@
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.ShellView"
-             x:DataType="vm:ShellViewModel">
+             x:DataType="vm:ShellViewModel"
+             Background="{StaticResource ParchmentBrush}">
   <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}">
     <Grid RowDefinitions="Auto,*,Auto">
 

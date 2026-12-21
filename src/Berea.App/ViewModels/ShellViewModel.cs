@@ -154,13 +154,32 @@ public sealed partial class ShellViewModel : ViewModelBase
     public bool HasNoticeAction => NoticeActionLabel is not null;
 
     /// <summary>
+    /// Gets how long to wait between the start-up check's tries. Right after an update has been installed, or
+    /// while the phone is still waking its connection, the first try often finds no network for a few seconds,
+    /// so the offline notice is only shown once every try has failed. Tests set it to nothing.
+    /// </summary>
+    internal TimeSpan[] StartRetryWaits { get; set; } = [TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(8)];
+
+    /// <summary>
     /// Do what is due once the app is on screen: look for a new version, every time Berea opens. A new version
-    /// brings a pop-up whose "Kyk" opens Instellings at the update card; a failed check brings a notice.
+    /// brings a pop-up whose "Kyk" opens Instellings at the update card; a check that still fails after its
+    /// tries brings a notice.
     /// </summary>
     /// <returns>A task that finishes when the check is done.</returns>
     public async Task StartAsync()
     {
         UpdateCheckStatus status = await Settings.CheckAtStartAsync().ConfigureAwait(true);
+        foreach (TimeSpan wait in StartRetryWaits)
+        {
+            if (status != UpdateCheckStatus.Failed)
+            {
+                break;
+            }
+
+            await Task.Delay(wait).ConfigureAwait(true);
+            status = await Settings.CheckAtStartAsync().ConfigureAwait(true);
+        }
+
         if (status == UpdateCheckStatus.UpdateAvailable)
         {
             ShowNotice(Settings.UpdateStatus, Strings.Notice_Look, Strings.Notice_Later, () =>

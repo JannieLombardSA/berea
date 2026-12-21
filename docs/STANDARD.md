@@ -315,11 +315,23 @@ object is one a reader of the 1500s would know):
 | Wys Engels | facing pages, A and E |
 | Terug | printers' pointing hand |
 | Meld 'n probleem aan, Stel iets voor | bell, candle |
+| Kategismus, Persone (Biblioteek tiles; Boekmerke uses the ribbon) | clasped book, portrait in an oval frame |
+| A common question (Soek), the tutorial | quill question mark |
 | Opdatering | printing press |
 
 Icon-only buttons carry their name for screen readers (`AutomationProperties.Name`) and as a tooltip.
 
-**On Android** Berea runs full screen (sticky immersive). Both side edges are kept from the back gesture
+**Every button style sets its hovered and pressed colours and border** (`:pointerover` and `:pressed` on the
+template's ContentPresenter). On a phone a tapped button stays "hovered", so a missing state shows Fluent's grey
+and loses the border.
+
+**Soek, before anything is typed,** shows questions people often ask (`Assets/Search/questions.json`). Each one
+names the Catechism question that answers it; tapping it searches and opens that answer first. Berea never
+answers in its own words. A test checks that every question opens its own answer.
+
+**On Android** Berea runs full screen (sticky immersive), asked for through Avalonia's insets manager
+(`ShellView`: edge to edge, system bars hidden), so Avalonia keeps no room for the hidden bars; only a camera
+cut-out is kept clear, in parchment. Both side edges are kept from the back gesture
 (`MainActivity`), so turning a card never closes the app; the swipe home from the bottom always works. The
 phone's back moves back inside Berea (`ShellViewModel.GoBack`) and only leaves the app from the feed's first
 card.
@@ -329,7 +341,10 @@ card.
 - **The first time,** a short tutorial (`Assets/Tutorial/tutorial.json`) shows the menu icons, swiping,
   Wys Engels, Boekmerk, Deel and Instellings. It can be skipped and opened again from Instellings.
 - **Every time,** Berea checks for a new version. A new version shows a pop-up whose *Kyk* opens Instellings
-  at the update card. A failed check shows Jan's notice word for word (`Update_Offline`), with *Meld aan*.
+  with the update card in the middle of the screen (a waiting request, `IsUpdateCardWanted`, which the settings
+  view answers once laid out). A failed check is tried twice more (after 3 and 8 seconds), because just after
+  an update is installed the first try often has no connection yet; only then is Jan's notice shown word for
+  word (`Update_Offline`), with *Meld aan*.
 
 **The feed:**
 

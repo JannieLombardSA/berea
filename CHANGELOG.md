@@ -9,6 +9,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Soek shows questions people often ask before anything is typed; tapping one opens the Catechism's own answer.
+- Icons on the Biblioteek tiles: a clasped book (Kategismus), the ribbon (Boekmerke), a framed portrait (Persone).
 - "Op hierdie dag": a card a day from the faith history of the Christian Afrikaner (13 dated entries to start:
   the Voortrekkers' first kerkraad, Erasmus Smit, the school and deaths on Tregardt's trek, ds. Van der Hoff,
   Andries Pretorius's farewell letter, the Gelofte and others), each with its source.
@@ -37,6 +39,13 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Pack schema 2: Scripture references per passage.
 - Instellings screen (language, animations, updates); Afrikaans whatever the device's language; updating from
   inside the app through the trial channel.
+
+### Fixed
+- *Kyk* on the new-version pop-up now opens Instellings with the update card in the middle, also the first time.
+- The offline notice no longer appears just after an update: a failed start-up check is tried twice more first.
+- Buttons keep their colours and border after being tapped, instead of turning Fluent grey.
+- No white band at the top on Android: Berea now draws edge to edge, keeping only a camera cut-out clear.
+- The feedback form said "Stuur stuur"; it now says "Berea stuur dit dadelik".
 
 ### Changed
 - Berea now checks for a new version every time it opens; the switch is gone. A new version shows a pop-up that

@@ -88,6 +88,12 @@
     <StreamGeometry x:Key="IconReport">M15,33 C15,21 17,12 24,12 C31,12 33,21 33,33 Z M11,33 H37 M26.5,37 A2.5,2.5 0 1 1 21.5,37 A2.5,2.5 0 1 1 26.5,37 Z M24,12 V8 M25.5,6.5 A1.5,1.5 0 1 1 22.5,6.5 A1.5,1.5 0 1 1 25.5,6.5 Z</StreamGeometry>
     <!-- Stel iets voor: a candle, light for a new idea. -->
     <StreamGeometry x:Key="IconSuggest">M24,5 C19.5,10 20.5,14.5 24,15.5 C27.5,14.5 28.5,10 24,5 Z M15,9 L17.5,10.5 M33,9 L30.5,10.5 M19.5,17 H28.5 V34 H19.5 Z M17,34 H31 L29,37 H19 Z M36,40 A12,3 0 1 1 12,40 A12,3 0 1 1 36,40 Z</StreamGeometry>
+    <!-- Kategismus (Biblioteek): a closed book with a title plate on the cover and two clasps. -->
+    <StreamGeometry x:Key="IconCatechism">M12,7 H36 A2,2 0 0 1 38,9 V39 A2,2 0 0 1 36,41 H12 A2,2 0 0 1 10,39 V9 A2,2 0 0 1 12,7 Z M15,7 V41 M20,13 H33 V21 H20 Z M38,14 H41.5 V19 H38 M38,29 H41.5 V34 H38</StreamGeometry>
+    <!-- Persone (Biblioteek): a portrait in an oval frame, as in the engraved likenesses of the period. -->
+    <StreamGeometry x:Key="IconPeople">M38,24 A14,18 0 1 1 10,24 A14,18 0 1 1 38,24 Z M29,19 A5,6 0 1 1 19,19 A5,6 0 1 1 29,19 Z M14.5,35 C16,29 20,27 24,27 C28,27 32,29 33.5,35</StreamGeometry>
+    <!-- Vrae (Soek): a question in the margin, drawn as a quill's question mark. -->
+    <StreamGeometry x:Key="IconQuestion">M17,16 C17,10 21,7 25,7 C30,7 33,10.5 33,15 C33,20 28,22 25.5,25 C24.5,26.2 24,28 24,31 M26,38 A2,2 0 1 1 22,38 A2,2 0 1 1 26,38 Z</StreamGeometry>
     <!-- Opdatering: a printing press, for a new edition. -->
     <StreamGeometry x:Key="IconUpdate">M10,41 V7 H38 V41 M24,7 V18 M17,12 H31 M15,18 H33 V23 H15 Z M12,31 H36 V36 H12 Z M8,41 H40</StreamGeometry>
   </Styles.Resources>
@@ -202,8 +208,13 @@
   <Style Selector=":is(Button).link.marked">
     <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
   </Style>
-  <Style Selector=":is(Button).link:pointerover /template/ ContentPresenter">
+  <!--
+    Hovered and pressed. On a phone a tapped button stays "hovered" until the finger touches elsewhere, so both states
+    must have Berea's own colours and border; otherwise Fluent's grey shows through and the border disappears.
+  -->
+  <Style Selector=":is(Button).link:pointerover /template/ ContentPresenter, :is(Button).link:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
   </Style>
 
@@ -241,6 +252,14 @@
     <Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}" />
   </Style>
   <!-- The back hand is wide and low, so it gets more room than a square icon to read at the same weight. -->
+  <!-- A library tile's icon: larger, and in the red of the headings beside it. -->
+  <Style Selector="Button.tile Path.icon">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Margin" Value="0,2,14,0" />
+  </Style>
   <Style Selector="Button.back Path.icon">
     <Setter Property="Width" Value="42" />
     <Setter Property="Height" Value="30" />
@@ -284,7 +303,7 @@
   <Style Selector="Button.nav.selected">
     <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}" />
   </Style>
-  <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter, Button.nav:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="#5A3610" />
   </Style>
   <Style Selector="Button.nav:pointerover">
@@ -307,6 +326,11 @@
     <Setter Property="FontSize" Value="32" />
   </Style>
   <!-- At the first or last card the button fades instead of turning into Fluent's grey disabled look. -->
+  <Style Selector="Button.pager:pointerover /template/ ContentPresenter, Button.pager:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
   <Style Selector="Button.pager:disabled">
     <Setter Property="Opacity" Value="0.35" />
   </Style>
@@ -323,7 +347,7 @@
     <Setter Property="CornerRadius" Value="20" />
     <Setter Property="Padding" Value="18,8" />
   </Style>
-  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter, Button.primary:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="#8C2525" />
     <Setter Property="Foreground" Value="{StaticResource CardBrush}" />
   </Style>
@@ -335,6 +359,33 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{StaticResource RedBrush}" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
+
+  <!-- ===== Soek ===== -->
+  <!-- A question people often ask: a whole line that is a button, with a quiet rule below it. -->
+  <Style Selector="Button.question">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="2,10" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+  </Style>
+  <Style Selector="Button.question:pointerover /template/ ContentPresenter, Button.question:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GoldLightBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+  </Style>
+  <Style Selector="Button.question Path.icon">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Stroke" Value="{StaticResource RedBrush}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Margin" Value="0,3,10,0" />
   </Style>
 
   <!-- ===== Biblioteek ===== -->
@@ -350,12 +401,16 @@
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Left" />
   </Style>
-  <Style Selector="Button.tile:pointerover /template/ ContentPresenter, Button.person:pointerover /template/ ContentPresenter">
+  <Style Selector="Button.tile:pointerover /template/ ContentPresenter, Button.tile:pressed /template/ ContentPresenter, Button.person:pointerover /template/ ContentPresenter, Button.person:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="#F6E7C8" />
     <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
   </Style>
   <!-- The way back inside the library: quiet, top left. -->
   <!-- The way back: the pointing hand, the same on every screen, so no view sets its content. -->
+  <Style Selector="Button.back:pointerover /template/ ContentPresenter, Button.back:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource RedBrush}" />
+  </Style>
   <Style Selector="Button.back">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{StaticResource RedBrush}" />

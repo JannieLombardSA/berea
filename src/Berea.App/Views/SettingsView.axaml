@@ -9,7 +9,7 @@
              xmlns:fb="using:Berea.Core.Feedback"
              x:Class="Berea.App.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
-  <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="0,8,0,16">
 
       <!-- Language of buttons and messages. -->
@@ -94,7 +94,7 @@
           </Button>
           <Button Classes="link" HorizontalAlignment="Left" Command="{Binding ShowTutorialCommand}">
             <StackPanel Classes="iconText">
-              <Path Classes="icon" Data="{StaticResource IconSuggest}" />
+              <Path Classes="icon" Data="{StaticResource IconQuestion}" />
               <TextBlock Text="{x:Static res:Strings.Settings_Tour}" />
             </StackPanel>
           </Button>
