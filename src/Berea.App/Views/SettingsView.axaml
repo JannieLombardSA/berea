@@ -27,6 +27,19 @@
       <!-- Animations. -->
       <Border Classes="card">
         <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_TextSize}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_TextSizeHint}" />
+          <RadioButton GroupName="textsize" Content="{x:Static res:Strings.Settings_TextNormal}"
+                       IsChecked="{Binding IsTextNormal}" />
+          <RadioButton GroupName="textsize" Content="{x:Static res:Strings.Settings_TextLarge}"
+                       IsChecked="{Binding IsTextLarge}" />
+          <RadioButton GroupName="textsize" Content="{x:Static res:Strings.Settings_TextLarger}"
+                       IsChecked="{Binding IsTextLarger}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Motion}" />
           <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionSystem}"
                        IsChecked="{Binding IsMotionSystem}" />
@@ -37,7 +50,7 @@
         </StackPanel>
       </Border>
 
-      <!-- Shown under the two cards above once a change needs Berea to open again. -->
+      <!-- Shown once a change to the language or animations needs Berea to open again; text size works at once. -->
       <TextBlock Classes="caption" TextWrapping="Wrap" TextAlignment="Center" Margin="24,0,24,6"
                  IsVisible="{Binding RestartNeeded}" Text="{x:Static res:Strings.Settings_RestartNotice}" />
 

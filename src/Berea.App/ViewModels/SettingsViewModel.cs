@@ -1,5 +1,6 @@
-// SETTINGS SCREEN (Instellings): language, animations, updates, and the way to report a problem or suggest something. Every choice is saved on the device the moment
-// it is made. Language and animations take effect the next time Berea opens, which the screen says plainly.
+// SETTINGS SCREEN (Instellings): language, text size, animations, updates, and the way to report a problem or
+// suggest something. Every choice is saved on the device the moment it is made. Text size works at once; language
+// and animations take effect the next time Berea opens, which the screen says plainly.
 
 using System.Globalization;
 using System.Text;
@@ -48,7 +49,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>Gets or sets the settings as they are now.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAfrikaans), nameof(IsEnglish), nameof(IsMotionSystem), nameof(IsMotionOn),
-        nameof(IsMotionOff), nameof(CheckForUpdatesAtStart), nameof(RestartNeeded))]
+        nameof(IsMotionOff), nameof(CheckForUpdatesAtStart), nameof(RestartNeeded), nameof(IsTextNormal),
+        nameof(IsTextLarge), nameof(IsTextLarger), nameof(TextScale))]
     private AppSettings _current;
 
     /// <summary>Gets or sets the line under the update buttons: checking, up to date, failed, and so on.</summary>
@@ -143,6 +145,38 @@ public sealed partial class SettingsViewModel : ViewModelBase
         set => ChooseIf(value, Current with { Motion = MotionChoice.Off });
     }
 
+    /// <summary>Gets or sets a value indicating whether text is drawn at its designed size.</summary>
+    public bool IsTextNormal
+    {
+        get => Current.TextSize == TextSizeChoice.Normal;
+        set => ChooseIf(value, Current with { TextSize = TextSizeChoice.Normal });
+    }
+
+    /// <summary>Gets or sets a value indicating whether text is drawn large.</summary>
+    public bool IsTextLarge
+    {
+        get => Current.TextSize == TextSizeChoice.Large;
+        set => ChooseIf(value, Current with { TextSize = TextSizeChoice.Large });
+    }
+
+    /// <summary>Gets or sets a value indicating whether text is drawn larger still.</summary>
+    public bool IsTextLarger
+    {
+        get => Current.TextSize == TextSizeChoice.Larger;
+        set => ChooseIf(value, Current with { TextSize = TextSizeChoice.Larger });
+    }
+
+    /// <summary>
+    /// Gets how much larger than designed the screens are drawn. The shell scales its pages by this, so text,
+    /// buttons and spacing grow together and the layout still fits; the menu bar keeps its size.
+    /// </summary>
+    public double TextScale => Current.TextSize switch
+    {
+        TextSizeChoice.Large => 1.15,
+        TextSizeChoice.Larger => 1.3,
+        _ => 1.0,
+    };
+
     /// <summary>Gets or sets a value indicating whether Berea checks for updates each time it opens.</summary>
     public bool CheckForUpdatesAtStart
     {
@@ -175,6 +209,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
             Language = value.Language,
             Motion = value.Motion,
             CheckForUpdatesAtStart = value.CheckForUpdatesAtStart,
+            TextSize = value.TextSize,
         });
     }
 

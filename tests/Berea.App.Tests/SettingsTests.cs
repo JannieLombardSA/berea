@@ -65,4 +65,24 @@ public sealed class SettingsTests
         Assert.Equal(LanguageChoice.Afrikaans, store.Load().Language);
         LanguageSetup.Apply(LanguageChoice.Afrikaans);
     }
+
+    /// <summary>
+    /// A larger text size works at once (no restart notice), scales the pages and is saved.
+    /// </summary>
+    [AvaloniaFact]
+    public void TextSizeWorksAtOnceAndIsSaved()
+    {
+        using ServiceProvider services = AppServices.Build(null);
+        SettingsViewModel settings = services.GetRequiredService<SettingsViewModel>();
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        Assert.Equal(1.0, settings.TextScale);
+
+        settings.IsTextLarger = true;
+        Assert.Equal(1.3, settings.TextScale);
+        Assert.False(settings.RestartNeeded);
+        Assert.Equal(TextSizeChoice.Larger, store.Load().TextSize);
+
+        settings.IsTextNormal = true;
+        Assert.Equal(TextSizeChoice.Normal, store.Load().TextSize);
+    }
 }

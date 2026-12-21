@@ -118,4 +118,9 @@
   <data name="Area_Share" xml:space="preserve"><value>Deel</value><comment>Report area.</comment></data>
   <data name="Area_Settings" xml:space="preserve"><value>Instellings en opdaterings</value><comment>Report area.</comment></data>
   <data name="Area_Other" xml:space="preserve"><value>Iets anders</value><comment>Report area; also the fallback.</comment></data>
+  <data name="Settings_TextSize" xml:space="preserve"><value>Teksgrootte</value><comment>Heading.</comment></data>
+  <data name="Settings_TextSizeHint" xml:space="preserve"><value>Maak die teks, en alles daarmee saam, groter. Dit werk dadelik.</value><comment>Under the heading.</comment></data>
+  <data name="Settings_TextNormal" xml:space="preserve"><value>Gewoon</value><comment>Text size option.</comment></data>
+  <data name="Settings_TextLarge" xml:space="preserve"><value>Groot</value><comment>Text size option.</comment></data>
+  <data name="Settings_TextLarger" xml:space="preserve"><value>Groter</value><comment>Text size option.</comment></data>
 </root>

@@ -90,6 +90,13 @@ public sealed class ScreenTests
         Run(0.3);
         Save(window, "feedback-3-suggest");
 
+        // The largest text size, on the day's first card, then back to normal for the other tests.
+        shell.Settings.IsTextLarger = true;
+        shell.ShowFeedCommand.Execute(null);
+        Run(0.3);
+        Save(window, "text-larger");
+        shell.Settings.IsTextNormal = true;
+
         window.Close();
     }
 

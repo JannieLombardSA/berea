@@ -9,6 +9,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Teksgrootte in Instellings: Gewoon, Groot or Groter. It works at once and enlarges the pages, text and
+  buttons together.
 - The menu bar shows icons in the style of a 16th-century woodcut instead of words: a scroll (Stroom), a book
   on a lectern (Biblioteek), a reading glass (Soek) and a key (Instellings). Screen readers still hear each name.
 - Report a problem and Suggest something (Instellings → Terugvoer), the same as Leadwood: fill in, check exactly
@@ -28,6 +30,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
   inside the app through the trial channel.
 
 ### Changed
+- Opening a search result (Wys meer) shows the whole passage once, as a card shows it, with its references, note,
+  English and Deel; before, the answer appeared twice.
 - Text can no longer be selected on cards (it worked poorly on phones); Deel replaces it.
 
 - Development standard (`docs/STANDARD.md`) and release plan (`docs/RELEASE-PLAN.md`).

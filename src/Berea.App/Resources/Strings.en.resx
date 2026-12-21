@@ -118,4 +118,9 @@
   <data name="Area_Share" xml:space="preserve"><value>Sharing</value><comment>Report area.</comment></data>
   <data name="Area_Settings" xml:space="preserve"><value>Settings and updates</value><comment>Report area.</comment></data>
   <data name="Area_Other" xml:space="preserve"><value>Something else</value><comment>Report area; also the fallback.</comment></data>
+  <data name="Settings_TextSize" xml:space="preserve"><value>Text size</value><comment>Heading.</comment></data>
+  <data name="Settings_TextSizeHint" xml:space="preserve"><value>Makes the text, and everything with it, larger. It works at once.</value><comment>Under the heading.</comment></data>
+  <data name="Settings_TextNormal" xml:space="preserve"><value>Normal</value><comment>Text size option.</comment></data>
+  <data name="Settings_TextLarge" xml:space="preserve"><value>Large</value><comment>Text size option.</comment></data>
+  <data name="Settings_TextLarger" xml:space="preserve"><value>Larger</value><comment>Text size option.</comment></data>
 </root>

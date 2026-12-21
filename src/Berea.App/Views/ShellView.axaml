@@ -19,7 +19,13 @@
         </Grid>
       </Border>
 
-      <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" />
+      <!-- The pages, drawn at the chosen text size (Instellings, Teksgrootte); the menu bar keeps its size. -->
+      <LayoutTransformControl Grid.Row="1">
+        <LayoutTransformControl.LayoutTransform>
+          <ScaleTransform ScaleX="{Binding Settings.TextScale}" ScaleY="{Binding Settings.TextScale}" />
+        </LayoutTransformControl.LayoutTransform>
+        <ContentControl Content="{Binding CurrentPage}" />
+      </LayoutTransformControl>
 
       <!-- Bottom navigation: always within thumb reach on a phone. -->
       <Border Grid.Row="2" Classes="nav">
