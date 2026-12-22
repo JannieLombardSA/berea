@@ -7,8 +7,9 @@
 // The steps, forwards (backwards for closing):
 //   lift   0–450 ms     the book comes off the shelf to the middle of the screen, and turns from the angled shelf
 //                       picture to the front-on one (a crossfade);
-//   open   450–1080 ms  the front cover swings open on the spine, showing the endpaper and the title page;
-//   zoom   1080–1480 ms the view moves into the title page until it fills the screen;
+//   open   450–1080 ms  the front cover swings open on the spine, showing the endpaper and the title page (a
+//                       scroll has no cover: the closed scroll fades as the open one unrolls from its middle);
+//   zoom   1080–1480 ms the view moves into the title page (a scroll's paper) until it fills the screen;
 //   reveal 1480–1700 ms the layer fades, uncovering the reader.
 // Closing plays from the full title page (1480 ms) back to the shelf: it starts at once from the title page, which
 // looks like the reader's page, so the shelf never shows before the book has closed onto it.
@@ -19,6 +20,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Berea.App.ViewModels;
 
 namespace Berea.App.Views;
 
@@ -41,6 +43,9 @@ internal sealed class BookOpening
 
     /// <summary>How far the cover turns when open, in degrees: not quite flat, as an old binding rests.</summary>
     private const double OpenAngle = -168;
+
+    /// <summary>How unrolled a scroll is when it starts to unroll: a narrow band across its middle.</summary>
+    private const double MinUnrolled = 0.12;
 
     /// <summary>The share of the lift during which the shelf picture still shows, before it fades into the front view.</summary>
     private const double TurnStart = 0.55;
@@ -66,6 +71,12 @@ internal sealed class BookOpening
 
     /// <summary>The angled shelf picture over the book, fading as it turns.</summary>
     private readonly Control _shelfView;
+
+    /// <summary>The title page: for a scroll, the unrolled scroll with its title.</summary>
+    private readonly Control _titlePage;
+
+    /// <summary>The scroll's unrolling, reused each frame.</summary>
+    private readonly ScaleTransform _unroll = new();
 
     /// <summary>Finds where the book stands on the shelf, in the layer's coordinates; null when it is not on screen.</summary>
     private readonly Func<Rect?> _findOnShelf;
@@ -100,6 +111,7 @@ internal sealed class BookOpening
     /// <param name="coverFront">The cover's outside.</param>
     /// <param name="coverInside">The cover's inside.</param>
     /// <param name="shelfView">The angled shelf picture.</param>
+    /// <param name="titlePage">The title page (a scroll's unrolled page).</param>
     /// <param name="findOnShelf">Finds where the book stands on the shelf, in the layer's coordinates.</param>
     public BookOpening(
         Panel layer,
@@ -108,6 +120,7 @@ internal sealed class BookOpening
         Control coverFront,
         Control coverInside,
         Control shelfView,
+        Control titlePage,
         Func<Rect?> findOnShelf)
     {
         _layer = layer;
@@ -116,12 +129,17 @@ internal sealed class BookOpening
         _coverFront = coverFront;
         _coverInside = coverInside;
         _shelfView = shelfView;
+        _titlePage = titlePage;
         _findOnShelf = findOnShelf;
 
         // The book moves and scales from its own top left; the cover turns about its left edge, the spine.
         _book.RenderTransformOrigin = new RelativePoint(0, 0, RelativeUnit.Absolute);
         _cover.RenderTransformOrigin = new RelativePoint(0, 0.5, RelativeUnit.Relative);
         _cover.RenderTransform = _turn;
+
+        // A scroll unrolls from its middle, up and down at once.
+        _titlePage.RenderTransformOrigin = new RelativePoint(0.5, 0.5, RelativeUnit.Relative);
+        _titlePage.RenderTransform = _unroll;
     }
 
     /// <summary>Gets a value indicating whether an opening or closing is playing.</summary>
@@ -191,15 +209,20 @@ internal sealed class BookOpening
 
         _book.Opacity = 1;
 
+        // Asked every frame, not once at the start: the book's binding to the work being opened may only catch up
+        // after the opening has begun.
+        bool scroll = _book.DataContext is WorkTileViewModel { IsScroll: true };
+
         double width = _book.Bounds.Width > 0 ? _book.Bounds.Width : _book.Width;
         double height = _book.Bounds.Height > 0 ? _book.Bounds.Height : _book.Height;
         Pose middle = Middle(room, width, height);
-        Pose zoomed = Zoomed(room, width, height);
+        Pose zoomed = Zoomed(room, width, height, scroll);
 
         Pose pose;
         double turn = 0;
         double shelfOpacity = 0;
         double layerOpacity = 1;
+        double unrolled = 1;
         if (moment < LiftEnd)
         {
             double t = EaseOutCubic(moment / LiftEnd);
@@ -210,7 +233,9 @@ internal sealed class BookOpening
         else if (moment < OpenEnd)
         {
             pose = middle;
-            turn = OpenAngle * EaseInOut((moment - LiftEnd) / (OpenEnd - LiftEnd));
+            double opened = EaseInOut((moment - LiftEnd) / (OpenEnd - LiftEnd));
+            turn = OpenAngle * opened;
+            unrolled = opened;
         }
         else if (moment < ZoomEnd)
         {
@@ -226,12 +251,31 @@ internal sealed class BookOpening
 
         _book.RenderTransform = new MatrixTransform(
             Matrix.CreateScale(pose.ScaleX, pose.ScaleY) * Matrix.CreateTranslation(pose.X, pose.Y));
-        _turn.AngleY = turn;
+        if (scroll)
+        {
+            // No cover swings: the closed scroll fades while the open one unrolls in its place. Until then the open
+            // scroll stays hidden, since it is wider than the closed one and would show beside it.
+            bool lifting = moment < LiftEnd;
+            _turn.AngleY = 0;
+            _coverFront.IsVisible = true;
+            _coverInside.IsVisible = false;
+            _cover.Opacity = lifting ? 1 : 1 - unrolled;
+            _titlePage.Opacity = lifting ? 0 : Math.Clamp(unrolled * 2, 0, 1);
+            _unroll.ScaleY = lifting ? MinUnrolled : MinUnrolled + ((1 - MinUnrolled) * unrolled);
+        }
+        else
+        {
+            _turn.AngleY = turn;
+            _cover.Opacity = 1;
+            _titlePage.Opacity = 1;
+            _unroll.ScaleY = 1;
 
-        // Past a quarter turn the cover shows its inside; Avalonia draws both faces, so the right one is chosen here.
-        bool inside = turn < -90;
-        _coverFront.IsVisible = !inside;
-        _coverInside.IsVisible = inside;
+            // Past a quarter turn the cover shows its inside; Avalonia draws both faces, so the right one is chosen here.
+            bool inside = turn < -90;
+            _coverFront.IsVisible = !inside;
+            _coverInside.IsVisible = inside;
+        }
+
         _shelfView.Opacity = Math.Clamp(shelfOpacity, 0, 1);
         _layer.Opacity = layerOpacity;
     }
@@ -277,14 +321,17 @@ internal sealed class BookOpening
     /// <param name="room">The layer's size.</param>
     /// <param name="width">The book's width.</param>
     /// <param name="height">The book's height.</param>
+    /// <param name="scroll">True for a scroll, whose paper is the page.</param>
     /// <returns>The pose.</returns>
-    private static Pose Zoomed(Size room, double width, double height)
+    private static Pose Zoomed(Size room, double width, double height, bool scroll)
     {
-        // The title page lies 14 in from the spine and 6 from the other edges (the style file's Border.title-page).
-        double pageWidth = width - 20;
-        double pageHeight = height - 12;
-        double pageMiddleX = 14 + (pageWidth / 2);
-        double pageMiddleY = height / 2;
+        // A book's title page lies 14 in from the spine and 6 from the other edges (the style file's
+        // Border.title-page); a scroll's paper lies 26 in from the sides, 25 from the top and 87 from the bottom.
+        Thickness inset = scroll ? new Thickness(26, 25, 26, 87) : new Thickness(14, 6, 6, 6);
+        double pageWidth = width - inset.Left - inset.Right;
+        double pageHeight = height - inset.Top - inset.Bottom;
+        double pageMiddleX = inset.Left + (pageWidth / 2);
+        double pageMiddleY = inset.Top + (pageHeight / 2);
         double scale = Math.Max(room.Width / pageWidth, room.Height / pageHeight) * 1.04;
         return new Pose((room.Width / 2) - (pageMiddleX * scale), (room.Height / 2) - (pageMiddleY * scale), scale, scale);
     }

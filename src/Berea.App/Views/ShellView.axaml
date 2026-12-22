@@ -20,7 +20,7 @@
   <Border Classes="page" Classes.reduced-motion="{Binding ReducedMotion}" Padding="{Binding CutoutTop, Converter={x:Static conv:TopInsetConverter.Instance}}">
     <Grid RowDefinitions="*,Auto" ColumnDefinitions="Auto,*" Container.Name="shell" Container.Sizing="Width">
       <!-- The paper or leather grain over the page, behind everything else. -->
-      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="grain" />
+      <controls:GrainLayer Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="grain" />
 
       <!-- The pages, drawn at the chosen text size (Instellings, Teksgrootte); the menu keeps its size. -->
       <LayoutTransformControl Grid.Row="0" Grid.Column="1">

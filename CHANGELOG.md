@@ -6,9 +6,16 @@ All notable changes to the Berea app are recorded here, newest first. The format
 
 ## [Unreleased]
 
+0.4.1: the new-version button fixed on Android, the grain fixed, and the 95 Theses on the shelf.
+
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Luther's 95 Theses (1517), on the shelf as a scroll: it lifts off the shelf and unrolls, with its title written on
+  the paper, instead of a cover swinging open. The Afrikaans is Berea's own translation from the Latin of the
+  Nuremberg print (Hieronymus Höltzel, 1517), checked against the English of 1915 and the traditional German; the
+  English beside it is the Philadelphia edition (1915), public domain. Numbered 1 to 95, with the heading as the
+  first page and the print's groups of 25 as the sections.
 - Alpha 3 (0.4.0). The Biblioteek is a bookshelf: one old book per work (pictures made with Grok, titles laid on in
   the pictures' own perspective by `CoverGeometry` and `QuadDecorator`), and on the shelf below the bookmarks, the
   Persone (a real period portrait in a gilt frame) and the new Erkennings page. Tapping a book plays it coming off
@@ -41,6 +48,12 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
 ### Fixed
+- The new-version pop-up's button did nothing on Android: the browser launcher looked for the phone's view where
+  Android leaves it empty (Berea gives Avalonia a view factory). The app now records each view it creates
+  (`MainViewTracker`) and the launcher uses that. The button now downloads the new version itself (the APK on
+  Android, the archive on Linux) in the browser, falling back to the download page; the person installs it.
+- The paper and leather grain showed only in scattered squares on Android, where a tiled image brush drew only some
+  of its tiles. The grain is now drawn tile by tile (`GrainPainter`, used by the page's `GrainLayer` and every card).
 - Closing a book no longer shows the shelf for a moment before the book closes: the closing starts straight from
   the title page.
 

@@ -57,11 +57,13 @@ public partial class App : Application
         {
             // Android can recreate the activity at any time (turning the phone, coming back from the background),
             // so it asks for a fresh view each time; the shell and its state stay the same.
-            activity.MainViewFactory = () => CreateShellView(shell);
+            // Each new view is recorded, so the browser launcher can find the phone's screen (MainViewTracker).
+            MainViewTracker views = _services.GetRequiredService<MainViewTracker>();
+            activity.MainViewFactory = () => views.View = CreateShellView(shell);
         }
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleView)
         {
-            singleView.MainView = CreateShellView(shell);
+            singleView.MainView = _services.GetRequiredService<MainViewTracker>().View = CreateShellView(shell);
         }
 
         base.OnFrameworkInitializationCompleted();

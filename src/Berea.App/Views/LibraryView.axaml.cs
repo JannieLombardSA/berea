@@ -35,6 +35,7 @@ public partial class LibraryView : UserControl
             CoverFront,
             CoverInside,
             ShelfView,
+            TitlePage,
             FindOnShelf);
         OpeningLayer.PointerPressed += (_, _) => _opening.Skip();
     }

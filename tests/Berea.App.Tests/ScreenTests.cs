@@ -94,6 +94,25 @@ public sealed class ScreenTests
         Save(window, "library-2c-calvyn");
         shell.Library.BackCommand.Execute(null);
         Run(2.0);
+
+        // The 95 Theses: a scroll that unrolls instead of a cover that swings open.
+        shell.Library.Works[3].OpenCommand.Execute(null);
+        library.Opening.Hold();
+        Run(0.1);
+        foreach (double moment in new[] { 0.0, 450, 700, 900, 1080, 1300 })
+        {
+            library.Opening.ShowAt(moment);
+            Run(0.05);
+            Save(window, $"library-scroll-{moment:0000}");
+        }
+
+        library.Opening.Skip();
+        Run(0.3);
+        shell.Library.Works[3].Reader.OpenSection(shell.Library.Works[3].Reader.Sections[1]);
+        Run(0.3);
+        Save(window, "library-2d-stellings");
+        shell.Library.BackCommand.Execute(null);
+        Run(2.0);
         shell.Library.OpenCreditsCommand.Execute(null);
         Run(0.3);
         Save(window, "library-5-credits");

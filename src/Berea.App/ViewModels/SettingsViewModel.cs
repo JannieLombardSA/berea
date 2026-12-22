@@ -320,13 +320,23 @@ public sealed partial class SettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Open the download page in the browser, where the person downloads and installs the new version themselves.
+    /// Download the new version in the browser: the file the update check found (the APK on Android, the archive on
+    /// Linux), which the person then installs themselves. Berea itself downloads and installs nothing. When that file
+    /// is unknown or cannot be opened, the download page opens instead.
     /// </summary>
     /// <returns>A task that finishes when the browser has been asked.</returns>
     [RelayCommand]
     private async Task OpenDownloadPageAsync()
     {
-        if (_source.DownloadPage is { } page)
+        if (_source.DownloadPage is not { } page)
+        {
+            return;
+        }
+
+        Uri? file = AvailableUpdate?.PackageUrl;
+        bool opened = file is not null && file.Scheme == Uri.UriSchemeHttps
+            && await _links.OpenAsync(file).ConfigureAwait(true);
+        if (!opened)
         {
             await _links.OpenAsync(page).ConfigureAwait(true);
         }

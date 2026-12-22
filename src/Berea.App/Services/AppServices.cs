@@ -48,6 +48,7 @@ public static class AppServices
     {
         services.TryAddSingleton<IReducedMotionSource, NoReducedMotionSource>();
         services.TryAddSingleton(UpdateSource.GitHub);
+        services.TryAddSingleton<MainViewTracker>();
         services.TryAddSingleton<ILinkOpener, LauncherLinkOpener>();
         services.TryAddSingleton<IShareService, NoShareService>();
         services.TryAddSingleton<IScreenCutout, NoScreenCutout>();

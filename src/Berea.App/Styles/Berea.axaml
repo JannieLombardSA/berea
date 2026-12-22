@@ -233,10 +233,9 @@
     <Setter Property="Background" Value="{DynamicResource PageBrush}" />
   </Style>
 
-  <!-- The paper or leather grain over the whole page, behind the cards. -->
-  <Style Selector="Border.grain">
-    <Setter Property="Background" Value="{DynamicResource GrainBrush}" />
-    <Setter Property="IsHitTestVisible" Value="False" />
+  <!-- The paper or leather grain over the whole page, behind the cards (Controls/GrainLayer, drawn tile by tile). -->
+  <Style Selector="controls|GrainLayer.grain">
+    <Setter Property="Brush" Value="{DynamicResource GrainBrush}" />
   </Style>
 
   <Style Selector="controls|CardFrame.card">
@@ -1004,6 +1003,16 @@
       <DropShadowEffect OffsetX="0" OffsetY="2" BlurRadius="2" Color="Black" Opacity="0.85" />
     </Setter>
   </Style>
+  <!-- On the scroll's paper the words are written in ink, not tooled in gold (after the
+       gold styles, since the later style wins). -->
+  <Style Selector="TextBlock.cover-title.scroll">
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+    <Setter Property="Effect" Value="{x:Null}" />
+  </Style>
+  <Style Selector="TextBlock.cover-year.scroll">
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="Effect" Value="{x:Null}" />
+  </Style>
   <!--
     The plank: its lit top, its front edge, and the shadow it throws on the wall. Each piece reaches 1 past its cell
     under the next one, so the soft edges of pieces side by side never leave a lighter seam between them.
@@ -1081,6 +1090,20 @@
     <Setter Property="CornerRadius" Value="0,3,3,0" />
     <Setter Property="BoxShadow" Value="inset 10 0 16 0 #4D503214, 2 2 0 0 #E3D2AD, 4 4 0 0 #D3BF94" />
     <Setter Property="Padding" Value="16" />
+  </Style>
+  <!-- A scroll's title page: the unrolled scroll itself, the words on its paper (the picture's paper lies 26 in from
+       the sides, 25 from the top and 87 from the bottom, above the lower roll and the seal). -->
+  <Style Selector="Border.title-page.scroll">
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BoxShadow" Value="none" />
+  </Style>
+  <Style Selector="Image.open-scroll">
+    <Setter Property="Stretch" Value="Fill" />
+  </Style>
+  <Style Selector="Border.title-page.scroll StackPanel.title-page">
+    <Setter Property="Margin" Value="30,30,30,92" />
   </Style>
   <Style Selector="Border.title-page-rule">
     <Setter Property="Margin" Value="-6" />

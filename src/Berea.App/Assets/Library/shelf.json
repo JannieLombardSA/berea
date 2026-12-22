@@ -1,5 +1,5 @@
 {
-  "note": "The Biblioteek shelf. Each book: its pack, the colour of its pictures (shelf-<colour>.webp seen from the side, front-<colour>.webp seen from the front), where the gilt frame lies on the 390 x 640 shelf picture (so the title can be laid on in the picture's own perspective), the words on its cover, and its title page in the old style with the place and year of the first edition. A work with no entry gets the next colour and its own title.",
+  "note": "The Biblioteek shelf. Each book: its pack, the colour of its pictures (shelf-<colour>.webp seen from the side, front-<colour>.webp seen from the front; colour \"scroll\" is a scroll instead of a book, with open-scroll.webp as its unrolled page), where the gilt frame lies on the 390 x 640 shelf picture (so the title can be laid on in the picture's own perspective), the words on its cover, and its title page in the old style with the place and year of the first edition. A work with no entry gets the next colour and its own title.",
   "peoplePortrait": "calvyn.jpg",
   "books": [
     {
@@ -34,6 +34,17 @@
       "titleBottom": "van die Christelike godsdiens",
       "imprint": "Genève, Robertus Stephanus",
       "yearRoman": "MDLIX"
+    },
+    {
+      "packId": "luther-stellings",
+      "colour": "scroll",
+      "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },
+      "coverTitle": "Luther: 95 Stellings",
+      "year": "1517",
+      "titleTop": "Die 95 Stellings",
+      "titleBottom": "oor die krag van die aflaat",
+      "imprint": "Neurenberg, Hieronymus Höltzel",
+      "yearRoman": "MDXVII"
     }
   ]
 }

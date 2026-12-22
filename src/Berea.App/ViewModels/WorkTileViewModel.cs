@@ -25,6 +25,9 @@ public sealed partial class WorkTileViewModel : ViewModelBase
     /// <summary>The folder inside the app's own files that holds the shelf's pictures.</summary>
     private const string Folder = "avares://Berea.App/Assets/Library/";
 
+    /// <summary>The "colour" in the shelf file that makes a work a scroll rather than a leather book.</summary>
+    public const string ScrollColour = "scroll";
+
     /// <summary>Opens a work inside the library.</summary>
     private readonly Action<WorkTileViewModel> _open;
 
@@ -64,6 +67,12 @@ public sealed partial class WorkTileViewModel : ViewModelBase
 
     /// <summary>Gets the book seen from the front, as it comes off the shelf to open.</summary>
     public string FrontPicture => $"{Folder}front-{Look.Colour}.webp";
+
+    /// <summary>Gets a value indicating whether the work is a scroll (the 95 Theses) rather than a bound book.</summary>
+    public bool IsScroll => Look.Colour == ScrollColour;
+
+    /// <summary>Gets the scroll unrolled, the page its title is written on; only scrolls have one.</summary>
+    public string OpenPicture => $"{Folder}open-{Look.Colour}.webp";
 
     /// <summary>Gets the title tooled on the cover.</summary>
     public string CoverTitle => Look.CoverTitle;

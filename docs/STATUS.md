@@ -5,13 +5,14 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **22 December 2026, 16:20 (SAST)**, after CI run 26 (commit `d59f668`) had built and published Alpha 3.
+Last checked: **22 December 2026, 19:00 (SAST)**, before pushing 0.4.1. The table rows marked *0.4.1* are true in
+the code and tests; the build numbers fill in once CI has run.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.0, Alpha 3**; trial build `0.4.0-proef.26` (versionCode 400026). Before it: `0.3.0-proef.25` (Alpha 2) | `Directory.Build.props`; trial `version.json` |
+| Version | **0.4.1** (pushed 22 Dec; trial build number set by CI). Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
 | Android | `Berea-trial.apk`, 28.9 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
 | Linux | `Berea-trial-linux-x64.tar.gz`, 48.6 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
@@ -23,7 +24,7 @@ Last checked: **22 December 2026, 16:20 (SAST)**, after CI run 26 (commit `d59f6
 
 | Part | State | Checked against |
 |---|---|---|
-| Updates | **Since 0.4.0 Berea installs nothing itself** (0.4.0 was the last version delivered by the old in-app updater). The GitHub copy checks every time it opens and, when a newer version is out, shows its version and download size with a button to the download page; the Google Play copy checks nothing | `SettingsViewModel.cs`, `ShellViewModel.StartAsync`, `UpdateSource.cs`; tests `NewVersionPopUpLeadsToTheDownloadPageAsync`, `ThePlayCopyDoesNotCheckAsync` |
+| Updates | **Since 0.4.0 Berea installs nothing itself** (0.4.0 was the last version delivered by the old in-app updater). The GitHub copy checks every time it opens and, when a newer version is out, shows its version and download size with a **Laai af** button that downloads the APK (Android) or archive (Linux) in the browser, or opens the download page if that fails; the person installs it. *0.4.1:* in 0.4.0 that button did nothing on Android (the launcher could not find the phone's view), so testers on proef.26 and proef.27 must get 0.4.1 by hand once. The Google Play copy checks nothing | `SettingsViewModel.cs`, `ShellViewModel.StartAsync`, `UpdateSource.cs`; `Services/MainViewTracker.cs`; tests `NewVersionPopUpLeadsToTheDownloadPageAsync`, `TheDownloadPageOpensWhenTheFileCannotAsync`, `ThePlayCopyDoesNotCheckAsync` |
 | Privacy policy | Afrikaans and English, in the app (Instellings, Erkennings) and `PRIVACY.md`; a test keeps the two the same | `Assets/Legal/privacy.json`, `PRIVACY.md`; `PrivacyTests` |
 | Report a problem / Suggest | **Working.** Berea's own relay (Google Apps Script "Berea terugvoer"), no GitHub account. Issues #3 and #4 arrived through it on 21 Dec from proef.17 | GitHub issues #3, #4 (footer "sonder ’n GitHub-rekening") |
 | Feed | Today's cards, then a "go deeper" card, then it keeps going; every fact, person, timeline and history day shown once before any repeats | `FeedViewModel.cs`; test `FeedKeepsGoingWithoutRepeats` |
@@ -32,12 +33,13 @@ Last checked: **22 December 2026, 16:20 (SAST)**, after CI run 26 (commit `d59f6
 | Biblioteek | A bookshelf: one book per work (Grok pictures, titles in perspective), bookmarks, Persone and Erkennings on the shelf below; a tapped book opens (lift, cover, title page) into its reader and closes back onto the shelf | `LibraryView.axaml`, `Views/BookOpening.cs`, `Library/CoverGeometry.cs`; tests in `LibraryTests`, `CoverGeometryTests`, screenshots in `ScreenTests` |
 | Other screens | Readers for each work, Soek with 11 common questions, Instellings, stap-vir-stap gids (8 steps), "what changed" pop-up | `Views/`, `Assets/` |
 | Start screen (Android) | Ratel Taai Software logo on white | `src/Berea.Android/Resources` |
-| Tests | 103 pass (Core 49, App 54); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.0 commit |
+| Tests | 104 pass (Core 49, App 55); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.1 commit |
 
 ## 3. Content in the app
 
 | Content | Amount | Source |
 |---|---|---|
+| Luther, 95 Stellings | Heading and all 95 theses, pack `luther-stellings-1.0.0`; a scroll on the shelf (*0.4.1*) | Berea's own Afrikaans from the Latin of the Nuremberg print (1517), checked against the English (1915) and the traditional German; **not yet reviewed by an Afrikaans reader** |
 | Canons of Dort | All five heads, 59 articles and 34 rejections, pack `dordt-1.0.0` | Berea's own Afrikaans from the Latin of 1619; English public domain |
 | Calvin, *Institusie* | Book 1: Argument and chapters 1–3, pack `calvyn-institusie-1.0.0` | Johann Snyman's Afrikaans (with permission); Beveridge's English (1845) |
 | Heidelberg Catechism | **All 129 questions, Sondag 1–52**, pack `heidelberg-1.0.0`; 14 editorial notes | English: public domain (dailycc transcription). Afrikaans: **Berea's own translation**, checked against the German of 1563, **not yet reviewed by an Afrikaans reader** |
@@ -86,6 +88,7 @@ working until someone has.
 
 - The Ratel Taai start screen on a phone.
 - The bookshelf and the book opening on a real phone (seen on a real Linux desktop, under a virtual screen, 22 Dec).
+- *0.4.1:* the Laai af button on a phone, the grain drawn tile by tile on a phone, and the scroll unrolling.
 - The 0.4.0 update arriving through the old updater on a phone, and the new-version pop-up after it.
 - The two-cards-side-by-side feed on a real tablet.
 

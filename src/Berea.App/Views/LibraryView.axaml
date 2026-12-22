@@ -45,10 +45,10 @@
                     <Panel Classes="book-area">
                       <Image Classes="book" Source="{Binding ShelfPicture, Converter={x:Static conv:PictureConverter.Instance}}" />
                       <controls:QuadDecorator Corners="{Binding TitleCorners}" BoxHeight="{x:Static vm:WorkTileViewModel.TitleBoxHeight}">
-                        <TextBlock Classes="cover-title" Text="{Binding CoverTitle}" />
+                        <TextBlock Classes="cover-title" Classes.scroll="{Binding IsScroll}" Text="{Binding CoverTitle}" />
                       </controls:QuadDecorator>
                       <controls:QuadDecorator Corners="{Binding YearCorners}" BoxHeight="{x:Static vm:WorkTileViewModel.YearBoxHeight}">
-                        <TextBlock Classes="cover-year" Text="{Binding Year}" />
+                        <TextBlock Classes="cover-year" Classes.scroll="{Binding IsScroll}" Text="{Binding Year}" />
                       </controls:QuadDecorator>
                     </Panel>
                     <Border Classes="plank-top" />
@@ -124,11 +124,14 @@
       <Border Classes="opening-backdrop" />
       <Canvas>
         <Panel x:Name="OpeningBook" Classes="opening-book" DataContext="{Binding Animating}" x:DataType="vm:WorkTileViewModel">
-          <Border Classes="opening-shadow" />
-          <!-- The title page, under the cover: printed in red and black, with the place and the year in Roman numerals. -->
-          <Border Classes="title-page">
+          <Border Classes="opening-shadow" IsVisible="{Binding !IsScroll}" />
+          <!-- The title page, under the cover: printed in red and black, with the place and the year in Roman numerals.
+               A scroll has no cover: its title is written on the unrolled scroll instead. -->
+          <Border x:Name="TitlePage" Classes="title-page" Classes.scroll="{Binding IsScroll}">
             <Panel>
-              <Border Classes="title-page-rule" />
+              <Image Classes="open-scroll" IsVisible="{Binding IsScroll}"
+                     Source="{Binding OpenPicture, Converter={x:Static conv:PictureConverter.Instance}}" />
+              <Border Classes="title-page-rule" IsVisible="{Binding !IsScroll}" />
               <StackPanel Classes="title-page">
                 <TextBlock Classes="title-page-top" Text="{Binding Look.TitleTop}" />
                 <TextBlock Classes="title-page-bottom" Text="{Binding Look.TitleBottom}" IsVisible="{Binding HasTitleBottom}" />
@@ -143,8 +146,8 @@
           <Panel x:Name="Cover" Classes="opening-cover">
             <Panel x:Name="CoverFront">
               <Image Classes="opening-front" Source="{Binding FrontPicture, Converter={x:Static conv:PictureConverter.Instance}}" />
-              <TextBlock Classes="front-title" Text="{Binding CoverTitle}" />
-              <TextBlock Classes="front-year" Text="{Binding Year}" />
+              <TextBlock Classes="front-title" Text="{Binding CoverTitle}" IsVisible="{Binding !IsScroll}" />
+              <TextBlock Classes="front-year" Text="{Binding Year}" IsVisible="{Binding !IsScroll}" />
             </Panel>
             <Border x:Name="CoverInside" Classes="endpaper" IsVisible="False">
               <Border Classes="endpaper-paper" />

@@ -151,10 +151,7 @@ public sealed class CardFrame : Decorator
         RoundedRect face = new(bounds.Deflate(edge / 2), Math.Max(0, radius - (edge / 2)));
 
         context.DrawRectangle(Background, null, face);
-        if (GrainBrush is { } grain)
-        {
-            context.DrawRectangle(grain, null, face);
-        }
+        GrainPainter.Paint(context, GrainBrush, face);
 
         if (BorderBrush is { } outer && edge > 0)
         {

@@ -46,7 +46,7 @@ public sealed class LibraryTests
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         IReadOnlyList<WorkTileViewModel> works = services.GetRequiredService<LibraryViewModel>().Works;
 
-        Assert.Equal(["heidelberg", "dordt", "calvyn-institusie"], works.Select(work => work.Reader.PackId));
+        Assert.Equal(["heidelberg", "dordt", "calvyn-institusie", "luther-stellings"], works.Select(work => work.Reader.PackId));
         Assert.All(works, work => Assert.NotEmpty(work.Reader.Passages));
 
         // The tests share one settings file, so open each work at its start rather than where an earlier test left it.
@@ -57,6 +57,10 @@ public sealed class LibraryTests
 
         Assert.Equal("Artikel 1", works[1].Reader.Passages[0].Label);
         Assert.Equal("Oorsig", works[2].Reader.Passages[0].Label);
+        Assert.Equal("Aanhef", works[3].Reader.Passages[0].Label);
+        Assert.Equal(
+            ["Aanhef", "Stellings 1 tot 25", "Stellings 26 tot 50", "Stellings 51 tot 75", "Stellings 76 tot 95"],
+            works[3].Reader.Sections);
         Assert.NotEmpty(works[1].Description);
     }
 
@@ -70,7 +74,10 @@ public sealed class LibraryTests
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         LibraryViewModel library = services.GetRequiredService<LibraryViewModel>();
 
-        Assert.Equal(["brown", "red", "black"], library.Works.Select(work => work.Look.Colour));
+        Assert.Equal(["brown", "red", "black", "scroll"], library.Works.Select(work => work.Look.Colour));
+        Assert.True(library.Works[3].IsScroll);
+        Assert.False(library.Works[0].IsScroll);
+        Assert.Equal("MDXVII", library.Works[3].Look.YearRoman);
         Assert.Equal("Dordtse Leerreëls", library.Works[1].CoverTitle);
         Assert.Equal("MDCXIX", library.Works[1].Look.YearRoman);
         Assert.Equal("avares://Berea.App/Assets/Library/shelf-red.webp", library.Works[1].ShelfPicture);

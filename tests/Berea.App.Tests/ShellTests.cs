@@ -133,8 +133,8 @@ public sealed class ShellTests
 
     /// <summary>
     /// A newer version brings the pop-up every time Berea opens: its version and download size, why Berea no longer
-    /// updates itself (Google Play's rules), and a button that opens the download page in the browser. Berea itself
-    /// downloads and installs nothing.
+    /// installs itself (Google Play's rules), and a button that downloads the new version's file in the browser.
+    /// Berea itself downloads and installs nothing.
     /// </summary>
     /// <returns>A task that finishes when the test is done.</returns>
     [AvaloniaFact]
@@ -157,9 +157,30 @@ public sealed class ShellTests
         Assert.Equal(Strings.Update_GoToPage, shell.NoticeActionLabel);
 
         shell.NoticeActCommand.Execute(null);
-        Assert.Equal([UpdateSource.TrialPage], links.Opened);
+        Assert.Equal([new Uri("https://example.test/b.apk")], links.Opened);
         Assert.Contains("9.9.9", shell.Settings.UpdateStatus, StringComparison.Ordinal);
         Assert.True(shell.Settings.IsUpdateAvailable);
+    }
+
+    /// <summary>
+    /// When the browser cannot open the new version's file, the download button opens the download page instead, so
+    /// the person always has a way to the new version.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task TheDownloadPageOpensWhenTheFileCannotAsync()
+    {
+        const string NewVersion = """
+            {"versionCode": 999999, "version": "9.9.9", "apkUrl": "https://example.test/b.apk",
+             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 28462521}
+            """;
+        RecordingLinks links = new(opens: false);
+        using ServiceProvider services = Build(NewVersion, links: links);
+        ShellViewModel shell = Seen(services);
+        await shell.StartAsync();
+
+        shell.NoticeActCommand.Execute(null);
+        Assert.Equal([new Uri("https://example.test/b.apk"), UpdateSource.TrialPage], links.Opened);
     }
 
     /// <summary>
@@ -289,7 +310,7 @@ public sealed class ShellTests
     /// <summary>
     /// A stand-in for the browser: remembers which pages would have been opened.
     /// </summary>
-    private sealed class RecordingLinks : ILinkOpener
+    private sealed class RecordingLinks(bool opens = true) : ILinkOpener
     {
         /// <summary>Gets the pages asked for, in order.</summary>
         public List<Uri> Opened { get; } = [];
@@ -298,7 +319,7 @@ public sealed class ShellTests
         public Task<bool> OpenAsync(Uri address)
         {
             Opened.Add(address);
-            return Task.FromResult(true);
+            return Task.FromResult(opens);
         }
     }
 }

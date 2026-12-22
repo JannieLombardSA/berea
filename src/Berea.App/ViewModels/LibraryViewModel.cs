@@ -129,8 +129,10 @@ public sealed partial class LibraryViewModel : ViewModelBase
     /// <returns>The book's look.</returns>
     private static ShelfBookSource LookOf(WorkSource work, int index, ShelfFile shelf)
     {
+        // A work with no entry of its own takes the leathers in turn; a scroll is never a pattern for a book.
+        List<ShelfBookSource> leathers = shelf.Books.Where(book => book.Colour != WorkTileViewModel.ScrollColour).ToList();
         return shelf.Books.FirstOrDefault(book => book.PackId == work.PackId)
-            ?? WorkTileViewModel.PlainLook(work.Title, work.PackId, shelf.Books[index % shelf.Books.Count]);
+            ?? WorkTileViewModel.PlainLook(work.Title, work.PackId, leathers[index % leathers.Count]);
     }
 
     /// <summary>
