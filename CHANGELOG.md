@@ -40,6 +40,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - The report form marks each choice with a round option mark, and names each empty required field where it is.
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
+### Fixed
+- Closing a book no longer shows the shelf for a moment before the book closes: the closing starts straight from
+  the title page.
+
 ### Changed
 - Berea no longer installs updates itself, on Android or Linux (Google Play's rules forbid it for apps on Play).
   0.4.0 is the last version delivered that way. The copy from GitHub checks for a new version every time it opens

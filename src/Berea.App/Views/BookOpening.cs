@@ -9,7 +9,9 @@
 //                       picture to the front-on one (a crossfade);
 //   open   450–1080 ms  the front cover swings open on the spine, showing the endpaper and the title page;
 //   zoom   1080–1480 ms the view moves into the title page until it fills the screen;
-//   reveal 1480–1700 ms the layer fades, uncovering the reader (closing: the layer fades in over the reader).
+//   reveal 1480–1700 ms the layer fades, uncovering the reader.
+// Closing plays from the full title page (1480 ms) back to the shelf: it starts at once from the title page, which
+// looks like the reader's page, so the shelf never shows before the book has closed onto it.
 // Behind the book is the shelf's own wall, so as the book lifts the rest of the shelf seems simply to fall away.
 // A tap on the layer skips to the end. With animations off (Instellings, or the system's setting), opening is a
 // short fade from the title page to the reader, and closing shows nothing.
@@ -219,7 +221,7 @@ internal sealed class BookOpening
         {
             pose = zoomed;
             turn = OpenAngle;
-            layerOpacity = 1 - Math.Clamp((moment - ZoomEnd) / (Total - ZoomEnd), 0, 1);
+            layerOpacity = _closing ? 1 : 1 - Math.Clamp((moment - ZoomEnd) / (Total - ZoomEnd), 0, 1);
         }
 
         _book.RenderTransform = new MatrixTransform(
@@ -298,7 +300,8 @@ internal sealed class BookOpening
             return ZoomEnd;
         }
 
-        return _closing ? Total : 0;
+        // Closing starts from the full title page, not from the reveal: the reader is already gone.
+        return _closing ? ZoomEnd : 0;
     }
 
     /// <summary>
@@ -348,7 +351,7 @@ internal sealed class BookOpening
         }
         else
         {
-            moment = _closing ? Total - elapsed : elapsed;
+            moment = _closing ? ZoomEnd - elapsed : elapsed;
             finished = _closing ? moment <= 0 : moment >= Total;
         }
 
