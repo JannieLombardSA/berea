@@ -41,12 +41,13 @@ On Kubuntu or another Linux:
 
 ## Sending a change
 
-1. Make a branch from `main`.
-2. Keep the change small and about one thing.
-3. Comment the code as `docs/STANDARD.md` section 6 requires; the build refuses undocumented public members.
-4. Run `dotnet format`, `dotnet build` and `dotnet test`.
-5. Add a line under *Unreleased* in `CHANGELOG.md`.
-6. Open a pull request saying what changed and why.
+1. Read [`HANDBOOK.md`](HANDBOOK.md): where things are, the recipes for the common jobs, and the traps.
+2. Make a branch from `main`.
+3. Keep the change small and about one thing.
+4. Comment the code as `docs/STANDARD.md` section 6 requires; the build refuses undocumented public members.
+5. Run `dotnet format`, `dotnet build` and `dotnet test`.
+6. Add a line under *Unreleased* in `CHANGELOG.md`.
+7. Open a pull request saying what changed and why.
 
 ## Reporting a problem in a text
 

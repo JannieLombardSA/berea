@@ -235,6 +235,18 @@ Any part that is not obvious gets a comment.
 - **Nothing hard-coded that belongs in a file.** Words go in the words files,
   colours and sizes in the style file, texts in content packs, and lists that
   change in data files.
+- **Validate once, at the source.** Input is checked where it enters the code:
+  the view model that reads what the person typed, or the loader that reads a
+  file or a download. Code that receives values already checked trusts them
+  and does not check them again. If raw input can reach a method by more than
+  one route, each route that takes it in is a source and checks it.
+- **What a device has saved keeps working.** A new version must open whatever
+  an older one saved. A new setting gets a default that matches how Berea
+  behaved before it existed; a stored name never changes, even when the code's
+  name does (the guide is still stored as `tutorialSeen`); nothing is removed
+  while an older version could still write it. Packs follow the same rule
+  through their schema number (section 10), and a published pack's ids and
+  source references never change, because bookmarks are keyed by them.
 
 **Checked against the two architecture guides Jan named (21 Dec 2026):** the
 Avalonia guide *Architecture* (v11 docs, "Building cross-platform

@@ -20,7 +20,8 @@ tells you when a new version is out; download it from the
 
 ## For contributors
 
-- [`docs/STANDARD.md`](docs/STANDARD.md): how code, texts and releases are done. Read it first.
+- [`HANDBOOK.md`](HANDBOOK.md): where things are, the common jobs step by step, and the traps. Start here.
+- [`docs/STANDARD.md`](docs/STANDARD.md): how code, texts and releases are done, in full.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to set up, build and send a change.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed in each release.
 

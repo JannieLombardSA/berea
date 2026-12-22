@@ -29,11 +29,16 @@
 
 name: CI
 
+# A push that changes only Markdown, the docs or the feedback relay (deployed by hand) does not build: every
+# build on main publishes a trial, and testers would be told of a new version that is no different. Tags always
+# build (GitHub does not apply path filters to tags).
 on:
   push:
     branches: [main]
     tags: ['v*']
+    paths-ignore: ['**.md', 'docs/**', 'relay/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'relay/**']
 
 # Read-only by default; only the release job may write.
 permissions:
