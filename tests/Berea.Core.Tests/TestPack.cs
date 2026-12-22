@@ -34,12 +34,19 @@ internal static class TestPack
     /// Write the test work to a new pack file in a new temporary folder.
     /// </summary>
     /// <returns>The full path of the pack file.</returns>
-    public static string Write()
+    public static string Write() => Write(Source);
+
+    /// <summary>
+    /// Write a work to a new pack file in a new temporary folder.
+    /// </summary>
+    /// <param name="source">The work to write.</param>
+    /// <returns>The full path of the pack file.</returns>
+    public static string Write(PackSource source)
     {
         string folder = Path.Combine(Path.GetTempPath(), "berea-tests-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
-        string path = Path.Combine(folder, "toets-1.0.0" + PackLibrary.PackExtension);
-        PackWriter.Write(Source, path);
+        string path = Path.Combine(folder, source.Id + "-" + source.Version + PackLibrary.PackExtension);
+        PackWriter.Write(source, path);
         return path;
     }
 }

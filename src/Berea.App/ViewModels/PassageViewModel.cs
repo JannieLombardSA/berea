@@ -61,7 +61,7 @@ public sealed partial class PassageViewModel : ViewModelBase
             }
         });
         WorkTitle = workTitle;
-        Label = string.Format(CultureInfo.CurrentCulture, QuestionFormat, passage.Number);
+        Label = LabelOf(passage);
         Section = passage.Section;
         Question = passage.QuestionAf;
         Answer = passage.AnswerAf;
@@ -81,8 +81,14 @@ public sealed partial class PassageViewModel : ViewModelBase
     /// <summary>Gets the work's title.</summary>
     public string WorkTitle { get; }
 
-    /// <summary>Gets the label, e.g. "Vraag 3".</summary>
+    /// <summary>Gets the label, e.g. "Vraag 3" or "Artikel 7".</summary>
     public string Label { get; }
+
+    /// <summary>Gets a value indicating whether the passage has a question (a catechism) above its text.</summary>
+    public bool HasQuestion => Question.Length > 0;
+
+    /// <summary>Gets a value indicating whether the English source has a question above its text.</summary>
+    public bool HasQuestionEn => QuestionEn.Length > 0;
 
     /// <summary>Gets the section, e.g. "Sondag 2".</summary>
     public string Section { get; }
@@ -115,6 +121,20 @@ public sealed partial class PassageViewModel : ViewModelBase
     public string ShareText { get; }
 
     /// <summary>
+    /// What a passage is called: its own label from the pack, or "Vraag" and its number for a catechism, whose
+    /// packs have no labels.
+    /// </summary>
+    /// <param name="passage">The passage.</param>
+    /// <returns>The label, e.g. "Vraag 3" or "Artikel 7".</returns>
+    public static string LabelOf(Passage passage)
+    {
+        ArgumentNullException.ThrowIfNull(passage);
+        return passage.LabelAf.Length > 0
+            ? passage.LabelAf
+            : string.Format(CultureInfo.CurrentCulture, QuestionFormat, passage.Number);
+    }
+
+    /// <summary>
     /// Show or hide the English source.
     /// </summary>
     [RelayCommand]
@@ -133,14 +153,20 @@ public sealed partial class PassageViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Build the shared text: question in bold, the answer, the source in italics, then Berea's name.
+    /// Build the shared text: the label and question in bold, the text, the source in italics, then Berea's name.
     /// </summary>
     /// <param name="passage">The passage.</param>
     /// <returns>The text, e.g. "*Vraag 3: Waaruit ken jy jou ellende?*\n\nUit die wet van God. …".</returns>
     private string BuildShareText(Passage passage)
     {
         StringBuilder text = new();
-        text.Append('*').Append(Label).Append(": ").Append(Question).Append("*\n\n");
+        text.Append('*').Append(Label);
+        if (HasQuestion)
+        {
+            text.Append(": ").Append(Question);
+        }
+
+        text.Append("*\n\n");
         text.Append(Answer).Append("\n\n");
         text.Append('_').Append(WorkTitle).Append(", ").Append(Section).Append("_\n");
         if (passage.ScriptureRefs.Count > 0)

@@ -115,4 +115,53 @@ public sealed class PackTests
         Assert.Contains(1, found);
         Assert.Contains(2, found);
     }
+
+    /// <summary>
+    /// A passage's own label (such as "Artikel 3") and the work's description and place in the library come back
+    /// out of a pack exactly as they went in; a passage written without a label reads back as an empty one.
+    /// </summary>
+    [Fact]
+    public void LabelsDescriptionAndOrderRoundTrip()
+    {
+        PackSource source = TestPack.Source with
+        {
+            DescriptionAf = "’n Toetsbeskrywing.",
+            Order = 2,
+            Passages = [TestPack.Source.Passages[0] with { LabelAf = "Artikel 1" }, TestPack.Source.Passages[1]],
+        };
+        using ContentPack pack = ContentPack.Open(TestPack.Write(source));
+        Assert.Equal("’n Toetsbeskrywing.", pack.DescriptionAf);
+        Assert.Equal(2, pack.Order);
+        Assert.Equal("Artikel 1", pack.ReadPassages()[0].LabelAf);
+        Assert.Equal(string.Empty, pack.ReadPassages()[1].LabelAf);
+    }
+
+    /// <summary>
+    /// The Heidelberg pack in the app is still the older schema 2 file (packs are copied to a phone once, by file
+    /// name); it must open in this app with empty labels and no place in the library order.
+    /// </summary>
+    [Fact]
+    public void OlderSchemaPackStillOpens()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-1.0.0.berea");
+        using ContentPack pack = ContentPack.Open(path);
+        Assert.All(pack.ReadPassages(), passage => Assert.Equal(string.Empty, passage.LabelAf));
+        Assert.Equal(int.MaxValue, pack.Order);
+    }
+
+    /// <summary>
+    /// The Dordt pack holds all five Heads, every article and every rejection (93 passages), each with its own
+    /// label and a source reference that no other passage in the pack shares (bookmarks are keyed by it).
+    /// </summary>
+    [Fact]
+    public void DordtPackHasEveryArticleAndRejection()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "dordt-1.0.0.berea");
+        using ContentPack pack = ContentPack.Open(path);
+        IReadOnlyList<Passage> passages = pack.ReadPassages();
+        Assert.Equal(93, passages.Count);
+        Assert.Equal(59, passages.Count(passage => passage.LabelAf.StartsWith("Artikel ", StringComparison.Ordinal)));
+        Assert.Equal(34, passages.Count(passage => passage.LabelAf.StartsWith("Verwerping ", StringComparison.Ordinal)));
+        Assert.Equal(passages.Count, passages.Select(passage => passage.SourceRef).Distinct().Count());
+    }
 }

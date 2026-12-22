@@ -22,7 +22,7 @@
   <data name="Search_Placeholder" xml:space="preserve"><value>Search, for example comfort or grace</value><comment>Search box hint.</comment></data>
   <data name="Search_Hint" xml:space="preserve"><value>Search in Afrikaans or English. The start of a word is enough.</value><comment>Shown before the first search.</comment></data>
   <data name="Search_NoResults" xml:space="preserve"><value>Nothing found. Try another word, or just the start of a word.</value><comment>Shown when a search finds nothing.</comment></data>
-  <data name="Search_ResultTitle" xml:space="preserve"><value>Question {0} · {1}</value><comment>{0} = question number, {1} = title of the work.</comment></data>
+  <data name="Search_ResultTitle" xml:space="preserve"><value>{0} · {1}</value><comment>{0} = the passage, e.g. Vraag 1 or Artikel 7; {1} = title of the work.</comment></data>
   <data name="Search_FoundInEnglish" xml:space="preserve"><value>Found in the English</value><comment>Badge on a result matched in the English source.</comment></data>
   <data name="Search_ShowAll" xml:space="preserve"><value>Show all</value><comment>Expands a search result.</comment></data>
   <data name="Search_ShowLess" xml:space="preserve"><value>Show less</value><comment>Collapses a search result.</comment></data>

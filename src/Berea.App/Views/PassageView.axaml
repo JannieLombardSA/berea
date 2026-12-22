@@ -16,9 +16,9 @@
              x:DataType="vm:PassageViewModel">
   <StackPanel Spacing="6">
     <!-- Afrikaans, and English when asked for: one under the other, or side by side on a wide window (style file). -->
-    <UniformGrid Classes="languages">
+    <controls:LanguagesPanel Classes="languages">
     <StackPanel Spacing="6">
-    <TextBlock Classes="title reveal" Text="{Binding Question}" />
+    <TextBlock Classes="title reveal" Text="{Binding Question}" IsVisible="{Binding HasQuestion}" />
     <!-- The answer opens with a large red initial (Controls/InitialTextBlock). -->
     <controls:InitialTextBlock Classes="body reveal late" Paragraph="{Binding Answer}" Margin="0,8,0,0" />
 
@@ -36,10 +36,10 @@
 
     <StackPanel Classes="english" IsVisible="{Binding ShowEnglish}" Spacing="6">
       <TextBlock Classes="label" Text="{x:Static res:Strings.Card_EnglishLabel}" />
-      <TextBlock Classes="english" Text="{Binding QuestionEn}" />
+      <TextBlock Classes="english" Text="{Binding QuestionEn}" IsVisible="{Binding HasQuestionEn}" />
       <TextBlock Classes="english" Text="{Binding AnswerEn}" />
     </StackPanel>
-    </UniformGrid>
+    </controls:LanguagesPanel>
 
     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
       <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"

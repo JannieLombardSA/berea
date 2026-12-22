@@ -2,6 +2,23 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 8,
+      "af": [
+        "Alfa 2 (weergawe 0.3.0).",
+        "Die Dordtse Leerreëls is nou in Berea: al vyf hoofstukke, elke artikel en elke verwerping van dwalinge, in Berea se eie Afrikaans met die Engelse bron en die Skrifverwysings.",
+        "Calvyn se Institusie: die oorsig van Boek 1 en hoofstukke 1 tot 3, in Johann Snyman se Afrikaanse vertaling. Sien jy ’n fout, meld dit asseblief aan.",
+        "Die Biblioteek het nou ’n teël vir elke werk, en elke werk onthou waar jy gebly het. Soek en Boekmerke werk oor al die werke heen.",
+        "Die groot spasie onder die Engelse teks is weg (probleem #8)."
+      ],
+      "en": [
+        "Alpha 2 (version 0.3.0).",
+        "The Canons of Dort are now in Berea: all five heads, every article and every rejection of errors, in Berea's own Afrikaans with the English source and the Scripture references.",
+        "Calvin's Institutes: the summary of Book 1 and chapters 1 to 3, in Johann Snyman's Afrikaans translation. If you see a mistake, please report it.",
+        "The Library now has a tile for each work, and each work remembers where you stopped. Search and Bookmarks work across all the works.",
+        "The large gap under the English text is gone (issue #8)."
+      ]
+    },
+    {
       "id": 7,
       "af": [
         "Alfa 1 (weergawe 0.2.0): die eerste weergawe vir toetsers.",

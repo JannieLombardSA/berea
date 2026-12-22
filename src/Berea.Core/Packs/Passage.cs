@@ -15,6 +15,7 @@ namespace Berea.Core.Packs;
 /// <param name="SourceRef">Where the English is found in its source edition.</param>
 /// <param name="NoteAf">The editorial note in Afrikaans, kept apart from the text; null when there is none.</param>
 /// <param name="ScriptureRefs">The Scripture references, e.g. <c>Rom. 3:20</c>; empty when there are none.</param>
+/// <param name="LabelAf">What the passage is called, e.g. <c>Artikel 7</c>; empty for a catechism's questions.</param>
 public sealed record Passage(
     long Id,
     int Number,
@@ -25,4 +26,5 @@ public sealed record Passage(
     string AnswerEn,
     string SourceRef,
     string? NoteAf,
-    IReadOnlyList<string> ScriptureRefs);
+    IReadOnlyList<string> ScriptureRefs,
+    string LabelAf = "");

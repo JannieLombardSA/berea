@@ -18,7 +18,7 @@ namespace Berea.App.ViewModels;
 public sealed partial class SearchResultViewModel : ViewModelBase
 {
     /// <summary>
-    /// The words-file pattern for a result's heading, e.g. "Vraag {0} · {1}", read once.
+    /// The words-file pattern for a result's heading, e.g. "{0} · {1}", read once.
     /// </summary>
     private static readonly CompositeFormat TitleFormat = CompositeFormat.Parse(Strings.Search_ResultTitle);
 
@@ -38,7 +38,9 @@ public sealed partial class SearchResultViewModel : ViewModelBase
     {
         ArgumentNullException.ThrowIfNull(hit);
         Number = hit.Passage.Number;
-        Title = string.Format(CultureInfo.CurrentCulture, TitleFormat, hit.Passage.Number, hit.PackTitle);
+        PackId = hit.PackId;
+        Title = string.Format(CultureInfo.CurrentCulture, TitleFormat, PassageViewModel.LabelOf(hit.Passage),
+            hit.PackTitle);
         Question = hit.MarkedQuestion;
         Snippet = hit.Snippet;
         FoundInEnglish = hit.Language == SearchLanguage.English;
@@ -47,6 +49,9 @@ public sealed partial class SearchResultViewModel : ViewModelBase
 
     /// <summary>Gets the passage's number, e.g. 1 for the Catechism's first question.</summary>
     public int Number { get; }
+
+    /// <summary>Gets the pack the passage comes from, e.g. <c>heidelberg</c>.</summary>
+    public string PackId { get; }
 
     /// <summary>Gets the result's heading, e.g. "Vraag 1 · Die Heidelbergse Kategismus (1563)".</summary>
     public string Title { get; }

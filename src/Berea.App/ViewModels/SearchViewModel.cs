@@ -120,7 +120,8 @@ public sealed partial class SearchViewModel(SearchService search, Bookmarks book
         }
 
         // After a tapped question: its answer goes first, already open.
-        SearchResultViewModel? answer = Results.FirstOrDefault(r => r.Number == _openNumber);
+        SearchResultViewModel? answer = Results.FirstOrDefault(
+            r => r.PackId == CatechismSource.PackId && r.Number == _openNumber);
         _openNumber = null;
         if (answer is not null)
         {

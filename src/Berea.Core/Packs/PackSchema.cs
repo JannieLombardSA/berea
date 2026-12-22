@@ -1,5 +1,7 @@
-// PACK SCHEMA: the tables inside a content pack (.berea file), version 2.
+// PACK SCHEMA: the tables inside a content pack (.berea file), version 3.
 // Version 2 added the Scripture references of each passage (passages.scripture_refs).
+// Version 3 added each passage's own label (passages.label_af, e.g. "Artikel 7"), so works other than a
+// catechism can say what their passages are called.
 // A pack is a read-only SQLite file built by tools/Berea.PackBuilder; the app never writes to it.
 
 namespace Berea.Core.Packs;
@@ -17,12 +19,15 @@ public static class PackSchema
     /// <summary>
     /// The highest pack schema version this build of the app can read.
     /// </summary>
-    public const int CurrentVersion = 2;
+    public const int CurrentVersion = 3;
 
     /// <summary>
     /// The first schema version with <c>passages.scripture_refs</c>. Older packs are still read, without references.
     /// </summary>
     public const int FirstWithScriptureRefs = 2;
+
+    /// <summary>The first schema version whose passages have their own label (<c>passages.label_af</c>).</summary>
+    public const int FirstWithLabels = 3;
 
     /// <summary>
     /// What separates the Scripture references inside <c>passages.scripture_refs</c>, e.g. <c>Rom. 3:20; Gal. 3:10</c>.
@@ -57,7 +62,8 @@ public static class PackSchema
             question_en TEXT    NOT NULL,
             answer_en   TEXT    NOT NULL,
             source_ref  TEXT    NOT NULL,
-            scripture_refs TEXT NOT NULL DEFAULT ''
+            scripture_refs TEXT NOT NULL DEFAULT '',
+            label_af    TEXT    NOT NULL DEFAULT ''
         );
 
         CREATE TABLE notes (

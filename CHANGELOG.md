@@ -9,6 +9,14 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Alpha 2 (0.3.0). The Canons of Dort (1619): all five heads, the 59 articles and the 34 rejections of errors, in
+  Berea's own Afrikaans translated from the Latin of 1619 and checked against the English and an Afrikaans
+  translation for meaning; references only where the sources print them, never Bible text.
+- Calvin's Institutes, Book 1: the Argument and chapters 1-3, in Johann Snyman's Afrikaans translation from
+  Beveridge's English (1845), used with his permission; each section opens with Calvin's own one-line topic.
+- The Biblioteek shows a tile for every work, each with its own reader that remembers its own place; search results
+  and bookmarks cover every work. Packs are schema 3: a passage carries its own label ("Artikel 3",
+  "Verwerping 2", "Afdeling 1"), a work its description and its place in the library. Older packs still open.
 - Alpha 1 (0.2.0). The whole Heidelberg Catechism (Q1–129, Sondag 1–52) in Berea's own Afrikaans, with the
   public-domain English and the Catechism's references; where it quotes Scripture at length (Q77, 92, 119) the
   Afrikaans gives the content and the reference, not Bible text.
@@ -66,6 +74,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
   inside the app through the trial channel.
 
 ### Fixed
+- Issue #8: a large empty space under the English text on a phone. Afrikaans and English now each take only the
+  height of their own text (`Controls/LanguagesPanel`), side by side on wide windows as before.
+- The Biblioteek's tiles are all as tall as the tallest in their row, so the gaps between them are even.
+- A long chapter name in a card's top line wraps instead of running past the card's edge.
 - Report and Suggest send to Berea's own relay ("Berea terugvoer", Apps Script), now deployed and in the app.
 - Feedback no longer goes to another project's relay: Berea has its own (`relay/berea-relay.gs`) with its own key.
   Until its address is in the app, Stuur says this version cannot send feedback yet.

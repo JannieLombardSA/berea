@@ -517,8 +517,12 @@
     <Setter Property="Columns" Value="1" />
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
-  <!-- Every tile in a row or column of tiles is as tall as the tallest, so they line up evenly at any width. -->
-  <Style Selector="UniformGrid.tiles > Button.tile">
+  <!--
+    Every tile fills the space its grid gives it, so tiles in a row or column are all as tall as the tallest and
+    line up evenly at any width. Set on every tile, not through the grid: the works' tiles come from a list
+    template, and a style only finds a template's controls through the list, not through the grid that holds them.
+  -->
+  <Style Selector="Button.tile">
     <Setter Property="VerticalAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Top" />
   </Style>
@@ -563,8 +567,8 @@
     <Setter Property="Margin" Value="12,0,0,10" />
   </Style>
   <!-- Afrikaans and English: one under the other, unless the window is wide enough for both side by side. -->
-  <Style Selector="UniformGrid.languages">
-    <Setter Property="Columns" Value="1" />
+  <Style Selector="controls|LanguagesPanel.languages">
+    <Setter Property="SideBySide" Value="False" />
   </Style>
   <Style Selector="StackPanel.english">
     <Setter Property="Margin" Value="0,8,0,0" />
@@ -898,8 +902,8 @@
     <Style Selector="controls|CardFrame.card.bilingual">
       <Setter Property="MaxWidth" Value="{StaticResource BilingualMaxWidth}" />
     </Style>
-    <Style Selector="controls|CardFrame.bilingual UniformGrid.languages">
-      <Setter Property="Columns" Value="2" />
+    <Style Selector="controls|CardFrame.bilingual controls|LanguagesPanel.languages">
+      <Setter Property="SideBySide" Value="True" />
     </Style>
     <Style Selector="controls|CardFrame.bilingual StackPanel.english">
       <Setter Property="Margin" Value="28,0,0,0" />

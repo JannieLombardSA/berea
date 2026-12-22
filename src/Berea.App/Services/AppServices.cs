@@ -108,6 +108,7 @@ public static class AppServices
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadNotes());
         services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));
+        services.AddSingleton(provider => WorksFile.From(provider.GetRequiredService<PackLibrary>()));
         services.AddSingleton(provider => new DailyFeedPlanner(
             provider.GetRequiredService<CatechismSource>().Passages,
             provider.GetRequiredService<FeedContent>(),

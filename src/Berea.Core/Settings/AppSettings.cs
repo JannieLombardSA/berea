@@ -70,10 +70,17 @@ public enum ThemeChoice
 /// <param name="Motion">Whether to animate.</param>
 /// <param name="TextSize">How large to draw the text.</param>
 /// <param name="Bookmarks">The marked passages' keys, the most recently marked first; null before any.</param>
-/// <param name="GuideSeen">Whether the first-start step-by-step guide has been finished or skipped. Stored under its earlier name, "tutorialSeen", so nobody who has seen it gets it again.</param>
+/// <param name="GuideSeen">
+/// Whether the first-start step-by-step guide has been finished or skipped. Stored under its earlier name,
+/// "tutorialSeen", so nobody who has seen it gets it again.
+/// </param>
 /// <param name="Theme">Light, dark, or the device's own setting.</param>
 /// <param name="NotesSeen">The newest "what changed" note already shown; 0 before any.</param>
 /// <param name="CatechismSection">The Sondag the reader had open last, e.g. "Sondag 3"; null before any reading.</param>
+/// <param name="ReadingPlaces">
+/// For every other work, the section its reader had open last, by the work's pack id, e.g.
+/// <c>dordt</c> → <c>Hoofstuk 2</c>; null before any reading. (The Catechism keeps its own setting above.)
+/// </param>
 public sealed record AppSettings(
     LanguageChoice Language = LanguageChoice.Afrikaans,
     MotionChoice Motion = MotionChoice.FollowSystem,
@@ -82,4 +89,5 @@ public sealed record AppSettings(
     IReadOnlyList<string>? Bookmarks = null,
     [property: JsonPropertyName("tutorialSeen")] bool GuideSeen = false,
     ThemeChoice Theme = ThemeChoice.FollowSystem,
-    int NotesSeen = 0);
+    int NotesSeen = 0,
+    IReadOnlyDictionary<string, string>? ReadingPlaces = null);

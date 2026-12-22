@@ -1,5 +1,6 @@
-// BIBLIOTEEK: the way deeper. The home page lists what can be read; from there the Catechism reader (Sondag by
-// Sondag), the Persone gallery and the reader's bookmarks open inside the same tab, with a back button.
+// BIBLIOTEEK: the way deeper. The home page lists what can be read: one tile per work (the Catechism, the
+// Dordtse Leerreëls, Calvin), the reader's bookmarks and the Persone gallery. Each opens inside the same tab, with a
+// back button.
 
 using Berea.App.Feed;
 using Berea.App.Services;
@@ -22,24 +23,30 @@ public sealed partial class LibraryViewModel : ViewModelBase
     /// <summary>
     /// Create the library.
     /// </summary>
-    /// <param name="catechism">The Catechism.</param>
+    /// <param name="works">Every installed work.</param>
     /// <param name="people">The Persone profiles.</param>
-    /// <param name="settings">Where the reading position is kept.</param>
+    /// <param name="settings">Where the reading positions are kept.</param>
     /// <param name="bookmarks">The marked passages.</param>
-    public LibraryViewModel(CatechismSource catechism, PeopleFile people, SettingsStore settings, Bookmarks bookmarks)
+    public LibraryViewModel(WorksFile works, PeopleFile people, SettingsStore settings, Bookmarks bookmarks)
     {
-        ArgumentNullException.ThrowIfNull(catechism);
+        ArgumentNullException.ThrowIfNull(works);
         ArgumentNullException.ThrowIfNull(people);
-        CatechismTitle = catechism.Title;
-        Reader = new ReaderViewModel(catechism, settings, bookmarks);
-        Bookmarks = new BookmarksViewModel(catechism, bookmarks);
+        ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(bookmarks);
+        Works = [.. works.All.Select(work => new WorkTileViewModel(new ReaderViewModel(work, settings, bookmarks), Open))];
+
+        // The Catechism's reader is the one the feed and the guide open; an empty one stands in if it is missing.
+        WorkSource none = new(CatechismSource.PackId, string.Empty, string.Empty, []);
+        Reader = Works.FirstOrDefault(tile => tile.Reader.PackId == CatechismSource.PackId)?.Reader
+            ?? new ReaderViewModel(none, settings, bookmarks);
+        Bookmarks = new BookmarksViewModel(works, bookmarks);
         People = new PeopleViewModel(people, OpenPerson);
     }
 
-    /// <summary>Gets the Catechism's title, shown on the home page.</summary>
-    public string CatechismTitle { get; }
+    /// <summary>Gets one tile per work for the home page, the Catechism first.</summary>
+    public IReadOnlyList<WorkTileViewModel> Works { get; }
 
-    /// <summary>Gets the Catechism reader.</summary>
+    /// <summary>Gets the Catechism reader, which the feed opens at a Sondag.</summary>
     public ReaderViewModel Reader { get; }
 
     /// <summary>Gets the bookmarks page.</summary>
@@ -71,11 +78,13 @@ public sealed partial class LibraryViewModel : ViewModelBase
         Page = person is null ? People : new PersonViewModel(person);
     }
 
-    /// <summary>Open the reader where the user last was.</summary>
-    [RelayCommand]
-    private void OpenReader()
+    /// <summary>
+    /// Open a work's reader where the user last was.
+    /// </summary>
+    /// <param name="reader">The work's reader.</param>
+    private void Open(ReaderViewModel reader)
     {
-        Page = Reader;
+        Page = reader;
     }
 
     /// <summary>Open the bookmarks, read afresh.</summary>

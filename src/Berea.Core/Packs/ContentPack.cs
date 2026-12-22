@@ -32,14 +32,21 @@ public sealed class ContentPack : IDisposable
     {
         _connection = connection;
         string references = schema >= PackSchema.FirstWithScriptureRefs ? "p.scripture_refs" : "''";
+        string label = schema >= PackSchema.FirstWithLabels ? "p.label_af" : "''";
         _passageColumns = "p.id, p.number, p.section, p.question_af, p.answer_af, p.question_en, p.answer_en, "
-            + "p.source_ref, " + references + ", n.text_af "
+            + "p.source_ref, " + references + ", n.text_af, " + label + " "
             + "FROM passages p LEFT JOIN notes n ON n.passage_id = p.id";
         Id = info["id"];
         Version = info["version"];
         TitleAf = info["title_af"];
         EnglishSource = info["english_source"];
         Licence = info["licence"];
+
+        // Packs older than Alpha 2 have neither; a missing order puts the work after those that have one.
+        DescriptionAf = info.GetValueOrDefault("description_af", string.Empty);
+        Order = info.TryGetValue("order", out string? order)
+            ? int.Parse(order, CultureInfo.InvariantCulture)
+            : int.MaxValue;
     }
 
     /// <summary>Gets the work's stable identifier, e.g. <c>heidelberg</c>.</summary>
@@ -56,6 +63,12 @@ public sealed class ContentPack : IDisposable
 
     /// <summary>Gets the licence or permission under which the pack is distributed.</summary>
     public string Licence { get; }
+
+    /// <summary>Gets one line about the work for the library's home page; empty when the pack has none.</summary>
+    public string DescriptionAf { get; }
+
+    /// <summary>Gets where the work stands in the library; lower comes first.</summary>
+    public int Order { get; }
 
     /// <summary>
     /// Open a content pack read-only and check that this version of Berea can read it.
@@ -217,7 +230,8 @@ public sealed class ContentPack : IDisposable
             reader.GetString(6),
             reader.GetString(7),
             reader.IsDBNull(9) ? null : reader.GetString(9),
-            SplitReferences(reader.GetString(8)));
+            SplitReferences(reader.GetString(8)),
+            reader.GetString(10));
     }
 
     /// <summary>

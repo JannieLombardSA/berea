@@ -13,11 +13,13 @@
              x:DataType="vm:PassageViewModel">
   <controls:CardFrame Classes="card revealed" Classes.bilingual="{Binding ShowEnglish}">
     <StackPanel Spacing="6">
-      <StackPanel Orientation="Horizontal" Spacing="10">
-        <TextBlock Classes="label" Text="{Binding Section}" />
-        <TextBlock Classes="label" Text="·" />
-        <TextBlock Classes="label" Text="{Binding Label}" />
-      </StackPanel>
+      <!-- Where the passage stands, e.g. "Sondag 2 · Vraag 3". One wrapping line of text, so a long chapter name
+           (Calvin's) runs onto a second line instead of past the card's edge. -->
+      <TextBlock Classes="label" TextWrapping="Wrap">
+        <Run Text="{Binding Section}" />
+        <Run Text="  ·  " />
+        <Run Text="{Binding Label}" />
+      </TextBlock>
       <views:PassageView />
     </StackPanel>
   </controls:CardFrame>

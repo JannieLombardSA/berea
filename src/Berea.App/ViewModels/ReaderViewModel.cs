@@ -1,5 +1,6 @@
-// READER: the Catechism Sondag by Sondag, with the English source, the Scripture references and the notes. Berea
-// remembers the Sondag that was open last, so the reader carries on where the user left off.
+// READER: one work section by section (the Catechism Sondag by Sondag, the Dordtse Leerreëls chapter by chapter),
+// with the English source, the Scripture references and the notes. Berea remembers the section that was open last
+// in every work, so each reader carries on where the user left off.
 
 using System.Globalization;
 using System.Text;
@@ -13,7 +14,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace Berea.App.ViewModels;
 
 /// <summary>
-/// The Catechism reader.
+/// The reader of one work.
 /// </summary>
 public sealed partial class ReaderViewModel : ViewModelBase
 {
@@ -23,63 +24,74 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// <summary>"{0} van {1}", prepared once.</summary>
     private static readonly CompositeFormat PositionFormat = CompositeFormat.Parse(Strings.Feed_Position);
 
-    /// <summary>The Catechism's passages, grouped by Sondag in order.</summary>
+    /// <summary>The work's passages, grouped by section in order.</summary>
     private readonly List<IGrouping<string, Passage>> _sections;
 
-    /// <summary>The Catechism's title.</summary>
+    /// <summary>The work's title.</summary>
     private readonly string _title;
+
+    /// <summary>The pack the work comes from, which also names its reading place in the settings.</summary>
+    private readonly string _packId;
 
     /// <summary>Where the reading position is kept.</summary>
     private readonly SettingsStore _settings;
 
-    /// <summary>Gets or sets the index of the Sondag being read.</summary>
+    /// <summary>Gets or sets the index of the section being read.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Section), nameof(Position))]
     [NotifyCanExecuteChangedFor(nameof(PreviousCommand), nameof(NextCommand))]
     private int _index;
 
     /// <summary>
-    /// Create the reader at the Sondag read last.
+    /// Create the reader at the section read last.
     /// </summary>
-    /// <param name="catechism">The Catechism.</param>
+    /// <param name="work">The work to read.</param>
     /// <param name="settings">Where the reading position is kept.</param>
     /// <param name="bookmarks">The marked passages.</param>
-    public ReaderViewModel(CatechismSource catechism, SettingsStore settings, Bookmarks bookmarks)
+    public ReaderViewModel(WorkSource work, SettingsStore settings, Bookmarks bookmarks)
     {
+        ArgumentNullException.ThrowIfNull(work);
+        ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(bookmarks);
         _bookmarks = bookmarks;
-        ArgumentNullException.ThrowIfNull(catechism);
-        ArgumentNullException.ThrowIfNull(settings);
-        _title = catechism.Title;
+        _title = work.Title;
+        _packId = work.PackId;
+        Description = work.Description;
         _settings = settings;
-        _sections = catechism.Passages.GroupBy(passage => passage.Section).ToList();
-        _index = Math.Max(0, IndexOf(settings.Load().CatechismSection));
+        _sections = work.Passages.GroupBy(passage => passage.Section).ToList();
+        _index = Math.Max(0, IndexOf(PlaceIn(settings.Load())));
         _passages = MakePassages();
     }
 
-    /// <summary>Gets the Catechism's title.</summary>
+    /// <summary>Gets the pack the work comes from, e.g. <c>dordt</c>.</summary>
+    public string PackId => _packId;
+
+    /// <summary>Gets the work's title.</summary>
     public string Title => _title;
 
-    /// <summary>Gets the Sondag being read, e.g. "Sondag 3"; empty if the Catechism is missing.</summary>
+    /// <summary>Gets one line about the work, for its tile in the library; empty when there is none.</summary>
+    public string Description { get; }
+
+    /// <summary>Gets the section being read, e.g. "Sondag 3"; empty if the work has no passages.</summary>
     public string Section => _sections.Count == 0 ? string.Empty : _sections[Index].Key;
 
-    /// <summary>Gets every Sondag's name in order, for the list beside the text on wide windows.</summary>
+    /// <summary>Gets every section's name in order, for the list beside the text on wide windows.</summary>
     public IReadOnlyList<string> Sections => _sections.Select(section => section.Key).ToList();
 
     /// <summary>Gets the position, e.g. "3 van 6".</summary>
     public string Position => string.Format(CultureInfo.CurrentCulture, PositionFormat, Index + 1, _sections.Count);
 
     /// <summary>
-    /// Gets the Sondag's questions and answers. Made once per Sondag (when the Sondag changes), so the screen and
-    /// anything else asking get the same passages, and nothing is rebuilt each time the list is read.
+    /// Gets the section's passages. Made once per section (when the section changes), so the screen and anything
+    /// else asking get the same passages, and nothing is rebuilt each time the list is read.
     /// </summary>
     [ObservableProperty]
     private IReadOnlyList<PassageViewModel> _passages = [];
 
     /// <summary>
-    /// Open a Sondag by name; an unknown name leaves the reader where it is.
+    /// Open a section by name; an unknown name leaves the reader where it is.
     /// </summary>
-    /// <param name="section">The Sondag, e.g. "Sondag 3".</param>
+    /// <param name="section">The section, e.g. "Sondag 3".</param>
     public void OpenSection(string section)
     {
         int found = IndexOf(section);
@@ -90,59 +102,92 @@ public sealed partial class ReaderViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Remember the Sondag being read, so the reader opens there next time.
+    /// Remember the section being read, so the reader opens there next time.
     /// </summary>
     /// <param name="value">The new index.</param>
     partial void OnIndexChanged(int value)
     {
         Passages = MakePassages();
-        _settings.Save(_settings.Load() with { CatechismSection = Section });
+        _settings.Save(WithPlace(_settings.Load()));
     }
 
     /// <summary>
-    /// Make the view models for the current Sondag's questions and answers.
+    /// Find where this work was being read.
     /// </summary>
-    /// <returns>The passages; empty if the Catechism is missing.</returns>
+    /// <param name="settings">The saved settings.</param>
+    /// <returns>The section read last, or null before any reading.</returns>
+    /// <remarks>
+    /// The Catechism keeps the setting it has had since the first trial, so nobody loses their place; every other
+    /// work has its place in <see cref="AppSettings.ReadingPlaces"/>, under its pack id.
+    /// </remarks>
+    private string? PlaceIn(AppSettings settings)
+    {
+        return _packId == CatechismSource.PackId
+            ? settings.CatechismSection
+            : settings.ReadingPlaces?.GetValueOrDefault(_packId);
+    }
+
+    /// <summary>
+    /// Copy the settings with this work's place changed to the section being read; nothing else changes.
+    /// </summary>
+    /// <param name="settings">The settings as they are in the file now.</param>
+    /// <returns>The settings with the new place.</returns>
+    private AppSettings WithPlace(AppSettings settings)
+    {
+        if (_packId == CatechismSource.PackId)
+        {
+            return settings with { CatechismSection = Section };
+        }
+
+        Dictionary<string, string> places = settings.ReadingPlaces is null ? [] : new(settings.ReadingPlaces);
+        places[_packId] = Section;
+        return settings with { ReadingPlaces = places };
+    }
+
+    /// <summary>
+    /// Make the view models for the current section's passages.
+    /// </summary>
+    /// <returns>The passages; empty if the work has none.</returns>
     private List<PassageViewModel> MakePassages()
     {
         return _sections.Count == 0
             ? []
-            : _sections[Index].Select(passage => new PassageViewModel(CatechismSource.PackId, _title, passage, _bookmarks)).ToList();
+            : [.. _sections[Index].Select(passage => new PassageViewModel(_packId, _title, passage, _bookmarks))];
     }
 
-    /// <summary>Go to the previous Sondag.</summary>
+    /// <summary>Go to the previous section.</summary>
     [RelayCommand(CanExecute = nameof(CanGoPrevious))]
     private void Previous()
     {
         Index--;
     }
 
-    /// <summary>Go to the next Sondag.</summary>
+    /// <summary>Go to the next section.</summary>
     [RelayCommand(CanExecute = nameof(CanGoNext))]
     private void Next()
     {
         Index++;
     }
 
-    /// <summary>Whether there is a Sondag before this one.</summary>
-    /// <returns>True when this is not the first Sondag.</returns>
+    /// <summary>Whether there is a section before this one.</summary>
+    /// <returns>True when this is not the first section.</returns>
     private bool CanGoPrevious()
     {
         return Index > 0;
     }
 
-    /// <summary>Whether there is a Sondag after this one.</summary>
-    /// <returns>True when this is not the last Sondag.</returns>
+    /// <summary>Whether there is a section after this one.</summary>
+    /// <returns>True when this is not the last section.</returns>
     private bool CanGoNext()
     {
         return Index < _sections.Count - 1;
     }
 
     /// <summary>
-    /// Find a Sondag's index.
+    /// Find a section's index.
     /// </summary>
-    /// <param name="section">The Sondag's name; null finds nothing.</param>
-    /// <returns>Its index, or -1 if there is no such Sondag.</returns>
+    /// <param name="section">The section's name; null finds nothing.</param>
+    /// <returns>Its index, or -1 if there is no such section.</returns>
     private int IndexOf(string? section)
     {
         for (int i = 0; i < _sections.Count; i++)

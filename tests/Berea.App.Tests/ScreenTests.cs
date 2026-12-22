@@ -62,6 +62,15 @@ public sealed class ScreenTests
         shell.Library.OpenReaderAt("Sondag 4");
         Run(0.3);
         Save(window, "library-2-reader");
+        shell.Library.BackCommand.Execute(null);
+        shell.Library.Works[1].OpenCommand.Execute(null);
+        Run(0.3);
+        Save(window, "library-2b-dordt");
+        shell.Library.BackCommand.Execute(null);
+        shell.Library.Works[2].OpenCommand.Execute(null);
+        shell.Library.Works[2].Reader.OpenSection(shell.Library.Works[2].Reader.Sections[1]);
+        Run(0.3);
+        Save(window, "library-2c-calvyn");
         shell.Library.OpenPeopleCommand.Execute(null);
         Run(0.3);
         Save(window, "library-3-people");

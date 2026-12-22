@@ -11,37 +11,53 @@
   <Grid>
     <!-- Home page. -->
     <ScrollViewer IsVisible="{Binding IsHome}" VerticalScrollBarVisibility="Auto">
-      <!-- One under the other on a phone, side by side on a wide window (style file). -->
-      <UniformGrid Classes="tiles" Margin="0,8,0,16">
-        <Button Classes="tile" Command="{Binding OpenReaderCommand}">
-          <Grid ColumnDefinitions="Auto,*">
-            <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconCatechism}" />
-            <StackPanel Grid.Column="1" Spacing="6">
-              <TextBlock Classes="heading" Text="{Binding CatechismTitle}" />
-              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_CatechismHint}" />
-              <TextBlock Classes="label" Text="{Binding Reader.Section}" />
-            </StackPanel>
-          </Grid>
-        </Button>
-        <Button Classes="tile" Command="{Binding OpenBookmarksCommand}">
-          <Grid ColumnDefinitions="Auto,*">
-            <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconBookmark}" />
-            <StackPanel Grid.Column="1" Spacing="6">
-              <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_Bookmarks}" />
-              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_BookmarksHint}" />
-            </StackPanel>
-          </Grid>
-        </Button>
-        <Button Classes="tile" Command="{Binding OpenPeopleCommand}">
-          <Grid ColumnDefinitions="Auto,*">
-            <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconPeople}" />
-            <StackPanel Grid.Column="1" Spacing="6">
-              <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_People}" />
-              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_PeopleHint}" />
-            </StackPanel>
-          </Grid>
-        </Button>
-      </UniformGrid>
+      <StackPanel Margin="0,8,0,16">
+        <!-- The works, one tile each: one under the other on a phone, side by side on a wide window (style file). -->
+        <ItemsControl ItemsSource="{Binding Works}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Classes="tiles" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WorkTileViewModel">
+              <Button Classes="tile" Command="{Binding OpenCommand}">
+                <Grid ColumnDefinitions="Auto,*">
+                  <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconCatechism}" />
+                  <StackPanel Grid.Column="1" Spacing="6">
+                    <TextBlock Classes="heading" TextWrapping="Wrap" Text="{Binding Title}" />
+                    <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding Description}"
+                               IsVisible="{Binding HasDescription}" />
+                    <TextBlock Classes="label" Text="{Binding Reader.Section}" />
+                  </StackPanel>
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- The reader's own bookmarks, and the people behind the works. -->
+        <UniformGrid Classes="tiles">
+          <Button Classes="tile" Command="{Binding OpenBookmarksCommand}">
+            <Grid ColumnDefinitions="Auto,*">
+              <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconBookmark}" />
+              <StackPanel Grid.Column="1" Spacing="6">
+                <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_Bookmarks}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_BookmarksHint}" />
+              </StackPanel>
+            </Grid>
+          </Button>
+          <Button Classes="tile" Command="{Binding OpenPeopleCommand}">
+            <Grid ColumnDefinitions="Auto,*">
+              <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconPeople}" />
+              <StackPanel Grid.Column="1" Spacing="6">
+                <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_People}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_PeopleHint}" />
+              </StackPanel>
+            </Grid>
+          </Button>
+        </UniformGrid>
+      </StackPanel>
     </ScrollViewer>
 
     <!-- An open page, with the way back above it. -->

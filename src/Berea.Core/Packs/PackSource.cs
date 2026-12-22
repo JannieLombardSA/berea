@@ -12,13 +12,18 @@ namespace Berea.Core.Packs;
 /// <param name="EnglishSource">The public-domain English edition the Afrikaans is translated from.</param>
 /// <param name="Licence">Licence or permission under which the pack may be distributed.</param>
 /// <param name="Passages">The passages in reading order.</param>
+/// <param name="DescriptionAf">One line for the library's home page, e.g. "Vyf hoofstukke oor die genade"; empty
+/// for none.</param>
+/// <param name="Order">Where the work stands among the others in the library; lower comes first.</param>
 public sealed record PackSource(
     string Id,
     string Version,
     string TitleAf,
     string EnglishSource,
     string Licence,
-    IReadOnlyList<PassageSource> Passages);
+    IReadOnlyList<PassageSource> Passages,
+    string DescriptionAf = "",
+    int Order = 0);
 
 /// <summary>
 /// One question and answer (or one paragraph) in both languages.
@@ -34,6 +39,10 @@ public sealed record PackSource(
 /// <param name="ScriptureRefs">
 /// The passage's Scripture references in Afrikaans abbreviations, e.g. <c>Rom. 3:20</c>; null when there are none.
 /// </param>
+/// <param name="LabelAf">
+/// What the passage is called in the work, e.g. <c>Artikel 7</c> or <c>Verwerping 2</c>; null for a catechism,
+/// whose passages the app calls <c>Vraag</c> with their number.
+/// </param>
 public sealed record PassageSource(
     int Number,
     string Section,
@@ -43,4 +52,5 @@ public sealed record PassageSource(
     string AnswerEn,
     string SourceRef,
     string? NoteAf,
-    IReadOnlyList<string>? ScriptureRefs = null);
+    IReadOnlyList<string>? ScriptureRefs = null,
+    string? LabelAf = null);

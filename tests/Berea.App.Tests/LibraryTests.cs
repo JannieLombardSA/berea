@@ -1,5 +1,6 @@
-// LIBRARY TESTS: the reader moves Sondag by Sondag and remembers where the user was; the Persone profiles are
-// complete; shared text carries the question, the references and Berea's name.
+// LIBRARY TESTS: the reader moves Sondag by Sondag and remembers where the user was; every work has its own tile
+// and reader, and each remembers its own place; bookmarks reach across works; the Persone profiles are complete;
+// shared text carries the question, the references and Berea's name.
 
 using Avalonia.Headless.XUnit;
 using Berea.App.Feed;
@@ -33,6 +34,84 @@ public sealed class LibraryTests
 
         using ServiceProvider second = FeedTests.Build(FixedTime.MapDay);
         Assert.Equal("Sondag 2", second.GetRequiredService<LibraryViewModel>().Reader.Section);
+    }
+
+    /// <summary>
+    /// The library shows a tile for each work, the Heidelberg Catechism first and then the others in their order,
+    /// and each tile's reader opens on that work's own first section with its own labels.
+    /// </summary>
+    [AvaloniaFact]
+    public void EveryWorkHasItsOwnTileAndReader()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        IReadOnlyList<WorkTileViewModel> works = services.GetRequiredService<LibraryViewModel>().Works;
+
+        Assert.Equal(["heidelberg", "dordt", "calvyn-institusie"], works.Select(work => work.Reader.PackId));
+        Assert.All(works, work => Assert.NotEmpty(work.Reader.Passages));
+
+        // The tests share one settings file, so open each work at its start rather than where an earlier test left it.
+        foreach (WorkTileViewModel work in works)
+        {
+            work.Reader.OpenSection(work.Reader.Sections[0]);
+        }
+
+        Assert.Equal("Artikel 1", works[1].Reader.Passages[0].Label);
+        Assert.Equal("Oorsig", works[2].Reader.Passages[0].Label);
+        Assert.True(works[1].HasDescription);
+    }
+
+    /// <summary>
+    /// Each work remembers its own place: moving on in Dordt leaves the Catechism where it was, even after Berea is
+    /// opened again.
+    /// </summary>
+    [AvaloniaFact]
+    public void EachWorkRemembersItsOwnPlace()
+    {
+        string dordtSection;
+        using (ServiceProvider first = FeedTests.Build(FixedTime.MapDay))
+        {
+            LibraryViewModel library = first.GetRequiredService<LibraryViewModel>();
+            library.Reader.OpenSection("Sondag 3");
+            ReaderViewModel dordt = library.Works[1].Reader;
+            dordt.NextCommand.Execute(null);
+            dordtSection = dordt.Section;
+        }
+
+        using ServiceProvider second = FeedTests.Build(FixedTime.MapDay);
+        LibraryViewModel again = second.GetRequiredService<LibraryViewModel>();
+        Assert.Equal("Sondag 3", again.Reader.Section);
+        Assert.Equal(dordtSection, again.Works[1].Reader.Section);
+    }
+
+    /// <summary>
+    /// A passage marked in one work shows among the bookmarks next to one marked in another work.
+    /// </summary>
+    [AvaloniaFact]
+    public void BookmarksReachAcrossWorks()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        LibraryViewModel library = services.GetRequiredService<LibraryViewModel>();
+        ReaderViewModel dordt = library.Works[1].Reader;
+        dordt.OpenSection(dordt.Sections[0]);
+        PassageViewModel catechism = library.Reader.Passages[0];
+        PassageViewModel article = dordt.Passages[0];
+
+        // The tests share one settings file: start with both unmarked, and leave them unmarked at the end.
+        foreach (PassageViewModel passage in new[] { catechism, article }.Where(passage => passage.IsMarked))
+        {
+            passage.ToggleMarkCommand.Execute(null);
+        }
+
+        library.Bookmarks.Refresh();
+        int before = library.Bookmarks.Passages.Count;
+        catechism.ToggleMarkCommand.Execute(null);
+        article.ToggleMarkCommand.Execute(null);
+        library.Bookmarks.Refresh();
+
+        Assert.Equal(before + 2, library.Bookmarks.Passages.Count);
+        Assert.Contains(library.Bookmarks.Passages, passage => passage.Label == "Artikel 1");
+        catechism.ToggleMarkCommand.Execute(null);
+        article.ToggleMarkCommand.Execute(null);
     }
 
     /// <summary>
