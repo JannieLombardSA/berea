@@ -5,13 +5,13 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **22 December 2026, 20:05 (SAST)**, after CI run 29 (commit `d37bac2`) had built and published 0.4.2.
+Last checked: **22 December 2026, 20:30 (SAST)**, after CI run 30 (commit `587d511`) had built and published 0.4.2-proef.30.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.2**; trial build `0.4.2-proef.29` (versionCode 402029). Before it: `0.4.1-proef.28`. Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
+| Version | **0.4.2**; trial build `0.4.2-proef.30` (versionCode 402030), the readers no longer freezing. Before it: `0.4.2-proef.29`, `0.4.1-proef.28`. Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
 | Android | `Berea-trial.apk`, 29.3 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
 | Linux | `Berea-trial-linux-x64.tar.gz`, 48.8 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
