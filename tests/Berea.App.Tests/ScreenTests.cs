@@ -99,17 +99,21 @@ public sealed class ScreenTests
         shell.Library.Works[3].OpenCommand.Execute(null);
         library.Opening.Hold();
         Run(0.1);
-        foreach (double moment in new[] { 0.0, 450, 700, 900, 1080, 1300 })
+        foreach (double moment in new[] { 0.0, 450, 700, 900, 1080, 1300, 1480 })
         {
             library.Opening.ShowAt(moment);
             Run(0.05);
             Save(window, $"library-scroll-{moment:0000}");
         }
 
+        // The scroll stays open and is the reader: the heading at the top, the theses scrolling on its paper.
         library.Opening.Skip();
-        Run(0.3);
-        shell.Library.Works[3].Reader.OpenSection(shell.Library.Works[3].Reader.Sections[1]);
-        Run(0.3);
+        shell.Library.Works[3].Reader.OpenSection(shell.Library.Works[3].Reader.Sections[0]);
+        Run(0.5);
+        Save(window, "library-2d-stellings-top");
+        shell.Library.Works[3].Reader.OpenSection(shell.Library.Works[3].Reader.Sections[2]);
+        shell.Library.Works[3].Reader.AllPassages[26].ToggleEnglishCommand.Execute(null);
+        Run(0.5);
         Save(window, "library-2d-stellings");
         shell.Library.BackCommand.Execute(null);
         Run(2.0);
@@ -154,6 +158,15 @@ public sealed class ScreenTests
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
         Save(window, "dark-library");
+        shell.Library.OpenReaderAt("Sondag 1");
+        shell.Library.BackCommand.Execute(null);
+        shell.Library.Works[3].OpenCommand.Execute(null);
+        window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
+        Run(0.5);
+        Save(window, "dark-stellings");
+        shell.Library.BackCommand.Execute(null);
+        window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
+        Run(0.3);
         shell.Library.OpenCreditsCommand.Execute(null);
         Run(0.3);
         Save(window, "dark-credits");
@@ -256,6 +269,17 @@ public sealed class ScreenTests
         first.ToggleEnglishCommand.Execute(null);
         Run(0.5);
         Save(window, $"width-{width}-3-reader-english");
+
+        // The scroll at this width: as wide as the window up to its own width, in the middle beyond that.
+        shell.Library.BackCommand.Execute(null);
+        Run(0.3);
+        shell.Library.Works[3].OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+        Save(window, $"width-{width}-3b-stellings");
+        shell.Library.BackCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.3);
 
         shell.Library.OpenPeopleCommand.Execute(null);
         Run(0.3);

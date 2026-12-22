@@ -44,6 +44,18 @@ internal sealed class BookOpening
     /// <summary>How far the cover turns when open, in degrees: not quite flat, as an old binding rests.</summary>
     private const double OpenAngle = -168;
 
+    /// <summary>
+    /// Where the open scroll lies in the book's 221 x 320 box: the picture (open-scroll.webp) leaves 11 clear on each
+    /// side, so the scroll itself starts 11 in and is 198.5 wide.
+    /// </summary>
+    private const double ScrollLeft = 11;
+
+    /// <summary>The open scroll's width in the book's box.</summary>
+    private const double ScrollWidth = 198.5;
+
+    /// <summary>Where the scroll reader's scroll starts from the top of the library: below the back button.</summary>
+    private const double ScrollTop = 52;
+
     /// <summary>How unrolled a scroll is when it starts to unroll: a narrow band across its middle.</summary>
     private const double MinUnrolled = 0.12;
 
@@ -321,13 +333,21 @@ internal sealed class BookOpening
     /// <param name="room">The layer's size.</param>
     /// <param name="width">The book's width.</param>
     /// <param name="height">The book's height.</param>
-    /// <param name="scroll">True for a scroll, whose paper is the page.</param>
+    /// <param name="scroll">True for a scroll, which ends as the scroll reader shows it rather than zoomed in.</param>
     /// <returns>The pose.</returns>
     private static Pose Zoomed(Size room, double width, double height, bool scroll)
     {
-        // A book's title page lies 14 in from the spine and 6 from the other edges (the style file's
-        // Border.title-page); a scroll's paper lies 26 in from the sides, 25 from the top and 87 from the bottom.
-        Thickness inset = scroll ? new Thickness(26, 25, 26, 87) : new Thickness(14, 6, 6, 6);
+        if (scroll)
+        {
+            // The whole scroll, as wide as the scroll reader draws it (ScrollReaderView.MaxScrollWidth, or the
+            // window if narrower) and with its top where the reader's starts, so the reader takes over seamlessly.
+            double across = Math.Min(room.Width, ScrollReaderView.MaxScrollWidth);
+            double size = across / ScrollWidth;
+            return new Pose(((room.Width - across) / 2) - (ScrollLeft * size), ScrollTop, size, size);
+        }
+
+        // A book's title page lies 14 in from the spine and 6 from the other edges (the style file's Border.title-page).
+        Thickness inset = new(14, 6, 6, 6);
         double pageWidth = width - inset.Left - inset.Right;
         double pageHeight = height - inset.Top - inset.Bottom;
         double pageMiddleX = inset.Left + (pageWidth / 2);

@@ -1302,4 +1302,102 @@
       </Setter>
     </Style>
   </ContainerQuery>
+
+  <!--
+    The scroll reader (Views/ScrollReaderView): the open scroll fills the page and the writing scrolls on its paper.
+    The words are ink on paper in both themes, so these brushes are the title page's, not the theme's. Kept at the
+    end of the file, so they win over the general text and button styles above (the later style wins).
+  -->
+  <Style Selector="Image.scroll-piece">
+    <Setter Property="Stretch" Value="Uniform" />
+  </Style>
+  <Style Selector="Image.scroll-paper">
+    <Setter Property="Stretch" Value="Fill" />
+    <Setter Property="Margin" Value="0,-4,0,-4" />
+  </Style>
+  <!-- The writing fades where it meets the rolls, as if it went round them. -->
+  <Style Selector="ScrollViewer.scroll-writing">
+    <Setter Property="OpacityMask">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="Transparent" />
+        <GradientStop Offset="0.05" Color="Black" />
+        <GradientStop Offset="0.95" Color="Black" />
+        <GradientStop Offset="1" Color="Transparent" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="StackPanel.scroll-writing">
+    <Setter Property="Spacing" Value="20" />
+    <Setter Property="Margin" Value="4,24,4,24" />
+  </Style>
+  <Style Selector="TextBlock.scroll-title">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="StackPanel.scroll-passage">
+    <Setter Property="Spacing" Value="4" />
+  </Style>
+  <Style Selector="TextBlock.scroll-label">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="LetterSpacing" Value="0.5" />
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.scroll-text">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="LineHeight" Value="26" />
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.scroll-small">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+    <Setter Property="Opacity" Value="0.8" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.scroll-note">
+    <Setter Property="FontStyle" Value="Italic" />
+  </Style>
+  <Style Selector="TextBlock.scroll-english">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="LineHeight" Value="23" />
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+    <Setter Property="Opacity" Value="0.85" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+  </Style>
+  <Style Selector="StackPanel.scroll-actions">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="4" />
+    <Setter Property="Margin" Value="-8,0,0,0" />
+  </Style>
+  <!-- The buttons on the paper: red ink, borderless, a faint wash when marked or touched. -->
+  <Style Selector=":is(UserControl).scroll-reader :is(Button).link">
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="6" />
+  </Style>
+  <Style Selector=":is(UserControl).scroll-reader :is(Button).link Path.icon">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+  </Style>
+  <Style Selector=":is(UserControl).scroll-reader :is(Button).link.marked">
+    <Setter Property="Background" Value="#268E1D17" />
+  </Style>
+  <Style Selector=":is(UserControl).scroll-reader :is(Button).link:pointerover /template/ ContentPresenter, :is(UserControl).scroll-reader :is(Button).link:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#1A8E1D17" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+  </Style>
+  <!-- Behind the open scroll, the library's wall in both themes, as during the opening (Views/LibraryView). -->
+  <Style Selector="Grid.wall">
+    <Setter Property="Background" Value="{StaticResource WallBrush}" />
+  </Style>
 </Styles>

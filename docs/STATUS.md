@@ -32,13 +32,13 @@ Last checked: **22 December 2026, 19:10 (SAST)**, after CI run 28 (commit `1f111
 | Biblioteek | A bookshelf: one book per work (Grok pictures, titles in perspective), bookmarks, Persone and Erkennings on the shelf below; a tapped book opens (lift, cover, title page) into its reader and closes back onto the shelf | `LibraryView.axaml`, `Views/BookOpening.cs`, `Library/CoverGeometry.cs`; tests in `LibraryTests`, `CoverGeometryTests`, screenshots in `ScreenTests` |
 | Other screens | Readers for each work, Soek with 11 common questions, Instellings, stap-vir-stap gids (8 steps), "what changed" pop-up | `Views/`, `Assets/` |
 | Start screen (Android) | Ratel Taai Software logo on white | `src/Berea.Android/Resources` |
-| Tests | 104 pass (Core 49, App 55); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.1 commit |
+| Tests | 104 pass (Core 49, App 55); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.2 commit |
 
 ## 3. Content in the app
 
 | Content | Amount | Source |
 |---|---|---|
-| Luther, 95 Stellings | Heading and all 95 theses, pack `luther-stellings-1.0.0`; a scroll on the shelf (*0.4.1*) | Berea's own Afrikaans from the Latin of the Nuremberg print (1517), checked against the English (1915) and the traditional German; **not yet reviewed by an Afrikaans reader** |
+| Luther, 95 Stellings | Heading and all 95 theses, pack `luther-stellings-1.0.0`; a scroll on the shelf (*0.4.1*), read on the open scroll itself (*0.4.2*, `Views/ScrollReaderView`) | Berea's own Afrikaans from the Latin of the Nuremberg print (1517), checked against the English (1915) and the traditional German; **not yet reviewed by an Afrikaans reader** |
 | Canons of Dort | All five heads, 59 articles and 34 rejections, pack `dordt-1.0.0` | Berea's own Afrikaans from the Latin of 1619; English public domain |
 | Calvin, *Institusie* | Book 1: Argument and chapters 1–3, pack `calvyn-institusie-1.0.0` | Johann Snyman's Afrikaans (with permission); Beveridge's English (1845) |
 | Heidelberg Catechism | **All 129 questions, Sondag 1–52**, pack `heidelberg-1.0.0`; 14 editorial notes | English: public domain (dailycc transcription). Afrikaans: **Berea's own translation**, checked against the German of 1563, **not yet reviewed by an Afrikaans reader** |
@@ -47,6 +47,10 @@ Last checked: **22 December 2026, 19:10 (SAST)**, after CI run 28 (commit `1f111
 | Timelines | 4: Sleuteljare van die Hervorming; Die Hervorming in Suid-Afrika; Die Hervormde Kerk in Transvaal; Opbou ná 1880 | as above |
 | Persone | 11 (Luther, Calvyn, Zwingli, Knox, Ursinus, Olevianus, Frederik III, De Brès, Van Riebeeck, Van der Hoff, Kruger); 10 with period portraits, De Brès keeps his initial | `persone.json`; portrait credits on each profile |
 | Map card | Luther on the way to Worms (1521) | `feed.json` |
+
+Books and scrolls (Jan, 22 Dec): long bound works with chapters are books on the shelf; short single documents
+(theses, articles, letters, declarations, notes) are scrolls, read on the open scroll. A scroll needs only
+`"colour": "scroll"` in `shelf.json`.
 
 Rules that apply to all of it: Scripture references only, never Bible text (where the Catechism quotes Scripture at
 length, Q77, 92 and 119, the Afrikaans gives the content and the reference); one church, no preaching; every fact
@@ -88,6 +92,7 @@ working until someone has.
 - The Ratel Taai start screen on a phone.
 - The bookshelf and the book opening on a real phone (seen on a real Linux desktop, under a virtual screen, 22 Dec).
 - *0.4.1:* the Laai af button on a phone, the grain drawn tile by tile on a phone, and the scroll unrolling.
+- *0.4.2:* reading on the open scroll on a phone (scrolling between the rolls, the buttons on the paper).
 - The 0.4.0 update arriving through the old updater on a phone, and the new-version pop-up after it.
 - The two-cards-side-by-side feed on a real tablet.
 

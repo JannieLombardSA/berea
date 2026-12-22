@@ -7,10 +7,15 @@ All notable changes to the Berea app are recorded here, newest first. The format
 ## [Unreleased]
 
 0.4.1: the new-version button fixed on Android, the grain fixed, and the 95 Theses on the shelf.
+0.4.2: the 95 Theses read on the open scroll.
 
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- The 95 Theses are read on the open scroll itself (`Views/ScrollReaderView`): after unrolling it stays open, filling
+  the page against the shelf's wall, with the top roll and the bottom roll with the seal fixed and the theses
+  scrolling on the paper between them, in ink, with English, bookmark and share on each. Search and bookmarks open
+  it at the right thesis.
 - Luther's 95 Theses (1517), on the shelf as a scroll: it lifts off the shelf and unrolls, with its title written on
   the paper, instead of a cover swinging open. The Afrikaans is Berea's own translation from the Latin of the
   Nuremberg print (Hieronymus Höltzel, 1517), checked against the English of 1915 and the traditional German; the

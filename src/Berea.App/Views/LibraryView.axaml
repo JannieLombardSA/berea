@@ -111,7 +111,7 @@
     </Panel>
 
     <!-- An open page, with the way back above it. -->
-    <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsHome}">
+    <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsHome}" Classes.wall="{Binding IsScrollOpen}">
       <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" />
       <ContentControl Grid.Row="1" Content="{Binding Page}" />
     </Grid>

@@ -18,7 +18,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
 {
     /// <summary>Gets or sets the page open inside the library; null for the library's own home page.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsHome))]
+    [NotifyPropertyChangedFor(nameof(IsHome), nameof(IsScrollOpen))]
     private ViewModelBase? _page;
 
     /// <summary>Gets or sets the book whose opening or closing the view is playing; null when none is.</summary>
@@ -58,10 +58,15 @@ public sealed partial class LibraryViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(shelf);
         ArgumentNullException.ThrowIfNull(credits);
         ArgumentNullException.ThrowIfNull(privacy);
-        Works = [.. works.All.Select((work, index) => new WorkTileViewModel(
-            new ReaderViewModel(work, settings, bookmarks),
-            LookOf(work, index, shelf),
-            Open))];
+        Works = [.. works.All.Select((work, index) =>
+        {
+            ShelfBookSource look = LookOf(work, index, shelf);
+            ReaderViewModel reader = new(work, settings, bookmarks)
+            {
+                IsScroll = look.Colour == WorkTileViewModel.ScrollColour,
+            };
+            return new WorkTileViewModel(reader, look, Open);
+        })];
 
         // The Catechism's reader is the one the feed and the guide open; an empty one stands in if it is missing.
         WorkSource none = new(CatechismSource.PackId, string.Empty, string.Empty, []);
@@ -97,6 +102,9 @@ public sealed partial class LibraryViewModel : ViewModelBase
 
     /// <summary>Gets a value indicating whether the library's home page is showing.</summary>
     public bool IsHome => Page is null;
+
+    /// <summary>Gets a value indicating whether the open page is a scroll, which stands against the shelf's wall.</summary>
+    public bool IsScrollOpen => Page is ReaderViewModel { IsScroll: true };
 
     /// <summary>
     /// Open the reader at a Sondag.

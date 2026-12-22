@@ -36,9 +36,12 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// <summary>Where the reading position is kept.</summary>
     private readonly SettingsStore _settings;
 
+    /// <summary>Every passage in order, for the scroll; null until first asked for.</summary>
+    private List<PassageViewModel>? _allPassages;
+
     /// <summary>Gets or sets the index of the section being read.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Section), nameof(Position))]
+    [NotifyPropertyChangedFor(nameof(Section), nameof(Position), nameof(SectionStart))]
     [NotifyCanExecuteChangedFor(nameof(PreviousCommand), nameof(NextCommand))]
     private int _index;
 
@@ -87,6 +90,22 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// </summary>
     [ObservableProperty]
     private IReadOnlyList<PassageViewModel> _passages = [];
+
+    /// <summary>
+    /// Gets a value indicating whether the work is read as a scroll (the 95 Theses): every passage on one long page
+    /// between the scroll's rolls, rather than section by section on cards.
+    /// </summary>
+    public bool IsScroll { get; init; }
+
+    /// <summary>
+    /// Gets every passage of the work in order, for the scroll; made once, the first time it is asked for.
+    /// </summary>
+    public IReadOnlyList<PassageViewModel> AllPassages =>
+        _allPassages ??= [.. _sections.SelectMany(section => section)
+            .Select(passage => new PassageViewModel(_packId, _title, passage, _bookmarks))];
+
+    /// <summary>Gets where in <see cref="AllPassages"/> the open section starts, so the scroll can go there.</summary>
+    public int SectionStart => _sections.Take(Index).Sum(section => section.Count());
 
     /// <summary>
     /// Open a section by name; an unknown name leaves the reader where it is.

@@ -1,0 +1,64 @@
+<!--
+  SCROLL READER: a work read as an open scroll (the 95 Theses). The scroll fills the page: its top roll and its
+  bottom roll with the seal stay where they are, the paper between them stretches to the window's height, and the
+  text scrolls on the paper, fading where it meets the rolls. Every passage is on one long page; the heading first.
+  The text is written in ink on the paper in both themes. The scroll is never wider than MaxScrollWidth, so on a
+  wide window it stands in the middle.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:views="using:Berea.App.Views"
+             xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
+             x:Class="Berea.App.Views.ScrollReaderView"
+             x:DataType="vm:ReaderViewModel"
+             Classes="scroll-reader">
+  <Grid RowDefinitions="Auto,*,Auto" MaxWidth="{x:Static views:ScrollReaderView.MaxScrollWidth}"
+        HorizontalAlignment="Stretch" Margin="0,0,0,6">
+    <!-- The scroll's three pieces: the rolls keep their shape, the paper between them stretches. The paper reaches
+         a little under both rolls, which are drawn over it, so no hairline can show where the pieces meet. -->
+    <Image Grid.Row="1" Classes="scroll-paper" Source="avares://Berea.App/Assets/Library/scroll-paper.webp" />
+    <Image Grid.Row="0" Classes="scroll-piece" Source="avares://Berea.App/Assets/Library/scroll-top.webp" />
+    <Image Grid.Row="2" Classes="scroll-piece" Source="avares://Berea.App/Assets/Library/scroll-bottom.webp" />
+
+    <!-- The writing, inside the paper's ragged edges (the picture's paper lies 10% in from the left, 9% from the
+         right). -->
+    <Grid Grid.Row="1" ColumnDefinitions="10*,81*,9*">
+      <ScrollViewer x:Name="Writing" Grid.Column="1" Classes="scroll-writing" VerticalScrollBarVisibility="Hidden">
+        <StackPanel Classes="scroll-writing">
+          <TextBlock Classes="scroll-title" Text="{Binding Title}" />
+          <ItemsControl x:Name="Theses" ItemsSource="{Binding AllPassages}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PassageViewModel">
+                <StackPanel Classes="scroll-passage">
+                  <TextBlock Classes="scroll-label" Text="{Binding Label}" />
+                  <TextBlock Classes="scroll-text" Text="{Binding Answer}" />
+                  <TextBlock Classes="scroll-small" IsVisible="{Binding HasReferences}">
+                    <Run Text="{x:Static res:Strings.Card_References}" />
+                    <Run Text=" " />
+                    <Run Text="{Binding References}" />
+                  </TextBlock>
+                  <TextBlock Classes="scroll-small scroll-note" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+                  <TextBlock Classes="scroll-english" Text="{Binding AnswerEn}" IsVisible="{Binding ShowEnglish}" />
+                  <StackPanel Classes="scroll-actions">
+                    <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
+                            AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}"
+                            ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
+                      <Path Classes="icon" Data="{StaticResource IconEnglish}" />
+                    </Button>
+                    <Button Classes="link icon" Classes.marked="{Binding IsMarked}" Command="{Binding ToggleMarkCommand}"
+                            AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
+                      <Path Classes="icon" Data="{StaticResource IconBookmark}" />
+                    </Button>
+                    <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
+                  </StackPanel>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>
