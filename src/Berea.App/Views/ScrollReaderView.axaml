@@ -25,40 +25,50 @@
     <!-- The writing, inside the paper's ragged edges (the picture's paper lies 10% in from the left, 9% from the
          right). -->
     <Grid Grid.Row="1" ColumnDefinitions="10*,81*,9*">
-      <ScrollViewer x:Name="Writing" Grid.Column="1" Classes="scroll-writing" VerticalScrollBarVisibility="Hidden">
-        <StackPanel Classes="scroll-writing">
-          <TextBlock Classes="scroll-title" Text="{Binding Title}" />
-          <ItemsControl x:Name="Theses" ItemsSource="{Binding AllPassages}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="vm:PassageViewModel">
-                <StackPanel Classes="scroll-passage">
-                  <TextBlock Classes="scroll-label" Text="{Binding Label}" />
-                  <TextBlock Classes="scroll-text" Text="{Binding Answer}" />
-                  <TextBlock Classes="scroll-small" IsVisible="{Binding HasReferences}">
-                    <Run Text="{x:Static res:Strings.Card_References}" />
-                    <Run Text=" " />
-                    <Run Text="{Binding References}" />
-                  </TextBlock>
-                  <TextBlock Classes="scroll-small scroll-note" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
-                  <TextBlock Classes="scroll-english" Text="{Binding AnswerEn}" IsVisible="{Binding ShowEnglish}" />
-                  <StackPanel Classes="scroll-actions">
-                    <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
-                            AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}"
-                            ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
-                      <Path Classes="icon" Data="{StaticResource IconEnglish}" />
-                    </Button>
-                    <Button Classes="link icon" Classes.marked="{Binding IsMarked}" Command="{Binding ToggleMarkCommand}"
-                            AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
-                      <Path Classes="icon" Data="{StaticResource IconBookmark}" />
-                    </Button>
-                    <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
-                  </StackPanel>
-                </StackPanel>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </StackPanel>
-      </ScrollViewer>
+      <!-- Only the passages on screen are built (a virtualising list): building all of them at once took seconds
+           on a phone and froze the opening animation. The work's title rides on the first passage. -->
+      <ItemsControl x:Name="Theses" Grid.Column="1" Classes="scroll-writing" ItemsSource="{Binding AllPassages}">
+        <ItemsControl.Template>
+          <ControlTemplate>
+            <ScrollViewer Name="PART_ScrollViewer" Classes="scroll-writing" VerticalScrollBarVisibility="Hidden">
+              <ItemsPresenter Name="PART_ItemsPresenter" Classes="scroll-writing" ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </ScrollViewer>
+          </ControlTemplate>
+        </ItemsControl.Template>
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <VirtualizingStackPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PassageViewModel">
+            <StackPanel Classes="scroll-passage">
+              <TextBlock Classes="scroll-title" Text="{Binding WorkTitle}" IsVisible="{Binding IsFirst}" />
+              <TextBlock Classes="scroll-label" Text="{Binding Label}" />
+              <TextBlock Classes="scroll-text" Text="{Binding Answer}" />
+              <TextBlock Classes="scroll-small" IsVisible="{Binding HasReferences}">
+                <Run Text="{x:Static res:Strings.Card_References}" />
+                <Run Text=" " />
+                <Run Text="{Binding References}" />
+              </TextBlock>
+              <TextBlock Classes="scroll-small scroll-note" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+              <TextBlock Classes="scroll-english" Text="{Binding AnswerEn}" IsVisible="{Binding ShowEnglish}" />
+              <StackPanel Classes="scroll-actions">
+                <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
+                        AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}"
+                        ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
+                  <Path Classes="icon" Data="{StaticResource IconEnglish}" />
+                </Button>
+                <Button Classes="link icon" Classes.marked="{Binding IsMarked}" Command="{Binding ToggleMarkCommand}"
+                        AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
+                  <Path Classes="icon" Data="{StaticResource IconBookmark}" />
+                </Button>
+                <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
+              </StackPanel>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
     </Grid>
   </Grid>
 </UserControl>

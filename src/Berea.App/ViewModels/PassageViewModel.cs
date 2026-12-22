@@ -117,6 +117,9 @@ public sealed partial class PassageViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether there is a note to show.</summary>
     public bool HasNote => Note.Length > 0;
 
+    /// <summary>Gets a value indicating whether this is the work's first passage, which the scroll heads with the title.</summary>
+    public bool IsFirst { get; init; }
+
     /// <summary>Gets the text that goes with a shared picture, formatted for WhatsApp.</summary>
     public string ShareText { get; }
 

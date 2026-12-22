@@ -344,6 +344,38 @@ public sealed class ScreenTests
     }
 
     /// <summary>
+    /// Opening a work builds only the passages on screen, not the whole work: the scroll (all 95 theses) and a long
+    /// chapter of the Dordtse Leerreëls each build a handful. Building every passage at once took seconds on a phone,
+    /// which froze the opening animation until the reader suddenly appeared, and again on the way back.
+    /// </summary>
+    [AvaloniaFact]
+    public void OpeningAWorkBuildsOnlyWhatIsOnScreen()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        Window window = Show(shell);
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+
+        foreach (int work in new[] { 1, 3 })
+        {
+            shell.Library.Works[work].OpenCommand.Execute(null);
+            library.Opening.Skip();
+            Run(0.3);
+            ItemsControl list = window.GetVisualDescendants().OfType<ItemsControl>()
+                .First(items => items.IsEffectivelyVisible && items.ItemsPanelRoot is VirtualizingStackPanel);
+            Assert.InRange(list.GetRealizedContainers().Count(), 1, 12);
+
+            shell.Library.BackCommand.Execute(null);
+            library.Opening.Skip();
+            Run(0.3);
+        }
+    }
+
+    /// <summary>
     /// Show the shell in a phone-sized window.
     /// </summary>
     /// <param name="shell">The shell.</param>

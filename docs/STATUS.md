@@ -32,7 +32,7 @@ Last checked: **22 December 2026, 20:05 (SAST)**, after CI run 29 (commit `d37ba
 | Biblioteek | A bookshelf: one book per work (Grok pictures, titles in perspective), bookmarks, Persone and Erkennings on the shelf below; a tapped book opens (lift, cover, title page) into its reader and closes back onto the shelf | `LibraryView.axaml`, `Views/BookOpening.cs`, `Library/CoverGeometry.cs`; tests in `LibraryTests`, `CoverGeometryTests`, screenshots in `ScreenTests` |
 | Other screens | Readers for each work, Soek with 11 common questions, Instellings, stap-vir-stap gids (8 steps), "what changed" pop-up | `Views/`, `Assets/` |
 | Start screen (Android) | Ratel Taai Software logo on white | `src/Berea.Android/Resources` |
-| Tests | 104 pass (Core 49, App 55); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.2 commit |
+| Tests | 105 pass (Core 49, App 56); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.2 commit |
 
 ## 3. Content in the app
 

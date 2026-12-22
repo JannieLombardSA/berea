@@ -23,9 +23,21 @@
       <TextBlock Classes="title" Text="{Binding Section}" />
     </StackPanel>
 
-    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-      <ItemsControl ItemsSource="{Binding Passages}" />
-    </ScrollViewer>
+    <!-- Only the cards on screen are built (a virtualising list), so a long chapter opens without a pause. -->
+    <ItemsControl Grid.Row="1" ItemsSource="{Binding Passages}">
+      <ItemsControl.Template>
+        <ControlTemplate>
+          <ScrollViewer Name="PART_ScrollViewer" VerticalScrollBarVisibility="Auto">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+          </ScrollViewer>
+        </ControlTemplate>
+      </ItemsControl.Template>
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <VirtualizingStackPanel />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+    </ItemsControl>
 
     <Grid Classes="pagers" Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
       <Button Grid.Column="0" Classes="pager" Content="‹" Command="{Binding PreviousCommand}"

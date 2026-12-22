@@ -53,6 +53,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
 ### Fixed
+- Opening and closing the 95 Theses froze on a phone, so the animation never showed and the scroll suddenly
+  appeared: the scroll built all 95 theses at once (1,800 controls). The readers now build only the passages on
+  screen (a virtualising list): opening the scroll went from 1.2 s to 0.13 s and going back from 3.7 s to 0.05 s
+  on a desktop, and the Dordtse Leerreëls from 0.56 s to 0.18 s. A test keeps it so.
 - The new-version pop-up's button did nothing on Android: the browser launcher looked for the phone's view where
   Android leaves it empty (Berea gives Avalonia a view factory). The app now records each view it creates
   (`MainViewTracker`) and the launcher uses that. The button now downloads the new version itself (the APK on

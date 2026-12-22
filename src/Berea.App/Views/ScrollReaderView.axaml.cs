@@ -2,6 +2,7 @@
 // (search and bookmarks open a work at a section), by bringing that section's first passage into view.
 
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using Berea.App.ViewModels;
@@ -64,8 +65,8 @@ public partial class ScrollReaderView : UserControl
     }
 
     /// <summary>
-    /// Bring the open section's first passage into view once the passages are laid out; the top for the first
-    /// section, so the heading and the title show.
+    /// Bring the open section's first passage into view once the passages are laid out (the first section: the
+    /// top, with the title).
     /// </summary>
     private void GoToSection()
     {
@@ -77,13 +78,14 @@ public partial class ScrollReaderView : UserControl
                     return;
                 }
 
-                if (_reader.SectionStart == 0)
+                // The list builds a passage only when it comes into view, so it is asked to scroll there itself; then
+                // the passage is asked for a page's height from its top, which puts it at the top of the paper.
+                int start = _reader.SectionStart;
+                Theses.ScrollIntoView(start);
+                if (Theses.ContainerFromIndex(start) is Control first)
                 {
-                    Writing.Offset = default;
-                    return;
+                    first.BringIntoView(new Rect(0, 0, first.Bounds.Width, Theses.Bounds.Height));
                 }
-
-                Theses.ContainerFromIndex(_reader.SectionStart)?.BringIntoView();
             },
             DispatcherPriority.Loaded);
     }

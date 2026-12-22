@@ -102,7 +102,7 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// </summary>
     public IReadOnlyList<PassageViewModel> AllPassages =>
         _allPassages ??= [.. _sections.SelectMany(section => section)
-            .Select(passage => new PassageViewModel(_packId, _title, passage, _bookmarks))];
+            .Select((passage, index) => new PassageViewModel(_packId, _title, passage, _bookmarks) { IsFirst = index == 0 })];
 
     /// <summary>Gets where in <see cref="AllPassages"/> the open section starts, so the scroll can go there.</summary>
     public int SectionStart => _sections.Take(Index).Sum(section => section.Count());
