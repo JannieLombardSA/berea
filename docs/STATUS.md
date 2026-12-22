@@ -5,19 +5,18 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **22 December 2026, 19:00 (SAST)**, before pushing 0.4.1. The table rows marked *0.4.1* are true in
-the code and tests; the build numbers fill in once CI has run.
+Last checked: **22 December 2026, 19:10 (SAST)**, after CI run 28 (commit `1f1114f`) had built and published 0.4.1.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.1** (pushed 22 Dec; trial build number set by CI). Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
-| Android | `Berea-trial.apk`, 28.9 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
-| Linux | `Berea-trial-linux-x64.tar.gz`, 48.6 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
+| Version | **0.4.1**; trial build `0.4.1-proef.28` (versionCode 401028). Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
+| Android | `Berea-trial.apk`, 29.1 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
+| Linux | `Berea-trial-linux-x64.tar.gz`, 48.8 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
 | Google Play bundle | `Berea-play.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
-| Last CI runs | Run 26 (0.4.0) passed, including the Play bundle and the 16 KB check (98 libraries in the APK, 196 in the bundle, none misaligned). Pushes that change only Markdown, `docs/` or `relay/` no longer build | GitHub Actions |
+| Last CI runs | Run 28 (0.4.1) passed; the published Linux build was checked to hold the theses pack, the scroll pictures and both fixes. Run 26 (0.4.0) passed, including the Play bundle and the 16 KB check (98 libraries in the APK, 196 in the bundle, none misaligned). Pushes that change only Markdown, `docs/` or `relay/` no longer build | GitHub Actions |
 | Download link for testers | https://github.com/JannieLombardSA/berea/releases/tag/trial | — |
 
 ## 2. What works
