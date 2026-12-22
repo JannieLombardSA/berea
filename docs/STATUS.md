@@ -5,14 +5,14 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **22 December 2026, 19:10 (SAST)**, after CI run 28 (commit `1f1114f`) had built and published 0.4.1.
+Last checked: **22 December 2026, 20:05 (SAST)**, after CI run 29 (commit `d37bac2`) had built and published 0.4.2.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.1**; trial build `0.4.1-proef.28` (versionCode 401028). Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
-| Android | `Berea-trial.apk`, 29.1 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
+| Version | **0.4.2**; trial build `0.4.2-proef.29` (versionCode 402029). Before it: `0.4.1-proef.28`. Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
+| Android | `Berea-trial.apk`, 29.3 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
 | Linux | `Berea-trial-linux-x64.tar.gz`, 48.8 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
 | Google Play bundle | `Berea-play.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
