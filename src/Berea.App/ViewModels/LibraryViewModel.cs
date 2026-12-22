@@ -1,6 +1,7 @@
-// BIBLIOTEEK: the way deeper. The home page lists what can be read: one tile per work (the Catechism, the
-// Dordtse Leerreëls, Calvin), the reader's bookmarks and the Persone gallery. Each opens inside the same tab, with a
-// back button.
+// BIBLIOTEEK: the way deeper. The home page is a bookshelf: one book per work (the Catechism, the Dordtse
+// Leerreëls, Calvin) and, on the shelf below, the reader's bookmarks, the Persone gallery and the Erkennings page.
+// Each opens inside the same tab, with a back button. A book opened from the shelf is remembered while its work is
+// read, so the view can play the book opening and, on the way back, closing (Animating and IsClosing).
 
 using Berea.App.Feed;
 using Berea.App.Services;
@@ -20,6 +21,17 @@ public sealed partial class LibraryViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsHome))]
     private ViewModelBase? _page;
 
+    /// <summary>Gets or sets the book whose opening or closing the view is playing; null when none is.</summary>
+    [ObservableProperty]
+    private WorkTileViewModel? _animating;
+
+    /// <summary>Gets or sets a value indicating whether the book in <see cref="Animating"/> is closing, not opening.</summary>
+    [ObservableProperty]
+    private bool _isClosing;
+
+    /// <summary>The book whose work is open, when it was opened from the shelf.</summary>
+    private WorkTileViewModel? _openedFrom;
+
     /// <summary>
     /// Create the library.
     /// </summary>
@@ -27,13 +39,29 @@ public sealed partial class LibraryViewModel : ViewModelBase
     /// <param name="people">The Persone profiles.</param>
     /// <param name="settings">Where the reading positions are kept.</param>
     /// <param name="bookmarks">The marked passages.</param>
-    public LibraryViewModel(WorksFile works, PeopleFile people, SettingsStore settings, Bookmarks bookmarks)
+    /// <param name="shelf">How each work looks as a book.</param>
+    /// <param name="credits">The Erkennings page's content.</param>
+    /// <param name="privacy">The privacy policy.</param>
+    public LibraryViewModel(
+        WorksFile works,
+        PeopleFile people,
+        SettingsStore settings,
+        Bookmarks bookmarks,
+        ShelfFile shelf,
+        CreditsFile credits,
+        PrivacyFile privacy)
     {
         ArgumentNullException.ThrowIfNull(works);
         ArgumentNullException.ThrowIfNull(people);
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(bookmarks);
-        Works = [.. works.All.Select(work => new WorkTileViewModel(new ReaderViewModel(work, settings, bookmarks), Open))];
+        ArgumentNullException.ThrowIfNull(shelf);
+        ArgumentNullException.ThrowIfNull(credits);
+        ArgumentNullException.ThrowIfNull(privacy);
+        Works = [.. works.All.Select((work, index) => new WorkTileViewModel(
+            new ReaderViewModel(work, settings, bookmarks),
+            LookOf(work, index, shelf),
+            Open))];
 
         // The Catechism's reader is the one the feed and the guide open; an empty one stands in if it is missing.
         WorkSource none = new(CatechismSource.PackId, string.Empty, string.Empty, []);
@@ -41,9 +69,12 @@ public sealed partial class LibraryViewModel : ViewModelBase
             ?? new ReaderViewModel(none, settings, bookmarks);
         Bookmarks = new BookmarksViewModel(works, bookmarks);
         People = new PeopleViewModel(people, OpenPerson);
+        Privacy = new PrivacyViewModel(privacy, null);
+        Credits = new CreditsViewModel(credits, () => Page = Privacy);
+        PeoplePortrait = $"avares://Berea.App/Assets/People/Portraits/{shelf.PeoplePortrait}";
     }
 
-    /// <summary>Gets one tile per work for the home page, the Catechism first.</summary>
+    /// <summary>Gets one book per work for the shelf, the Catechism first.</summary>
     public IReadOnlyList<WorkTileViewModel> Works { get; }
 
     /// <summary>Gets the Catechism reader, which the feed opens at a Sondag.</summary>
@@ -55,6 +86,15 @@ public sealed partial class LibraryViewModel : ViewModelBase
     /// <summary>Gets the Persone gallery.</summary>
     public PeopleViewModel People { get; }
 
+    /// <summary>Gets the Erkennings page.</summary>
+    public CreditsViewModel Credits { get; }
+
+    /// <summary>Gets the privacy policy, opened from the Erkennings page under the library's back button.</summary>
+    public PrivacyViewModel Privacy { get; }
+
+    /// <summary>Gets the portrait in the frame that stands for Persone on the shelf.</summary>
+    public string PeoplePortrait { get; }
+
     /// <summary>Gets a value indicating whether the library's home page is showing.</summary>
     public bool IsHome => Page is null;
 
@@ -65,6 +105,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
     public void OpenReaderAt(string section)
     {
         Reader.OpenSection(section);
+        _openedFrom = null;
         Page = Reader;
     }
 
@@ -79,12 +120,29 @@ public sealed partial class LibraryViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Open a work's reader where the user last was.
+    /// Choose how a work looks on the shelf: as the shelf file describes it, or else as a plain book in the next
+    /// leather in turn.
     /// </summary>
-    /// <param name="reader">The work's reader.</param>
-    private void Open(ReaderViewModel reader)
+    /// <param name="work">The work.</param>
+    /// <param name="index">Its place on the shelf.</param>
+    /// <param name="shelf">The shelf file.</param>
+    /// <returns>The book's look.</returns>
+    private static ShelfBookSource LookOf(WorkSource work, int index, ShelfFile shelf)
     {
-        Page = reader;
+        return shelf.Books.FirstOrDefault(book => book.PackId == work.PackId)
+            ?? WorkTileViewModel.PlainLook(work.Title, work.PackId, shelf.Books[index % shelf.Books.Count]);
+    }
+
+    /// <summary>
+    /// Open a work's reader where the user last was, and let the view play the book opening over it.
+    /// </summary>
+    /// <param name="book">The work's book on the shelf.</param>
+    private void Open(WorkTileViewModel book)
+    {
+        _openedFrom = book;
+        Page = book.Reader;
+        IsClosing = false;
+        Animating = book;
     }
 
     /// <summary>Open the bookmarks, read afresh.</summary>
@@ -102,10 +160,48 @@ public sealed partial class LibraryViewModel : ViewModelBase
         Page = People;
     }
 
-    /// <summary>Go back: from a profile to the gallery, from anything else to the library's home page.</summary>
+    /// <summary>Open the Erkennings page.</summary>
+    [RelayCommand]
+    private void OpenCredits()
+    {
+        Page = Credits;
+    }
+
+    /// <summary>
+    /// Go back: from a profile to the gallery, from the privacy policy to the Erkennings page, from anything else to
+    /// the library's home page. A work opened from the
+    /// shelf goes back onto it: the view plays its book closing.
+    /// </summary>
     [RelayCommand]
     private void Back()
     {
-        Page = Page is PersonViewModel ? People : null;
+        if (Page is PersonViewModel)
+        {
+            Page = People;
+            return;
+        }
+
+        if (Page == Privacy)
+        {
+            Page = Credits;
+            return;
+        }
+
+        WorkTileViewModel? book = _openedFrom is { } opened && Page == opened.Reader ? opened : null;
+        _openedFrom = null;
+        Page = null;
+        if (book is not null)
+        {
+            IsClosing = true;
+            Animating = book;
+        }
+    }
+
+    /// <summary>The view has finished (or skipped) the book's opening or closing.</summary>
+    [RelayCommand]
+    private void FinishAnimation()
+    {
+        Animating = null;
+        IsClosing = false;
     }
 }

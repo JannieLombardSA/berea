@@ -4,8 +4,12 @@
 # are errors), run the tests, and keep a trial APK for two weeks (Actions >
 # the run > Artifacts) to install on a test phone.
 # On every push to main, once the trial key is set up: also publish the trial
-# APK and version.json to the "trial" pre-release, where the app's
-# "Kyk vir opdaterings" finds them (src/Berea.Core/Updates/UpdateChecker.cs).
+# APK and version.json to the "trial" pre-release, where the app's update
+# check finds them (src/Berea.Core/Updates/UpdateChecker.cs) and sends people
+# to download them. Every push also builds the Android App Bundle for Google
+# Play (BereaStore=Play) and checks that every native library suits 16 KB
+# memory pages, as Play requires; the bundle is kept as an artifact only and
+# is not sent to Play.
 # On a version tag (v0.1.0, v1.0.0, ...): also publish signed Android APKs,
 # the Linux and Windows builds and SHA256SUMS, and attach them to a GitHub
 # release as a draft, which Jan checks and publishes by hand.
@@ -120,8 +124,35 @@ jobs:
           archive: false
           retention-days: 14
 
-      # The Linux trial: the same build number, packed with its installer (packaging/linux). People download this
-      # file once; after that Berea fetches it itself through version-linux.json, as the phone does with the APK.
+      # The copy for Google Play: an Android App Bundle without the update check (BereaStore=Play in
+      # Berea.Android.csproj). Signed with the trial key for now, only so it can be looked at; it is kept as an
+      # artifact and never sent to Play from here.
+      - name: Build Google Play bundle
+        env:
+          TRIAL_KEYSTORE_PASS: ${{ secrets.TRIAL_KEYSTORE_PASS }}
+        run: |
+          SIGN=""
+          if [ "${{ steps.trialkey.outputs.present }}" = "true" ]; then
+            SIGN="-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/trial.keystore \
+                  -p:AndroidSigningStorePass=env:TRIAL_KEYSTORE_PASS -p:AndroidSigningKeyAlias=berea-trial \
+                  -p:AndroidSigningKeyPass=env:TRIAL_KEYSTORE_PASS"
+          fi
+          dotnet publish src/Berea.Android -c Release -f net10.0-android -p:BereaStore=Play \
+            -p:RestoreLockedMode=false -p:BereaBuildNumber=${{ github.run_number }} $SIGN -o out/play
+          cp "$(ls out/play/*.aab | grep -i signed | head -n1 || ls out/play/*.aab | head -n1)" out/Berea-play.aab
+
+      # Google Play takes only apps whose native libraries suit phones with 16 KB memory pages.
+      - name: Check 16 KB page alignment
+        run: python3 packaging/android/check-page-size.py out/Berea-trial.apk out/Berea-play.aab
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/Berea-play.aab
+          archive: false
+          retention-days: 14
+
+      # The Linux trial: the same build number, packed with its installer (packaging/linux). Berea checks
+      # version-linux.json for a newer one and sends people to the download page, as the phone does with the APK.
       - name: Build trial Linux download
         run: |
           dotnet publish src/Berea.Desktop -c Release -r linux-x64 --self-contained \
@@ -156,7 +187,7 @@ jobs:
           cat out/version-linux.json
           if ! gh release view trial > /dev/null 2>&1; then
             gh release create trial --prerelease --target main --title "Berea (proef)" \
-              --notes "Proefweergawe vir toetsfone. Berea vind dit self onder Instellings > Kyk vir opdaterings."
+              --notes "Proefweergawe vir toetsfone. Laai die nuutste weergawe hier af en installeer dit."
           fi
           gh release upload trial out/Berea-trial.apk --clobber
           gh release upload trial out/version.json --clobber

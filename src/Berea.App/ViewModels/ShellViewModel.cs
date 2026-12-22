@@ -80,6 +80,7 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <param name="store">Where the settings are kept, to remember that the guide was seen.</param>
     /// <param name="cutout">The screen's camera cut-out, kept clear at the top.</param>
     /// <param name="notes">The "what changed" notes, shown once after an update.</param>
+    /// <param name="privacy">The privacy policy, opened from Instellings.</param>
     public ShellViewModel(
         FeedViewModel feed,
         LibraryViewModel library,
@@ -90,7 +91,8 @@ public sealed partial class ShellViewModel : ViewModelBase
         GuideFile guide,
         SettingsStore store,
         IScreenCutout cutout,
-        ReleaseNotes notes)
+        ReleaseNotes notes,
+        PrivacyFile privacy)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(feed);
@@ -144,6 +146,10 @@ public sealed partial class ShellViewModel : ViewModelBase
             };
             CurrentPage = form;
         };
+
+        // The privacy policy opened from Instellings has its own way back, to Instellings.
+        PrivacyViewModel policy = new(privacy, () => CurrentPage = settings);
+        settings.PrivacyRequested += (_, _) => CurrentPage = policy;
     }
 
     /// <summary>Gets the card feed.</summary>
@@ -171,10 +177,10 @@ public sealed partial class ShellViewModel : ViewModelBase
     public bool IsSearchShown => CurrentPage == Search;
 
     /// <summary>
-    /// Gets a value indicating whether the settings, or a feedback form opened from them, are on screen (marks its
+    /// Gets a value indicating whether the settings, or a feedback form or the privacy policy opened from them, are on screen (marks its
     /// navigation button).
     /// </summary>
-    public bool IsSettingsShown => CurrentPage == Settings || CurrentPage is FeedbackViewModel;
+    public bool IsSettingsShown => CurrentPage == Settings || CurrentPage is FeedbackViewModel or PrivacyViewModel;
 
     /// <summary>Gets a value indicating whether a notice (pop-up) is on screen.</summary>
     public bool HasNotice => NoticeText is not null;
@@ -193,9 +199,9 @@ public sealed partial class ShellViewModel : ViewModelBase
     internal TimeSpan[] StartRetryWaits { get; set; } = [TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(8)];
 
     /// <summary>
-    /// Do what is due once the app is on screen: look for a new version, every time Berea opens. A new version
-    /// brings a pop-up whose "Kyk" opens Instellings at the update card; a check that still fails after its
-    /// tries brings a notice.
+    /// Do what is due once the app is on screen: look for a new version, every time Berea opens (not in the copy from
+    /// Google Play). A new version brings a pop-up with its size and a button to the download page; a check that
+    /// still fails after its tries brings a notice.
     /// </summary>
     /// <returns>A task that finishes when the check is done.</returns>
     public async Task StartAsync()
@@ -204,6 +210,12 @@ public sealed partial class ShellViewModel : ViewModelBase
         if (_notes.TakeUnseen() is { } changes)
         {
             ShowNotice(changes, null, Strings.Notice_Ok, null, Strings.Notes_Title);
+        }
+
+        // The copy from Google Play looks for nothing: Play keeps it up to date.
+        if (!Settings.ChecksForUpdates)
+        {
+            return;
         }
 
         UpdateCheckStatus status = await Settings.CheckAtStartAsync().ConfigureAwait(true);
@@ -220,11 +232,10 @@ public sealed partial class ShellViewModel : ViewModelBase
 
         if (status == UpdateCheckStatus.UpdateAvailable)
         {
-            ShowNotice(Settings.UpdateStatus, Strings.Notice_Look, Strings.Notice_Later, () =>
-            {
-                CurrentPage = Settings;
-                Settings.FocusUpdates();
-            });
+            // Every time Berea opens while a newer version is out: its number and size, why Berea no longer updates
+            // itself, and a button to the download page.
+            ShowNotice(Settings.UpdateNotice, Strings.Update_GoToPage, Strings.Notice_Later, () =>
+                Settings.OpenDownloadPageCommand.Execute(null), Strings.Update_NoticeTitle);
         }
         else if (status == UpdateCheckStatus.Failed)
         {
@@ -252,6 +263,10 @@ public sealed partial class ShellViewModel : ViewModelBase
         else if (CurrentPage is FeedbackViewModel form)
         {
             form.BackCommand.Execute(null);
+        }
+        else if (CurrentPage is PrivacyViewModel policy)
+        {
+            policy.BackCommand.Execute(null);
         }
         else if (CurrentPage == Library && !Library.IsHome)
         {

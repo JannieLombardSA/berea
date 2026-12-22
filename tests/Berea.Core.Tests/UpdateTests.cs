@@ -1,5 +1,5 @@
-// UPDATE TESTS: the check compares versions correctly and fails quietly; a download is only kept when its
-// checksum matches.
+// UPDATE TESTS: the check compares versions correctly, reads the download's size and fails quietly. Berea no longer
+// downloads or installs updates itself (the person does, from the download page), so only the check is tested.
 
 using System.Security.Cryptography;
 using System.Text;
@@ -8,7 +8,7 @@ using Berea.Core.Updates;
 namespace Berea.Core.Tests;
 
 /// <summary>
-/// Tests for <see cref="UpdateChecker"/>, <see cref="UpdateDownloader"/> and <see cref="FileChecksum"/>.
+/// Tests for <see cref="UpdateChecker"/> and <see cref="FileChecksum"/>.
 /// </summary>
 public sealed class UpdateTests : IDisposable
 {
@@ -27,9 +27,6 @@ public sealed class UpdateTests : IDisposable
     /// <summary>The client every test uses.</summary>
     private readonly HttpClient _http;
 
-    /// <summary>A fresh folder for downloads.</summary>
-    private readonly string _folder = Path.Combine(Path.GetTempPath(), "berea-update-" + Guid.NewGuid().ToString("N"));
-
     /// <summary>
     /// Set up the fake network with an APK.
     /// </summary>
@@ -40,16 +37,12 @@ public sealed class UpdateTests : IDisposable
     }
 
     /// <summary>
-    /// Close the client and remove the test's folder.
+    /// Close the client.
     /// </summary>
     public void Dispose()
     {
         _http.Dispose();
         _network.Dispose();
-        if (Directory.Exists(_folder))
-        {
-            Directory.Delete(_folder, recursive: true);
-        }
     }
 
     /// <summary>
@@ -63,6 +56,7 @@ public sealed class UpdateTests : IDisposable
         UpdateCheckResult result = await new UpdateChecker(_http, Channel).CheckAsync(100007, TestContext.Current.CancellationToken);
         Assert.Equal(UpdateCheckStatus.UpdateAvailable, result.Status);
         Assert.Equal("0.1.0-proef.100012", result.Update!.Version);
+        Assert.Equal(ApkBytes.Length, result.Update.SizeBytes);
     }
 
     /// <summary>
@@ -102,43 +96,6 @@ public sealed class UpdateTests : IDisposable
     }
 
     /// <summary>
-    /// A download whose checksum matches is kept, and progress reaches the end.
-    /// </summary>
-    /// <returns>A task that finishes when the test is done.</returns>
-    [Fact]
-    public async Task MatchingDownloadIsKeptAsync()
-    {
-        string target = Path.Combine(_folder, "update.apk");
-        UpdateInfo update = new(100012, "0.1.0-proef.12", ApkAddress, Sha256Of(ApkBytes), ApkBytes.Length);
-        List<double> reported = [];
-
-        bool ok = await new UpdateDownloader(_http).DownloadAndVerifyAsync(
-            update, target, new SynchronousProgress(reported), TestContext.Current.CancellationToken);
-
-        Assert.True(ok);
-        Assert.Equal(ApkBytes, await File.ReadAllBytesAsync(target, TestContext.Current.CancellationToken));
-        Assert.Equal(1.0, reported[^1]);
-    }
-
-    /// <summary>
-    /// A download that does not match its checksum is thrown away and never installed.
-    /// </summary>
-    /// <returns>A task that finishes when the test is done.</returns>
-    [Fact]
-    public async Task WrongChecksumIsThrownAwayAsync()
-    {
-        string target = Path.Combine(_folder, "update.apk");
-        UpdateInfo update = new(100012, "0.1.0-proef.12", ApkAddress, new string('0', 64), ApkBytes.Length);
-
-        bool ok = await new UpdateDownloader(_http).DownloadAndVerifyAsync(
-            update, target, null, TestContext.Current.CancellationToken);
-
-        Assert.False(ok);
-        Assert.False(File.Exists(target));
-        Assert.False(File.Exists(target + ".part"));
-    }
-
-    /// <summary>
     /// Only 64 hexadecimal characters count as a SHA-256 checksum.
     /// </summary>
     /// <param name="value">The text to check.</param>
@@ -175,19 +132,5 @@ public sealed class UpdateTests : IDisposable
     private static string Sha256Of(byte[] bytes)
     {
         return Convert.ToHexStringLower(SHA256.HashData(bytes));
-    }
-
-    /// <summary>
-    /// Records progress straight away. (<see cref="Progress{T}"/> reports later, on another thread, which would
-    /// make the last value uncertain when the test checks it.)
-    /// </summary>
-    /// <param name="reported">Where the reports go.</param>
-    private sealed class SynchronousProgress(List<double> reported) : IProgress<double>
-    {
-        /// <inheritdoc />
-        public void Report(double value)
-        {
-            reported.Add(value);
-        }
     }
 }

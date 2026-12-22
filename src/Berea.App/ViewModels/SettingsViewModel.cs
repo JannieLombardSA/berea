@@ -23,11 +23,11 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>"Weergawe {0}", prepared once.</summary>
     private static readonly CompositeFormat VersionFormat = CompositeFormat.Parse(Strings.Settings_Version);
 
-    /// <summary>"Weergawe {0} is beskikbaar.", prepared once.</summary>
+    /// <summary>"Weergawe {0} is beskikbaar ({1}).", prepared once.</summary>
     private static readonly CompositeFormat AvailableFormat = CompositeFormat.Parse(Strings.Update_Available);
 
-    /// <summary>"Laai af … {0}%", prepared once.</summary>
-    private static readonly CompositeFormat DownloadingFormat = CompositeFormat.Parse(Strings.Update_Downloading);
+    /// <summary>The start-up notice about a new version, prepared once.</summary>
+    private static readonly CompositeFormat NoticeFormat = CompositeFormat.Parse(Strings.Update_Notice);
 
     /// <summary>The longest an update check may take before it counts as failed.</summary>
     private static readonly TimeSpan CheckTimeLimit = TimeSpan.FromSeconds(30);
@@ -38,8 +38,11 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>Asks the update channel for the newest version.</summary>
     private readonly UpdateChecker _checker;
 
-    /// <summary>Installs an update on this platform.</summary>
-    private readonly IUpdateInstaller _installer;
+    /// <summary>Where new versions come from, and whether Berea looks for them itself.</summary>
+    private readonly UpdateSource _source;
+
+    /// <summary>Opens the download page in the browser.</summary>
+    private readonly ILinkOpener _links;
 
     /// <summary>This installation's version.</summary>
     private readonly AppVersion _version;
@@ -69,38 +72,37 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>Gets or sets the newer version, once a check has found one.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsUpdateAvailable))]
-    [NotifyCanExecuteChangedFor(nameof(InstallUpdateCommand))]
     private UpdateInfo? _availableUpdate;
 
-    /// <summary>Gets or sets a value indicating whether a check or download is running.</summary>
+    /// <summary>Gets or sets a value indicating whether a check is running.</summary>
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(CheckForUpdatesCommand), nameof(InstallUpdateCommand))]
+    [NotifyCanExecuteChangedFor(nameof(CheckForUpdatesCommand))]
     private bool _isBusy;
-
-    /// <summary>Gets or sets how much of the update has been downloaded, from 0 to 100.</summary>
-    [ObservableProperty]
-    private double _downloadPercent;
-
-    /// <summary>Gets or sets a value indicating whether a download is running (shows the progress bar).</summary>
-    [ObservableProperty]
-    private bool _isDownloading;
 
     /// <summary>
     /// Create the settings screen.
     /// </summary>
     /// <param name="store">Where the user's settings are kept.</param>
     /// <param name="checker">Asks the update channel for the newest version.</param>
-    /// <param name="installer">Installs an update on this platform.</param>
+    /// <param name="source">Where new versions come from, and whether Berea looks for them itself.</param>
+    /// <param name="links">Opens the download page in the browser.</param>
     /// <param name="version">This installation's version.</param>
     /// <param name="theme">Puts a chosen theme into effect.</param>
     public SettingsViewModel(
-        SettingsStore store, UpdateChecker checker, IUpdateInstaller installer, AppVersion version, IThemeSwitch theme)
+        SettingsStore store,
+        UpdateChecker checker,
+        UpdateSource source,
+        ILinkOpener links,
+        AppVersion version,
+        IThemeSwitch theme)
     {
         ArgumentNullException.ThrowIfNull(store);
+        ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(version);
         _store = store;
         _checker = checker;
-        _installer = installer;
+        _source = source;
+        _links = links;
         _version = version;
         _theme = theme;
         _atStart = store.Load();
@@ -111,11 +113,35 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <summary>Raised when the person wants to report a problem or suggest something; the shell opens the form.</summary>
     public event EventHandler<FeedbackKind>? FeedbackRequested;
 
+    /// <summary>Raised when the person wants to read the privacy policy; the shell opens it.</summary>
+    public event EventHandler? PrivacyRequested;
+
     /// <summary>Gets this installation's version, as shown on the screen.</summary>
     public string VersionText { get; }
 
     /// <summary>Gets a value indicating whether a newer version has been found.</summary>
     public bool IsUpdateAvailable => AvailableUpdate is not null;
+
+    /// <summary>Gets a value indicating whether Berea looks for new versions itself (not when an app store does).</summary>
+    public bool ChecksForUpdates => _source.ChecksForUpdates;
+
+    /// <summary>
+    /// Gets the start-up notice about the newer version found: its number and download size, why Berea no longer
+    /// updates itself, and where to get it. Empty when none was found.
+    /// </summary>
+    public string UpdateNotice => AvailableUpdate is { } update
+        ? string.Format(CultureInfo.CurrentCulture, NoticeFormat, update.Version, SizeText(update.SizeBytes))
+        : string.Empty;
+
+    /// <summary>
+    /// A download's size as people read it: megabytes with one decimal, e.g. "28,5 MB" in Afrikaans.
+    /// </summary>
+    /// <param name="bytes">The size in bytes.</param>
+    /// <returns>The size in words.</returns>
+    public static string SizeText(long bytes)
+    {
+        return (bytes / 1_000_000.0).ToString("0.0", CultureInfo.CurrentCulture) + " MB";
+    }
 
     /// <summary>Gets a value indicating whether a changed setting only takes effect after Berea reopens.</summary>
     public bool RestartNeeded =>
@@ -281,12 +307,12 @@ public sealed partial class SettingsViewModel : ViewModelBase
         }
 
         AvailableUpdate = result.Update;
+        OnPropertyChanged(nameof(UpdateNotice));
         UpdateStatus = result.Status switch
         {
             UpdateCheckStatus.UpToDate => Strings.Update_UpToDate,
-            UpdateCheckStatus.UpdateAvailable => _installer.IsSupported
-                ? string.Format(CultureInfo.CurrentCulture, AvailableFormat, result.Update!.Version)
-                : Strings.Update_NotSupported,
+            UpdateCheckStatus.UpdateAvailable => string.Format(
+                CultureInfo.CurrentCulture, AvailableFormat, result.Update!.Version, SizeText(result.Update.SizeBytes)),
             _ => Strings.Update_Failed,
         };
         IsBusy = false;
@@ -294,34 +320,16 @@ public sealed partial class SettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Download the update, check it, and install it the platform's way.
+    /// Open the download page in the browser, where the person downloads and installs the new version themselves.
     /// </summary>
-    /// <returns>A task that finishes when the installer is open or the attempt has failed.</returns>
-    [RelayCommand(CanExecute = nameof(CanInstall))]
-    private async Task InstallUpdateAsync()
+    /// <returns>A task that finishes when the browser has been asked.</returns>
+    [RelayCommand]
+    private async Task OpenDownloadPageAsync()
     {
-        IsBusy = true;
-        IsDownloading = true;
-        DownloadPercent = 0;
-        Progress<double> progress = new(share =>
+        if (_source.DownloadPage is { } page)
         {
-            DownloadPercent = share * 100;
-            UpdateStatus = string.Format(CultureInfo.CurrentCulture, DownloadingFormat, (int)DownloadPercent);
-        });
-
-        UpdateInstallResult result = await _installer
-            .InstallAsync(AvailableUpdate!, progress, CancellationToken.None).ConfigureAwait(true);
-
-        IsDownloading = false;
-        UpdateStatus = result switch
-        {
-            UpdateInstallResult.InstallerOpened => Strings.Update_Opened,
-            UpdateInstallResult.PermissionNeeded => Strings.Update_Permission,
-            UpdateInstallResult.Restarting => Strings.Update_Restarting,
-            UpdateInstallResult.NotSupported => Strings.Update_NotSupported,
-            _ => Strings.Update_Failed,
-        };
-        IsBusy = false;
+            await _links.OpenAsync(page).ConfigureAwait(true);
+        }
     }
 
     /// <summary>
@@ -331,6 +339,15 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private void ShowGuide()
     {
         GuideRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Open the privacy policy.
+    /// </summary>
+    [RelayCommand]
+    private void OpenPrivacy()
+    {
+        PrivacyRequested?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
@@ -348,13 +365,6 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private bool CanCheck()
     {
         return !IsBusy;
-    }
-
-    /// <summary>Whether the install button may be pressed now.</summary>
-    /// <returns>True when an update was found, this platform can install it, and nothing else is running.</returns>
-    private bool CanInstall()
-    {
-        return AvailableUpdate is not null && _installer.IsSupported && !IsBusy;
     }
 
     /// <summary>

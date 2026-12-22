@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # BUILD THE LINUX DOWNLOAD: packs a self-contained linux-x64 publish of Berea.Desktop into one .tar.gz with the
-# installer. The same file is what people download and what Berea's updater fetches (ProgramFolderUpdate.cs).
+# installer. People download this file from the download page and run its installer, also to update.
 #
 # Usage, from the repository root (CI runs it this way):
 #   packaging/linux/make-archive.sh <publish folder> <output .tar.gz>

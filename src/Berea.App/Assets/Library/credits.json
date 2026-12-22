@@ -1,0 +1,91 @@
+{
+  "note": "The Erkennings page: thanks to everyone whose work is in Berea. thanksAf and thanksEn are Jan's own thank-you; while they are empty the page leaves that part out. Each section has a heading and entries; an entry's name may be empty for a line that stands on its own.",
+  "thanksAf": "",
+  "thanksEn": "",
+  "sections": [
+    {
+      "headingAf": "Medewerkers",
+      "headingEn": "Contributors",
+      "entries": [
+        {
+          "name": "Jan Louis Lombard",
+          "af": "Berea se ontwerp en ontwikkeling.",
+          "en": "Berea's design and development."
+        },
+        {
+          "name": "Johann Snyman",
+          "af": "Die Afrikaanse vertaling van Calvyn se Institusie, Boek 1, oorsig en hoofstukke 1 tot 3, met sy toestemming gebruik; en die toets van die app.",
+          "en": "The Afrikaans translation of Calvin's Institutes, Book 1, argument and chapters 1 to 3, used with his permission; and testing the app."
+        }
+      ]
+    },
+    {
+      "headingAf": "Werke en bronne",
+      "headingEn": "Works and sources",
+      "entries": [
+        {
+          "name": "Die Heidelbergse Kategismus (1563)",
+          "af": "Afrikaans: Berea se eie vertaling, nagegaan teen die Duits van 1563. Engels: die tradisionele Engelse vertaling uit die Nederlands, publieke domein.",
+          "en": "Afrikaans: Berea's own translation, checked against the German of 1563. English: the traditional English translation from the Dutch, public domain."
+        },
+        {
+          "name": "Die Dordtse Leerreëls (1619)",
+          "af": "Afrikaans: Berea se eie vertaling uit die Latyn van 1619, nagegaan teen die Engels. Engels: die tradisionele Engelse vertaling, publieke domein.",
+          "en": "Afrikaans: Berea's own translation from the Latin of 1619, checked against the English. English: the traditional English translation, public domain."
+        },
+        {
+          "name": "Calvyn: Institusie van die Christelike godsdiens (1559)",
+          "af": "Afrikaans: Johann Snyman se vertaling. Engels: Henry Beveridge se vertaling (Edinburgh, 1845), publieke domein.",
+          "en": "Afrikaans: Johann Snyman's translation. English: Henry Beveridge's translation (Edinburgh, 1845), public domain."
+        },
+        {
+          "name": "",
+          "af": "Berea gee geen Bybelteks nie, net Skrifverwysings.",
+          "en": "Berea gives no Bible text, only Scripture references."
+        }
+      ]
+    },
+    {
+      "headingAf": "Prente",
+      "headingEn": "Pictures",
+      "entries": [
+        {
+          "name": "Portrette",
+          "af": "Die portrette in Persone is ou gravures en skilderye in die publieke domein. Elkeen se bron staan by die persoon.",
+          "en": "The portraits in Persone are old engravings and paintings in the public domain. Each one's source is given with the person."
+        },
+        {
+          "name": "Die boeke op die rak",
+          "af": "Die boeke, die boekmerk, die raam en die sertifikaat op die rak is met Grok (xAI) gemaak. Dit is KI-gegenereerde beelde.",
+          "en": "The books, the bookmark, the frame and the certificate on the shelf were made with Grok (xAI). They are AI-generated images."
+        }
+      ]
+    },
+    {
+      "headingAf": "Lettertipes en sagteware",
+      "headingEn": "Fonts and software",
+      "entries": [
+        {
+          "name": "EB Garamond",
+          "af": "Deur The EB Garamond Project Authors, onder die SIL Open Font License 1.1.",
+          "en": "By The EB Garamond Project Authors, under the SIL Open Font License 1.1."
+        },
+        {
+          "name": "IM FELL English SC",
+          "af": "Deur Igino Marini, onder die SIL Open Font License 1.1.",
+          "en": "By Igino Marini, under the SIL Open Font License 1.1."
+        },
+        {
+          "name": "Avalonia, .NET en CommunityToolkit.Mvvm",
+          "af": "Die oopbron-raamwerke waarop Berea gebou is, onder die MIT-lisensie.",
+          "en": "The open-source frameworks Berea is built on, under the MIT licence."
+        },
+        {
+          "name": "",
+          "af": "Berea self is vrye sagteware onder die GNU General Public License, weergawe 3.",
+          "en": "Berea itself is free software under the GNU General Public License, version 3."
+        }
+      ]
+    }
+  ]
+}

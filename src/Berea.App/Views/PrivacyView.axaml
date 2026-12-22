@@ -1,0 +1,30 @@
+<!--
+  PRIVACY POLICY: Berea's privacy policy as a plain reading page. Opened from Instellings it has its own back
+  button; inside the Biblioteek the library's back button is above it.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.PrivacyView"
+             x:DataType="vm:PrivacyViewModel">
+  <Grid RowDefinitions="Auto,*">
+    <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" IsVisible="{Binding HasBack}" />
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Classes="reading-page">
+        <TextBlock Classes="page-heading" Text="{x:Static res:Strings.Settings_Privacy}" />
+        <TextBlock Classes="caption" Text="{Binding DateText}" />
+        <ItemsControl ItemsSource="{Binding Sections}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:PrivacySectionViewModel">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="section-heading" Text="{Binding Heading}" />
+                <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Text}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

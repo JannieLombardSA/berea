@@ -1,5 +1,6 @@
-// SHELL TESTS: the first-start guide, the pop-ups after the start-up update check, and the phone's back moving
-// back inside Berea. No test reaches the internet: the update channel is a stand-in that answers like it.
+// SHELL TESTS: the first-start guide, the pop-ups after the start-up update check, the privacy policy, and the
+// phone's back moving back inside Berea. No test reaches the internet or opens a browser: the update channel and
+// the browser are stand-ins.
 
 using System.Net;
 using System.Text;
@@ -131,61 +132,77 @@ public sealed class ShellTests
     }
 
     /// <summary>
-    /// "Kyk" on the pop-up opens Instellings with the update card in the middle of the screen, also the very first
-    /// time Instellings is opened.
+    /// A newer version brings the pop-up every time Berea opens: its version and download size, why Berea no longer
+    /// updates itself (Google Play's rules), and a button that opens the download page in the browser. Berea itself
+    /// downloads and installs nothing.
     /// </summary>
     /// <returns>A task that finishes when the test is done.</returns>
     [AvaloniaFact]
-    public async Task KykCentresTheUpdateCardAsync()
+    public async Task NewVersionPopUpLeadsToTheDownloadPageAsync()
     {
         const string NewVersion = """
             {"versionCode": 999999, "version": "9.9.9", "apkUrl": "https://example.test/b.apk",
-             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 1}
+             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 28462521}
             """;
-        using ServiceProvider services = Build(NewVersion);
-        ShellViewModel shell = Seen(services);
-        Window window = new() { Width = 412, Height = 892, Content = new ShellView { DataContext = shell } };
-        window.Show();
-        await shell.StartAsync();
-
-        shell.NoticeActCommand.Execute(null);
-        for (int i = 0; i < 10; i++)
-        {
-            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-            Dispatcher.UIThread.RunJobs();
-        }
-
-        SettingsView view = window.GetVisualDescendants().OfType<SettingsView>().Single();
-        ScrollViewer scroller = view.GetControl<ScrollViewer>("Scroller");
-        Control card = view.GetControl<Control>("UpdatesCard");
-        Point? top = card.TranslatePoint(default, scroller);
-        Assert.NotNull(top);
-        double middle = top.Value.Y + (card.Bounds.Height / 2);
-        Assert.True(scroller.Offset.Y > 0);
-        Assert.InRange(middle, scroller.Viewport.Height * 0.3, scroller.Viewport.Height * 0.7);
-        Assert.False(shell.Settings.IsUpdateCardWanted);
-    }
-
-    /// <summary>
-    /// A newer version brings the pop-up; "Kyk" opens Instellings, which asks its view to show the update card.
-    /// </summary>
-    /// <returns>A task that finishes when the test is done.</returns>
-    [AvaloniaFact]
-    public async Task NewVersionPopUpOpensTheUpdateCardAsync()
-    {
-        const string NewVersion = """
-            {"versionCode": 999999, "version": "9.9.9", "apkUrl": "https://example.test/b.apk",
-             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 1}
-            """;
-        using ServiceProvider services = Build(NewVersion);
+        RecordingLinks links = new();
+        using ServiceProvider services = Build(NewVersion, links: links);
         ShellViewModel shell = Seen(services);
         await shell.StartAsync();
 
         Assert.True(shell.HasNotice);
-        Assert.Equal(Strings.Notice_Look, shell.NoticeActionLabel);
+        Assert.Equal(Strings.Update_NoticeTitle, shell.NoticeTitle);
+        Assert.Contains("9.9.9", shell.NoticeText, StringComparison.Ordinal);
+        Assert.Contains(SettingsViewModel.SizeText(28462521), shell.NoticeText, StringComparison.Ordinal);
+        Assert.Contains("Google Play", shell.NoticeText, StringComparison.Ordinal);
+        Assert.Equal(Strings.Update_GoToPage, shell.NoticeActionLabel);
+
         shell.NoticeActCommand.Execute(null);
+        Assert.Equal([UpdateSource.TrialPage], links.Opened);
+        Assert.Contains("9.9.9", shell.Settings.UpdateStatus, StringComparison.Ordinal);
+        Assert.True(shell.Settings.IsUpdateAvailable);
+    }
+
+    /// <summary>
+    /// The copy from Google Play never looks for versions itself: Play keeps it up to date.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task ThePlayCopyDoesNotCheckAsync()
+    {
+        using ServiceProvider services = Build(null, source: UpdateSource.GooglePlay);
+        ShellViewModel shell = Seen(services);
+        await shell.StartAsync();
+
+        Assert.False(shell.HasNotice);
+        Assert.False(shell.Settings.ChecksForUpdates);
+    }
+
+    /// <summary>
+    /// The privacy policy opens from Instellings and goes back there; from the Erkennings page it opens inside the
+    /// library and goes back to the Erkennings page.
+    /// </summary>
+    [AvaloniaFact]
+    public void PrivacyPolicyOpensAndGoesBack()
+    {
+        using ServiceProvider services = Build(null);
+        ShellViewModel shell = Seen(services);
+
+        shell.ShowSettingsCommand.Execute(null);
+        shell.Settings.OpenPrivacyCommand.Execute(null);
+        PrivacyViewModel policy = Assert.IsType<PrivacyViewModel>(shell.CurrentPage);
+        Assert.True(policy.HasBack);
+        Assert.True(shell.IsSettingsShown);
+        Assert.NotEmpty(policy.Sections);
+        Assert.True(shell.GoBack());
         Assert.Same(shell.Settings, shell.CurrentPage);
-        Assert.True(shell.Settings.IsUpdateCardWanted);
+
+        shell.ShowLibraryCommand.Execute(null);
+        shell.Library.OpenCreditsCommand.Execute(null);
+        shell.Library.Credits.OpenPrivacyCommand.Execute(null);
+        Assert.Same(shell.Library.Privacy, shell.Library.Page);
+        Assert.False(shell.Library.Privacy.HasBack);
+        shell.Library.BackCommand.Execute(null);
+        Assert.Same(shell.Library.Credits, shell.Library.Page);
     }
 
     /// <summary>
@@ -214,13 +231,21 @@ public sealed class ShellTests
     /// </summary>
     /// <param name="channelAnswer">What the channel answers; null for no connection.</param>
     /// <param name="failuresFirst">How many tries find no connection before the channel answers.</param>
+    /// <param name="links">The stand-in browser; a fresh one when not given.</param>
+    /// <param name="source">Where updates come from; the GitHub copy when not given.</param>
     /// <returns>The services.</returns>
-    private static ServiceProvider Build(string? channelAnswer, int failuresFirst = 0)
+    private static ServiceProvider Build(
+        string? channelAnswer, int failuresFirst = 0, RecordingLinks? links = null, UpdateSource? source = null)
     {
         return AppServices.Build(s =>
         {
             s.AddSingleton<TimeProvider>(new FixedTime(FixedTime.MapDay));
             s.AddSingleton(new HttpClient(new StandInChannel(channelAnswer, failuresFirst)));
+            s.AddSingleton<ILinkOpener>(links ?? new RecordingLinks());
+            if (source is not null)
+            {
+                s.AddSingleton(source);
+            }
         });
     }
 
@@ -258,6 +283,22 @@ public sealed class ShellTests
                 {
                     Content = new StringContent(answer, Encoding.UTF8, "application/json"),
                 });
+        }
+    }
+
+    /// <summary>
+    /// A stand-in for the browser: remembers which pages would have been opened.
+    /// </summary>
+    private sealed class RecordingLinks : ILinkOpener
+    {
+        /// <summary>Gets the pages asked for, in order.</summary>
+        public List<Uri> Opened { get; } = [];
+
+        /// <inheritdoc />
+        public Task<bool> OpenAsync(Uri address)
+        {
+            Opened.Add(address);
+            return Task.FromResult(true);
         }
     }
 }

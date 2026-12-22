@@ -1,0 +1,44 @@
+<!--
+  ERKENNINGS: thanks to everyone whose work is in Berea, read from Assets/Library/credits.json. Jan's own thank-you
+  shows first once he has written it. A plain reading page, one column at the reading measure.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             x:Class="Berea.App.Views.CreditsView"
+             x:DataType="vm:CreditsViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Classes="reading-page">
+      <TextBlock Classes="page-heading" Text="{x:Static res:Strings.Library_Credits}" />
+
+      <StackPanel IsVisible="{Binding HasThanks}" Spacing="8">
+        <TextBlock Classes="section-heading" Text="{x:Static res:Strings.Credits_Thanks}" />
+        <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Thanks}" />
+      </StackPanel>
+
+      <ItemsControl ItemsSource="{Binding Sections}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:CreditSectionViewModel">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="section-heading" Text="{Binding Heading}" />
+              <ItemsControl ItemsSource="{Binding Entries}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CreditEntryViewModel">
+                    <StackPanel Spacing="2" Margin="0,0,0,10">
+                      <TextBlock Classes="entry-name" Text="{Binding Name}" IsVisible="{Binding HasName}" />
+                      <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Text}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Button Classes="link" HorizontalAlignment="Left" Command="{Binding OpenPrivacyCommand}"
+              Content="{x:Static res:Strings.Settings_Privacy}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

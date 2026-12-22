@@ -55,6 +55,12 @@
     <DataTemplate DataType="vm:PersonViewModel">
       <views:PersonView />
     </DataTemplate>
+    <DataTemplate DataType="vm:CreditsViewModel">
+      <views:CreditsView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:PrivacyViewModel">
+      <views:PrivacyView />
+    </DataTemplate>
     <DataTemplate DataType="vm:HistoryDayCardViewModel">
       <views:HistoryDayCardView />
     </DataTemplate>

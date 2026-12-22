@@ -181,6 +181,9 @@ public sealed record NoteSource(int Id, IReadOnlyList<string> Af, IReadOnlyList<
 [JsonSerializable(typeof(GuideFile))]
 [JsonSerializable(typeof(QuestionsFile))]
 [JsonSerializable(typeof(NotesFile))]
+[JsonSerializable(typeof(ShelfFile))]
+[JsonSerializable(typeof(CreditsFile))]
+[JsonSerializable(typeof(PrivacyFile))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext
 {
 }

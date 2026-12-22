@@ -2,12 +2,13 @@
 # BEREA INSTALLER for Linux.
 #
 # Double-click this file in the unpacked "berea" folder and choose "Run" / "Execute" (or run: sh install.sh).
-# It copies Berea into your home folder and adds it to the application menu. No password is needed, and Berea can
-# then update itself from inside the app, like on a phone. Running it again repairs the install.
+# It copies Berea into your home folder and adds it to the application menu. No password is needed. Running it
+# again repairs the install, and running a newer download's installer updates it: Berea tells you when a newer
+# version is out and opens the download page, but installs nothing itself.
 set -e
 cd "$(dirname "$0")"
 
-# Where Berea lives. The same folder as its settings; ProgramFolderUpdate.cs expects this layout.
+# Where Berea lives: the same folder as its settings.
 ROOT="$HOME/.local/share/Berea"
 MENU="$HOME/.local/share/applications"
 ICONS="$HOME/.local/share/icons/hicolor/256x256/apps"
@@ -43,7 +44,6 @@ rm -rf "$ROOT/program.new"
 cp -r program "$ROOT/program.new"
 rm -rf "$ROOT/program"
 mv "$ROOT/program.new" "$ROOT/program"
-touch "$ROOT/.installed"
 cp berea.png "$ICONS/$ID.png"
 cp uninstall.sh "$ROOT/uninstall.sh"
 

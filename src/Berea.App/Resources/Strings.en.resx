@@ -41,18 +41,11 @@
   <data name="Settings_CheckNow" xml:space="preserve"><value>Check for updates</value><comment>Button: ask whether a newer version exists.</comment></data>
   <data name="Update_Checking" xml:space="preserve"><value>Checking …</value><comment>Shown while checking for updates.</comment></data>
   <data name="Update_UpToDate" xml:space="preserve"><value>You have the newest version.</value><comment>Result of an update check.</comment></data>
-  <data name="Update_Available" xml:space="preserve"><value>Version {0} is available.</value><comment>{0} = the new version.</comment></data>
-  <data name="Update_Install" xml:space="preserve"><value>Download and install</value><comment>Button: download and install the update.</comment></data>
-  <data name="Update_Downloading" xml:space="preserve"><value>Downloading … {0}%</value><comment>{0} = percentage downloaded, 0 to 100.</comment></data>
+  <data name="Update_Available" xml:space="preserve"><value>Version {0} is available ({1}).</value><comment>{0} = the new version, {1} = its download size, e.g. "28,5 MB".</comment></data>
   <data name="Update_Failed" xml:space="preserve"><value>Could not get the update. Check your internet connection and try again.</value><comment>The check or download failed.</comment></data>
-  <data name="Update_Permission" xml:space="preserve"><value>Allow Berea to install apps, come back and tap ‘Download and install’ again.</value><comment>Android must allow Berea to install apps; its setting has been opened.</comment></data>
-  <data name="Update_Opened" xml:space="preserve"><value>Follow the steps on the screen to install the update.</value><comment>The phone's installer is open.</comment></data>
-  <data name="Update_NotSupported" xml:space="preserve"><value>This copy of Berea cannot update itself. Download the newest version and install it.</value><comment>A copy that cannot update itself: Windows for now, or a Linux copy run straight from the download.</comment></data>
-  <data name="Update_Restarting" xml:space="preserve"><value>Berea has been updated and is starting again.</value><comment>The computer: the update is installed and Berea restarts.</comment></data>
   <data name="Nav_Library" xml:space="preserve"><value>Library</value><comment>Bottom navigation: the library.</comment></data>
   <data name="Library_CatechismHint" xml:space="preserve"><value>Read Sunday by Sunday, with the English source and the Scripture references.</value><comment>Library home: what the Catechism reader offers.</comment></data>
   <data name="Library_People" xml:space="preserve"><value>People</value><comment>Library home and gallery heading.</comment></data>
-  <data name="Library_PeopleHint" xml:space="preserve"><value>The people behind the confessions and the history.</value><comment>Library home: what the gallery offers.</comment></data>
   <data name="Library_Back" xml:space="preserve"><value>‹ Back</value><comment>Back button inside the library.</comment></data>
   <data name="Reader_Previous" xml:space="preserve"><value>Previous Sunday</value><comment>Reader button and screen-reader name.</comment></data>
   <data name="Reader_Next" xml:space="preserve"><value>Next Sunday</value><comment>Reader button and screen-reader name.</comment></data>
@@ -120,18 +113,16 @@
   <data name="Card_Bookmark" xml:space="preserve"><value>Bookmark</value><comment>Button under a passage: mark it.</comment></data>
   <data name="Card_Bookmarked" xml:space="preserve"><value>Marked</value><comment>The same button once the passage is marked; pressing it removes the mark.</comment></data>
   <data name="Library_Bookmarks" xml:space="preserve"><value>Bookmarks</value><comment>Library home tile and page heading.</comment></data>
-  <data name="Library_BookmarksHint" xml:space="preserve"><value>The questions you have marked, to read again.</value><comment>Library home: what the bookmarks page offers.</comment></data>
   <data name="Bookmarks_Empty" xml:space="preserve"><value>Nothing marked yet. Press Bookmark under a question, and it is kept here.</value><comment>Bookmarks page when empty.</comment></data>
   <data name="Feedback_Thanks" xml:space="preserve"><value>Thank you! Your message has been sent.</value><comment>Shown on the feedback card in Instellings once a report or suggestion was sent.</comment></data>
   <data name="Day_Today" xml:space="preserve"><value>On this day</value><comment>Heading of the history card when the entry fell on today's date.</comment></data>
   <data name="Day_Other" xml:space="preserve"><value>From our history of faith</value><comment>Heading of the history card on other days.</comment></data>
   <data name="Day_Culture" xml:space="preserve"><value>en-ZA</value><comment>Culture used to write the history card's date; not shown.</comment></data>
   <data name="Update_Offline" xml:space="preserve"><value>We tried to check for new versions, but it seems the internet is down or there is a connection error. If your internet does work and the problem continues, please report it so that the production team can look into it. Sorry for the inconvenience.</value><comment>Notice when the start-up update check fails. Afrikaans wording as Jan gave it; do not change.</comment></data>
-  <data name="Notice_Look" xml:space="preserve"><value>Look</value><comment>Pop-up button: opens Instellings at the update card.</comment></data>
   <data name="Notice_Later" xml:space="preserve"><value>Later</value><comment>Pop-up button: closes it.</comment></data>
   <data name="Notice_Ok" xml:space="preserve"><value>OK</value><comment>Notice button: closes it.</comment></data>
   <data name="Notice_Report" xml:space="preserve"><value>Report it</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
-  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea checks for a new version every time it opens. Only the version number is asked for; nothing about you is sent.</value><comment>Under the update card's heading.</comment></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea checks for a new version every time it opens. Only the version number is asked for; nothing about you is sent. Berea is being made ready for Google Play, and Google Play's rules do not allow an app to update itself. So download a new version yourself from the download page.</value><comment>Under the update card's heading.</comment></data>
   <data name="Nav_Back" xml:space="preserve"><value>Back</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
   <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welcome to Berea</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Welcome_Text" xml:space="preserve"><value>A Bible study guide to use with your own Bible: the Heidelberg Catechism, the people of the Reformation and our history of faith. Here is a short step-by-step guide.</value><comment>First-start step-by-step guide.</comment></data>
@@ -180,4 +171,16 @@
   <data name="Feedback_FieldMissing" xml:space="preserve"><value>Fill in this field.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
   <data name="Feed_Card" xml:space="preserve"><value>Card {0}</value><comment>Under the card in the feed, which has no end: which card this is.</comment></data>
   <data name="Feed_Cards" xml:space="preserve"><value>Cards {0}–{1}</value><comment>Under two cards side by side (wide windows).</comment></data>
+  <data name="Library_Brand" xml:space="preserve"><value>Berea</value><comment>Library home: the small name above the heading, as on the mock-up. The app's name, the same in both languages.</comment></data>
+  <data name="Library_Title" xml:space="preserve"><value>Library</value><comment>Library home: the heading above the shelf.</comment></data>
+  <data name="Library_Pick" xml:space="preserve"><value>Choose a book from the shelf.</value><comment>Library home: the line under the heading.</comment></data>
+  <data name="Library_Credits" xml:space="preserve"><value>Acknowledgements</value><comment>Library shelf label and the Erkennings page's heading.</comment></data>
+  <data name="Credits_Thanks" xml:space="preserve"><value>A word of thanks</value><comment>Erkennings page: heading over Jan's own thank-you.</comment></data>
+  <data name="Update_NoticeTitle" xml:space="preserve"><value>New version</value><comment>Heading of the start-up pop-up about a new version.</comment></data>
+  <data name="Update_Notice" xml:space="preserve"><value>Version {0} is available ({1}). Berea is being made ready for Google Play, and Google Play's rules do not allow an app to update itself. So Berea can no longer update itself. Go to the download page to download and install the new version.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
+  <data name="Update_GoToPage" xml:space="preserve"><value>Go to the download page</value><comment>Button: opens the download page (GitHub's trial release) in the browser.</comment></data>
+  <data name="Update_FromStore" xml:space="preserve"><value>Google Play keeps Berea up to date.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
+  <data name="Settings_Privacy" xml:space="preserve"><value>Privacy policy</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>
+  <data name="Privacy_Date" xml:space="preserve"><value>Date: {0}</value><comment>Under the privacy policy's heading. {0} = the date it took effect.</comment></data>
+  <data name="Feedback_PublicNotice" xml:space="preserve"><value>Your message becomes a public issue on Berea's project page on GitHub: anyone can read it. Please do not include your name, email address or other personal details.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>
 </root>

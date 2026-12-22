@@ -1,5 +1,6 @@
 // CONTENT LOADER: reads the bundled data files for the daily feed, the Persone gallery, feedback, the guide, the
-// questions on the search screen and the notes on what changed.
+// questions on the search screen, the notes on what changed, the Biblioteek's shelf, its Erkennings page and the
+// privacy policy.
 
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
@@ -32,6 +33,33 @@ public sealed class ContentLoader
     public PeopleFile LoadPeople()
     {
         return Load("People/persone.json", ContentJsonContext.Default.PeopleFile);
+    }
+
+    /// <summary>
+    /// Read how each work looks as a book on the Biblioteek's shelf.
+    /// </summary>
+    /// <returns>The books and the portrait that stands for Persone.</returns>
+    public ShelfFile LoadShelf()
+    {
+        return Load("Library/shelf.json", ContentJsonContext.Default.ShelfFile);
+    }
+
+    /// <summary>
+    /// Read the privacy policy.
+    /// </summary>
+    /// <returns>Its date and parts, in both languages.</returns>
+    public PrivacyFile LoadPrivacy()
+    {
+        return Load("Legal/privacy.json", ContentJsonContext.Default.PrivacyFile);
+    }
+
+    /// <summary>
+    /// Read the Erkennings page.
+    /// </summary>
+    /// <returns>The thank-you and everyone thanked.</returns>
+    public CreditsFile LoadCredits()
+    {
+        return Load("Library/credits.json", ContentJsonContext.Default.CreditsFile);
     }
 
     /// <summary>

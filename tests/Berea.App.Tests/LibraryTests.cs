@@ -57,7 +57,92 @@ public sealed class LibraryTests
 
         Assert.Equal("Artikel 1", works[1].Reader.Passages[0].Label);
         Assert.Equal("Oorsig", works[2].Reader.Passages[0].Label);
-        Assert.True(works[1].HasDescription);
+        Assert.NotEmpty(works[1].Description);
+    }
+
+    /// <summary>
+    /// Each work stands on the shelf as its own book: its own pictures, its cover title and year in the picture's
+    /// perspective, and its title page with the place and year of the first edition.
+    /// </summary>
+    [AvaloniaFact]
+    public void EveryWorkIsABookOnTheShelf()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        LibraryViewModel library = services.GetRequiredService<LibraryViewModel>();
+
+        Assert.Equal(["brown", "red", "black"], library.Works.Select(work => work.Look.Colour));
+        Assert.Equal("Dordtse Leerreëls", library.Works[1].CoverTitle);
+        Assert.Equal("MDCXIX", library.Works[1].Look.YearRoman);
+        Assert.Equal("avares://Berea.App/Assets/Library/shelf-red.webp", library.Works[1].ShelfPicture);
+        Assert.All(library.Works, work => Assert.Equal(8, work.TitleCorners.Count));
+        Assert.EndsWith("calvyn.jpg", library.PeoplePortrait, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// A work missing from the shelf file still gets a book: the next leather, its own title and its year.
+    /// </summary>
+    [Fact]
+    public void AWorkWithoutAShelfEntryGetsAPlainBook()
+    {
+        ShelfBookSource pattern = new("dordt", "red", new CoverFrameSource(75, 370, 25, 45, 615, 598), "Dordtse Leerreëls", "1619",
+            "Die Dordtse", "Leerreëls", "Dordrecht", "MDCXIX");
+        ShelfBookSource look = WorkTileViewModel.PlainLook("Die Nederlandse Geloofsbelydenis (1561)", "nggb", pattern);
+
+        Assert.Equal("nggb", look.PackId);
+        Assert.Equal("red", look.Colour);
+        Assert.Equal("Die Nederlandse Geloofsbelydenis", look.CoverTitle);
+        Assert.Equal("1561", look.Year);
+        Assert.Empty(look.Imprint);
+    }
+
+    /// <summary>
+    /// Taking a book off the shelf opens its work and asks the view to play the opening; going back asks for the
+    /// closing; when the view is done, nothing is left playing. A work opened from elsewhere (the feed) plays nothing.
+    /// </summary>
+    [AvaloniaFact]
+    public void OpeningAndClosingABook()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        LibraryViewModel library = services.GetRequiredService<LibraryViewModel>();
+        WorkTileViewModel dordt = library.Works[1];
+
+        dordt.OpenCommand.Execute(null);
+        Assert.Same(dordt.Reader, library.Page);
+        Assert.Same(dordt, library.Animating);
+        Assert.False(library.IsClosing);
+        library.FinishAnimationCommand.Execute(null);
+        Assert.Null(library.Animating);
+
+        library.BackCommand.Execute(null);
+        Assert.True(library.IsHome);
+        Assert.Same(dordt, library.Animating);
+        Assert.True(library.IsClosing);
+        library.FinishAnimationCommand.Execute(null);
+        Assert.Null(library.Animating);
+        Assert.False(library.IsClosing);
+
+        library.OpenReaderAt("Sondag 3");
+        library.BackCommand.Execute(null);
+        Assert.Null(library.Animating);
+    }
+
+    /// <summary>
+    /// The Erkennings page thanks the contributors and marks the shelf's pictures as AI-generated; the thank-you
+    /// stays hidden until it is written.
+    /// </summary>
+    [AvaloniaFact]
+    public void TheCreditsNameEveryContributor()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        LibraryViewModel library = services.GetRequiredService<LibraryViewModel>();
+        library.OpenCreditsCommand.Execute(null);
+
+        CreditsViewModel credits = Assert.IsType<CreditsViewModel>(library.Page);
+        List<CreditEntryViewModel> entries = [.. credits.Sections.SelectMany(section => section.Entries)];
+        Assert.Contains(entries, entry => entry.Name == "Johann Snyman");
+        Assert.Contains(entries, entry => entry.Name == "Jan Louis Lombard");
+        Assert.Contains(entries, entry => entry.Text.Contains("Grok", StringComparison.Ordinal) && entry.Text.Contains("KI-gegenereer", StringComparison.Ordinal));
+        Assert.False(credits.HasThanks);
     }
 
     /// <summary>

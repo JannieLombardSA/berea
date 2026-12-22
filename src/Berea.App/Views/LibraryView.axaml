@@ -1,69 +1,159 @@
 <!--
-  BIBLIOTEEK: on its home page, what can be read (the Catechism, the Persone, the reader's bookmarks). Anything opened shows inside this
-  tab, under a back button, so the bottom navigation stays where it is.
+  BIBLIOTEEK: on its home page, a bookshelf against a dark wall. The top shelf holds one old book per work, its title
+  tooled on the cover in the picture's own perspective (Controls/QuadDecorator); the shelf below holds the reader's
+  bookmarks, the Persone gallery (a framed portrait) and the Erkennings page (a certificate). Anything opened shows
+  inside this tab, under a back button, so the bottom navigation stays where it is.
+  The shelves wrap (WrapPanel), so a narrow phone puts a book on the next shelf rather than squeezing it, and a wide
+  window keeps them in the middle. Every plank is drawn by its own cell, so planks side by side join into one.
+  Over everything lies the opening layer: when a book is tapped it comes off the shelf, its cover swings open on the
+  spine and the view zooms into its title page before the reader shows (Views/BookOpening, started from the
+  code-behind). Going back plays it in reverse.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
+             xmlns:conv="using:Berea.App.Converters"
+             xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.LibraryView"
              x:DataType="vm:LibraryViewModel">
   <Grid>
-    <!-- Home page. -->
-    <ScrollViewer IsVisible="{Binding IsHome}" VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="0,8,0,16">
-        <!-- The works, one tile each: one under the other on a phone, side by side on a wide window (style file). -->
-        <ItemsControl ItemsSource="{Binding Works}">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <UniformGrid Classes="tiles" />
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-          <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="vm:WorkTileViewModel">
-              <Button Classes="tile" Command="{Binding OpenCommand}">
-                <Grid ColumnDefinitions="Auto,*">
-                  <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconCatechism}" />
-                  <StackPanel Grid.Column="1" Spacing="6">
-                    <TextBlock Classes="heading" TextWrapping="Wrap" Text="{Binding Title}" />
-                    <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding Description}"
-                               IsVisible="{Binding HasDescription}" />
-                    <TextBlock Classes="label" Text="{Binding Reader.Section}" />
-                  </StackPanel>
-                </Grid>
-              </Button>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
+    <!-- Home page: the shelves. -->
+    <Panel IsVisible="{Binding IsHome}">
+      <Border Classes="wall" />
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <LayoutTransformControl Classes="shelf-scale">
+        <StackPanel Classes="shelves">
+          <StackPanel Classes="library-header">
+            <TextBlock Classes="library-brand" Text="{x:Static res:Strings.Library_Brand}" />
+            <TextBlock Classes="library-title" Text="{x:Static res:Strings.Library_Title}" />
+            <TextBlock Classes="library-pick" Text="{x:Static res:Strings.Library_Pick}" />
+          </StackPanel>
 
-        <!-- The reader's own bookmarks, and the people behind the works. -->
-        <UniformGrid Classes="tiles">
-          <Button Classes="tile" Command="{Binding OpenBookmarksCommand}">
-            <Grid ColumnDefinitions="Auto,*">
-              <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconBookmark}" />
-              <StackPanel Grid.Column="1" Spacing="6">
-                <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_Bookmarks}" />
-                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_BookmarksHint}" />
+          <!-- The books: one per work. -->
+          <ItemsControl ItemsSource="{Binding Works}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Classes="shelf" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:WorkTileViewModel">
+                <Button Classes="book" Command="{Binding OpenCommand}"
+                        AutomationProperties.Name="{Binding Title}" ToolTip.Tip="{Binding Title}">
+                  <StackPanel Classes="shelf-cell">
+                    <Panel Classes="book-area">
+                      <Image Classes="book" Source="{Binding ShelfPicture, Converter={x:Static conv:PictureConverter.Instance}}" />
+                      <controls:QuadDecorator Corners="{Binding TitleCorners}" BoxHeight="{x:Static vm:WorkTileViewModel.TitleBoxHeight}">
+                        <TextBlock Classes="cover-title" Text="{Binding CoverTitle}" />
+                      </controls:QuadDecorator>
+                      <controls:QuadDecorator Corners="{Binding YearCorners}" BoxHeight="{x:Static vm:WorkTileViewModel.YearBoxHeight}">
+                        <TextBlock Classes="cover-year" Text="{Binding Year}" />
+                      </controls:QuadDecorator>
+                    </Panel>
+                    <Border Classes="plank-top" />
+                    <Border Classes="plank-front" />
+                <Border Classes="plank-shadow" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- The shelf below: bookmarks, the people, and the thanks. -->
+          <WrapPanel Classes="shelf">
+            <Button Classes="book" Command="{Binding OpenBookmarksCommand}"
+                    AutomationProperties.Name="{x:Static res:Strings.Library_Bookmarks}">
+              <StackPanel Classes="shelf-cell">
+                <Panel Classes="item-area">
+                  <Image Classes="shelf-item bookmarks" Source="/Assets/Library/bookmarks.webp" />
+                </Panel>
+                <Border Classes="plank-top" />
+                <Border Classes="plank-front" />
+                <Border Classes="plank-shadow" />
+                <TextBlock Classes="shelf-label" Text="{x:Static res:Strings.Library_Bookmarks}" />
               </StackPanel>
-            </Grid>
-          </Button>
-          <Button Classes="tile" Command="{Binding OpenPeopleCommand}">
-            <Grid ColumnDefinitions="Auto,*">
-              <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconPeople}" />
-              <StackPanel Grid.Column="1" Spacing="6">
-                <TextBlock Classes="heading" Text="{x:Static res:Strings.Library_People}" />
-                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Library_PeopleHint}" />
+            </Button>
+            <Button Classes="book" Command="{Binding OpenPeopleCommand}"
+                    AutomationProperties.Name="{x:Static res:Strings.Library_People}">
+              <StackPanel Classes="shelf-cell">
+                <Panel Classes="item-area">
+                  <!-- A real period portrait inside the frame's arch, then the empty frame over it. -->
+                  <Panel Classes="portrait">
+                    <Border Classes="portrait-arch">
+                      <Image Classes="portrait" Source="{Binding PeoplePortrait, Converter={x:Static conv:PictureConverter.Instance}}" />
+                    </Border>
+                    <Image Classes="portrait-frame" Source="/Assets/Library/portrait-frame.webp" />
+                  </Panel>
+                </Panel>
+                <Border Classes="plank-top" />
+                <Border Classes="plank-front" />
+                <Border Classes="plank-shadow" />
+                <TextBlock Classes="shelf-label" Text="{x:Static res:Strings.Library_People}" />
               </StackPanel>
-            </Grid>
-          </Button>
-        </UniformGrid>
-      </StackPanel>
-    </ScrollViewer>
+            </Button>
+            <Button Classes="book" Command="{Binding OpenCreditsCommand}"
+                    AutomationProperties.Name="{x:Static res:Strings.Library_Credits}">
+              <StackPanel Classes="shelf-cell">
+                <Panel Classes="item-area">
+                  <Image Classes="shelf-item credits" Source="/Assets/Library/credits.webp" />
+                </Panel>
+                <Border Classes="plank-top" />
+                <Border Classes="plank-front" />
+                <Border Classes="plank-shadow" />
+                <TextBlock Classes="shelf-label" Text="{x:Static res:Strings.Library_Credits}" />
+              </StackPanel>
+            </Button>
+          </WrapPanel>
+        </StackPanel>
+        </LayoutTransformControl>
+      </ScrollViewer>
+    </Panel>
 
     <!-- An open page, with the way back above it. -->
     <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsHome}">
       <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" />
       <ContentControl Grid.Row="1" Content="{Binding Page}" />
     </Grid>
+
+    <!--
+      The opening layer: hidden until a book opens or closes, the shelf's wall behind the book. Tapping it skips to
+      the end. The code-behind moves the book, turns the cover and fades the layer; everything it moves is named.
+    -->
+    <Panel x:Name="OpeningLayer" Classes="opening" IsVisible="False">
+      <Border Classes="opening-backdrop" />
+      <Canvas>
+        <Panel x:Name="OpeningBook" Classes="opening-book" DataContext="{Binding Animating}" x:DataType="vm:WorkTileViewModel">
+          <Border Classes="opening-shadow" />
+          <!-- The title page, under the cover: printed in red and black, with the place and the year in Roman numerals. -->
+          <Border Classes="title-page">
+            <Panel>
+              <Border Classes="title-page-rule" />
+              <StackPanel Classes="title-page">
+                <TextBlock Classes="title-page-top" Text="{Binding Look.TitleTop}" />
+                <TextBlock Classes="title-page-bottom" Text="{Binding Look.TitleBottom}" IsVisible="{Binding HasTitleBottom}" />
+                <Border Classes="title-page-line" />
+                <Path Classes="title-page-ornament" Data="{StaticResource TitleOrnament}" />
+                <TextBlock Classes="title-page-imprint" Text="{Binding Look.Imprint}" IsVisible="{Binding HasImprint}" />
+                <TextBlock Classes="title-page-year" Text="{Binding Look.YearRoman}" />
+              </StackPanel>
+            </Panel>
+          </Border>
+          <!-- The front cover, hinged on the spine: the leather outside, the marbled paper inside. -->
+          <Panel x:Name="Cover" Classes="opening-cover">
+            <Panel x:Name="CoverFront">
+              <Image Classes="opening-front" Source="{Binding FrontPicture, Converter={x:Static conv:PictureConverter.Instance}}" />
+              <TextBlock Classes="front-title" Text="{Binding CoverTitle}" />
+              <TextBlock Classes="front-year" Text="{Binding Year}" />
+            </Panel>
+            <Border x:Name="CoverInside" Classes="endpaper" IsVisible="False">
+              <Border Classes="endpaper-paper" />
+            </Border>
+          </Panel>
+          <!-- The book as it stood on the shelf, fading as it turns to face the reader. -->
+          <Image x:Name="ShelfView" Classes="opening-shelf" Source="{Binding ShelfPicture, Converter={x:Static conv:PictureConverter.Instance}}" />
+        </Panel>
+      </Canvas>
+    </Panel>
   </Grid>
 </UserControl>

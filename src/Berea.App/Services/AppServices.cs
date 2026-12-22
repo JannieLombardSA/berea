@@ -47,7 +47,8 @@ public static class AppServices
     public static IServiceCollection AddPlatformDefaults(this IServiceCollection services)
     {
         services.TryAddSingleton<IReducedMotionSource, NoReducedMotionSource>();
-        services.TryAddSingleton<IUpdateInstaller, NoUpdateInstaller>();
+        services.TryAddSingleton(UpdateSource.GitHub);
+        services.TryAddSingleton<ILinkOpener, LauncherLinkOpener>();
         services.TryAddSingleton<IShareService, NoShareService>();
         services.TryAddSingleton<IScreenCutout, NoScreenCutout>();
         services.TryAddSingleton<IThemeSwitch, AvaloniaThemeSwitch>();
@@ -76,7 +77,6 @@ public static class AppServices
         // TryAdd: a head whose packages come from another channel (Linux) registers its own checker first.
         services.TryAddSingleton(provider => new UpdateChecker(
             provider.GetRequiredService<HttpClient>(), UpdateChecker.TrialChannel));
-        services.AddSingleton(provider => new UpdateDownloader(provider.GetRequiredService<HttpClient>()));
 
         services.AddSingleton(_ => BundledPacks.InstallAndOpen(PackLibrary.DefaultFolder()));
         services.AddSingleton(provider => new SearchService(provider.GetRequiredService<PackLibrary>().Packs));
@@ -93,8 +93,8 @@ public static class AppServices
     }
 
     /// <summary>
-    /// The bundled content: the feed, the people, feedback areas, the guide, the common questions and the notes
-    /// on what changed, each read once from its data file.
+    /// The bundled content: the feed, the people, feedback areas, the guide, the common questions, the notes
+    /// on what changed, the shelf, the Erkennings page and the privacy policy, each read once from its data file.
     /// </summary>
     /// <param name="services">The registrations so far.</param>
     /// <returns>The same registrations, for chaining.</returns>
@@ -107,6 +107,9 @@ public static class AppServices
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadGuide());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadNotes());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadShelf());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadCredits());
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPrivacy());
         services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));
         services.AddSingleton(provider => WorksFile.From(provider.GetRequiredService<PackLibrary>()));
         services.AddSingleton(provider => new DailyFeedPlanner(

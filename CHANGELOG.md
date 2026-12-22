@@ -9,6 +9,17 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Alpha 3 (0.4.0). The Biblioteek is a bookshelf: one old book per work (pictures made with Grok, titles laid on in
+  the pictures' own perspective by `CoverGeometry` and `QuadDecorator`), and on the shelf below the bookmarks, the
+  Persone (a real period portrait in a gilt frame) and the new Erkennings page. Tapping a book plays it coming off
+  the shelf, its cover opening and the view zooming into an old-style title page before the reader shows; going
+  back closes it onto the shelf. A tap skips it; with animations off it is a short fade.
+- Erkennings: contributors, works and sources, pictures (the AI images marked as such), fonts and software, with a
+  place for Jan's own thank-you once written (`Assets/Library/credits.json`).
+- A privacy policy in Afrikaans and English, in the app (Instellings, Erkennings) and as `PRIVACY.md` for Google
+  Play; a test keeps the two the same. The feedback form now says that a report becomes a public GitHub issue.
+- A Google Play build: `-p:BereaStore=Play` makes an Android App Bundle that never checks for updates itself. CI
+  builds it on every push (artifact only) and checks every native library for 16 KB page alignment.
 - Alpha 2 (0.3.0). The Canons of Dort (1619): all five heads, the 59 articles and the 34 rejections of errors, in
   Berea's own Afrikaans translated from the Latin of 1619 and checked against the English and an Afrikaans
   translation for meaning; references only where the sources print them, never Bible text.
@@ -30,6 +41,11 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
 ### Changed
+- Berea no longer installs updates itself, on Android or Linux (Google Play's rules forbid it for apps on Play).
+  0.4.0 is the last version delivered that way. The copy from GitHub checks for a new version every time it opens
+  and, when one is out, shows its version and download size with a button to the download page. Android no longer
+  asks for permission to install apps (`REQUEST_INSTALL_PACKAGES` removed). The installers, the downloader and the
+  program-folder swap are gone.
 - "Rondleiding" is now the "stap-vir-stap gids" everywhere (the setting keeps its stored name).
 - Layout that follows the window's width, on Android and the desktop alike (Google's window size classes): a
   navigation rail from 600 dp, the Biblioteek's tiles side by side and the Catechism's Sondae beside the text from

@@ -75,17 +75,21 @@
         <StackPanel Spacing="8">
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Updates}" />
           <TextBlock Classes="body" Text="{Binding VersionText}" />
-          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_UpdatesHint}" />
-          <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0" Command="{Binding CheckForUpdatesCommand}">
-            <StackPanel Classes="iconText">
-              <Path Classes="icon" Data="{StaticResource IconUpdate}" />
-              <TextBlock Text="{x:Static res:Strings.Settings_CheckNow}" />
-            </StackPanel>
-          </Button>
-          <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding UpdateStatus}" />
-          <ProgressBar Minimum="0" Maximum="100" Value="{Binding DownloadPercent}" IsVisible="{Binding IsDownloading}" />
-          <Button Classes="primary" HorizontalAlignment="Left" IsVisible="{Binding IsUpdateAvailable}"
-                  Content="{x:Static res:Strings.Update_Install}" Command="{Binding InstallUpdateCommand}" />
+          <!-- The copy from GitHub checks and offers the download page; the copy from Google Play leaves it to Play. -->
+          <StackPanel Spacing="8" IsVisible="{Binding ChecksForUpdates}">
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_UpdatesHint}" />
+            <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0" Command="{Binding CheckForUpdatesCommand}">
+              <StackPanel Classes="iconText">
+                <Path Classes="icon" Data="{StaticResource IconUpdate}" />
+                <TextBlock Text="{x:Static res:Strings.Settings_CheckNow}" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding UpdateStatus}" />
+            <Button Classes="primary" HorizontalAlignment="Left" IsVisible="{Binding IsUpdateAvailable}"
+                    Content="{x:Static res:Strings.Update_GoToPage}" Command="{Binding OpenDownloadPageCommand}" />
+          </StackPanel>
+          <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding !ChecksForUpdates}"
+                     Text="{x:Static res:Strings.Update_FromStore}" />
         </StackPanel>
       </controls:CardFrame>
 
@@ -114,6 +118,8 @@
               <TextBlock Text="{x:Static res:Strings.Settings_Guide}" />
             </StackPanel>
           </Button>
+          <Button Classes="link" HorizontalAlignment="Left" Command="{Binding OpenPrivacyCommand}"
+                  Content="{x:Static res:Strings.Settings_Privacy}" />
           <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FeedbackNotice}"
                      IsVisible="{Binding FeedbackNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         </StackPanel>

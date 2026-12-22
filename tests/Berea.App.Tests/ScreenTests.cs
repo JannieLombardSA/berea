@@ -63,14 +63,41 @@ public sealed class ScreenTests
         Run(0.3);
         Save(window, "library-2-reader");
         shell.Library.BackCommand.Execute(null);
-        shell.Library.Works[1].OpenCommand.Execute(null);
         Run(0.3);
+
+        // A book taken off the shelf: drawn at moments along the opening, then left to finish on its own.
+        shell.Library.Works[1].OpenCommand.Execute(null);
+        LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+        library.Opening.Hold();
+        Run(0.1);
+        foreach (double moment in new[] { 0.0, 250, 450, 700, 900, 1080, 1300, 1550 })
+        {
+            library.Opening.ShowAt(moment);
+            Run(0.05);
+            Save(window, $"library-open-{moment:0000}");
+        }
+
+        library.Opening.Skip();
+        Run(0.3);
+        Assert.Null(shell.Library.Animating);
         Save(window, "library-2b-dordt");
+
+        // Back onto the shelf: the closing plays, then the shelf shows again.
         shell.Library.BackCommand.Execute(null);
+        Assert.True(shell.Library.IsClosing);
+        Run(2.0);
+        Assert.Null(shell.Library.Animating);
+        Assert.True(shell.Library.IsHome);
         shell.Library.Works[2].OpenCommand.Execute(null);
         shell.Library.Works[2].Reader.OpenSection(shell.Library.Works[2].Reader.Sections[1]);
-        Run(0.3);
+        Run(2.0);
         Save(window, "library-2c-calvyn");
+        shell.Library.BackCommand.Execute(null);
+        Run(2.0);
+        shell.Library.OpenCreditsCommand.Execute(null);
+        Run(0.3);
+        Save(window, "library-5-credits");
+        shell.Library.BackCommand.Execute(null);
         shell.Library.OpenPeopleCommand.Execute(null);
         Run(0.3);
         Save(window, "library-3-people");
@@ -94,6 +121,10 @@ public sealed class ScreenTests
         shell.Settings.FocusUpdates();
         Run(0.5);
         Save(window, "settings-update-card");
+        shell.Settings.OpenPrivacyCommand.Execute(null);
+        Run(0.3);
+        Save(window, "settings-privacy");
+        shell.GoBack();
 
         // The dark theme: the same old book by candlelight.
         shell.Settings.IsThemeDark = true;
@@ -104,6 +135,10 @@ public sealed class ScreenTests
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
         Save(window, "dark-library");
+        shell.Library.OpenCreditsCommand.Execute(null);
+        Run(0.3);
+        Save(window, "dark-credits");
+        shell.Library.BackCommand.Execute(null);
         shell.ShowSearchCommand.Execute(null);
         shell.Search.Query = string.Empty;
         Run(0.6);
@@ -176,6 +211,22 @@ public sealed class ScreenTests
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
         Save(window, $"width-{width}-2-library");
+
+        // The first moments of a book coming off the shelf, at this width: it must start on its picture.
+        shell.Library.Works[1].OpenCommand.Execute(null);
+        LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+        library.Opening.Hold();
+        Run(0.1);
+        library.Opening.ShowAt(0);
+        Run(0.05);
+        Save(window, $"width-{width}-2b-lift-0");
+        library.Opening.ShowAt(250);
+        Run(0.05);
+        Save(window, $"width-{width}-2b-lift-250");
+        library.Opening.Skip();
+        shell.Library.BackCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.3);
         shell.Library.OpenReaderAt("Sondag 4");
         Run(0.5);
         Border sections = window.GetVisualDescendants().OfType<Border>().First(border => border.Classes.Contains("sections"));

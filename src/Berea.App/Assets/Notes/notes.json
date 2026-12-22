@@ -110,6 +110,21 @@
         "New setting, Theme: light (parchment), dark (the same old book by candlelight), or follow the device.",
         "After every update this window shows what changed or was added."
       ]
+    },
+    {
+      "id": 9,
+      "af": [
+        "Alpha 3 (0.4.0). Die Biblioteek is nou ’n boekrak: tik op ’n boek, dan kom dit van die rak af, die band swaai oop en die titelblad word die leser. Terug sit die boek weer op die rak.",
+        "Nuwe bladsy, Erkennings, op die onderste rak: wie aan Berea meegewerk het, die bronne, die prente (die boeke op die rak is met KI gemaak) en die lettertipes.",
+        "Berea het nou ’n privaatheidsbeleid, in Afrikaans en Engels, onder Instellings en Erkennings. Berea versamel niks oor jou nie; net ’n verslag wat jy self stuur, gaan na Berea se openbare projekbladsy.",
+        "Opdaterings: dit is die laaste weergawe wat Berea self installeer. Berea word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself opdateer nie. Van nou af sê Berea elke keer as dit oopmaak wanneer daar ’n nuwe weergawe is, hoe groot die aflaai is, en neem jou met ’n knoppie na die aflaaibladsy."
+      ],
+      "en": [
+        "Alpha 3 (0.4.0). The Biblioteek is now a bookshelf: tap a book and it comes off the shelf, its cover swings open and the title page becomes the reader. Going back puts the book back on the shelf.",
+        "New page, Erkennings, on the lower shelf: who contributed to Berea, the sources, the pictures (the books on the shelf were made with AI) and the fonts.",
+        "Berea now has a privacy policy, in Afrikaans and English, under Instellings and Erkennings. Berea collects nothing about you; only a report you send yourself goes to Berea's public project page.",
+        "Updates: this is the last version Berea installs itself. Berea is being made ready for Google Play, and Google Play's rules do not allow an app to update itself. From now on Berea says every time it opens when a new version is out, how large the download is, and takes you to the download page with a button."
+      ]
     }
   ]
 }

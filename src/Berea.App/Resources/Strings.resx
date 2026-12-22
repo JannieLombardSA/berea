@@ -41,18 +41,11 @@
   <data name="Settings_CheckNow" xml:space="preserve"><value>Kyk vir opdaterings</value><comment>Button: ask whether a newer version exists.</comment></data>
   <data name="Update_Checking" xml:space="preserve"><value>Kyk …</value><comment>Shown while checking for updates.</comment></data>
   <data name="Update_UpToDate" xml:space="preserve"><value>Jy het die nuutste weergawe.</value><comment>Result of an update check.</comment></data>
-  <data name="Update_Available" xml:space="preserve"><value>Weergawe {0} is beskikbaar.</value><comment>{0} = the new version.</comment></data>
-  <data name="Update_Install" xml:space="preserve"><value>Laai af en installeer</value><comment>Button: download and install the update.</comment></data>
-  <data name="Update_Downloading" xml:space="preserve"><value>Laai af … {0}%</value><comment>{0} = percentage downloaded, 0 to 100.</comment></data>
+  <data name="Update_Available" xml:space="preserve"><value>Weergawe {0} is beskikbaar ({1}).</value><comment>{0} = the new version, {1} = its download size, e.g. "28,5 MB".</comment></data>
   <data name="Update_Failed" xml:space="preserve"><value>Kon nie die opdatering kry nie. Kyk of jy internet het en probeer weer.</value><comment>The check or download failed.</comment></data>
-  <data name="Update_Permission" xml:space="preserve"><value>Laat Berea toe om programme te installeer, kom terug en tik weer op ‘Laai af en installeer’.</value><comment>Android must allow Berea to install apps; its setting has been opened.</comment></data>
-  <data name="Update_Opened" xml:space="preserve"><value>Volg die stappe op die skerm om die opdatering te installeer.</value><comment>The phone's installer is open.</comment></data>
-  <data name="Update_NotSupported" xml:space="preserve"><value>Hierdie kopie van Berea kan homself nie opdateer nie. Laai die nuutste weergawe af en installeer dit.</value><comment>A copy that cannot update itself: Windows for now, or a Linux copy run straight from the download.</comment></data>
-  <data name="Update_Restarting" xml:space="preserve"><value>Berea is opgedateer en begin nou weer.</value><comment>The computer: the update is installed and Berea restarts.</comment></data>
   <data name="Nav_Library" xml:space="preserve"><value>Biblioteek</value><comment>Bottom navigation: the library.</comment></data>
   <data name="Library_CatechismHint" xml:space="preserve"><value>Lees Sondag vir Sondag, met die Engelse bron en die Skrifverwysings.</value><comment>Library home: what the Catechism reader offers.</comment></data>
   <data name="Library_People" xml:space="preserve"><value>Persone</value><comment>Library home and gallery heading.</comment></data>
-  <data name="Library_PeopleHint" xml:space="preserve"><value>Die mense agter die belydenisse en die geskiedenis.</value><comment>Library home: what the gallery offers.</comment></data>
   <data name="Library_Back" xml:space="preserve"><value>‹ Terug</value><comment>Back button inside the library.</comment></data>
   <data name="Reader_Previous" xml:space="preserve"><value>Vorige Sondag</value><comment>Reader button and screen-reader name.</comment></data>
   <data name="Reader_Next" xml:space="preserve"><value>Volgende Sondag</value><comment>Reader button and screen-reader name.</comment></data>
@@ -120,18 +113,16 @@
   <data name="Card_Bookmark" xml:space="preserve"><value>Boekmerk</value><comment>Button under a passage: mark it.</comment></data>
   <data name="Card_Bookmarked" xml:space="preserve"><value>Gemerk</value><comment>The same button once the passage is marked; pressing it removes the mark.</comment></data>
   <data name="Library_Bookmarks" xml:space="preserve"><value>Boekmerke</value><comment>Library home tile and page heading.</comment></data>
-  <data name="Library_BookmarksHint" xml:space="preserve"><value>Die vrae wat jy gemerk het, om weer te lees.</value><comment>Library home: what the bookmarks page offers.</comment></data>
   <data name="Bookmarks_Empty" xml:space="preserve"><value>Nog niks gemerk nie. Druk Boekmerk onder ’n vraag, en dit word hier gebêre.</value><comment>Bookmarks page when empty.</comment></data>
   <data name="Feedback_Thanks" xml:space="preserve"><value>Dankie! Jou boodskap is gestuur.</value><comment>Shown on the feedback card in Instellings once a report or suggestion was sent.</comment></data>
   <data name="Day_Today" xml:space="preserve"><value>Op hierdie dag</value><comment>Heading of the history card when the entry fell on today's date.</comment></data>
   <data name="Day_Other" xml:space="preserve"><value>Uit ons geloofsgeskiedenis</value><comment>Heading of the history card on other days.</comment></data>
   <data name="Day_Culture" xml:space="preserve"><value>af-ZA</value><comment>Culture used to write the history card's date; not shown.</comment></data>
   <data name="Update_Offline" xml:space="preserve"><value>Ons het probeer om te kyk vir nuwe weergawes, maar dit blyk dat die internet af is of dat daar 'n koppelingsfout is. As jou internet wel werk en die probleem duur voort, meld dit asb aan sodat die produksie span daarna kan kyk. Jammer vir die ongerief.</value><comment>Notice when the start-up update check fails. Afrikaans wording as Jan gave it; do not change.</comment></data>
-  <data name="Notice_Look" xml:space="preserve"><value>Kyk</value><comment>Pop-up button: opens Instellings at the update card.</comment></data>
   <data name="Notice_Later" xml:space="preserve"><value>Later</value><comment>Pop-up button: closes it.</comment></data>
   <data name="Notice_Ok" xml:space="preserve"><value>Goed</value><comment>Notice button: closes it.</comment></data>
   <data name="Notice_Report" xml:space="preserve"><value>Meld aan</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
-  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie.</value><comment>Under the update card's heading.</comment></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie. Berea word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself opdateer nie. Laai dus ’n nuwe weergawe self af by die aflaaibladsy.</value><comment>Under the update card's heading.</comment></data>
   <data name="Nav_Back" xml:space="preserve"><value>Terug</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
   <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welkom by Berea</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Welcome_Text" xml:space="preserve"><value>’n Bybelstudiegids om saam met jou eie Bybel te gebruik: die Heidelbergse Kategismus, die mense van die Hervorming en ons geloofsgeskiedenis. Hier is ’n kort stap-vir-stap gids.</value><comment>First-start step-by-step guide.</comment></data>
@@ -180,4 +171,16 @@
   <data name="Feedback_FieldMissing" xml:space="preserve"><value>Vul hierdie veld in.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
   <data name="Feed_Card" xml:space="preserve"><value>Kaart {0}</value><comment>Under the card in the feed, which has no end: which card this is.</comment></data>
   <data name="Feed_Cards" xml:space="preserve"><value>Kaarte {0}–{1}</value><comment>Under two cards side by side (wide windows).</comment></data>
+  <data name="Library_Brand" xml:space="preserve"><value>Berea</value><comment>Library home: the small name above the heading, as on the mock-up. The app's name, the same in both languages.</comment></data>
+  <data name="Library_Title" xml:space="preserve"><value>Biblioteek</value><comment>Library home: the heading above the shelf.</comment></data>
+  <data name="Library_Pick" xml:space="preserve"><value>Kies ’n boek op die rak.</value><comment>Library home: the line under the heading.</comment></data>
+  <data name="Library_Credits" xml:space="preserve"><value>Erkennings</value><comment>Library shelf label and the Erkennings page's heading.</comment></data>
+  <data name="Credits_Thanks" xml:space="preserve"><value>Dankwoord</value><comment>Erkennings page: heading over Jan's own thank-you.</comment></data>
+  <data name="Update_NoticeTitle" xml:space="preserve"><value>Nuwe weergawe</value><comment>Heading of the start-up pop-up about a new version.</comment></data>
+  <data name="Update_Notice" xml:space="preserve"><value>Weergawe {0} is beskikbaar ({1}). Berea word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself opdateer nie. Daarom kan Berea homself nie meer opdateer nie. Gaan na die aflaaibladsy om die nuwe weergawe af te laai en te installeer.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
+  <data name="Update_GoToPage" xml:space="preserve"><value>Gaan na die aflaaibladsy</value><comment>Button: opens the download page (GitHub's trial release) in the browser.</comment></data>
+  <data name="Update_FromStore" xml:space="preserve"><value>Google Play hou Berea op datum.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
+  <data name="Settings_Privacy" xml:space="preserve"><value>Privaatheidsbeleid</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>
+  <data name="Privacy_Date" xml:space="preserve"><value>Datum: {0}</value><comment>Under the privacy policy's heading. {0} = the date it took effect.</comment></data>
+  <data name="Feedback_PublicNotice" xml:space="preserve"><value>Jou boodskap word ’n openbare ‘issue’ op Berea se projekbladsy op GitHub: enigiemand kan dit lees. Moet asseblief nie jou naam, e-posadres of ander persoonlike besonderhede insit nie.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>
 </root>

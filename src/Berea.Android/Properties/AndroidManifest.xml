@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ANDROID MANIFEST: what Berea asks of the phone.
-  - INTERNET: for downloading content packs and updates, and for sending a problem report the user writes.
-  - REQUEST_INSTALL_PACKAGES: to hand a downloaded update to the phone's own installer. Android still asks the
-    user to allow it, and the user confirms every update on the installer's screen.
-  No location, contacts, storage or other permissions.
+  - INTERNET: for checking whether a new version is out (the copy from GitHub), and for sending a problem report or
+    suggestion the user writes.
+  Nothing else: no location, contacts, storage or other permissions. Berea no longer installs its own updates (Google
+  Play's rules forbid it for apps on Play), so it does not ask to install apps either.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
   <uses-permission android:name="android.permission.INTERNET" />
-  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
   <application android:label="Berea" android:icon="@drawable/Icon" android:allowBackup="false">
-    <!-- Lets the system installer read a downloaded update, and the app a card is shared to read its picture;
-         nothing else (Resources/xml/update_paths.xml). -->
+    <!-- Lets the app a card is shared to read its picture; nothing else (Resources/xml/update_paths.xml). The
+         authority keeps its first name, ".updates", so nothing that already refers to it changes. -->
     <provider
         android:name="androidx.core.content.FileProvider"
         android:authorities="io.github.jannielombardsa.berea.updates"

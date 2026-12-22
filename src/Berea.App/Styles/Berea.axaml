@@ -101,6 +101,51 @@
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
 
+
+      <!--
+        The Biblioteek's shelf: a dark wall and oak planks, the same in the light and dark themes, because it is a
+        room, not a page. The gold is the tooling on the books; the reds and paper are the old title page's.
+      -->
+      <RadialGradientBrush x:Key="WallBrush" Center="50%,22%" GradientOrigin="50%,22%" RadiusX="90%" RadiusY="70%">
+        <GradientStop Offset="0" Color="#4A3020" />
+        <GradientStop Offset="0.55" Color="#26170D" />
+        <GradientStop Offset="1" Color="#120A05" />
+      </RadialGradientBrush>
+      <LinearGradientBrush x:Key="PlankTopBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#8A5A32" />
+        <GradientStop Offset="1" Color="#6B4223" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="PlankFrontBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#5A3519" />
+        <GradientStop Offset="0.5" Color="#43260F" />
+        <GradientStop Offset="1" Color="#2C1808" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="PlankShadowBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#A0000000" />
+        <GradientStop Offset="1" Color="#00000000" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="ShelfGoldBrush" Color="#D9AE66" />
+      <SolidColorBrush x:Key="CoverGoldBrush" Color="#E8C47A" />
+      <SolidColorBrush x:Key="ShelfLabelBrush" Color="#D2A861" />
+      <RadialGradientBrush x:Key="TitlePageBrush" Center="50%,40%" GradientOrigin="50%,40%" RadiusX="70%" RadiusY="70%">
+        <GradientStop Offset="0" Color="#F7ECD4" />
+        <GradientStop Offset="0.85" Color="#E8D6AE" />
+        <GradientStop Offset="1" Color="#DCC596" />
+      </RadialGradientBrush>
+      <SolidColorBrush x:Key="TitleRedBrush" Color="#8E1D17" />
+      <SolidColorBrush x:Key="TitleInkBrush" Color="#2A1A0E" />
+      <SolidColorBrush x:Key="LeatherTurnInBrush" Color="#4A2A18" />
+      <RadialGradientBrush x:Key="EndpaperBrush" Center="60%,40%" GradientOrigin="60%,40%" RadiusX="80%" RadiusY="80%">
+        <GradientStop Offset="0" Color="#E9DCBC" />
+        <GradientStop Offset="1" Color="#D2BF93" />
+      </RadialGradientBrush>
+      <!-- The book in the opening, and the title page's ornament: a four-pointed printer's flower. -->
+      <x:Double x:Key="OpeningBookWidth">221</x:Double>
+      <x:Double x:Key="OpeningBookHeight">320</x:Double>
+      <StreamGeometry x:Key="TitleOrnament">M12,2 C13.6,8 16,10.4 22,12 C16,13.6 13.6,16 12,22 C10.4,16 8,13.6 2,12 C8,10.4 10.4,8 12,2 Z M14.6,12 A2.6,2.6 0 1 1 9.4,12 A2.6,2.6 0 1 1 14.6,12 Z</StreamGeometry>
+      <!-- The arch of the Persone frame's opening, measured on the frame picture shown 96 wide. -->
+      <StreamGeometry x:Key="PortraitArch">M0,30.5 A37.4,30.5 0 0 1 74.8,30.5 L74.8,96.9 L0,96.9 Z</StreamGeometry>
+
       <!-- Fonts, bundled with the app (SIL Open Font Licence; licences in Assets/Fonts). -->
       <FontFamily x:Key="ReadingFont">avares://Berea.App/Assets/Fonts#EB Garamond</FontFamily>
       <FontFamily x:Key="ReadingSemiBoldFont">avares://Berea.App/Assets/Fonts#EB Garamond SemiBold</FontFamily>
@@ -845,6 +890,313 @@
     Google's window size classes: compact under 600, medium 600 to 840, expanded 840 to 1200, large 1200 and up.
   -->
 
+
+  <!-- ===== Biblioteek: the bookshelf ===== -->
+  <Style Selector="Border.wall">
+    <Setter Property="Background" Value="{StaticResource WallBrush}" />
+  </Style>
+  <Style Selector="StackPanel.shelves">
+    <Setter Property="Margin" Value="0,18,0,28" />
+    <Setter Property="Spacing" Value="26" />
+  </Style>
+  <!-- The heading lines up with the shelf's left end: as wide as three cells, in the middle. -->
+  <Style Selector="StackPanel.library-header">
+    <Setter Property="Margin" Value="12,0,12,6" />
+    <Setter Property="MaxWidth" Value="360" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="TextBlock.library-brand">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
+    <Setter Property="LetterSpacing" Value="2" />
+    <Setter Property="Foreground" Value="{StaticResource ShelfLabelBrush}" />
+  </Style>
+  <Style Selector="TextBlock.library-title">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="40" />
+    <Setter Property="Foreground" Value="{StaticResource ShelfGoldBrush}" />
+  </Style>
+  <Style Selector="TextBlock.library-pick">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="Foreground" Value="{StaticResource ShelfLabelBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <!-- A shelf: its cells in a row, kept in the middle; a narrow window moves a cell to the next row. -->
+  <Style Selector="WrapPanel.shelf">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Orientation" Value="Horizontal" />
+  </Style>
+  <!-- A book or other thing on the shelf: a button with no chrome of its own; the picture is the button. -->
+  <Style Selector="Button.book">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+  <!-- Nothing on the shelf is cut off at its button's edge, so plank pieces can reach under their neighbours. -->
+  <Style Selector="Button.book /template/ ContentPresenter">
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+  <Style Selector="Button.book:pointerover /template/ ContentPresenter, Button.book:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <!-- A book leans out a little under the pointer, as if about to be taken. -->
+  <Style Selector="Button.book:pointerover Panel.book-area, Button.book:pointerover Panel.item-area">
+    <Setter Property="RenderTransform" Value="translateY(-4px)" />
+  </Style>
+  <Style Selector="Button.book:focus-visible Panel.book-area, Button.book:focus-visible Panel.item-area">
+    <Setter Property="RenderTransform" Value="translateY(-4px)" />
+  </Style>
+  <!-- 120 wide: three fit a 360-wide phone, and at the wide windows' 1.35 scale a cell is a whole 162 pixels, so
+       the planks of cells side by side meet without a seam. -->
+  <Style Selector="StackPanel.shelf-cell">
+    <Setter Property="Width" Value="120" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+  </Style>
+  <Style Selector="Panel.book-area">
+    <Setter Property="Width" Value="110" />
+    <Setter Property="Height" Value="180" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Panel.item-area">
+    <Setter Property="Height" Value="132" />
+  </Style>
+  <Style Selector="Image.book">
+    <Setter Property="Stretch" Value="Fill" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="7" OffsetY="4" BlurRadius="10" Color="Black" Opacity="0.75" />
+    </Setter>
+  </Style>
+  <Style Selector="Image.shelf-item">
+    <Setter Property="Width" Value="104" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="6" OffsetY="4" BlurRadius="8" Color="Black" Opacity="0.7" />
+    </Setter>
+  </Style>
+  <!-- The title tooled on a book's spine-side cover, and its year under the ornament. -->
+  <Style Selector="TextBlock.cover-title">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="25" />
+    <Setter Property="LineHeight" Value="27" />
+    <Setter Property="Foreground" Value="{StaticResource CoverGoldBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="2" BlurRadius="2" Color="Black" Opacity="0.85" />
+    </Setter>
+  </Style>
+  <Style Selector="TextBlock.cover-year">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="31" />
+    <Setter Property="Foreground" Value="{StaticResource CoverGoldBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="2" BlurRadius="2" Color="Black" Opacity="0.85" />
+    </Setter>
+  </Style>
+  <!--
+    The plank: its lit top, its front edge, and the shadow it throws on the wall. Each piece reaches 1 past its cell
+    under the next one, so the soft edges of pieces side by side never leave a lighter seam between them.
+  -->
+  <Style Selector="Border.plank-top, Border.plank-front, Border.plank-shadow">
+    <Setter Property="Margin" Value="0,0,-1,0" />
+  </Style>
+  <Style Selector="Border.plank-top">
+    <Setter Property="Height" Value="9" />
+    <Setter Property="Background" Value="{StaticResource PlankTopBrush}" />
+  </Style>
+  <Style Selector="Border.plank-front">
+    <Setter Property="Height" Value="15" />
+    <Setter Property="Background" Value="{StaticResource PlankFrontBrush}" />
+  </Style>
+  <!-- The plank's shadow on the wall: a straight fade, so the shadows of planks side by side join without a seam. -->
+  <Style Selector="Border.plank-shadow">
+    <Setter Property="Height" Value="14" />
+    <Setter Property="Background" Value="{StaticResource PlankShadowBrush}" />
+  </Style>
+  <Style Selector="TextBlock.shelf-label">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{StaticResource ShelfLabelBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="2,0,2,0" />
+  </Style>
+  <!-- Persone: a real portrait inside the arch of an empty gilt frame. -->
+  <Style Selector="Panel.portrait">
+    <Setter Property="Width" Value="96" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="7" OffsetY="4" BlurRadius="8" Color="Black" Opacity="0.7" />
+    </Setter>
+  </Style>
+  <Style Selector="Border.portrait-arch">
+    <Setter Property="Width" Value="74.8" />
+    <Setter Property="Height" Value="96.9" />
+    <Setter Property="Margin" Value="10.6,14.3,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Clip" Value="{StaticResource PortraitArch}" />
+    <Setter Property="Background" Value="#2A1A0E" />
+  </Style>
+  <Style Selector="Image.portrait">
+    <Setter Property="Stretch" Value="UniformToFill" />
+  </Style>
+  <Style Selector="Image.portrait-frame">
+    <Setter Property="Width" Value="96" />
+  </Style>
+
+  <!-- ===== Biblioteek: the book opening (Views/BookOpening moves these) ===== -->
+  <Style Selector="Panel.opening">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <!-- Behind the opening book: the shelf's own wall, so the book seems to come off the wall it stood against. -->
+  <Style Selector="Border.opening-backdrop">
+    <Setter Property="Background" Value="{StaticResource WallBrush}" />
+  </Style>
+  <Style Selector="Panel.opening-book">
+    <Setter Property="Width" Value="{StaticResource OpeningBookWidth}" />
+    <Setter Property="Height" Value="{StaticResource OpeningBookHeight}" />
+  </Style>
+  <Style Selector="Border.opening-shadow">
+    <Setter Property="Margin" Value="14,14,-16,-6" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="BoxShadow" Value="0 0 24 6 #A6000000" />
+  </Style>
+  <Style Selector="Border.title-page">
+    <Setter Property="Margin" Value="14,6,6,6" />
+    <Setter Property="Background" Value="{StaticResource TitlePageBrush}" />
+    <Setter Property="CornerRadius" Value="0,3,3,0" />
+    <Setter Property="BoxShadow" Value="inset 10 0 16 0 #4D503214, 2 2 0 0 #E3D2AD, 4 4 0 0 #D3BF94" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+  <Style Selector="Border.title-page-rule">
+    <Setter Property="Margin" Value="-6" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="#738E1D17" />
+  </Style>
+  <Style Selector="StackPanel.title-page">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Spacing" Value="4" />
+  </Style>
+  <Style Selector="TextBlock.title-page-top">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="21" />
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.title-page-bottom">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="Border.title-page-line">
+    <Setter Property="Width" Value="56" />
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Margin" Value="0,8,0,8" />
+    <Setter Property="Background" Value="{StaticResource TitleRedBrush}" />
+  </Style>
+  <Style Selector="Path.title-page-ornament">
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="Stroke" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="StrokeThickness" Value="1.1" />
+  </Style>
+  <Style Selector="TextBlock.title-page-imprint">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Margin" Value="0,8,0,0" />
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.title-page-year">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="LetterSpacing" Value="1" />
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Image.opening-front, Image.opening-shelf">
+    <Setter Property="Stretch" Value="Fill" />
+  </Style>
+  <Style Selector="TextBlock.front-title">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="19" />
+    <Setter Property="LineHeight" Value="21" />
+    <Setter Property="Foreground" Value="{StaticResource CoverGoldBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="40,38,18,0" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="2" Color="Black" Opacity="0.85" />
+    </Setter>
+  </Style>
+  <Style Selector="TextBlock.front-year">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="19" />
+    <Setter Property="Foreground" Value="{StaticResource CoverGoldBrush}" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="Margin" Value="40,218,18,0" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <!-- Inside the front cover: the leather turned over at the edges, then the endpaper. -->
+  <Style Selector="Border.endpaper">
+    <Setter Property="Background" Value="{StaticResource LeatherTurnInBrush}" />
+    <Setter Property="CornerRadius" Value="6,2,2,6" />
+    <Setter Property="Padding" Value="9" />
+  </Style>
+  <Style Selector="Border.endpaper-paper">
+    <Setter Property="Background" Value="{StaticResource EndpaperBrush}" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="BoxShadow" Value="inset 0 0 16 0 #73603C19" />
+  </Style>
+
+  <!-- ===== Erkennings and the privacy policy: plain reading pages ===== -->
+  <Style Selector="StackPanel.reading-page">
+    <Setter Property="Margin" Value="24,4,24,28" />
+    <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
+    <Setter Property="Spacing" Value="10" />
+  </Style>
+  <Style Selector="TextBlock.page-heading">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeTitle}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.section-heading">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeHeading}" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="Margin" Value="0,14,0,0" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.entry-name">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
   <!-- Medium and wider: the navigation becomes a rail down the left, its icons from the top. -->
   <ContainerQuery Name="shell" Query="min-width:600">
     <Style Selector="Border.nav">
@@ -866,6 +1218,12 @@
 
   <!-- Expanded and wider: the Biblioteek's tiles stand side by side, and the Catechism shows its Sondae beside the text. -->
   <ContainerQuery Name="shell" Query="min-width:840">
+    <!-- The shelves grow with the room on a wide window, so the books are not lost on the wall. -->
+    <Style Selector="LayoutTransformControl.shelf-scale">
+      <Setter Property="LayoutTransform">
+        <ScaleTransform ScaleX="1.35" ScaleY="1.35" />
+      </Setter>
+    </Style>
     <Style Selector="UniformGrid.tiles">
       <Setter Property="Columns" Value="3" />
     </Style>

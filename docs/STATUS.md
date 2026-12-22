@@ -5,36 +5,41 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **21 December 2026, 20:15 (SAST)**, at commit `4b61f9c`.
+Last checked: **22 December 2026, 15:10 (SAST)**, at the Alpha 3 (0.4.0) commit, before CI had built it. The trial build's number and file sizes come from that CI run (section 1).
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.2.0, Alpha 1**; trial build `0.2.0-proef.22` (versionCode 200022) | `Directory.Build.props`; trial `version.json` |
-| Android | `Berea-trial.apk`, 28.1 MB, on the `trial` pre-release; signed with the trial key | GitHub release `trial` |
-| Linux | `Berea-trial-linux-x64.tar.gz`, 47.8 MB, installed with `install.sh` into `~/.local/share/Berea` | GitHub release `trial`; `version-linux.json` |
+| Version | **0.4.0, Alpha 3**; trial build `0.4.0-proef.<CI run>`. Before it: `0.3.0-proef.25` (Alpha 2) | `Directory.Build.props`; trial `version.json` |
+| Android | `Berea-trial.apk` on the `trial` pre-release, signed with the trial key (0.3.0: 28.5 MB). Since 0.4.0 no permission to install apps | GitHub release `trial` |
+| Linux | `Berea-trial-linux-x64.tar.gz` (0.3.0: 48.1 MB), installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
-| Last CI runs | All three of today's latest pushes passed (14:41, 15:45, 17:03 UTC) | GitHub Actions |
+| Google Play bundle | `Berea-play.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
+| Last CI runs | Run 25 (0.3.0) passed; the 0.4.0 run to be checked | GitHub Actions |
 | Download link for testers | https://github.com/JannieLombardSA/berea/releases/tag/trial | — |
 
 ## 2. What works
 
 | Part | State | Checked against |
 |---|---|---|
-| Updates from inside the app | Android: download, checksum, phone's installer. Linux: download, checksum, swap the program folder, restart | `AndroidUpdateInstaller.cs`, `LinuxUpdateInstaller.cs`, `ProgramFolderUpdate.cs` and their tests |
+| Updates | **Since 0.4.0 Berea installs nothing itself** (0.4.0 was the last version delivered by the old in-app updater). The GitHub copy checks every time it opens and, when a newer version is out, shows its version and download size with a button to the download page; the Google Play copy checks nothing | `SettingsViewModel.cs`, `ShellViewModel.StartAsync`, `UpdateSource.cs`; tests `NewVersionPopUpLeadsToTheDownloadPageAsync`, `ThePlayCopyDoesNotCheckAsync` |
+| Privacy policy | Afrikaans and English, in the app (Instellings, Erkennings) and `PRIVACY.md`; a test keeps the two the same | `Assets/Legal/privacy.json`, `PRIVACY.md`; `PrivacyTests` |
 | Report a problem / Suggest | **Working.** Berea's own relay (Google Apps Script "Berea terugvoer"), no GitHub account. Issues #3 and #4 arrived through it on 21 Dec from proef.17 | GitHub issues #3, #4 (footer "sonder ’n GitHub-rekening") |
 | Feed | Today's cards, then a "go deeper" card, then it keeps going; every fact, person, timeline and history day shown once before any repeats | `FeedViewModel.cs`; test `FeedKeepsGoingWithoutRepeats` |
 | Layout | Follows the window width (600 rail, 840 two panes, 1200 open book and EN/AF side by side, 1600 larger type), phone and desktop alike | `Styles/Berea.axaml`; test `LayoutFollowsTheWindowWidth` |
 | Themes | Light (parchment) and dark (leather by candlelight), or follow the device | `Styles/Berea.axaml` |
-| Other screens | Biblioteek (Kategismus reader with Sondag list, bookmarks, Persone), Soek with 11 common questions, Instellings, stap-vir-stap gids (8 steps), "what changed" pop-up | `Views/`, `Assets/` |
+| Biblioteek | A bookshelf: one book per work (Grok pictures, titles in perspective), bookmarks, Persone and Erkennings on the shelf below; a tapped book opens (lift, cover, title page) into its reader and closes back onto the shelf | `LibraryView.axaml`, `Views/BookOpening.cs`, `Library/CoverGeometry.cs`; tests in `LibraryTests`, `CoverGeometryTests`, screenshots in `ScreenTests` |
+| Other screens | Readers for each work, Soek with 11 common questions, Instellings, stap-vir-stap gids (8 steps), "what changed" pop-up | `Views/`, `Assets/` |
 | Start screen (Android) | Ratel Taai Software logo on white | `src/Berea.Android/Resources` |
-| Tests | 90 pass (Core 52, App 38); `dotnet format` clean | last local run before commit `4b61f9c` |
+| Tests | 103 pass (Core 49, App 54); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.0 commit |
 
 ## 3. Content in the app
 
 | Content | Amount | Source |
 |---|---|---|
+| Canons of Dort | All five heads, 59 articles and 34 rejections, pack `dordt-1.0.0` | Berea's own Afrikaans from the Latin of 1619; English public domain |
+| Calvin, *Institusie* | Book 1: Argument and chapters 1–3, pack `calvyn-institusie-1.0.0` | Johann Snyman's Afrikaans (with permission); Beveridge's English (1845) |
 | Heidelberg Catechism | **All 129 questions, Sondag 1–52**, pack `heidelberg-1.0.0`; 14 editorial notes | English: public domain (dailycc transcription). Afrikaans: **Berea's own translation**, checked against the German of 1563, **not yet reviewed by an Afrikaans reader** |
 | Op hierdie dag | 37 days | Engelbrecht (1953), Preller (1938), De Jongh (1987) and others, with page numbers |
 | Facts | 28 | Primary documents and Engelbrecht, with page numbers |
@@ -55,16 +60,20 @@ Britannica as a source.
 | #2 | proef.10 | Reports must not go through GitHub | **Done in proef.16–17** (own relay; #3 and #4 prove it). Still open; can be closed |
 | #3 | proef.17 | "Die taal en sinskonstruksie is nie lekker nie" | **Open.** Needs an Afrikaans read-through of the app's words and the translation |
 | #4 | proef.17 | Check that Luther's name is spelt correctly | **Open.** Not yet looked at |
+| #5 | — | Search should go back to the common questions | **Open** |
+| #6 | — | Justified text | **Open** |
+| #7 | — | Left- or right-handed layout | **Open** |
+| #8 | — | English and Afrikaans heights | **Fixed in 0.3.0** (LanguagesPanel). Still open; can be closed |
 
 Nothing is closed or commented on GitHub without Jan's say-so.
 
 ## 5. Not done yet (Alpha, from the release plan)
 
-1. Belgic Confession and Canons of Dort packs (waiting on decision 2 below).
+1. Belgic Confession pack (waiting on decision 2 below); the Conclusion of the Canons of Dort.
 2. Personal notes (bookmarks exist, notes do not).
-3. The library by author and by confession (needs more than one work first).
+3. Jan's own thank-you on the Erkennings page (`credits.json`, `thanksAf`/`thanksEn`).
 4. A source on every Persone fact.
-5. The first chapters of Calvin's *Institusie*.
+5. The course pack brought up to date for 0.3.0 and 0.4.0 (packs schema 3, the shelf, the update change).
 6. The spike measurements (APK size, cold start on a cheap phone, smoothness) written down.
 7. TalkBack walk-through.
 8. One navigation service (the last gap against the two architecture guides).
@@ -76,7 +85,8 @@ These are built and tested in code, but nobody has yet confirmed them on a real 
 working until someone has.
 
 - The Ratel Taai start screen on a phone.
-- The Linux update button pressed on a real screen (the first real test is the update after the one installed).
+- The bookshelf and the book opening on a real phone (seen on a real Linux desktop, under a virtual screen, 22 Dec).
+- The 0.4.0 update arriving through the old updater on a phone, and the new-version pop-up after it.
 - The two-cards-side-by-side feed on a real tablet.
 
 ## 7. Jan's side
@@ -84,7 +94,8 @@ working until someone has.
 | Item | State as last known | How to check |
 |---|---|---|
 | Relay token (`GITHUB_TOKEN` in Berea terugvoer) | **Done**; reports arrive | Issues #3, #4 |
-| Google Play developer account | Created and paid (21 Dec). Identity, trader status, device and phone verification were "action required" at 16:00 on 21 Dec; **not checked since** | Play Console home page |
+| Google Play developer account | Created and paid (21 Dec). On 22 Dec the "Create app" form was filled in (Berea, `io.github.jannielombardsa.berea`, Afrikaans, app, free; package name available) but **not submitted**: the declarations are Jan's to accept | Play Console |
+| Google Play readiness | The app side is done in 0.4.0 (App Bundle, no self-updating, no install permission, privacy policy, public-issue notice). Still to do in Play Console: privacy policy URL (https://github.com/JannieLombardSA/berea/blob/main/PRIVACY.md), Data safety, content rating, target audience, upload the existing signing key, a closed test with at least 12 testers for 14 days | Play Console |
 | Register Berea's package with Google | Waits for the verification above. Package `io.github.jannielombardsa.berea`, trial key SHA-256 `8D:B2:8E:69:D3:BC:6B:E4:3B:6F:FC:70:6A:18:A1:D9:4F:B0:E9:A0:D8:82:82:8D:A9:12:CD:4F:EA:AD:D7:C4` | Play Console |
 | Permission for the Afrikaans confession texts | Not asked yet | — |
 | Test phones (one cheap, one recent) | Not chosen | — |

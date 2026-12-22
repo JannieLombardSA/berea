@@ -12,9 +12,10 @@ every day to see whether what they heard was so.
 
 ## Status
 
-Alpha 1 (0.2.0), for testers: the whole Heidelberg Catechism, a feed that keeps going, the Persone gallery,
-search, and updates from inside the app on Android and Linux. Download it from the
-[trial release](https://github.com/JannieLombardSA/berea/releases/tag/trial). What is done and what is not:
+Alpha 3 (0.4.0), for testers: the whole Heidelberg Catechism, the Canons of Dort and the start of Calvin's
+Institutes on a bookshelf, a feed that keeps going, the Persone gallery and search, on Android and Linux. Berea
+tells you when a new version is out; download it from the
+[trial release](https://github.com/JannieLombardSA/berea/releases/tag/trial). Privacy: [`PRIVACY.md`](PRIVACY.md). What is done and what is not:
 [`docs/STATUS.md`](docs/STATUS.md); the road to 1.0: [`docs/RELEASE-PLAN.md`](docs/RELEASE-PLAN.md).
 
 ## For contributors

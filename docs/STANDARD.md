@@ -36,7 +36,7 @@ what the app shows its users, which is Afrikaans.
 | Cryptography | NSec (libsodium): Ed25519 signatures for content packs; XChaCha20-Poly1305 and HKDF for sync from 1.1 |
 | Animation | Drawn in code with Avalonia's own animation system. **No Lottie in 1.0**: the package depends on a preview build of SkiaSharp. Revisit after 1.0. |
 | Card feed | A **paged** control: one card per swipe, with buttons for previous and next. Not a free-scrolling list: Avalonia issue #22749 makes kinetic scrolling stutter on Android. |
-| Distribution | Own website and GitHub Releases (signed APKs), Obtainium, IzzyOnDroid; Flathub and a `.tar.gz` for Linux; a zip and an installer for Windows. **Not F-Droid**: it cannot build .NET apps from source. **Not Google Play** for now. |
+| Distribution | Own website and GitHub Releases (signed APKs), Obtainium, IzzyOnDroid; Flathub and a `.tar.gz` for Linux; a zip and an installer for Windows. **Not F-Droid**: it cannot build .NET apps from source. **Google Play** later: the app is kept ready for it (an App Bundle built with `-p:BereaStore=Play`, no self-updating, no install permission, a privacy policy in `PRIVACY.md`), but nothing is sent to Play until Jan decides. |
 | Editor | VS Code with C# Dev Kit and the Avalonia extension, or JetBrains Rider (free for non-commercial use, which Berea is) |
 
 ## 2. Workstation setup (Kubuntu) and upgrades
@@ -89,8 +89,9 @@ for the source texts the packs are built from.
 once per head and chosen at start-up. The rest of the code never asks which
 platform it runs on. The interfaces so far:
 
-- `IReducedMotionSource`, `IUpdateInstaller`, `IShareService` and `IScreenCutout` (in Alpha 1); `IThemeSwitch`
-  sits in `Berea.App` instead, because what it switches is Avalonia's theme
+- `IReducedMotionSource`, `IShareService` and `IScreenCutout` (in Alpha 1); `IThemeSwitch` and `ILinkOpener`
+  sit in `Berea.App` instead, because what they use is Avalonia's (its theme, its launcher). Where updates come
+  from is not an interface but a value, `UpdateSource`, which the Google Play build replaces
 - `ILocalNetworkPermission` (1.2, for Wi-Fi sync)
 
 Where .NET already works the same on every platform, no interface is made: the
@@ -243,7 +244,7 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
 - **Already followed:** the domain and business code (`Berea.Core`) knows
   nothing of the UI; platform features sit behind interfaces with an
   implementation per head (the Avalonia guide's provider pattern: share,
-  update installer, reduced motion, screen cut-out); one DI container built at
+  reduced motion, screen cut-out); one DI container built at
   start-up, with lifetimes chosen deliberately; compiled bindings with
   `x:DataType`; long work runs asynchronously and updates the screen when done.
 - **Chosen differently, on purpose:** CommunityToolkit.Mvvm, not ReactiveUI
@@ -283,7 +284,7 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
     kept for what belongs to a view alone, such as scrolling a card into view.
   - **Shared core.** One core project with thin heads (Desktop, Android).
   - **Platform interfaces.** Platform features sit behind interfaces, picked
-    at start-up through DI. One example is the Linux update installer, chosen
+    at start-up through DI. One example is the Linux update channel, chosen
     with `OperatingSystem.IsLinux()`.
   - **Class-based styling.** Styles use classes and pseudo-classes
     (`:pointerover`, `:pressed`) in one style file.
@@ -679,16 +680,20 @@ These are the plan's principles, written as rules for whoever prepares a text.
 
 - **On every push:** format check, build and tests on Linux, and a trial APK kept for two weeks.
 - **On every push to `main`:** the trial APK and its `version.json` replace those on the `trial`
-  pre-release. Berea's *Instellings > Kyk vir opdaterings* reads that `version.json`, downloads the APK,
-  checks its SHA-256 checksum and hands it to Android's installer, where the user confirms the update.
-  Android itself refuses an update signed with a different key.
+  pre-release. Berea reads that `version.json` every time it opens (and on *Instellings > Kyk vir opdaterings*).
+  When a newer version is out, it says which, how large the download is, and that Google Play's rules no longer
+  let it update itself, with a button that opens the download page. The person downloads and installs it there.
+  Berea downloads and installs nothing itself (from 0.4.0; until then it did, and 0.4.0 was the last version
+  delivered that way). Android itself refuses an update signed with a different key.
+- **Google Play, on every push:** an Android App Bundle built with `-p:BereaStore=Play` (no update check: Play
+  keeps that copy up to date) and a check that every native library suits 16 KB memory pages
+  (`packaging/android/check-page-size.py`). The bundle is kept as an artifact only; nothing goes to Play.
 - **Linux, on the same pushes:** `Berea-trial-linux-x64.tar.gz` (made by `packaging/linux/make-archive.sh`) and
   its `version-linux.json` go on the same pre-release. The archive holds `berea/install.sh`, which copies Berea
-  into `~/.local/share/Berea/program` and adds the menu entry, with no password. From then on Berea updates itself
-  the same way as on the phone: *Kyk vir opdaterings* reads `version-linux.json`, downloads the archive, checks its
-  SHA-256, swaps the program folder (`ProgramFolderUpdate`, two renames, the old version put back if the swap
-  fails) and starts the new version. Settings, bookmarks and packs in `~/.local/share/Berea` are never touched.
-  A copy run straight from the download, without `install.sh`, never overwrites itself.
+  into `~/.local/share/Berea/program` and adds the menu entry, with no password. Berea checks
+  `version-linux.json` the same way as on the phone and opens the download page; running the new download's
+  `install.sh` puts the new version in place. Settings, bookmarks and packs in `~/.local/share/Berea` are never
+  touched.
 - **On a version tag:**
   - signed Android APKs (one for arm64, plus a universal one)
   - a Linux self-contained `.tar.gz`

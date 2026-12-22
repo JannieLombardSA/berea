@@ -1,0 +1,39 @@
+{
+  "note": "The Biblioteek shelf. Each book: its pack, the colour of its pictures (shelf-<colour>.webp seen from the side, front-<colour>.webp seen from the front), where the gilt frame lies on the 390 x 640 shelf picture (so the title can be laid on in the picture's own perspective), the words on its cover, and its title page in the old style with the place and year of the first edition. A work with no entry gets the next colour and its own title.",
+  "peoplePortrait": "calvyn.jpg",
+  "books": [
+    {
+      "packId": "heidelberg",
+      "colour": "brown",
+      "frame": { "left": 88, "right": 378, "topLeft": 32, "topRight": 50, "bottomLeft": 612, "bottomRight": 592 },
+      "coverTitle": "Heidelbergse Kategismus",
+      "year": "1563",
+      "titleTop": "Die Heidelbergse",
+      "titleBottom": "Kategismus",
+      "imprint": "Heidelberg",
+      "yearRoman": "MDLXIII"
+    },
+    {
+      "packId": "dordt",
+      "colour": "red",
+      "frame": { "left": 75, "right": 370, "topLeft": 25, "topRight": 45, "bottomLeft": 615, "bottomRight": 598 },
+      "coverTitle": "Dordtse Leerreëls",
+      "year": "1619",
+      "titleTop": "Die Dordtse",
+      "titleBottom": "Leerreëls",
+      "imprint": "Dordrecht",
+      "yearRoman": "MDCXIX"
+    },
+    {
+      "packId": "calvyn-institusie",
+      "colour": "black",
+      "frame": { "left": 80, "right": 370, "topLeft": 30, "topRight": 50, "bottomLeft": 607, "bottomRight": 588 },
+      "coverTitle": "Calvyn: Institusie",
+      "year": "1559",
+      "titleTop": "Institusie",
+      "titleBottom": "van die Christelike godsdiens",
+      "imprint": "Genève, Robertus Stephanus",
+      "yearRoman": "MDLIX"
+    }
+  ]
+}

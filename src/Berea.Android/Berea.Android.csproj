@@ -21,7 +21,16 @@
     <ApplicationVersion>$(BereaVersionCode)</ApplicationVersion>
     <ApplicationDisplayVersion>$(BereaDisplayVersion)</ApplicationDisplayVersion>
 
-    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!--
+      Two builds from the same code. The default is the copy for GitHub: an APK, which checks for new versions and
+      sends people to the download page. With -p:BereaStore=Play it is the copy for Google Play: an Android App
+      Bundle (Play takes nothing else for a new app), which never looks for versions itself because Play keeps it up
+      to date (BEREA_PLAY, see BereaApplication.cs). Neither installs updates itself.
+    -->
+    <BereaStore Condition="'$(BereaStore)' == ''">GitHub</BereaStore>
+    <AndroidPackageFormat Condition="'$(BereaStore)' != 'Play'">apk</AndroidPackageFormat>
+    <AndroidPackageFormat Condition="'$(BereaStore)' == 'Play'">aab</AndroidPackageFormat>
+    <DefineConstants Condition="'$(BereaStore)' == 'Play'">$(DefineConstants);BEREA_PLAY</DefineConstants>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
 
     <!-- No packages.lock.json yet for this project: it can only be restored where the Android workload is

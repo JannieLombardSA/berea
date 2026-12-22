@@ -46,6 +46,8 @@
                      MaxLength="{x:Static vm:FeedbackViewModel.TextLength}" Text="{Binding Text}" />
             <TextBlock Classes="missing" IsVisible="{Binding IsTextMissing}" Text="{x:Static res:Strings.Feedback_FieldMissing}" />
             <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding TextHint}" />
+            <!-- Before anything is written: where it goes, and that anyone can read it (the privacy policy). -->
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_PublicNotice}" />
 
             <StackPanel Spacing="6" IsVisible="{Binding IsProblem}">
               <TextBlock Classes="body" Text="{x:Static res:Strings.Report_HowOften}" />

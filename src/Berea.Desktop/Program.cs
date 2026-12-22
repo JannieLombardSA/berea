@@ -28,13 +28,12 @@ public static class Program
         {
             services.AddSingleton<IReducedMotionSource, DesktopReducedMotionSource>();
 
-            // Linux updates itself from its own channel, like Android does from version.json. Windows keeps the
-            // default installer until it has its own.
+            // Linux checks its own channel (version-linux.json) for a newer archive; the person downloads and
+            // installs it from the download page, as on Android.
             if (OperatingSystem.IsLinux())
             {
                 services.AddSingleton(provider => new UpdateChecker(
                     provider.GetRequiredService<HttpClient>(), UpdateChecker.TrialLinuxChannel));
-                services.AddSingleton<IUpdateInstaller, LinuxUpdateInstaller>();
             }
         };
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
