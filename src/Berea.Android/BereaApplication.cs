@@ -46,6 +46,10 @@ public sealed class BereaApplication : AvaloniaAndroidApplication<App.App>
             services.AddSingleton(Berea.App.Services.UpdateSource.GooglePlay);
 #endif
             services.AddSingleton<IShareService, AndroidShareService>();
+#if !BEREA_PLAY
+            // The GitHub copy downloads new versions through Android's downloader (the Play copy never does).
+            services.AddSingleton<IDownloadService, AndroidDownloadService>();
+#endif
             services.AddSingleton<IScreenCutout>(Cutout);
         };
         return base.CustomizeAppBuilder(builder);

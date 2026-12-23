@@ -8,6 +8,7 @@ using System.Text;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.Core.Feedback;
+using Berea.Core.Platform;
 using Berea.Core.Settings;
 using Berea.Core.Updates;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -43,6 +44,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     /// <summary>Opens the download page in the browser.</summary>
     private readonly ILinkOpener _links;
+
+    /// <summary>The system's downloader, for the new version on Android; takes nothing on the desktop.</summary>
+    private readonly IDownloadService _downloads;
 
     /// <summary>This installation's version.</summary>
     private readonly AppVersion _version;
@@ -86,6 +90,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <param name="checker">Asks the update channel for the newest version.</param>
     /// <param name="source">Where new versions come from, and whether Berea looks for them itself.</param>
     /// <param name="links">Opens the download page in the browser.</param>
+    /// <param name="downloads">The system's downloader, which fetches the new version on Android.</param>
     /// <param name="version">This installation's version.</param>
     /// <param name="theme">Puts a chosen theme into effect.</param>
     public SettingsViewModel(
@@ -93,6 +98,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         UpdateChecker checker,
         UpdateSource source,
         ILinkOpener links,
+        IDownloadService downloads,
         AppVersion version,
         IThemeSwitch theme)
     {
@@ -103,6 +109,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _checker = checker;
         _source = source;
         _links = links;
+        _downloads = downloads;
         _version = version;
         _theme = theme;
         _atStart = store.Load();
@@ -115,6 +122,11 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     /// <summary>Raised when the person wants to read the privacy policy; the shell opens it.</summary>
     public event EventHandler? PrivacyRequested;
+
+    /// <summary>
+    /// Occurs when the new version was handed to the system's downloader, so the shell can say where to find it.
+    /// </summary>
+    public event EventHandler? DownloadStarted;
 
     /// <summary>Gets this installation's version, as shown on the screen.</summary>
     public string VersionText { get; }
@@ -329,11 +341,13 @@ public sealed partial class SettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Download the new version in the browser: the file the update check found (the APK on Android, the archive on
-    /// Linux), which the person then installs themselves. Berea itself downloads and installs nothing. When that file
-    /// is unknown or cannot be opened, the download page opens instead.
+    /// Get the new version the update check found (the APK on Android, the archive on Linux). On Android it goes to
+    /// the system's downloader, which shows its progress in the notification bar and opens the installer when the
+    /// finished download is tapped; a browser was unreliable there (it could open the link in its own small window,
+    /// where the APK never finished). Where there is no downloader (the desktop), or it refuses, the file opens in
+    /// the browser, and failing that the download page. Berea itself installs nothing.
     /// </summary>
-    /// <returns>A task that finishes when the browser has been asked.</returns>
+    /// <returns>A task that finishes when the download has been handed over.</returns>
     [RelayCommand]
     private async Task OpenDownloadPageAsync()
     {
@@ -342,13 +356,24 @@ public sealed partial class SettingsViewModel : ViewModelBase
             return;
         }
 
-        Uri? file = AvailableUpdate?.PackageUrl;
-        bool opened = file is not null && file.Scheme == Uri.UriSchemeHttps
-            && await _links.OpenAsync(file).ConfigureAwait(true);
-        if (!opened)
+        Uri? file = AvailableUpdate?.PackageUrl is { Scheme: "https" } found ? found : null;
+        if (file is not null)
         {
-            await _links.OpenAsync(page).ConfigureAwait(true);
+            string name = Path.GetFileName(file.AbsolutePath);
+            string title = string.Format(CultureInfo.CurrentCulture, "Berea {0}", AvailableUpdate!.Version);
+            if (await _downloads.DownloadAsync(file, name, title).ConfigureAwait(true))
+            {
+                DownloadStarted?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            if (await _links.OpenAsync(file).ConfigureAwait(true))
+            {
+                return;
+            }
         }
+
+        await _links.OpenAsync(page).ConfigureAwait(true);
     }
 
     /// <summary>

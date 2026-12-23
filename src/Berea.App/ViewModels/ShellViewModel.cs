@@ -150,6 +150,7 @@ public sealed partial class ShellViewModel : ViewModelBase
         // The privacy policy opened from Instellings has its own way back, to Instellings.
         PrivacyViewModel policy = new(privacy, () => CurrentPage = settings);
         settings.PrivacyRequested += (_, _) => CurrentPage = policy;
+        settings.DownloadStarted += (_, _) => ShowNotice(Strings.Update_Downloading, null, Strings.Notice_Ok, null);
     }
 
     /// <summary>Gets the card feed.</summary>

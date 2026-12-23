@@ -51,6 +51,7 @@ public static class AppServices
         services.TryAddSingleton<MainViewTracker>();
         services.TryAddSingleton<ILinkOpener, LauncherLinkOpener>();
         services.TryAddSingleton<IShareService, NoShareService>();
+        services.TryAddSingleton<IDownloadService, NoDownloadService>();
         services.TryAddSingleton<IScreenCutout, NoScreenCutout>();
         services.TryAddSingleton<IThemeSwitch, AvaloniaThemeSwitch>();
         services.TryAddSingleton(TimeProvider.System);

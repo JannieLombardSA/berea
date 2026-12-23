@@ -14,6 +14,7 @@ using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.App.ViewModels;
 using Berea.App.Views;
+using Berea.Core.Platform;
 using Berea.Core.Settings;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -184,6 +185,33 @@ public sealed class ShellTests
     }
 
     /// <summary>
+    /// On Android the download button hands the new version to the system's downloader rather than a browser (a
+    /// browser could open it in a small window inside Berea, where the APK never finished). The browser is not
+    /// opened at all, and a notice says to look in the notifications and tap the finished download to install it.
+    /// </summary>
+    /// <returns>A task that finishes when the test is done.</returns>
+    [AvaloniaFact]
+    public async Task OnAndroidTheSystemDownloaderGetsTheNewVersionAsync()
+    {
+        const string NewVersion = """
+            {"versionCode": 999999, "version": "9.9.9", "apkUrl": "https://example.test/berea_p9.9.9_1.apk",
+             "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "sizeBytes": 28462521}
+            """;
+        RecordingLinks links = new();
+        RecordingDownloads downloads = new();
+        using ServiceProvider services = Build(NewVersion, links: links, downloads: downloads);
+        ShellViewModel shell = Seen(services);
+        await shell.StartAsync();
+
+        shell.NoticeActCommand.Execute(null);
+        Assert.Equal([(new Uri("https://example.test/berea_p9.9.9_1.apk"), "berea_p9.9.9_1.apk", "Berea 9.9.9")],
+            downloads.Taken);
+        Assert.Empty(links.Opened);
+        Assert.True(shell.HasNotice);
+        Assert.Equal(Strings.Update_Downloading, shell.NoticeText);
+    }
+
+    /// <summary>
     /// The copy from Google Play never looks for versions itself: Play keeps it up to date.
     /// </summary>
     /// <returns>A task that finishes when the test is done.</returns>
@@ -266,9 +294,11 @@ public sealed class ShellTests
     /// <param name="failuresFirst">How many tries find no connection before the channel answers.</param>
     /// <param name="links">The stand-in browser; a fresh one when not given.</param>
     /// <param name="source">Where updates come from; the GitHub copy when not given.</param>
+    /// <param name="downloads">The stand-in system downloader; none (as on the desktop) when not given.</param>
     /// <returns>The services.</returns>
     private static ServiceProvider Build(
-        string? channelAnswer, int failuresFirst = 0, RecordingLinks? links = null, UpdateSource? source = null)
+        string? channelAnswer, int failuresFirst = 0, RecordingLinks? links = null, UpdateSource? source = null,
+        RecordingDownloads? downloads = null)
     {
         return AppServices.Build(s =>
         {
@@ -278,6 +308,11 @@ public sealed class ShellTests
             if (source is not null)
             {
                 s.AddSingleton(source);
+            }
+
+            if (downloads is not null)
+            {
+                s.AddSingleton<IDownloadService>(downloads);
             }
         });
     }
@@ -332,6 +367,22 @@ public sealed class ShellTests
         {
             Opened.Add(address);
             return Task.FromResult(opens);
+        }
+    }
+
+    /// <summary>
+    /// A stand-in for Android's downloader: remembers which files it was given, and takes them all.
+    /// </summary>
+    private sealed class RecordingDownloads : IDownloadService
+    {
+        /// <summary>Gets the files taken, in order: address, file name and notification title.</summary>
+        public List<(Uri Address, string FileName, string Title)> Taken { get; } = [];
+
+        /// <inheritdoc />
+        public Task<bool> DownloadAsync(Uri address, string fileName, string title)
+        {
+            Taken.Add((address, fileName, title));
+            return Task.FromResult(true);
         }
     }
 }
