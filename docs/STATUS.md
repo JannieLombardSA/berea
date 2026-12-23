@@ -5,14 +5,14 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **23 December 2026, 16:00 (SAST)**, after CI run 34 (commit `1293173`) had built and published 0.4.3-proef.34.
+Last checked: **23 December 2026, 16:35 (SAST)**, after CI run 35 (commit `9bdecad`) had built and published 0.4.4-proef.35.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.3**; trial build `0.4.3-proef.34` (versionCode 403034). Before it: `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
-| Android | `berea_p<version>_<proef>.apk` (e.g. `berea_p0.4.3_34.apk`; named so from proef 34, before that `Berea-trial.apk`), 29.5 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
+| Version | **0.4.4**; trial build `0.4.4-proef.35` (versionCode 404035). Before it: `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
+| Android | `berea_p<version>_<proef>.apk` (e.g. `berea_p0.4.4_35.apk`; named so from proef 34, before that `Berea-trial.apk`), 29.6 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps. From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
 | Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 49.2 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
 | Google Play bundle | `berea_p<version>_<proef>.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
@@ -38,7 +38,8 @@ Last checked: **23 December 2026, 16:00 (SAST)**, after CI run 34 (commit `12931
 
 | Content | Amount | Source |
 |---|---|---|
-| Die Gelofte (1838) | Background, Afrikaans wording, Dutch wording (memorial plaque), pack `gelofte-1.0.0`; a scroll (*0.4.3*) | Wordings from boereafrikana.com and the plaque; English and background are Berea's own; the page does not name the source of the Afrikaans wording |
+| Zwingli, 67 Artikels (1523) | Preface, 67 articles under Zwingli's own headings, closing, pack `zwingli-artikels-1.0.0`; a scroll (*0.4.4*) | Berea's own Afrikaans and English from Schaff's German (1877, with Zwingli's Swiss readings) and the Latin of 1523, checked against Jackson's English (1901); no earlier Afrikaans translation found; **not yet reviewed by an Afrikaans reader** |
+| Die Gelofte (1838) | Background, Afrikaans wording, Dutch wording (memorial plaque), pack `gelofte-1.0.1`; a scroll (*0.4.3*) | Wordings from boereafrikana.com and the plaque; English and background are Berea's own; the page does not name the source of the Afrikaans wording |
 | Luther, 95 Stellings | Heading and all 95 theses, pack `luther-stellings-1.1.0`; a scroll on the shelf (*0.4.1*), read on the open scroll itself (*0.4.2*, `Views/ScrollReaderView`) | Berea's own Afrikaans from the Latin of the Nuremberg print (1517), checked against the English (1915) and the traditional German; **not yet reviewed by an Afrikaans reader** |
 | Canons of Dort | All five heads, 59 articles and 34 rejections, pack `dordt-1.0.0` | Berea's own Afrikaans from the Latin of 1619; English public domain |
 | Calvin, *Institusie* | Book 1: Argument and chapters 1–3, pack `calvyn-institusie-1.0.0` | Johann Snyman's Afrikaans (with permission); Beveridge's English (1845) |
@@ -66,12 +67,15 @@ Britannica as a source.
 | #2 | proef.10 | Reports must not go through GitHub | **Done in proef.16–17** (own relay; #3 and #4 prove it). Still open; can be closed |
 | #3 | proef.17 | "Die taal en sinskonstruksie is nie lekker nie" | **Open.** Needs an Afrikaans read-through of the app's words and the translation |
 | #4 | proef.17 | Check that Luther's name is spelt correctly | **Open.** Not yet looked at |
-| #5 | — | Search should go back to the common questions | **Open** |
+| #5 | — | Search should go back to the common questions | **Done in 0.4.3** (Terug na die vrae). Still open; can be closed |
 | #6 | — | Justified text | **Open** |
 | #7 | — | Left- or right-handed layout | **Open** |
 | #8 | — | English and Afrikaans heights | **Fixed in 0.3.0** (LanguagesPanel). Still open; can be closed |
 
 Nothing is closed or commented on GitHub without Jan's say-so.
+
+Held for the next release (Jan, 23 Dec): at text size Groot and Groter the passage label beside the three icons is
+squeezed into a narrow column on the scroll ("Ag / ter / gr / ond"); the label and icons must wrap properly.
 
 ## 5. Not done yet (Alpha, from the release plan)
 
