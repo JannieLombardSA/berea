@@ -81,15 +81,6 @@ public sealed class ContentLoader
     }
 
     /// <summary>
-    /// Read the questions people often ask.
-    /// </summary>
-    /// <returns>The questions and where the Catechism answers them.</returns>
-    public QuestionsFile LoadQuestions()
-    {
-        return Load("Search/questions.json", ContentJsonContext.Default.QuestionsFile);
-    }
-
-    /// <summary>
     /// Read the notes on what changed in each build.
     /// </summary>
     /// <returns>The notes.</returns>

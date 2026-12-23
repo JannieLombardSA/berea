@@ -1,5 +1,6 @@
-// SEARCH TESTS: the questions people often ask, on the empty search screen. Each must lead to the Catechism
-// question that answers it, opened and first in the list, so no question points at the wrong answer.
+// SEARCH TESTS: the questions people often ask, on the empty search screen, gathered from every work's pack. Each
+// must lead to the passage of its own work that answers it, opened and first in the list, so no question points at
+// the wrong answer; and the way back to the questions must work.
 
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
@@ -14,7 +15,8 @@ namespace Berea.App.Tests;
 public sealed class SearchTests
 {
     /// <summary>
-    /// The questions show while nothing is typed, and each one opens its own answer at the top of the results.
+    /// The questions show while nothing is typed, every work brings its own, and each one opens its own answer at
+    /// the top of the results; the button above the results leads back to the questions.
     /// </summary>
     /// <returns>A task that finishes when the test is done.</returns>
     [AvaloniaFact]
@@ -24,18 +26,28 @@ public sealed class SearchTests
         SearchViewModel search = services.GetRequiredService<SearchViewModel>();
         Assert.True(search.IsEmpty);
         Assert.NotEmpty(search.Questions);
+        Assert.Equal(
+            ["heidelberg", "dordt", "calvyn-institusie", "luther-stellings", "gelofte"],
+            search.Questions.Select(question => question.PackId).Distinct());
 
         foreach (CommonQuestionViewModel question in search.Questions)
         {
-            Assert.False(question.Text.StartsWith("Faq_", StringComparison.Ordinal), question.Text);
+            Assert.False(string.IsNullOrWhiteSpace(question.Text));
             search.AskCommand.Execute(question);
             Assert.False(search.IsEmpty);
             await WaitForResultsAsync(search);
 
             SearchResultViewModel first = Assert.IsType<SearchResultViewModel>(search.Results.FirstOrDefault());
+            Assert.Equal(question.PackId, first.PackId);
             Assert.Equal(question.Source.Number, first.Number);
+            if (question.Source.Section.Length > 0)
+            {
+                Assert.Equal(question.Source.Section, first.Section);
+            }
+
             Assert.True(first.IsExpanded);
-            search.Query = string.Empty;
+            search.BackToQuestionsCommand.Execute(null);
+            Assert.True(search.IsEmpty);
             await WaitForResultsAsync(search);
         }
     }

@@ -1,6 +1,6 @@
 {
   "id": "calvyn-institusie",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "titleAf": "Calvyn: Institusie van die Christelike godsdiens (1559)",
   "englishSource": "John Calvin, Institutes of the Christian Religion, translated by Henry Beveridge (Edinburgh: Calvin Translation Society, 1845), Book I, Argument and Chapters 1-3, pp. 36-45. Public domain. Transcription: ccel.org/ccel/calvin/institutes.",
   "licence": "Afrikaans translation by Johann Snyman from Beveridge's English of 1845 (which follows Calvin's Latin of 1559), used with his permission; a draft that may still change, so please report errors through the app. Beveridge's own addition ('see Calvin on John 4:10') is left out. The English is in the public domain. Scripture is given as content and reference, not Bible text.",
@@ -123,6 +123,29 @@
       "noteAf": "Bronne wat Beveridge noem: Cicero, De Natura Deorum, boek 1 hfst. 23; Valerius Maximus, boek 1 hfst. 1.",
       "scriptureRefs": null,
       "labelAf": "Afdeling 3"
+    }
+  ],
+  "commonQuestions": [
+    {
+      "textAf": "Hoe leer ek God en myself ken?",
+      "textEn": "How do I come to know God and myself?",
+      "search": "twee dele",
+      "section": "Boek 1, hoofstuk 1: Die kennis van God en van onsself hang saam, en die aard van hierdie verband",
+      "number": 1
+    },
+    {
+      "textAf": "Wat beteken dit om God te ken?",
+      "textEn": "What does it mean to know God?",
+      "search": "kennis van God verstaan",
+      "section": "Boek 1, hoofstuk 2: Wat dit beteken om God te ken, en waartoe hierdie kennis lei",
+      "number": 1
+    },
+    {
+      "textAf": "Weet elke mens dat daar ’n God is?",
+      "textEn": "Does everyone know that there is a God?",
+      "search": "besef van die Godheid",
+      "section": "Boek 1, hoofstuk 3: Die kennis van God is van nature in die menslike gees ingeplant",
+      "number": 1
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "heidelberg",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "titleAf": "Die Heidelbergse Kategismus (1563)",
   "englishSource": "The Heidelberg Catechism in the traditional English translation from the Dutch, as used in the Reformed Dutch churches since the 19th century, with the Catechism's own Scripture references. Public domain. Transcription: github.com/RubeRad/dailycc (hc/hc_orig.txt).",
   "licence": "Trial pack, the whole Catechism (Sondag 1-52). The English text and the references are in the public domain. The Afrikaans is the project's own translation, checked against the German of 1563, and may still change. Where the Catechism quotes Scripture at length (Q. 77, 92, 119), the Afrikaans gives the content and the reference, not Bible text.",
@@ -2746,6 +2746,85 @@
         "2 Kor. 1:20",
         "2 Tim. 2:13"
       ]
+    }
+  ],
+  "commonQuestions": [
+    {
+      "textAf": "Waar vind ek troos as dit swaar gaan?",
+      "textEn": "Where do I find comfort when life is hard?",
+      "search": "troos",
+      "section": "",
+      "number": 1
+    },
+    {
+      "textAf": "Wat moet ek weet om in daardie troos te lewe en te sterwe?",
+      "textEn": "What must I know to live and die in that comfort?",
+      "search": "salig",
+      "section": "",
+      "number": 2
+    },
+    {
+      "textAf": "Hoe besef ek dat ek ’n sondaar is?",
+      "textEn": "How do I come to know that I am a sinner?",
+      "search": "ellende",
+      "section": "",
+      "number": 3
+    },
+    {
+      "textAf": "Wat vra God van ons?",
+      "textEn": "What does God ask of us?",
+      "search": "eis",
+      "section": "",
+      "number": 4
+    },
+    {
+      "textAf": "Kan ek God se wet volkome hou?",
+      "textEn": "Can I keep God’s law perfectly?",
+      "search": "volkome hou",
+      "section": "",
+      "number": 5
+    },
+    {
+      "textAf": "Waar kom die kwaad in die mens vandaan?",
+      "textEn": "Where does the evil in man come from?",
+      "search": "verdorwe",
+      "section": "",
+      "number": 7
+    },
+    {
+      "textAf": "Is dit nie onregverdig dat God eis wat ons nie kan doen nie?",
+      "textEn": "Is it not unjust of God to ask what we cannot do?",
+      "search": "onreg",
+      "section": "",
+      "number": 9
+    },
+    {
+      "textAf": "Is God dan nie barmhartig nie?",
+      "textEn": "Is God not merciful, then?",
+      "search": "barmhartig",
+      "section": "",
+      "number": 11
+    },
+    {
+      "textAf": "Is daar ’n weg terug na God se genade?",
+      "textEn": "Is there a way back into God’s grace?",
+      "search": "genade",
+      "section": "",
+      "number": 12
+    },
+    {
+      "textAf": "Kan ek self vir my sonde betaal?",
+      "textEn": "Can I pay for my own sin?",
+      "search": "genoegdoening",
+      "section": "",
+      "number": 13
+    },
+    {
+      "textAf": "Wie is die Middelaar?",
+      "textEn": "Who is the Mediator?",
+      "search": "Middelaar",
+      "section": "",
+      "number": 18
     }
   ]
 }

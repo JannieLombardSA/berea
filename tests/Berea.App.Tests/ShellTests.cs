@@ -196,6 +196,18 @@ public sealed class ShellTests
 
         Assert.False(shell.HasNotice);
         Assert.False(shell.Settings.ChecksForUpdates);
+        Assert.Contains(UpdateSource.PlayPage.ToString(), shell.Settings.InviteText, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// "Deel Berea" in Instellings shares an invitation with the link to this copy's download page (issue #9).
+    /// </summary>
+    [AvaloniaFact]
+    public void TheInvitationLeadsToTheDownloadPage()
+    {
+        using ServiceProvider services = Build(null);
+        ShellViewModel shell = Seen(services);
+        Assert.Contains(UpdateSource.TrialPage.ToString(), shell.Settings.InviteText, StringComparison.Ordinal);
     }
 
     /// <summary>

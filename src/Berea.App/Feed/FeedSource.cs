@@ -144,20 +144,6 @@ public sealed record GuideFile(IReadOnlyList<GuideStepSource> Steps);
 public sealed record GuideStepSource(string Icon, string Words);
 
 /// <summary>
-/// The questions people often ask, on the search screen (Assets/Search/questions.json).
-/// </summary>
-/// <param name="Questions">The questions, in the Catechism's order.</param>
-public sealed record QuestionsFile(IReadOnlyList<QuestionSource> Questions);
-
-/// <summary>
-/// One question people often ask, and where the Catechism answers it.
-/// </summary>
-/// <param name="Words">The name of the question's words in the words file.</param>
-/// <param name="Search">The search that finds the answering passage.</param>
-/// <param name="Number">The Catechism question that answers it; that result is opened.</param>
-public sealed record QuestionSource(string Words, string Search, int Number);
-
-/// <summary>
 /// What changed in each build (Assets/Notes/notes.json).
 /// </summary>
 /// <param name="Notes">One note per build that changed something.</param>
@@ -179,7 +165,6 @@ public sealed record NoteSource(int Id, IReadOnlyList<string> Af, IReadOnlyList<
 [JsonSerializable(typeof(PeopleFile))]
 [JsonSerializable(typeof(FeedbackFile))]
 [JsonSerializable(typeof(GuideFile))]
-[JsonSerializable(typeof(QuestionsFile))]
 [JsonSerializable(typeof(NotesFile))]
 [JsonSerializable(typeof(ShelfFile))]
 [JsonSerializable(typeof(CreditsFile))]

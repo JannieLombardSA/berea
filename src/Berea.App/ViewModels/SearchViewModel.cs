@@ -1,6 +1,7 @@
 // SEARCH SCREEN: searches every installed pack while the user types, in Afrikaans and English. Before anything is
-// typed it shows questions people often ask; tapping one searches for it and opens the Catechism's own answer.
-// Search only finds and shows passages; it never writes an answer of its own.
+// typed it shows questions people often ask, gathered from every work's pack (so a new work brings its own); tapping
+// one searches for it and opens that work's own answer. Search only finds and shows passages; it never writes an
+// answer of its own.
 
 using System.Collections.ObjectModel;
 using Berea.App.Feed;
@@ -17,8 +18,8 @@ namespace Berea.App.ViewModels;
 /// </summary>
 /// <param name="search">Searches the installed packs.</param>
 /// <param name="bookmarks">The marked passages, for the results' bookmark buttons.</param>
-/// <param name="questions">The questions people often ask.</param>
-public sealed partial class SearchViewModel(SearchService search, Bookmarks bookmarks, QuestionsFile questions)
+/// <param name="works">Every work; each brings its own common questions.</param>
+public sealed partial class SearchViewModel(SearchService search, Bookmarks bookmarks, WorksFile works)
     : ViewModelBase
 {
     /// <summary>
@@ -47,13 +48,18 @@ public sealed partial class SearchViewModel(SearchService search, Bookmarks book
     private int _searchNumber;
 
     /// <summary>
-    /// The Catechism question to open when the next results arrive, after a question was tapped; null otherwise.
+    /// The question whose answer to open when the next results arrive, after a question was tapped; null otherwise.
     /// </summary>
-    private int? _openNumber;
+    private CommonQuestionViewModel? _asked;
 
-    /// <summary>Gets the questions people often ask, shown while the search box is empty.</summary>
+    /// <summary>
+    /// Gets the questions people often ask, shown while the search box is empty: every work's own, in the works'
+    /// order, so a new work's questions appear without any change here.
+    /// </summary>
     public IReadOnlyList<CommonQuestionViewModel> Questions { get; } =
-        [.. questions.Questions.Select(q => new CommonQuestionViewModel(Words.Get(q.Words), q))];
+        [.. works.All.SelectMany(work => (work.CommonQuestions ?? []).Select((question, index) =>
+            new CommonQuestionViewModel(Words.Pick(question.TextAf, question.TextEn), work.PackId, work.Title,
+                index == 0, question)))];
 
     /// <summary>Gets a value indicating whether nothing has been typed, so the questions show.</summary>
     public bool IsEmpty => string.IsNullOrWhiteSpace(Query);
@@ -68,8 +74,18 @@ public sealed partial class SearchViewModel(SearchService search, Bookmarks book
     [RelayCommand]
     private void Ask(CommonQuestionViewModel question)
     {
-        _openNumber = question.Source.Number;
+        _asked = question;
         Query = question.Source.Search;
+    }
+
+    /// <summary>
+    /// Go back to the questions people often ask: empty the search box (issue #5: the only way back was to delete
+    /// the words by hand).
+    /// </summary>
+    [RelayCommand]
+    private void BackToQuestions()
+    {
+        Query = string.Empty;
     }
 
     /// <summary>
@@ -120,9 +136,11 @@ public sealed partial class SearchViewModel(SearchService search, Bookmarks book
         }
 
         // After a tapped question: its answer goes first, already open.
-        SearchResultViewModel? answer = Results.FirstOrDefault(
-            r => r.PackId == CatechismSource.PackId && r.Number == _openNumber);
-        _openNumber = null;
+        CommonQuestionViewModel? asked = _asked;
+        _asked = null;
+        SearchResultViewModel? answer = asked is null ? null : Results.FirstOrDefault(r => r.PackId == asked.PackId
+            && r.Number == asked.Source.Number
+            && (asked.Source.Section.Length == 0 || r.Section == asked.Source.Section));
         if (answer is not null)
         {
             Results.Move(Results.IndexOf(answer), 0);

@@ -1,7 +1,8 @@
 <!--
   SEARCH: a search box and the passages found, with the matched words marked. While the box is empty, questions
-  people often ask are shown; tapping one searches for it and opens the Catechism's own answer. Opening a result replaces its
-  snippet with the whole passage, shown by the same view as the cards (PassageView).
+  people often ask are shown, each work's under its title (they come from the works' own packs); tapping one
+  searches for it and opens that work's own answer. Above the results, a button leads back to the questions.
+  Opening a result replaces its snippet with the whole passage, shown by the same view as the cards (PassageView).
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -18,7 +19,8 @@
     <TextBlock Grid.Row="1" Classes="caption" Text="{Binding Status}" Margin="18,2,18,4"
                IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
-    <!-- Before anything is typed: questions people often ask. Each opens the Catechism's own answer. -->
+    <!-- Before anything is typed: questions people often ask, each work's under its title. Each opens the work's
+         own answer. -->
     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsEmpty}">
       <controls:CardFrame Classes="card">
         <StackPanel Spacing="4">
@@ -28,13 +30,16 @@
           <ItemsControl ItemsSource="{Binding Questions}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="vm:CommonQuestionViewModel">
-                <Button Classes="question" Command="{Binding $parent[ItemsControl].((vm:SearchViewModel)DataContext).AskCommand}"
-                        CommandParameter="{Binding}">
-                  <Grid ColumnDefinitions="Auto,*">
-                    <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconQuestion}" />
-                    <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding Text}" />
-                  </Grid>
-                </Button>
+                <StackPanel>
+                  <TextBlock Classes="label question-work" Text="{Binding WorkTitle}" IsVisible="{Binding IsFirstOfWork}" />
+                  <Button Classes="question" Command="{Binding $parent[ItemsControl].((vm:SearchViewModel)DataContext).AskCommand}"
+                          CommandParameter="{Binding}">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconQuestion}" />
+                      <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding Text}" />
+                    </Grid>
+                  </Button>
+                </StackPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -43,6 +48,10 @@
     </ScrollViewer>
 
     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" IsVisible="{Binding !IsEmpty}">
+      <StackPanel>
+      <!-- The way back to the questions, without deleting the words by hand (issue #5). -->
+      <Button Classes="link back-to-questions" Command="{Binding BackToQuestionsCommand}"
+              Content="{x:Static res:Strings.Search_BackToQuestions}" />
       <ItemsControl ItemsSource="{Binding Results}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:SearchResultViewModel">
@@ -69,6 +78,7 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
+      </StackPanel>
     </ScrollViewer>
   </Grid>
 </UserControl>

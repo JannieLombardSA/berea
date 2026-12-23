@@ -45,7 +45,21 @@
       "titleBottom": "oor die krag van die aflaat",
       "imprint": "Neurenberg, Hieronymus Höltzel",
       "yearRoman": "MDXVII",
-      "letter": { "placeAndDate": "Wittenberg, 31 Oktober 1517", "source": "Luther: Die 95 Stellings" }
+      "letter": {
+        "placeAndDate": "Wittenberg, 31 Oktober 1517",
+        "source": "Luther: Die 95 Stellings"
+      }
+    },
+    {
+      "packId": "gelofte",
+      "colour": "scroll",
+      "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },
+      "coverTitle": "Die Gelofte",
+      "year": "1838",
+      "titleTop": "Die Gelofte",
+      "titleBottom": "van 16 Desember 1838",
+      "imprint": "Wasbankrivier",
+      "yearRoman": "MDCCCXXXVIII"
     }
   ]
 }

@@ -16,6 +16,9 @@ public sealed record UpdateSource(bool ChecksForUpdates, Uri? DownloadPage)
     /// <summary>The trial release page on GitHub, where the newest APK and Linux archive are.</summary>
     public static readonly Uri TrialPage = new("https://github.com/JannieLombardSA/berea/releases/tag/trial");
 
+    /// <summary>Berea's page on Google Play, which the Play copy shares when someone invites a friend.</summary>
+    public static readonly Uri PlayPage = new("https://play.google.com/store/apps/details?id=io.github.jannielombardsa.berea");
+
     /// <summary>Gets the copy downloaded from GitHub: it checks, and sends people to the download page.</summary>
     public static UpdateSource GitHub { get; } = new(true, TrialPage);
 

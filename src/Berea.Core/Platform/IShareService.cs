@@ -19,4 +19,11 @@ public interface IShareService
     /// <param name="picturePath">A PNG file inside <see cref="PictureFolder"/>.</param>
     /// <returns>True if the share menu opened; false if this platform has no share menu.</returns>
     Task<bool> ShareAsync(string text, string picturePath);
+
+    /// <summary>
+    /// Hand words alone (no picture) to the share menu, e.g. an invitation to Berea with its download link.
+    /// </summary>
+    /// <param name="text">The words to share.</param>
+    /// <returns>True when the share menu was opened; false when this platform has none.</returns>
+    Task<bool> ShareTextAsync(string text);
 }

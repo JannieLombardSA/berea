@@ -81,6 +81,47 @@ public sealed class PackTests
     }
 
     /// <summary>
+    /// Two works whose ids share a first part (luther-stellings, luther-kategismus) are both opened, and of one
+    /// work's packs the newest version is opened, comparing versions as numbers: 1.10.0 is newer than 1.9.0.
+    /// </summary>
+    [Fact]
+    public void NewestPackOfEachWorkIsOpened()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "berea-library-" + Guid.NewGuid().ToString("N"));
+        using PackLibrary library = new(folder);
+        foreach ((string id, string version) in new[]
+        {
+            ("luther-stellings", "1.9.0"), ("luther-stellings", "1.10.0"), ("luther-stellings", "1.0.0"),
+            ("luther-kategismus", "1.0.0"),
+        })
+        {
+            string source = TestPack.Write(TestPack.Source with { Id = id, Version = version });
+            library.InstallBundled($"{id}-{version}.berea", () => File.OpenRead(source));
+        }
+
+        library.OpenAll();
+        Assert.Equal(2, library.Packs.Count);
+        Assert.Equal("1.10.0", library.Packs.Single(pack => pack.Id == "luther-stellings").Version);
+        Assert.Contains(library.Packs, pack => pack.Id == "luther-kategismus");
+    }
+
+    /// <summary>
+    /// A work's common questions come back out of its pack as they went in; a pack built without any has none.
+    /// </summary>
+    [Fact]
+    public void CommonQuestionsRoundTrip()
+    {
+        CommonQuestionSource question = new("Waar vind ek troos?", "Where do I find comfort?", "troos", "", 1);
+        using (ContentPack pack = ContentPack.Open(TestPack.Write(TestPack.Source with { CommonQuestions = [question] })))
+        {
+            Assert.Equal([question], pack.CommonQuestions);
+        }
+
+        using ContentPack plain = ContentPack.Open(TestPack.Write());
+        Assert.Empty(plain.CommonQuestions);
+    }
+
+    /// <summary>
     /// Scripture references and the editorial note come back out of a pack exactly as they went in.
     /// </summary>
     [Fact]
@@ -101,7 +142,7 @@ public sealed class PackTests
     [Fact]
     public void HeidelbergPackHasItsQuestions()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-1.0.0.berea");
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-1.1.0.berea");
         using ContentPack pack = ContentPack.Open(path);
         IReadOnlyList<Passage> passages = pack.ReadPassages();
         Assert.Equal(129, passages.Count);
@@ -143,10 +184,11 @@ public sealed class PackTests
     [Fact]
     public void OlderSchemaPackStillOpens()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-1.0.0.berea");
+        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "heidelberg-schema1.berea");
         using ContentPack pack = ContentPack.Open(path);
         Assert.All(pack.ReadPassages(), passage => Assert.Equal(string.Empty, passage.LabelAf));
         Assert.Equal(int.MaxValue, pack.Order);
+        Assert.Empty(pack.CommonQuestions);
     }
 
     /// <summary>
@@ -156,7 +198,7 @@ public sealed class PackTests
     [Fact]
     public void DordtPackHasEveryArticleAndRejection()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "dordt-1.0.0.berea");
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "dordt-1.1.0.berea");
         using ContentPack pack = ContentPack.Open(path);
         IReadOnlyList<Passage> passages = pack.ReadPassages();
         Assert.Equal(93, passages.Count);

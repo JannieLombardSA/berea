@@ -90,10 +90,11 @@ public sealed class PackLibrary : IDisposable
     public void OpenAll()
     {
         CloseAll();
+        // A pack's file is named <id>-<version>; the id may itself hold hyphens (luther-stellings), so the version
+        // is what follows the last one. Versions are compared as numbers, so 1.10.0 is newer than 1.9.0.
         IEnumerable<string> newestPerWork = Directory.EnumerateFiles(Folder, "*" + PackExtension)
-            .OrderBy(path => path, StringComparer.Ordinal)
-            .GroupBy(path => Path.GetFileNameWithoutExtension(path).Split('-')[0], StringComparer.Ordinal)
-            .Select(group => group.Last());
+            .GroupBy(WorkOf, StringComparer.Ordinal)
+            .Select(group => group.MaxBy(VersionOf)!);
         foreach (string path in newestPerWork)
         {
             _packs.Add(ContentPack.Open(path));
@@ -106,6 +107,31 @@ public sealed class PackLibrary : IDisposable
     public void Dispose()
     {
         CloseAll();
+    }
+
+    /// <summary>
+    /// The work a pack file belongs to: its name up to the last hyphen.
+    /// </summary>
+    /// <param name="path">The pack file.</param>
+    /// <returns>The work's id, e.g. <c>luther-stellings</c>.</returns>
+    private static string WorkOf(string path)
+    {
+        string name = Path.GetFileNameWithoutExtension(path);
+        int dash = name.LastIndexOf('-');
+        return dash > 0 ? name[..dash] : name;
+    }
+
+    /// <summary>
+    /// The version a pack file holds: its name after the last hyphen; a name without a readable version counts as
+    /// the oldest, so a properly named pack always wins.
+    /// </summary>
+    /// <param name="path">The pack file.</param>
+    /// <returns>The version.</returns>
+    private static Version VersionOf(string path)
+    {
+        string name = Path.GetFileNameWithoutExtension(path);
+        int dash = name.LastIndexOf('-');
+        return dash > 0 && Version.TryParse(name[(dash + 1)..], out Version? version) ? version : new Version(0, 0);
     }
 
     /// <summary>

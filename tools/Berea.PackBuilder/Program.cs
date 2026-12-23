@@ -50,11 +50,41 @@ public static class Program
                 return 1;
             }
 
+            if (BadQuestion(source) is { } bad)
+            {
+                Console.Error.WriteLine($"{sourcePath}: common question '{bad}' is incomplete or answered by no passage.");
+                return 1;
+            }
+
             string packPath = Path.Combine(OutputFolder, $"{source.Id}-{source.Version}{PackLibrary.PackExtension}");
             PackWriter.Write(source, packPath);
             Console.WriteLine($"{sourcePath} -> {packPath} ({source.Passages.Count} passages)");
         }
 
         return 0;
+    }
+
+    /// <summary>
+    /// Find a common question that would let the search screen down: one with a part missing, or whose section and
+    /// number match no passage of the work. Checked here, once, so the app can trust what it reads.
+    /// </summary>
+    /// <param name="source">The pack source.</param>
+    /// <returns>The first bad question's Afrikaans text; null when all are sound.</returns>
+    private static string? BadQuestion(PackSource source)
+    {
+        foreach (CommonQuestionSource question in source.CommonQuestions ?? [])
+        {
+            bool complete = !string.IsNullOrWhiteSpace(question.TextAf)
+                && !string.IsNullOrWhiteSpace(question.TextEn)
+                && !string.IsNullOrWhiteSpace(question.Search);
+            bool answered = source.Passages.Any(passage => passage.Number == question.Number
+                && (question.Section.Length == 0 || passage.Section == question.Section));
+            if (!complete || !answered)
+            {
+                return question.TextAf;
+            }
+        }
+
+        return null;
     }
 }

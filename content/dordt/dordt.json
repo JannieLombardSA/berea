@@ -1,6 +1,6 @@
 {
   "id": "dordt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "titleAf": "Die Dordtse Leerreëls (1619)",
   "englishSource": "The Canons of Dort: the articles in the traditional English of the Reformed (Dutch) Church in America and the rejections of errors in the older English translation, as transcribed in the Creeds.json project (github.com/NonlinearFruit/Creeds.json, marked public domain). Checked against the Latin of 1619 as printed in Philip Schaff, The Creeds of Christendom, vol. III (1877), pp. 550-597.",
   "licence": "The Afrikaans is the project's own translation, made from the Latin of 1619 and checked against the English; it may still change. The Latin and the English are in the public domain. Where the Canons quote Scripture, the Afrikaans gives the content and the reference, not Bible text. Only references printed in the sources are listed.",
@@ -1270,6 +1270,50 @@
         "Joh. 17:20"
       ],
       "labelAf": "Verwerping 9"
+    }
+  ],
+  "commonQuestions": [
+    {
+      "textAf": "Waarom glo sommige mense en ander nie?",
+      "textEn": "Why do some people believe and others not?",
+      "search": "ewige besluit",
+      "section": "1. Die goddelike verkiesing",
+      "number": 6
+    },
+    {
+      "textAf": "Wat is die verkiesing?",
+      "textEn": "What is election?",
+      "search": "onveranderlike voorneme",
+      "section": "1. Die goddelike verkiesing",
+      "number": 7
+    },
+    {
+      "textAf": "Kies God ons omdat ons glo of goed lewe?",
+      "textEn": "Does God choose us because we believe or live well?",
+      "search": "vooruitgesiene geloof",
+      "section": "1. Die goddelike verkiesing",
+      "number": 9
+    },
+    {
+      "textAf": "Waarom moes Christus sterf?",
+      "textEn": "Why did Christ have to die?",
+      "search": "genoegdoening kan bring",
+      "section": "2. Die dood van Christus",
+      "number": 2
+    },
+    {
+      "textAf": "Is geloof ’n gawe van God?",
+      "textEn": "Is faith a gift of God?",
+      "search": "geloof gawe",
+      "section": "3 en 4. Die bekering tot God",
+      "number": 14
+    },
+    {
+      "textAf": "Kan ’n ware gelowige weer verlore gaan?",
+      "textEn": "Can a true believer be lost again?",
+      "search": "verlore gaan",
+      "section": "5. Die volharding van die heiliges",
+      "number": 8
     }
   ]
 }

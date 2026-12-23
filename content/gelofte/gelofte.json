@@ -1,0 +1,63 @@
+{
+  "id": "gelofte",
+  "version": "1.0.0",
+  "titleAf": "Die Gelofte (1838)",
+  "englishSource": "Afrikaans wording as given at boereafrikana.com ('Die Gelofte'); Dutch wording as on the memorial plaque on the Blood River battlefield (photographed on that page). The English of both, and the background in Afrikaans and English, are Berea's own; the background's facts are from boereafrikana.com.",
+  "licence": "The Vow of 1838 is in the public domain. The English translations and the background are the project's own. boereafrikana.com does not name the source of the Afrikaans wording.",
+  "descriptionAf": "Die gelofte wat die Voortrekkers in Desember 1838 voor die slag van Bloedrivier aan God gedoen het.",
+  "order": 4,
+  "passages": [
+    {
+      "number": 0,
+      "section": "Die Gelofte",
+      "questionAf": "",
+      "answerAf": "Op 28 November 1838 is Andries Pretorius gekies as hoofkommandant van die kommando wat later as die Wenkommando bekend sou staan. Op 9 Desember 1838 het Sarel Cilliers by die Wasbankrivier namens die aanwesiges die Gelofte vir die eerste keer afgelê. Daarna is dit by elke aandgodsdiens herhaal, vir die laaste keer op die aand van Saterdag 15 Desember, toe die laer aan die Ncomerivier gestaan het. Op Sondag 16 Desember 1838 is die slag van Bloedrivier geveg.",
+      "questionEn": "",
+      "answerEn": "On 28 November 1838 Andries Pretorius was chosen as chief commandant of the commando that would later be known as the Wenkommando. On 9 December 1838, at the Wasbank River, Sarel Cilliers made the Vow for the first time on behalf of those present. After that it was repeated at every evening service, for the last time on the evening of Saturday 15 December, when the laager stood at the Ncome River. On Sunday 16 December 1838 the Battle of Blood River was fought.",
+      "sourceRef": "Background",
+      "noteAf": null,
+      "scriptureRefs": [],
+      "labelAf": "Agtergrond"
+    },
+    {
+      "number": 1,
+      "section": "Die Gelofte",
+      "questionAf": "",
+      "answerAf": "Hier staan ons voor die heilige GOD van hemel en aarde om ’n gelofte aan Hom te doen dat as Hy ons sal beskerm en ons vyand in ons hand sal gee, ons die dag en datum elke jaar as ’n dankdag soos ’n sabbat sal deurbring, en dat ons ’n huis tot sy eer sal oprig waar dit Hom behaag, en dat ons ook aan ons kinders sal sê dat hulle met ons daarin moet deel tot nagedagtenis ook vir die opkomende geslagte, want die eer van Sy naam sal verheerlik word deur die roem en die eer van oorwinning aan Hom te gee.",
+      "questionEn": "",
+      "answerEn": "Here we stand before the holy GOD of heaven and earth to make a vow to Him that, if He will protect us and give our enemy into our hand, we shall keep the day and date every year as a day of thanksgiving, like a Sabbath, and that we shall build a house to His honour wherever it pleases Him, and that we shall also tell our children that they must share in it with us, in remembrance also for the generations to come; for the honour of His name will be glorified by giving the fame and the honour of the victory to Him.",
+      "sourceRef": "Afrikaans wording",
+      "noteAf": null,
+      "scriptureRefs": [],
+      "labelAf": "Die Gelofte"
+    },
+    {
+      "number": 2,
+      "section": "Die Gelofte",
+      "questionAf": "",
+      "answerAf": "Mijne broeders en medelandgenoten, hier staan wij tans op een ogenblik voor een heilige God van hemel en aarde om een belofte aan Hem te beloven, als Hij met Zijn bescherming met ons zal wezen en onze vijand in onze handen zal geven dat wij hem overwinnen, dat wij die dag en datum elk jaar als een verjaardag en een dankdag zoals een Sabbat in Zijn eer zullen doorbrengen, en dat wij een tempel tot Zijn eer stichten zullen waar het Hem zou behagen, en dat wij het ook aan onze kinderen zullen zeggen dat zij met ons erin moeten delen tot gedachtenis ook voor onze opkomende geslachten. Want de ere van Zijn Naam zal daardoor verheerlikt worden, dat de roem en eer van overwinning aan Hem zal worden gegeven.",
+      "questionEn": "",
+      "answerEn": "My brothers and fellow countrymen, here we stand at this moment before a holy God of heaven and earth to make a promise to Him: that if He will be with us with His protection and give our enemy into our hands so that we overcome him, we shall keep that day and date each year as an anniversary and a day of thanksgiving, like a Sabbath, in His honour; and that we shall build a temple to His honour wherever it should please Him; and that we shall also tell our children that they must share in it with us, in remembrance also for our generations to come. For the honour of His Name will be glorified by this, that the fame and honour of the victory will be given to Him.",
+      "sourceRef": "Dutch wording, memorial plaque, Blood River",
+      "noteAf": null,
+      "scriptureRefs": [],
+      "labelAf": "Die Gelofte (Nederlands)"
+    }
+  ],
+  "commonQuestions": [
+    {
+      "textAf": "Wat het die Voortrekkers in die Gelofte aan God belowe?",
+      "textEn": "What did the Voortrekkers promise God in the Vow?",
+      "search": "gelofte",
+      "section": "Die Gelofte",
+      "number": 1
+    },
+    {
+      "textAf": "Wanneer en waar is die Gelofte afgelê?",
+      "textEn": "When and where was the Vow made?",
+      "search": "Wasbankrivier",
+      "section": "Die Gelofte",
+      "number": 0
+    }
+  ]
+}

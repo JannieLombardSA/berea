@@ -118,6 +118,13 @@
               <TextBlock Text="{x:Static res:Strings.Settings_Guide}" />
             </StackPanel>
           </Button>
+          <!-- Share Berea itself: words and a link, not a picture (issue #9). -->
+          <controls:ShareButton Classes="link" HorizontalAlignment="Left" WordsOnly="True" ShareText="{Binding InviteText}">
+            <StackPanel Classes="iconText">
+              <Path Classes="icon" Data="{StaticResource IconShare}" />
+              <TextBlock Text="{x:Static res:Strings.Settings_ShareApp}" />
+            </StackPanel>
+          </controls:ShareButton>
           <Button Classes="link" HorizontalAlignment="Left" Command="{Binding OpenPrivacyCommand}"
                   Content="{x:Static res:Strings.Settings_Privacy}" />
           <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FeedbackNotice}"

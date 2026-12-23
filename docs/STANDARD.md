@@ -472,7 +472,7 @@ card.
 **Content packs.**
 
 - **One SQLite file per work,** for example
-  `heidelberg-1.0.0.berea`, built by `tools/Berea.PackBuilder` from the source texts
+  `heidelberg-1.1.0.berea`, built by `tools/Berea.PackBuilder` from the source texts
   in `content/`.
 - **Each pack holds:**
   - a `pack_info` table with id, title, version, `pack_schema`, licence and
@@ -693,15 +693,18 @@ These are the plan's principles, written as rules for whoever prepares a text.
 
 - **On every push:** format check, build and tests on Linux, and a trial APK kept for two weeks.
 - **On every push to `main`:** the trial APK and its `version.json` replace those on the `trial`
-  pre-release. Berea reads that `version.json` every time it opens (and on *Instellings > Kyk vir opdaterings*).
-  When a newer version is out, it says which, how large the download is, and that Google Play's rules no longer
-  let it update itself, with a button that opens the download page. The person downloads and installs it there.
+  pre-release. The downloads are named `berea_p<version>_<proef>` (Jan, 23 Dec 2026: "p" for proef), e.g.
+  `berea_p0.4.2_31.apk`; the earlier builds' downloads are taken down, and `version.json` and
+  `version-linux.json` keep their names, because every installed copy looks for exactly those. Berea reads that
+  `version.json` every time it opens (and on *Instellings > Kyk vir opdaterings*). When a newer version is out, it
+  says which, how large the download is, and that Google Play's rules no longer let it update itself, with a
+  button that downloads the new version in the browser (the download page if that fails). The person installs it.
   Berea downloads and installs nothing itself (from 0.4.0; until then it did, and 0.4.0 was the last version
   delivered that way). Android itself refuses an update signed with a different key.
 - **Google Play, on every push:** an Android App Bundle built with `-p:BereaStore=Play` (no update check: Play
   keeps that copy up to date) and a check that every native library suits 16 KB memory pages
   (`packaging/android/check-page-size.py`). The bundle is kept as an artifact only; nothing goes to Play.
-- **Linux, on the same pushes:** `Berea-trial-linux-x64.tar.gz` (made by `packaging/linux/make-archive.sh`) and
+- **Linux, on the same pushes:** `berea_p<version>_<proef>_linux-x64.tar.gz` (made by `packaging/linux/make-archive.sh`) and
   its `version-linux.json` go on the same pre-release. The archive holds `berea/install.sh`, which copies Berea
   into `~/.local/share/Berea/program` and adds the menu entry, with no password. Berea checks
   `version-linux.json` the same way as on the phone and opens the download page; running the new download's

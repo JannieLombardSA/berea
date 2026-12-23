@@ -116,6 +116,15 @@ public sealed class ScreenTests
         Run(0.5);
         Save(window, "library-2d-stellings");
         shell.Library.BackCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+
+        // The Vow of 1838, the second scroll.
+        shell.Library.Works[4].OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+        Save(window, "library-2e-gelofte");
+        shell.Library.BackCommand.Execute(null);
         Run(2.0);
         shell.Library.OpenCreditsCommand.Execute(null);
         Run(0.3);
@@ -523,6 +532,18 @@ public sealed class ScreenTests
         {
             Text = text;
             PicturePath = picturePath;
+            return Task.FromResult(true);
+        }
+
+        /// <summary>
+        /// Record the words, as if the share menu opened.
+        /// </summary>
+        /// <param name="text">The words.</param>
+        /// <returns>True.</returns>
+        public Task<bool> ShareTextAsync(string text)
+        {
+            Text = text;
+            PicturePath = null;
             return Task.FromResult(true);
         }
     }

@@ -20,4 +20,17 @@ public static class Words
     {
         return Strings.ResourceManager.GetString(key, Strings.Culture) ?? key;
     }
+
+    /// <summary>
+    /// Pick the Afrikaans or the English of words that come with the content rather than the words file (a work's
+    /// common questions): the English on the English screens, otherwise the Afrikaans.
+    /// </summary>
+    /// <param name="afrikaans">The words in Afrikaans.</param>
+    /// <param name="english">The same words in English.</param>
+    /// <returns>The words in the chosen language.</returns>
+    public static string Pick(string afrikaans, string english)
+    {
+        string language = (Strings.Culture ?? System.Globalization.CultureInfo.CurrentUICulture).TwoLetterISOLanguageName;
+        return language == "en" ? english : afrikaans;
+    }
 }

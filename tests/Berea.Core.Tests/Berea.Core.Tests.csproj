@@ -31,6 +31,8 @@
   <ItemGroup>
     <None Include="..\..\src\Berea.App\Assets\Packs\*.berea" Link="Packs\%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
+    <!-- A pack built with schema 2 (before labels and order), kept to prove older packs still open. -->
+    <None Include="Fixtures\*.berea" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

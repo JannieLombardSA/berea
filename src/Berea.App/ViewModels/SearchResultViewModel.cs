@@ -38,6 +38,7 @@ public sealed partial class SearchResultViewModel : ViewModelBase
     {
         ArgumentNullException.ThrowIfNull(hit);
         Number = hit.Passage.Number;
+        Section = hit.Passage.Section;
         PackId = hit.PackId;
         Title = string.Format(CultureInfo.CurrentCulture, TitleFormat, PassageViewModel.LabelOf(hit.Passage),
             hit.PackTitle);
@@ -49,6 +50,9 @@ public sealed partial class SearchResultViewModel : ViewModelBase
 
     /// <summary>Gets the passage's number, e.g. 1 for the Catechism's first question.</summary>
     public int Number { get; }
+
+    /// <summary>Gets the passage's section, e.g. "1. Die goddelike verkiesing".</summary>
+    public string Section { get; }
 
     /// <summary>Gets the pack the passage comes from, e.g. <c>heidelberg</c>.</summary>
     public string PackId { get; }

@@ -1,7 +1,7 @@
 // UPDATE INFORMATION: what the update channel says about the newest version. Each platform has its own file next
 // to its package on the trial release: version.json for Android (the APK) and version-linux.json for Linux (the
 // .tar.gz). Both have the same shape, for example:
-//   { "versionCode": 100012, "version": "0.1.0-proef.12", "apkUrl": "https://…/Berea-trial.apk",
+//   { "versionCode": 100012, "version": "0.1.0-proef.12", "apkUrl": "https://…/berea_p0.1.0_12.apk",
 //     "sha256": "9f2c…", "sizeBytes": 26447723 }
 // The address field keeps the name "apkUrl" in both files, so phones that already have Berea keep reading theirs.
 

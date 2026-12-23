@@ -1,6 +1,7 @@
 // PACK WRITER: builds a .berea content pack from a PackSource.
 // Used by tools/Berea.PackBuilder and by the tests; the app itself never builds packs.
 
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
 namespace Berea.Core.Packs;
@@ -65,6 +66,14 @@ public static class PackWriter
             ["description_af"] = source.DescriptionAf,
             ["order"] = source.Order.ToString(System.Globalization.CultureInfo.InvariantCulture),
         };
+
+        // A work's common questions travel as one detail in JSON, so the pack's tables stay as they are: older
+        // apps ignore it, and older packs simply have none.
+        if (source.CommonQuestions is { Count: > 0 } questions)
+        {
+            info[PackSchema.CommonQuestionsKey] = JsonSerializer.Serialize(
+                questions.ToList(), PackJsonContext.Default.ListCommonQuestionSource);
+        }
 
         using SqliteCommand command = connection.CreateCommand();
         command.CommandText = "INSERT INTO pack_info (key, value) VALUES ($key, $value);";

@@ -147,19 +147,9 @@
   <data name="Guide_Done" xml:space="preserve"><value>Begin</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Position" xml:space="preserve"><value>{0} van {1}</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Settings_Guide" xml:space="preserve"><value>Wys die stap-vir-stap gids weer</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Search_BackToQuestions" xml:space="preserve"><value>Terug na die vrae</value><comment>Button above the search results: empties the search and shows the common questions again (issue #5).</comment></data>
   <data name="Search_Questions" xml:space="preserve"><value>Vrae wat dikwels gevra word</value><comment>Heading above the questions on the search screen.</comment></data>
-  <data name="Search_QuestionsHint" xml:space="preserve"><value>Tik op ’n vraag om die Kategismus se eie antwoord te lees.</value><comment>Under that heading.</comment></data>
-  <data name="Faq_Comfort" xml:space="preserve"><value>Waar vind ek troos as dit swaar gaan?</value><comment>Common question; answered by Catechism Q1.</comment></data>
-  <data name="Faq_Know" xml:space="preserve"><value>Wat moet ek weet om in daardie troos te lewe en te sterwe?</value><comment>Common question; Q2.</comment></data>
-  <data name="Faq_Sin" xml:space="preserve"><value>Hoe besef ek dat ek ’n sondaar is?</value><comment>Common question; Q3.</comment></data>
-  <data name="Faq_Law" xml:space="preserve"><value>Wat vra God van ons?</value><comment>Common question; Q4.</comment></data>
-  <data name="Faq_Keep" xml:space="preserve"><value>Kan ek God se wet volkome hou?</value><comment>Common question; Q5.</comment></data>
-  <data name="Faq_Origin" xml:space="preserve"><value>Waar kom die kwaad in die mens vandaan?</value><comment>Common question; Q7.</comment></data>
-  <data name="Faq_Unjust" xml:space="preserve"><value>Is dit nie onregverdig dat God eis wat ons nie kan doen nie?</value><comment>Common question; Q9.</comment></data>
-  <data name="Faq_Mercy" xml:space="preserve"><value>Is God dan nie barmhartig nie?</value><comment>Common question; Q11.</comment></data>
-  <data name="Faq_Grace" xml:space="preserve"><value>Is daar ’n weg terug na God se genade?</value><comment>Common question; Q12.</comment></data>
-  <data name="Faq_Pay" xml:space="preserve"><value>Kan ek self vir my sonde betaal?</value><comment>Common question; Q13.</comment></data>
-  <data name="Faq_Mediator" xml:space="preserve"><value>Wie is die Middelaar?</value><comment>Common question; Q18.</comment></data>
+  <data name="Search_QuestionsHint" xml:space="preserve"><value>Tik op ’n vraag om die werk se eie antwoord te lees. Elke nuwe werk bring sy eie vrae saam.</value><comment>Under that heading.</comment></data>
   <data name="Notes_Title" xml:space="preserve"><value>Wat het verander of bygekom</value><comment>Heading of the pop-up after an update.</comment></data>
   <data name="Settings_Theme" xml:space="preserve"><value>Tema</value><comment>Heading: light or dark colours.</comment></data>
   <data name="Settings_ThemeHint" xml:space="preserve"><value>Perkament in die dag, of dieselfde ou boek by kerslig. Dit werk dadelik.</value><comment>Under the heading.</comment></data>
@@ -181,6 +171,9 @@
   <data name="Update_Notice" xml:space="preserve"><value>Weergawe {0} is beskikbaar ({1}). Berea word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself installeer nie. Druk Laai af: die nuwe weergawe word in jou blaaier afgelaai, en dan installeer jy dit self.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
   <data name="Update_GoToPage" xml:space="preserve"><value>Laai af</value><comment>Button: downloads the new version (the APK on Android, the archive on Linux) in the browser; the download page if that fails.</comment></data>
   <data name="Update_FromStore" xml:space="preserve"><value>Google Play hou Berea op datum.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
+  <data name="Settings_ShareApp" xml:space="preserve"><value>Deel Berea met iemand</value><comment>Instellings: shares an invitation to Berea with its download link (issue #9).</comment></data>
+  <data name="Settings_ShareAppText" xml:space="preserve"><value>Berea is ’n gratis Afrikaanse Bybelstudiegids: die Heidelbergse Kategismus, die Dordtse Leerreëls, Calvyn, Luther se 95 stellings en meer. Laai dit hier af: {0}</value><comment>The invitation's words; {0} is where to download this copy (the trial page, or Google Play for the Play copy).</comment></data>
+  <data name="Share_CopiedWords" xml:space="preserve"><value>Die woorde is gekopieer; plak dit waar jy dit wil deel.</value><comment>After sharing words where there is no share menu (the desktop).</comment></data>
   <data name="Settings_Privacy" xml:space="preserve"><value>Privaatheidsbeleid</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>
   <data name="Privacy_Date" xml:space="preserve"><value>Datum: {0}</value><comment>Under the privacy policy's heading. {0} = the date it took effect.</comment></data>
   <data name="Feedback_PublicNotice" xml:space="preserve"><value>Jou boodskap word ’n openbare ‘issue’ op Berea se projekbladsy op GitHub: enigiemand kan dit lees. Moet asseblief nie jou naam, e-posadres of ander persoonlike besonderhede insit nie.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>

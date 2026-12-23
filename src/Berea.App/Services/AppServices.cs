@@ -106,7 +106,6 @@ public static class AppServices
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPeople());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadFeedback());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadGuide());
-        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadQuestions());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadNotes());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadShelf());
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadCredits());

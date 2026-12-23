@@ -101,6 +101,14 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The downloads are named after the version and the proef (trial build) number, e.g. berea_p0.4.2_31.apk
+      # for 0.4.2-proef.31 (Jan's naming: "p" for proef). The version comes from Directory.Build.props, so it is
+      # set in one place only.
+      - name: Name the downloads
+        run: |
+          VER=$(dotnet msbuild src/Berea.App -getProperty:Version)
+          echo "TRIAL_NAME=berea_p${VER}_${{ github.run_number }}" >> "$GITHUB_ENV"
+
       # A trial APK on every push, numbered with this run's number (BereaBuildNumber, Directory.Build.props), so
       # each build has a higher versionCode than the last. For testing only, never for handing out.
       # RestoreLockedMode=false: "-r android-arm64" reaches Core and App too, whose lock files hold no Android
@@ -119,13 +127,13 @@ jobs:
             -p:RestoreLockedMode=false -p:BereaBuildNumber=${{ github.run_number }} $SIGN -o out/trial
 
       # One plain .apk, not zipped (archive: false), so a phone can download and install it directly.
-      # With archive: false the file name becomes the artifact name, hence the fixed name.
+      # With archive: false the file name becomes the artifact name.
       - name: Name the trial APK
-        run: cp out/trial/*-Signed.apk out/Berea-trial.apk
+        run: cp out/trial/*-Signed.apk "out/$TRIAL_NAME.apk"
 
       - uses: actions/upload-artifact@v7
         with:
-          path: out/Berea-trial.apk
+          path: out/${{ env.TRIAL_NAME }}.apk
           archive: false
           retention-days: 14
 
@@ -144,15 +152,15 @@ jobs:
           fi
           dotnet publish src/Berea.Android -c Release -f net10.0-android -p:BereaStore=Play \
             -p:RestoreLockedMode=false -p:BereaBuildNumber=${{ github.run_number }} $SIGN -o out/play
-          cp "$(ls out/play/*.aab | grep -i signed | head -n1 || ls out/play/*.aab | head -n1)" out/Berea-play.aab
+          cp "$(ls out/play/*.aab | grep -i signed | head -n1 || ls out/play/*.aab | head -n1)" "out/$TRIAL_NAME.aab"
 
       # Google Play takes only apps whose native libraries suit phones with 16 KB memory pages.
       - name: Check 16 KB page alignment
-        run: python3 packaging/android/check-page-size.py out/Berea-trial.apk out/Berea-play.aab
+        run: python3 packaging/android/check-page-size.py "out/$TRIAL_NAME.apk" "out/$TRIAL_NAME.aab"
 
       - uses: actions/upload-artifact@v7
         with:
-          path: out/Berea-play.aab
+          path: out/${{ env.TRIAL_NAME }}.aab
           archive: false
           retention-days: 14
 
@@ -162,11 +170,13 @@ jobs:
         run: |
           dotnet publish src/Berea.Desktop -c Release -r linux-x64 --self-contained \
             -p:RestoreLockedMode=false -p:BereaBuildNumber=${{ github.run_number }} -o out/trial-linux
-          packaging/linux/make-archive.sh out/trial-linux out/Berea-trial-linux-x64.tar.gz
+          packaging/linux/make-archive.sh out/trial-linux "out/${TRIAL_NAME}_linux-x64.tar.gz"
 
-      # The trial channel: replace the APK and version.json on the "trial" pre-release. The APK goes up first,
-      # so version.json never points to an APK that is not there yet. Version numbers come from
-      # Directory.Build.props, so they are worked out in one place only.
+      # The trial channel: put this build's APK and Linux download on the "trial" pre-release, then version.json
+      # and version-linux.json pointing to them (the downloads go up first, so a version file never points to a
+      # file that is not there yet), then take down the earlier builds' downloads, so the page shows this build
+      # only. The version files keep their names: every installed copy looks for exactly those. Version numbers
+      # come from Directory.Build.props, so they are worked out in one place only.
       - name: Publish to the trial channel
         if: >-
           github.event_name == 'push' && github.ref == 'refs/heads/main' &&
@@ -177,16 +187,18 @@ jobs:
           NUMBER=${{ github.run_number }}
           CODE=$(dotnet msbuild src/Berea.App -getProperty:BereaVersionCode -p:BereaBuildNumber=$NUMBER)
           VERSION=$(dotnet msbuild src/Berea.App -getProperty:BereaDisplayVersion -p:BereaBuildNumber=$NUMBER)
-          SHA=$(sha256sum out/Berea-trial.apk | cut -d' ' -f1)
-          SIZE=$(stat -c%s out/Berea-trial.apk)
-          URL="https://github.com/${{ github.repository }}/releases/download/trial/Berea-trial.apk"
+          APK="$TRIAL_NAME.apk"
+          LINUX="${TRIAL_NAME}_linux-x64.tar.gz"
+          SHA=$(sha256sum "out/$APK" | cut -d' ' -f1)
+          SIZE=$(stat -c%s "out/$APK")
+          URL="https://github.com/${{ github.repository }}/releases/download/trial/$APK"
           printf '{ "versionCode": %s, "version": "%s", "apkUrl": "%s", "sha256": "%s", "sizeBytes": %s }\n' \
             "$CODE" "$VERSION" "$URL" "$SHA" "$SIZE" > out/version.json
           cat out/version.json
           # Linux: the same shape (UpdateInfo.cs; the address keeps the name "apkUrl").
-          LSHA=$(sha256sum out/Berea-trial-linux-x64.tar.gz | cut -d' ' -f1)
-          LSIZE=$(stat -c%s out/Berea-trial-linux-x64.tar.gz)
-          LURL="https://github.com/${{ github.repository }}/releases/download/trial/Berea-trial-linux-x64.tar.gz"
+          LSHA=$(sha256sum "out/$LINUX" | cut -d' ' -f1)
+          LSIZE=$(stat -c%s "out/$LINUX")
+          LURL="https://github.com/${{ github.repository }}/releases/download/trial/$LINUX"
           printf '{ "versionCode": %s, "version": "%s", "apkUrl": "%s", "sha256": "%s", "sizeBytes": %s }\n' \
             "$CODE" "$VERSION" "$LURL" "$LSHA" "$LSIZE" > out/version-linux.json
           cat out/version-linux.json
@@ -194,11 +206,16 @@ jobs:
             gh release create trial --prerelease --target main --title "Berea (proef)" \
               --notes "Proefweergawe vir toetsfone. Laai die nuutste weergawe hier af en installeer dit."
           fi
-          gh release upload trial out/Berea-trial.apk --clobber
-          gh release upload trial out/version.json --clobber
-          gh release upload trial out/Berea-trial-linux-x64.tar.gz --clobber
-          gh release upload trial out/version-linux.json --clobber
+          gh release upload trial "out/$APK" "out/$LINUX" --clobber
+          gh release upload trial out/version.json out/version-linux.json --clobber
           gh release edit trial --title "Berea $VERSION (proef)"
+          # Earlier builds' downloads (the old fixed names too); never the version files or this build's own.
+          gh release view trial --json assets -q '.assets[].name' | while read -r OLD; do
+            case "$OLD" in
+              version.json|version-linux.json|"$APK"|"$LINUX") ;;
+              *.apk|*.tar.gz) gh release delete-asset trial "$OLD" --yes ;;
+            esac
+          done
 
   release:
     # Only for version tags, and only after the build and tests have passed.

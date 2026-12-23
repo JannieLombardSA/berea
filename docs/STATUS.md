@@ -12,10 +12,10 @@ Last checked: **22 December 2026, 20:30 (SAST)**, after CI run 30 (commit `587d5
 | What | Now | Checked against |
 |---|---|---|
 | Version | **0.4.2**; trial build `0.4.2-proef.30` (versionCode 402030), the readers no longer freezing. Before it: `0.4.2-proef.29`, `0.4.1-proef.28`. Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
-| Android | `Berea-trial.apk`, 29.3 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
-| Linux | `Berea-trial-linux-x64.tar.gz`, 48.8 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
+| Android | `berea_p<version>_<proef>.apk` (e.g. `berea_p0.4.2_31.apk`; named so from proef 31, before that `Berea-trial.apk`), 29.3 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
+| Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 48.8 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
-| Google Play bundle | `Berea-play.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
+| Google Play bundle | `berea_p<version>_<proef>.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
 | Last CI runs | Run 28 (0.4.1) passed; the published Linux build was checked to hold the theses pack, the scroll pictures and both fixes. Run 26 (0.4.0) passed, including the Play bundle and the 16 KB check (98 libraries in the APK, 196 in the bundle, none misaligned). Pushes that change only Markdown, `docs/` or `relay/` no longer build | GitHub Actions |
 | Download link for testers | https://github.com/JannieLombardSA/berea/releases/tag/trial | — |
 
@@ -32,16 +32,17 @@ Last checked: **22 December 2026, 20:30 (SAST)**, after CI run 30 (commit `587d5
 | Biblioteek | A bookshelf: one book per work (Grok pictures, titles in perspective), bookmarks, Persone and Erkennings on the shelf below; a tapped book opens (lift, cover, title page) into its reader and closes back onto the shelf | `LibraryView.axaml`, `Views/BookOpening.cs`, `Library/CoverGeometry.cs`; tests in `LibraryTests`, `CoverGeometryTests`, screenshots in `ScreenTests` |
 | Other screens | Readers for each work, Soek with 11 common questions, Instellings, stap-vir-stap gids (8 steps), "what changed" pop-up | `Views/`, `Assets/` |
 | Start screen (Android) | Ratel Taai Software logo on white | `src/Berea.Android/Resources` |
-| Tests | 105 pass (Core 49, App 56); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.2 commit |
+| Tests | 109 pass (Core 51, App 58); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.2 commit |
 
 ## 3. Content in the app
 
 | Content | Amount | Source |
 |---|---|---|
-| Luther, 95 Stellings | Heading and all 95 theses, pack `luther-stellings-1.0.0`; a scroll on the shelf (*0.4.1*), read on the open scroll itself (*0.4.2*, `Views/ScrollReaderView`) | Berea's own Afrikaans from the Latin of the Nuremberg print (1517), checked against the English (1915) and the traditional German; **not yet reviewed by an Afrikaans reader** |
+| Die Gelofte (1838) | Background, Afrikaans wording, Dutch wording (memorial plaque), pack `gelofte-1.0.0`; a scroll (*0.4.3*) | Wordings from boereafrikana.com and the plaque; English and background are Berea's own; the page does not name the source of the Afrikaans wording |
+| Luther, 95 Stellings | Heading and all 95 theses, pack `luther-stellings-1.1.0`; a scroll on the shelf (*0.4.1*), read on the open scroll itself (*0.4.2*, `Views/ScrollReaderView`) | Berea's own Afrikaans from the Latin of the Nuremberg print (1517), checked against the English (1915) and the traditional German; **not yet reviewed by an Afrikaans reader** |
 | Canons of Dort | All five heads, 59 articles and 34 rejections, pack `dordt-1.0.0` | Berea's own Afrikaans from the Latin of 1619; English public domain |
 | Calvin, *Institusie* | Book 1: Argument and chapters 1–3, pack `calvyn-institusie-1.0.0` | Johann Snyman's Afrikaans (with permission); Beveridge's English (1845) |
-| Heidelberg Catechism | **All 129 questions, Sondag 1–52**, pack `heidelberg-1.0.0`; 14 editorial notes | English: public domain (dailycc transcription). Afrikaans: **Berea's own translation**, checked against the German of 1563, **not yet reviewed by an Afrikaans reader** |
+| Heidelberg Catechism | **All 129 questions, Sondag 1–52**, pack `heidelberg-1.1.0`; 14 editorial notes | English: public domain (dailycc transcription). Afrikaans: **Berea's own translation**, checked against the German of 1563, **not yet reviewed by an Afrikaans reader** |
 | Op hierdie dag | 37 days | Engelbrecht (1953), Preller (1938), De Jongh (1987) and others, with page numbers |
 | Facts | 28 | Primary documents and Engelbrecht, with page numbers |
 | Timelines | 4: Sleuteljare van die Hervorming; Die Hervorming in Suid-Afrika; Die Hervormde Kerk in Transvaal; Opbou ná 1880 | as above |

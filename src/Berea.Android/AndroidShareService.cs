@@ -24,6 +24,9 @@ public sealed class AndroidShareService : IShareService
     /// <summary>The type of the shared picture.</summary>
     private const string PngMimeType = "image/png";
 
+    /// <summary>The type of words shared without a picture.</summary>
+    private const string TextMimeType = "text/plain";
+
     /// <inheritdoc />
     /// <remarks>The cache folder named "shares" in Resources/xml/update_paths.xml.</remarks>
     public string PictureFolder { get; } = Path.Combine(AndroidApp.Context.CacheDir!.AbsolutePath, "shares");
@@ -44,6 +47,23 @@ public sealed class AndroidShareService : IShareService
 
         Intent chooser = Intent.CreateChooser(send, Strings.Card_Share)!;
         chooser.AddFlags(ActivityFlags.NewTask | ActivityFlags.GrantReadUriPermission);
+        context.StartActivity(chooser);
+        return Task.FromResult(true);
+    }
+
+    /// <summary>
+    /// Open the share sheet with words alone, e.g. the invitation to Berea with its download link.
+    /// </summary>
+    /// <param name="text">The words to share.</param>
+    /// <returns>True: Android always has a share sheet.</returns>
+    public Task<bool> ShareTextAsync(string text)
+    {
+        Context context = AndroidApp.Context;
+        Intent send = new(Intent.ActionSend);
+        send.SetType(TextMimeType);
+        send.PutExtra(Intent.ExtraText, text);
+        Intent chooser = Intent.CreateChooser(send, Strings.Card_Share)!;
+        chooser.AddFlags(ActivityFlags.NewTask);
         context.StartActivity(chooser);
         return Task.FromResult(true);
     }

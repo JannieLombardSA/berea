@@ -147,19 +147,9 @@
   <data name="Guide_Done" xml:space="preserve"><value>Start</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Position" xml:space="preserve"><value>{0} of {1}</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Settings_Guide" xml:space="preserve"><value>Show the step-by-step guide again</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Search_BackToQuestions" xml:space="preserve"><value>Back to the questions</value><comment>Button above the search results: empties the search and shows the common questions again (issue #5).</comment></data>
   <data name="Search_Questions" xml:space="preserve"><value>Frequently asked questions</value><comment>Heading above the questions on the search screen.</comment></data>
-  <data name="Search_QuestionsHint" xml:space="preserve"><value>Tap a question to read the Catechism’s own answer.</value><comment>Under that heading.</comment></data>
-  <data name="Faq_Comfort" xml:space="preserve"><value>Where do I find comfort when life is hard?</value><comment>Common question; answered by Catechism Q1.</comment></data>
-  <data name="Faq_Know" xml:space="preserve"><value>What must I know to live and die in that comfort?</value><comment>Common question; Q2.</comment></data>
-  <data name="Faq_Sin" xml:space="preserve"><value>How do I come to know that I am a sinner?</value><comment>Common question; Q3.</comment></data>
-  <data name="Faq_Law" xml:space="preserve"><value>What does God ask of us?</value><comment>Common question; Q4.</comment></data>
-  <data name="Faq_Keep" xml:space="preserve"><value>Can I keep God’s law perfectly?</value><comment>Common question; Q5.</comment></data>
-  <data name="Faq_Origin" xml:space="preserve"><value>Where does the evil in man come from?</value><comment>Common question; Q7.</comment></data>
-  <data name="Faq_Unjust" xml:space="preserve"><value>Is it not unjust of God to ask what we cannot do?</value><comment>Common question; Q9.</comment></data>
-  <data name="Faq_Mercy" xml:space="preserve"><value>Is God not merciful, then?</value><comment>Common question; Q11.</comment></data>
-  <data name="Faq_Grace" xml:space="preserve"><value>Is there a way back into God’s grace?</value><comment>Common question; Q12.</comment></data>
-  <data name="Faq_Pay" xml:space="preserve"><value>Can I pay for my own sin?</value><comment>Common question; Q13.</comment></data>
-  <data name="Faq_Mediator" xml:space="preserve"><value>Who is the Mediator?</value><comment>Common question; Q18.</comment></data>
+  <data name="Search_QuestionsHint" xml:space="preserve"><value>Tap a question to read the work’s own answer. Every new work brings its own questions.</value><comment>Under that heading.</comment></data>
   <data name="Notes_Title" xml:space="preserve"><value>What changed or was added</value><comment>Heading of the pop-up after an update.</comment></data>
   <data name="Settings_Theme" xml:space="preserve"><value>Theme</value><comment>Heading: light or dark colours.</comment></data>
   <data name="Settings_ThemeHint" xml:space="preserve"><value>Parchment by day, or the same old book by candlelight. It works at once.</value><comment>Under the heading.</comment></data>
@@ -181,6 +171,9 @@
   <data name="Update_Notice" xml:space="preserve"><value>Version {0} is available ({1}). Berea is being made ready for Google Play, and Google Play's rules do not allow an app to install itself. Tap Download: the new version downloads in your browser, and then you install it yourself.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
   <data name="Update_GoToPage" xml:space="preserve"><value>Download</value><comment>Button: downloads the new version (the APK on Android, the archive on Linux) in the browser; the download page if that fails.</comment></data>
   <data name="Update_FromStore" xml:space="preserve"><value>Google Play keeps Berea up to date.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
+  <data name="Settings_ShareApp" xml:space="preserve"><value>Share Berea with someone</value><comment>Instellings: shares an invitation to Berea with its download link (issue #9).</comment></data>
+  <data name="Settings_ShareAppText" xml:space="preserve"><value>Berea is a free Afrikaans Bible study guide: the Heidelberg Catechism, the Canons of Dort, Calvin, Luther’s 95 Theses and more. Download it here: {0}</value><comment>The invitation's words; {0} is where to download this copy (the trial page, or Google Play for the Play copy).</comment></data>
+  <data name="Share_CopiedWords" xml:space="preserve"><value>The words were copied; paste them where you want to share them.</value><comment>After sharing words where there is no share menu (the desktop).</comment></data>
   <data name="Settings_Privacy" xml:space="preserve"><value>Privacy policy</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>
   <data name="Privacy_Date" xml:space="preserve"><value>Date: {0}</value><comment>Under the privacy policy's heading. {0} = the date it took effect.</comment></data>
   <data name="Feedback_PublicNotice" xml:space="preserve"><value>Your message becomes a public issue on Berea's project page on GitHub: anyone can read it. Please do not include your name, email address or other personal details.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>

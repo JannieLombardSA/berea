@@ -12,4 +12,11 @@ namespace Berea.App.Services;
 /// <param name="Title">The title, e.g. "Die Dordtse Leerreëls (1619)".</param>
 /// <param name="Description">One line for the library's home page; empty when the pack has none.</param>
 /// <param name="Passages">The passages in reading order.</param>
-public sealed record WorkSource(string PackId, string Title, string Description, IReadOnlyList<Passage> Passages);
+/// <param name="CommonQuestions">The questions people often ask that the work answers, from its pack; none when
+/// it has none. The search screen gathers them from every work.</param>
+public sealed record WorkSource(
+    string PackId,
+    string Title,
+    string Description,
+    IReadOnlyList<Passage> Passages,
+    IReadOnlyList<CommonQuestionSource>? CommonQuestions = null);

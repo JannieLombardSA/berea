@@ -1,6 +1,6 @@
 {
   "id": "luther-stellings",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "titleAf": "Luther: Die 95 Stellings (1517)",
   "englishSource": "Martin Luther, Disputatio pro declaratione virtutis indulgentiarum (1517). English: 'Disputation of Doctor Martin Luther on the Power and Efficacy of Indulgences', in Works of Martin Luther, vol. 1 (Philadelphia: A. J. Holman Company, 1915), pp. 29-38; public domain; transcription: ccel.org/ccel/luther/theses. Latin: the Nuremberg broadsheet printed by Hieronymus Höltzel, 1517 (Staatsbibliothek zu Berlin, via the Library of Congress), with the transcription at ccel.org.",
   "licence": "The Afrikaans is the project's own translation, made from the Latin of 1517 and checked against the English of 1915 and the traditional German translation (Projekt Gutenberg); Afrikaans and Dutch word choices were compared with A.D. Pont (1965), I.W.C. van Wyk (2019) and the Dutch '95 stellingen' (Gihonbron, 2004). It may still change. The Latin, the English and the German are in the public domain. Only references printed in the sources are listed.",
@@ -1165,6 +1165,29 @@
       "noteAf": null,
       "scriptureRefs": [],
       "labelAf": "Stelling 95"
+    }
+  ],
+  "commonQuestions": [
+    {
+      "textAf": "Wat is ware boetedoening?",
+      "textEn": "What is true repentance?",
+      "search": "boetedoening",
+      "section": "Stellings 1 tot 25",
+      "number": 1
+    },
+    {
+      "textAf": "Kan geld ’n siel loskoop?",
+      "textEn": "Can money buy a soul free?",
+      "search": "muntstuk",
+      "section": "Stellings 26 tot 50",
+      "number": 27
+    },
+    {
+      "textAf": "Wat is die ware skat van die kerk?",
+      "textEn": "What is the true treasure of the church?",
+      "search": "ware skat",
+      "section": "Stellings 51 tot 75",
+      "number": 62
     }
   ]
 }

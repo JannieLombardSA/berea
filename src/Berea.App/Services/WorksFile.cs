@@ -26,7 +26,8 @@ public sealed record WorksFile(IReadOnlyList<WorkSource> All)
         List<WorkSource> works = [.. library.Packs
             .OrderBy(pack => pack.Id == CatechismSource.PackId ? 0 : 1)
             .ThenBy(pack => pack.Order)
-            .Select(pack => new WorkSource(pack.Id, pack.TitleAf, DescriptionOf(pack), pack.ReadPassages()))
+            .Select(pack => new WorkSource(
+                pack.Id, pack.TitleAf, DescriptionOf(pack), pack.ReadPassages(), pack.CommonQuestions))
             .Where(work => work.Passages.Count > 0)];
         return new WorksFile(works);
     }

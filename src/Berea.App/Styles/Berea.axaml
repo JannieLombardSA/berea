@@ -1489,4 +1489,12 @@
   <Style Selector="Grid.wall">
     <Setter Property="Background" Value="{StaticResource WallBrush}" />
   </Style>
+  <!-- Search: a work's title above its common questions, and the way back to them above the results. -->
+  <Style Selector="TextBlock.question-work">
+    <Setter Property="Margin" Value="0,12,0,2" />
+  </Style>
+  <Style Selector="Button.back-to-questions">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Margin" Value="14,0,14,4" />
+  </Style>
 </Styles>

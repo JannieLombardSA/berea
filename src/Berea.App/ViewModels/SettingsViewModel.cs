@@ -126,6 +126,15 @@ public sealed partial class SettingsViewModel : ViewModelBase
     public bool ChecksForUpdates => _source.ChecksForUpdates;
 
     /// <summary>
+    /// Gets the invitation to Berea that "Deel Berea" shares (issue #9): a line about it and where to get this copy,
+    /// the trial page for the GitHub copy and the Play page for the Google Play copy.
+    /// </summary>
+    public string InviteText => string.Format(
+        CultureInfo.CurrentCulture,
+        System.Text.CompositeFormat.Parse(Strings.Settings_ShareAppText),
+        _source.DownloadPage ?? UpdateSource.PlayPage);
+
+    /// <summary>
     /// Gets the start-up notice about the newer version found: its number and download size, why Berea no longer
     /// updates itself, and where to get it. Empty when none was found.
     /// </summary>

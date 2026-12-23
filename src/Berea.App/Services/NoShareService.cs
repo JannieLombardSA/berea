@@ -18,4 +18,14 @@ public sealed class NoShareService : IShareService
     {
         return Task.FromResult(false);
     }
+
+    /// <summary>
+    /// There is no share menu here; the share button copies the words instead.
+    /// </summary>
+    /// <param name="text">The words.</param>
+    /// <returns>Always false.</returns>
+    public Task<bool> ShareTextAsync(string text)
+    {
+        return Task.FromResult(false);
+    }
 }

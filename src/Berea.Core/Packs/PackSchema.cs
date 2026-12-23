@@ -22,6 +22,14 @@ public static class PackSchema
     public const int CurrentVersion = 3;
 
     /// <summary>
+    /// The <c>pack_info</c> key that holds the work's common questions as JSON (<see cref="CommonQuestionSource"/>);
+    /// absent when the work has none. A detail, not a table, so it needed no new schema version.
+    /// </summary>
+    public const string CommonQuestionsKey = "common_questions";
+
+
+
+    /// <summary>
     /// The first schema version with <c>passages.scripture_refs</c>. Older packs are still read, without references.
     /// </summary>
     public const int FirstWithScriptureRefs = 2;
@@ -85,3 +93,12 @@ public static class PackSchema
         );
         """;
 }
+
+/// <summary>
+/// The JSON shapes stored inside a pack's details, generated at build time so Android's trimming keeps them working
+/// (as for the settings and the feedback).
+/// </summary>
+[System.Text.Json.Serialization.JsonSourceGenerationOptions(
+    PropertyNamingPolicy = System.Text.Json.Serialization.JsonKnownNamingPolicy.CamelCase)]
+[System.Text.Json.Serialization.JsonSerializable(typeof(List<CommonQuestionSource>))]
+internal sealed partial class PackJsonContext : System.Text.Json.Serialization.JsonSerializerContext;

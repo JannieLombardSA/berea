@@ -31,6 +31,10 @@ public class ShareButton : Button
     public static readonly StyledProperty<Control?> TargetProperty =
         AvaloniaProperty.Register<ShareButton, Control?>(nameof(Target));
 
+    /// <summary>Defines the <see cref="WordsOnly"/> property.</summary>
+    public static readonly StyledProperty<bool> WordsOnlyProperty =
+        AvaloniaProperty.Register<ShareButton, bool>(nameof(WordsOnly));
+
     /// <summary>Defines the <see cref="ShareText"/> property.</summary>
     public static readonly StyledProperty<string?> ShareTextProperty =
         AvaloniaProperty.Register<ShareButton, string?>(nameof(ShareText));
@@ -74,6 +78,16 @@ public class ShareButton : Button
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether only <see cref="ShareText"/> is shared, without a picture (the
+    /// invitation to Berea in Instellings). Where there is no share menu the words are copied instead.
+    /// </summary>
+    public bool WordsOnly
+    {
+        get => GetValue(WordsOnlyProperty);
+        set => SetValue(WordsOnlyProperty, value);
+    }
+
+    /// <summary>
     /// Gets or sets the letter to share instead of a card, with its own caption. Only the passages on a scroll have one.
     /// </summary>
     public LetterViewModel? Letter
@@ -104,6 +118,12 @@ public class ShareButton : Button
     protected override async void OnClick()
     {
         base.OnClick();
+        if (WordsOnly)
+        {
+            await ShareWordsAsync(ShareText ?? string.Empty).ConfigureAwait(true);
+            return;
+        }
+
         Control? target = Target ?? EnclosingCard();
         if (Letter is null && target is null)
         {
@@ -130,6 +150,26 @@ public class ShareButton : Button
         finally
         {
             IsEnabled = true;
+        }
+    }
+
+    /// <summary>
+    /// Share words alone: the share menu where there is one, otherwise the clipboard.
+    /// </summary>
+    /// <param name="text">The words.</param>
+    /// <returns>A task that finishes when the words are shared or copied.</returns>
+    private async Task ShareWordsAsync(string text)
+    {
+        if (Service is not null && await Service.ShareTextAsync(text).ConfigureAwait(true))
+        {
+            return;
+        }
+
+        IClipboard? clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+        if (clipboard is not null)
+        {
+            await clipboard.SetTextAsync(text).ConfigureAwait(true);
+            ShowMessage(Strings.Share_CopiedWords);
         }
     }
 

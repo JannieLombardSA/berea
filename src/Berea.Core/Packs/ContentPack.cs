@@ -47,6 +47,7 @@ public sealed class ContentPack : IDisposable
         Order = info.TryGetValue("order", out string? order)
             ? int.Parse(order, CultureInfo.InvariantCulture)
             : int.MaxValue;
+        CommonQuestions = ReadQuestions(info);
     }
 
     /// <summary>Gets the work's stable identifier, e.g. <c>heidelberg</c>.</summary>
@@ -69,6 +70,9 @@ public sealed class ContentPack : IDisposable
 
     /// <summary>Gets where the work stands in the library; lower comes first.</summary>
     public int Order { get; }
+
+    /// <summary>Gets the questions people often ask that this work answers; empty when it has none.</summary>
+    public IReadOnlyList<CommonQuestionSource> CommonQuestions { get; }
 
     /// <summary>
     /// Open a content pack read-only and check that this version of Berea can read it.
@@ -184,6 +188,30 @@ public sealed class ContentPack : IDisposable
         }
 
         return hits;
+    }
+
+    /// <summary>
+    /// Read the work's common questions. They were checked when the pack was built (tools/Berea.PackBuilder), so
+    /// here they are only read; a pack without them, or one whose questions cannot be read, simply has none, and
+    /// the work still opens.
+    /// </summary>
+    /// <param name="info">The pack's details.</param>
+    /// <returns>The questions, in the pack's order.</returns>
+    private static List<CommonQuestionSource> ReadQuestions(IReadOnlyDictionary<string, string> info)
+    {
+        if (!info.TryGetValue(PackSchema.CommonQuestionsKey, out string? json))
+        {
+            return [];
+        }
+
+        try
+        {
+            return System.Text.Json.JsonSerializer.Deserialize(json, PackJsonContext.Default.ListCommonQuestionSource) ?? [];
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return [];
+        }
     }
 
     /// <summary>

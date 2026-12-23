@@ -8,10 +8,21 @@ All notable changes to the Berea app are recorded here, newest first. The format
 
 0.4.1: the new-version button fixed on Android, the grain fixed, and the 95 Theses on the shelf.
 0.4.2: the 95 Theses read on the open scroll.
+0.4.3: the Gelofte as a scroll, common questions from every work, Deel Berea, the new download names.
 
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- The Gelofte (16 December 1838) on the shelf as a scroll, read on the open scroll: the background (from 28 November
+  to the battle on 16 December, in Berea's own words), the Afrikaans wording, and the Dutch wording as on the
+  memorial plaque on the battlefield, each with an English translation of Berea's own.
+- The common questions on the search screen come from the works themselves: each pack carries its own, so a new
+  work brings its questions without any change to the app. Questions for the Dordtse Leerreëls, Calvyn, the 95
+  Theses and the Gelofte now stand beside the Catechism's, each work's under its title, and each opens its own
+  work's answer. The packs are 1.1.0, so phones that already have them take the new ones.
+- "Deel Berea met iemand" in Instellings shares an invitation with the download link (issue #9).
+- The trial downloads are named `berea_p<version>_<proef>` (e.g. `berea_p0.4.3_31.apk`), and the earlier builds'
+  downloads are taken off the trial page.
 - Deel on a scroll shares the passage as an old letter: handwriting on worn paper with a wax seal, the place and date of
   the work, and a short caption (`Views/LetterView`, `ViewModels/LetterViewModel`). Only scrolls do this; cards are still
   shared as they look. A new scroll gets its place and date from `"letter"` in `shelf.json`.
@@ -56,6 +67,11 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
 ### Fixed
+- Search: "Terug na die vrae" above the results leads back to the common questions; before, the words had to be
+  deleted by hand (issue #5).
+- A work whose id shares its first part with another's (luther-stellings and a later luther-…) could hide it,
+  and versions were compared as text (1.10 before 1.9). Packs are now grouped by the whole id and compared by
+  version number; a test keeps it so.
 - Deel did nothing on the 95 Theses: the button looked for the card around it, and a scroll has none.
 - On a scroll it was not plain which passage the buttons belonged to, because they stood between two passages. They now
   stand on their own passage's heading, a thin line parts the passages, and the English carries its passage's label.
