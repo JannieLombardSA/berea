@@ -475,60 +475,114 @@ public sealed class ScreenTests
         store.Save(store.Load() with { GuideSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
         shell.Settings.IsTextLarger = true;
-        Window window = Show(shell);
-
-        shell.ShowLibraryCommand.Execute(null);
-        Run(0.3);
-        Save(window, "groter-library");
-        shell.Library.Works[5].OpenCommand.Execute(null);
-        window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
-        Run(0.5);
-        Save(window, "groter-scroll");
-
-        // The passage heading keeps its whole word on one line; the buttons go to the next line instead.
-        TextBlock heading = window.GetVisualDescendants().OfType<TextBlock>()
-            .First(text => text.Classes.Contains("scroll-label") && text.Text == "Agtergrond");
-        Assert.Single(heading.TextLayout.TextLines);
-        shell.Library.BackCommand.Execute(null);
-        window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
-        Run(0.3);
-        shell.Library.OpenCreditsCommand.Execute(null);
-        Run(0.3);
-        Save(window, "groter-credits");
-        shell.Library.BackCommand.Execute(null);
-
-        shell.ShowSettingsCommand.Execute(null);
-        Run(0.3);
-        Save(window, "groter-settings");
-        ScrollViewer scroller = window.GetVisualDescendants().OfType<SettingsView>().First()
-            .GetVisualDescendants().OfType<ScrollViewer>().First();
-        scroller.Offset = new Vector(0, scroller.Extent.Height);
-        Run(0.3);
-        Save(window, "groter-settings-end");
-
-        // No button's words run past its edge: they wrap inside it.
-        foreach (Button button in window.GetVisualDescendants().OfType<SettingsView>().First()
-            .GetVisualDescendants().OfType<Button>().Where(button => button.IsEffectivelyVisible))
+        // The text size is saved in the shared settings file, so it is put back afterwards for the other tests.
+        try
         {
-            foreach (TextBlock text in button.GetVisualDescendants().OfType<TextBlock>())
+            Window window = Show(shell);
+
+            shell.ShowLibraryCommand.Execute(null);
+            Run(0.3);
+            Save(window, "groter-library");
+            shell.Library.Works[5].OpenCommand.Execute(null);
+            window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
+            Run(0.5);
+            Save(window, "groter-scroll");
+
+            // The passage heading keeps its whole word on one line; the buttons go to the next line instead.
+            TextBlock heading = window.GetVisualDescendants().OfType<TextBlock>()
+                .First(text => text.Classes.Contains("scroll-label") && text.Text == "Agtergrond");
+            Assert.Single(heading.TextLayout.TextLines);
+            shell.Library.BackCommand.Execute(null);
+            window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
+            Run(0.3);
+            shell.Library.OpenCreditsCommand.Execute(null);
+            Run(0.3);
+            Save(window, "groter-credits");
+            shell.Library.BackCommand.Execute(null);
+
+            shell.ShowSettingsCommand.Execute(null);
+            Run(0.3);
+            Save(window, "groter-settings");
+            ScrollViewer scroller = window.GetVisualDescendants().OfType<SettingsView>().First()
+                .GetVisualDescendants().OfType<ScrollViewer>().First();
+            scroller.Offset = new Vector(0, scroller.Extent.Height);
+            Run(0.3);
+            Save(window, "groter-settings-end");
+
+            // No button's words run past its edge: they wrap inside it.
+            foreach (Button button in window.GetVisualDescendants().OfType<SettingsView>().First()
+                .GetVisualDescendants().OfType<Button>().Where(button => button.IsEffectivelyVisible))
             {
-                Point? right = text.TranslatePoint(new Point(text.Bounds.Width, 0), button);
-                Assert.True(right is { } edge && edge.X <= button.Bounds.Width + 0.5,
-                    $"'{text.Text}' runs past its button.");
+                foreach (TextBlock text in button.GetVisualDescendants().OfType<TextBlock>())
+                {
+                    Point? right = text.TranslatePoint(new Point(text.Bounds.Width, 0), button);
+                    Assert.True(right is { } edge && edge.X <= button.Bounds.Width + 0.5,
+                        $"'{text.Text}' runs past its button.");
+                }
             }
+
+            window.Close();
+
+            // A narrower phone at the same size: one book to a shelf.
+            Window narrow = Show(shell, 340, PhoneHeight);
+            shell.ShowLibraryCommand.Execute(null);
+            Run(0.3);
+            Save(narrow, "groter-library-narrow");
+            shell.ShowSettingsCommand.Execute(null);
+            Run(0.3);
+            Save(narrow, "groter-settings-narrow");
+            narrow.Close();
+
+            // A phone whose own display size is also set large (about 340 points wide, narrower than the phone this was
+            // reported on): no word in an Instellings button is broken in the middle, and the buttons under a card stay
+            // on the card.
+            Window tight = Show(shell, 340, PhoneHeight);
+            shell.ShowSettingsCommand.Execute(null);
+            Run(0.3);
+            Save(tight, "groter-settings-tight");
+            foreach (Button button in tight.GetVisualDescendants().OfType<SettingsView>().First()
+                .GetVisualDescendants().OfType<Button>().Where(button => button.IsEffectivelyVisible))
+            {
+                foreach (TextBlock text in button.GetVisualDescendants().OfType<TextBlock>())
+                {
+                    AssertNoWordIsBroken(text);
+                }
+            }
+
+            shell.ShowFeedCommand.Execute(null);
+            Run(0.5);
+            Save(tight, "groter-feed-tight");
+            foreach (WrapPanel actions in tight.GetVisualDescendants().OfType<WrapPanel>()
+                .Where(panel => panel.Classes.Contains("actions") && panel.IsEffectivelyVisible))
+            {
+                foreach (Control button in actions.Children.Where(child => child.IsVisible))
+                {
+                    Point? right = button.TranslatePoint(new Point(button.Bounds.Width, 0), actions);
+                    Assert.True(right is { } edge && edge.X <= actions.Bounds.Width + 0.5, "A card button runs off its card.");
+                }
+            }
+
+            tight.Close();
         }
+        finally
+        {
+            shell.Settings.IsTextNormal = true;
+        }
+    }
 
-        window.Close();
-
-        // A narrower phone at the same size: one book to a shelf.
-        Window narrow = Show(shell, 340, PhoneHeight);
-        shell.ShowLibraryCommand.Execute(null);
-        Run(0.3);
-        Save(narrow, "groter-library-narrow");
-        shell.ShowSettingsCommand.Execute(null);
-        Run(0.3);
-        Save(narrow, "groter-settings-narrow");
-        narrow.Close();
+    /// <summary>
+    /// Check that a text block only breaks its lines between words (or after a hyphen).
+    /// </summary>
+    /// <param name="text">The text block, already laid out.</param>
+    private static void AssertNoWordIsBroken(TextBlock text)
+    {
+        string words = text.Text ?? string.Empty;
+        foreach (Avalonia.Media.TextFormatting.TextLine line in text.TextLayout.TextLines.SkipLast(1))
+        {
+            int end = line.FirstTextSourceIndex + line.Length;
+            bool atSpace = end > 0 && end <= words.Length && (char.IsWhiteSpace(words[end - 1]) || words[end - 1] == '-');
+            Assert.True(atSpace, $"'{words}' is broken inside a word.");
+        }
     }
 
     /// <summary>

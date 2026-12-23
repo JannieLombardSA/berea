@@ -41,7 +41,7 @@
     </StackPanel>
     </controls:LanguagesPanel>
 
-    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,14,0,0">
+    <WrapPanel Classes="actions" Margin="0,14,0,0">
       <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}" ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
         <Path Classes="icon" Data="{StaticResource IconEnglish}" />
@@ -51,7 +51,7 @@
         <Path Classes="icon" Data="{StaticResource IconBookmark}" />
       </Button>
       <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
-    </StackPanel>
+    </WrapPanel>
     <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
   </StackPanel>
 </UserControl>

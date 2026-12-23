@@ -22,7 +22,7 @@ Jou instellings, boekmerke en waar jy laas gelees het, word net op jou toestel g
 
 ### Probleemverslae en voorstelle
 
-As jy kies om ’n probleem aan te meld of iets voor te stel, stuur Waterpoort wat jy op die vorm ingevul het: jou boodskap, die deel van die app waaroor dit gaan, en by ’n probleem hoe gereeld dit gebeur. Waterpoort voeg die weergawe van die app en die soort toestel en bedryfstelsel by (byvoorbeeld ‘Android 15’), sodat ons die probleem kan naspoor. Jy sien alles wat gestuur gaan word voordat jy dit stuur. Geen naam, e-posadres, telefoonnommer of ligging word gestuur nie.
+As jy kies om ’n probleem aan te meld of iets voor te stel, stuur Waterpoort wat jy op die vorm ingevul het: jou boodskap, die deel van die program waaroor dit gaan, en by ’n probleem hoe gereeld dit gebeur. Waterpoort voeg die weergawe van die program en die soort toestel en bedryfstelsel by (byvoorbeeld ‘Android 15’), sodat ons die probleem kan naspoor. Jy sien alles wat gestuur gaan word voordat jy dit stuur. Geen naam, e-posadres, telefoonnommer of ligging word gestuur nie.
 
 ### Waarheen ’n verslag gaan
 
@@ -66,7 +66,7 @@ Your settings, bookmarks and where you last read are stored only on your device.
 
 ### Problem reports and suggestions
 
-If you choose to report a problem or make a suggestion, Waterpoort sends what you filled in on the form: your message, the part of the app it is about and, for a problem, how often it happens. Waterpoort adds the app's version and the kind of device and operating system (for example 'Android 15'), so that we can trace the problem. You see everything that will be sent before you send it. No name, email address, phone number or location is sent.
+If you choose to report a problem or make a suggestion, Waterpoort sends what you filled in on the form: your message, the part of the programme it is about and, for a problem, how often it happens. Waterpoort adds the programme's version and the kind of device and operating system (for example 'Android 15'), so that we can trace the problem. You see everything that will be sent before you send it. No name, email address, phone number or location is sent.
 
 ### Where a report goes
 

@@ -2,15 +2,30 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 12,
+      "af": [
+        "Weergawe 0.4.6.",
+        "Op ’n smal skerm by Groot en Groter teksgrootte breek woorde nie meer middeldeur nie: die knoppies in Instellings kry die kaart se volle breedte, en die knoppies onder ’n kaart skuif na die volgende reël as daar nie plek is nie.",
+        "Luther se naam is nou oral Martin Luther.",
+        "Waar die program van homself praat, sê dit nou ‘program’."
+      ],
+      "en": [
+        "Version 0.4.6.",
+        "On a narrow screen at the Groot and Groter text sizes, words are no longer broken in the middle: the buttons in Instellings take the card's full width, and the buttons under a card move to the next line when there is no room.",
+        "Luther's name is now Martin Luther everywhere.",
+        "Where the programme speaks of itself, it now says ‘programme’."
+      ]
+    },
+    {
       "id": 11,
       "af": [
         "Weergawe 0.4.5.",
-        "Die app se nuwe naam is Waterpoort. Op die Erkennings-bladsy in die Biblioteek lees jy waarom.",
+        "Die program se nuwe naam is Waterpoort. Op die Erkennings-bladsy in die Biblioteek lees jy waarom.",
         "By die groot teksgroottes (Groot en Groter) pas alles weer: die knoppies, die opskrifte op die rolle, die titels op die boeke en die keuses in Instellings."
       ],
       "en": [
         "Version 0.4.5.",
-        "The app's new name is Waterpoort. The Erkennings page in the Biblioteek tells you why.",
+        "The programme's new name is Waterpoort. The Erkennings page in the Biblioteek tells you why.",
         "At the large text sizes (Groot and Groter) everything fits again: the buttons, the headings on the scrolls, the titles on the books and the choices in Instellings."
       ]
     },
@@ -24,7 +39,7 @@
         "Luther se 95 Stellings is op die rak, as ’n rol. Kort geskrifte soos stellings, artikels en briewe is rolle; lang werke is boeke.",
         "’n Rol bly oop en jy lees binne-in dit. As dit oopgaan, staan die titelblad nou ’n oomblik stil sodat jy dit kan lees.",
         "Algemene vrae kom nou uit elke werk op die rak, nie net die Kategismus nie, en ’n knoppie neem jou terug na die vrae.",
-        "Deel Berea met iemand onder Instellings.",
+        "Deel Waterpoort met iemand onder Instellings.",
         "Die blokkies op die bruin agtergrond is weg, en lang werke gaan vinniger oop."
       ],
       "en": [
@@ -35,7 +50,7 @@
         "Luther's 95 Theses are on the shelf, as a scroll. Short writings such as theses, articles and letters are scrolls; long works are books.",
         "A scroll stays open and you read inside it. When it opens, its title page now stays still for a moment so you can read it.",
         "Common questions now come from every work on the shelf, not only the Catechism, and a button takes you back to the questions.",
-        "Share Berea with someone, under Instellings.",
+        "Share Waterpoort with someone, under Instellings.",
         "The squares on the brown background are gone, and long works open faster."
       ]
     },
@@ -43,14 +58,14 @@
       "id": 8,
       "af": [
         "Alfa 2 (weergawe 0.3.0).",
-        "Die Dordtse Leerreëls is nou in Berea: al vyf hoofstukke, elke artikel en elke verwerping van dwalinge, in Berea se eie Afrikaans met die Engelse bron en die Skrifverwysings.",
+        "Die Dordtse Leerreëls is nou in Waterpoort: al vyf hoofstukke, elke artikel en elke verwerping van dwalinge, in Waterpoort se eie Afrikaans met die Engelse bron en die Skrifverwysings.",
         "Calvyn se Institusie: die oorsig van Boek 1 en hoofstukke 1 tot 3, in Johann Snyman se Afrikaanse vertaling. Sien jy ’n fout, meld dit asseblief aan.",
         "Die Biblioteek het nou ’n teël vir elke werk, en elke werk onthou waar jy gebly het. Soek en Boekmerke werk oor al die werke heen.",
         "Die groot spasie onder die Engelse teks is weg (probleem #8)."
       ],
       "en": [
         "Alpha 2 (version 0.3.0).",
-        "The Canons of Dort are now in Berea: all five heads, every article and every rejection of errors, in Berea's own Afrikaans with the English source and the Scripture references.",
+        "The Canons of Dort are now in Waterpoort: all five heads, every article and every rejection of errors, in Waterpoort's own Afrikaans with the English source and the Scripture references.",
         "Calvin's Institutes: the summary of Book 1 and chapters 1 to 3, in Johann Snyman's Afrikaans translation. If you see a mistake, please report it.",
         "The Library now has a tile for each work, and each work remembers where you stopped. Search and Bookmarks work across all the works.",
         "The large gap under the English text is gone (issue #8)."
@@ -60,17 +75,17 @@
       "id": 7,
       "af": [
         "Alfa 1 (weergawe 0.2.0): die eerste weergawe vir toetsers.",
-        "Die hele Heidelbergse Kategismus is nou in Berea: al 129 vrae in 52 Sondae, met die Skrifverwysings en die Engelse bron.",
+        "Die hele Heidelbergse Kategismus is nou in Waterpoort: al 129 vrae in 52 Sondae, met die Skrifverwysings en die Engelse bron.",
         "Die stroom hou nie meer ná tien kaarte op nie. Blaai verder, en die volgende Sondae, mense, feite en geskiedenis kom by, sonder om iets te herhaal.",
         "Nog vyftien dae vir Op hierdie dag, nege nuwe feite en ’n nuwe tydlyn: die opbou van die Hervormde Kerk ná 1880.",
-        "Berea begin nou met die Ratel Taai Software-logo."
+        "Waterpoort begin nou met die Rateltaai Software-logo."
       ],
       "en": [
         "Alpha 1 (version 0.2.0): the first version for testers.",
-        "The whole Heidelberg Catechism is now in Berea: all 129 questions in 52 Sundays, with the Scripture references and the English source.",
+        "The whole Heidelberg Catechism is now in Waterpoort: all 129 questions in 52 Sundays, with the Scripture references and the English source.",
         "The feed no longer stops after ten cards. Keep turning, and the next Sundays, people, facts and history are added, without repeating anything.",
         "Fifteen more days for On this day, nine new facts and a new timeline: the building up of the Hervormde Kerk after 1880.",
-        "Berea now starts with the Ratel Taai Software logo."
+        "Waterpoort now starts with the Rateltaai Software logo."
       ]
     },
     {
@@ -91,33 +106,33 @@
     {
       "id": 5,
       "af": [
-        "Berea pas nou by enige skerm aan. Op ’n tablet of rekenaar staan die kieslys aan die linkerkant, die Biblioteek se teëls langs mekaar, en die Kategismus wys sy Sondae langs die teks.",
+        "Waterpoort pas nou by enige skerm aan. Op ’n tablet of rekenaar staan die kieslys aan die linkerkant, die Biblioteek se teëls langs mekaar, en die Kategismus wys sy Sondae langs die teks.",
         "Op ’n wye skerm staan Afrikaans en Engels langs mekaar wanneer jy Engels aanskakel.",
-        "Berea is nou ook vir Linux beskikbaar, en dateer homself daar op soos op die foon."
+        "Waterpoort is nou ook vir Linux beskikbaar, en dateer homself daar op soos op die foon."
       ],
       "en": [
-        "Berea now fits any screen. On a tablet or computer the menu stands on the left, the Library’s tiles side by side, and the Catechism shows its Sundays beside the text.",
+        "Waterpoort now fits any screen. On a tablet or computer the menu stands on the left, the Library’s tiles side by side, and the Catechism shows its Sundays beside the text.",
         "On a wide screen Afrikaans and English stand side by side when you switch English on.",
-        "Berea is now also available for Linux, and updates itself there as on the phone."
+        "Waterpoort is now also available for Linux, and updates itself there as on the phone."
       ]
     },
     {
       "id": 4,
       "af": [
-        "Meld ’n probleem aan en Stel iets voor stuur nou na Berea se eie bediener, sonder enige rekening."
+        "Meld ’n probleem aan en Stel iets voor stuur nou na Waterpoort se eie bediener, sonder enige rekening."
       ],
       "en": [
-        "Report a problem and Suggest something now send to Berea’s own server, with no account needed."
+        "Report a problem and Suggest something now send to Waterpoort’s own server, with no account needed."
       ]
     },
     {
       "id": 3,
       "af": [
-        "Meld ’n probleem aan en Stel iets voor kry Berea se eie bediener. Tot dit gereed is, sê die vorm eerlik dat hierdie weergawe nog nie kan stuur nie.",
+        "Meld ’n probleem aan en Stel iets voor kry Waterpoort se eie bediener. Tot dit gereed is, sê die vorm eerlik dat hierdie weergawe nog nie kan stuur nie.",
         "’n Probleemverslag wys nou net die woorde wat jy gesien het, sonder interne name."
       ],
       "en": [
-        "Report a problem and Suggest something are getting Berea’s own server. Until it is ready, the form says plainly that this version cannot send yet.",
+        "Report a problem and Suggest something are getting Waterpoort’s own server. Until it is ready, the form says plainly that this version cannot send yet.",
         "A problem report now shows only the words you saw, without internal names."
       ]
     },
@@ -139,12 +154,12 @@
     {
       "id": 1,
       "af": [
-        "Berea gebruik nou die hele skerm. Net die strokie waar die kamera in die skerm sit, word bo oopgelaat.",
+        "Waterpoort gebruik nou die hele skerm. Net die strokie waar die kamera in die skerm sit, word bo oopgelaat.",
         "Nuwe instelling, Tema: lig (perkament), donker (dieselfde ou boek by kerslig), of volg die toestel.",
         "Ná elke opdatering wys hierdie venster wat verander of bygekom het."
       ],
       "en": [
-        "Berea now uses the whole screen. Only the strip where the camera sits in the screen is left open at the top.",
+        "Waterpoort now uses the whole screen. Only the strip where the camera sits in the screen is left open at the top.",
         "New setting, Theme: light (parchment), dark (the same old book by candlelight), or follow the device.",
         "After every update this window shows what changed or was added."
       ]
@@ -153,15 +168,15 @@
       "id": 9,
       "af": [
         "Alpha 3 (0.4.0). Die Biblioteek is nou ’n boekrak: tik op ’n boek, dan kom dit van die rak af, die band swaai oop en die titelblad word die leser. Terug sit die boek weer op die rak.",
-        "Nuwe bladsy, Erkennings, op die onderste rak: wie aan Berea meegewerk het, die bronne, die prente (die boeke op die rak is met KI gemaak) en die lettertipes.",
-        "Berea het nou ’n privaatheidsbeleid, in Afrikaans en Engels, onder Instellings en Erkennings. Berea versamel niks oor jou nie; net ’n verslag wat jy self stuur, gaan na Berea se openbare projekbladsy.",
-        "Opdaterings: dit is die laaste weergawe wat Berea self installeer. Berea word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself opdateer nie. Van nou af sê Berea elke keer as dit oopmaak wanneer daar ’n nuwe weergawe is, hoe groot die aflaai is, en neem jou met ’n knoppie na die aflaaibladsy."
+        "Nuwe bladsy, Erkennings, op die onderste rak: wie aan Waterpoort meegewerk het, die bronne, die prente (die boeke op die rak is met KI gemaak) en die lettertipes.",
+        "Waterpoort het nou ’n privaatheidsbeleid, in Afrikaans en Engels, onder Instellings en Erkennings. Waterpoort versamel niks oor jou nie; net ’n verslag wat jy self stuur, gaan na Waterpoort se openbare projekbladsy.",
+        "Opdaterings: dit is die laaste weergawe wat Waterpoort self installeer. Waterpoort word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n program homself opdateer nie. Van nou af sê Waterpoort elke keer as dit oopmaak wanneer daar ’n nuwe weergawe is, hoe groot die aflaai is, en neem jou met ’n knoppie na die aflaaibladsy."
       ],
       "en": [
         "Alpha 3 (0.4.0). The Biblioteek is now a bookshelf: tap a book and it comes off the shelf, its cover swings open and the title page becomes the reader. Going back puts the book back on the shelf.",
-        "New page, Erkennings, on the lower shelf: who contributed to Berea, the sources, the pictures (the books on the shelf were made with AI) and the fonts.",
-        "Berea now has a privacy policy, in Afrikaans and English, under Instellings and Erkennings. Berea collects nothing about you; only a report you send yourself goes to Berea's public project page.",
-        "Updates: this is the last version Berea installs itself. Berea is being made ready for Google Play, and Google Play's rules do not allow an app to update itself. From now on Berea says every time it opens when a new version is out, how large the download is, and takes you to the download page with a button."
+        "New page, Erkennings, on the lower shelf: who contributed to Waterpoort, the sources, the pictures (the books on the shelf were made with AI) and the fonts.",
+        "Waterpoort now has a privacy policy, in Afrikaans and English, under Instellings and Erkennings. Waterpoort collects nothing about you; only a report you send yourself goes to Waterpoort's public project page.",
+        "Updates: this is the last version Waterpoort installs itself. Waterpoort is being made ready for Google Play, and Google Play's rules do not allow a programme to update itself. From now on Waterpoort says every time it opens when a new version is out, how large the download is, and takes you to the download page with a button."
       ]
     }
   ]

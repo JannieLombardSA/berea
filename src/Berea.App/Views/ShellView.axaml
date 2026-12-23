@@ -29,7 +29,11 @@
         </LayoutTransformControl.LayoutTransform>
         <!-- On a desktop monitor the style file draws the pages larger (class 'fluid'). -->
         <LayoutTransformControl Classes="fluid">
-          <ContentControl Content="{Binding CurrentPage}" />
+          <!-- The container "page" is the room the page really has once the text size is applied, so the style
+               file can give a narrow page tighter margins (Styles/Berea.axaml, NARROW PAGE). -->
+          <Panel Container.Name="page" Container.Sizing="Width">
+            <ContentControl Content="{Binding CurrentPage}" />
+          </Panel>
         </LayoutTransformControl>
       </LayoutTransformControl>
 

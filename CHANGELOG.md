@@ -13,8 +13,21 @@ All notable changes to the Berea app are recorded here, newest first. The format
 "what changed" note back after updates.
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
+0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
 
 - Licensed under the GNU GPL version 3.
+
+### Added
+- 0.4.6: a page-width container (`page`, in ShellView) measured after the text size is applied, with a NARROW PAGE
+  rule under 360: tighter card margins and padding, and full-width buttons in Instellings. The buttons under feed
+  cards sit in a wrapping row. The Groter screen test now also checks a 340-wide phone: no word in an Instellings
+  button is broken mid-word and no card button runs off its card.
+
+### Changed
+- 0.4.6: Luther's full name is Martin Luther (People). The words the app shows say "program" (Afrikaans) and
+  "programme" (English) instead of "toep" and "app", in Instellings, the privacy policy, the Erkennings page and the
+  What's New notes, which also no longer use the old name. "Toepassing" in the Canons of Dort (II, rejection of
+  errors 6) is the doctrinal term (application of Christ's merits) and stays.
 
 ### Added
 - The app's name is now Waterpoort, everywhere a person sees it: the window and app label, the Biblioteek, shared

@@ -20,10 +20,10 @@
         <TextBlock Classes="caption" TextAlignment="Center" Text="{Binding Person.Role}" />
         <TextBlock Classes="body" Text="{Binding Person.Summary}" Margin="0,6,0,0" />
 
-        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+        <WrapPanel Classes="actions" Margin="0,10,0,0">
           <Button Classes="link" Content="{x:Static res:Strings.Card_ReadMore}" Command="{Binding OpenProfileCommand}" />
           <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
-        </StackPanel>
+        </WrapPanel>
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
       </StackPanel>
     </controls:CardFrame>
