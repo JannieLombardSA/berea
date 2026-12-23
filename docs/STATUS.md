@@ -5,15 +5,15 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **22 December 2026, 20:30 (SAST)**, after CI run 30 (commit `587d511`) had built and published 0.4.2-proef.30.
+Last checked: **23 December 2026, 16:00 (SAST)**, after CI run 34 (commit `1293173`) had built and published 0.4.3-proef.34.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.2**; trial build `0.4.2-proef.30` (versionCode 402030), the readers no longer freezing. Before it: `0.4.2-proef.29`, `0.4.1-proef.28`. Before it: `0.4.0-proef.27` (the closing fix) and `0.4.0-proef.26` (Alpha 3) | `Directory.Build.props`; trial `version.json` |
-| Android | `berea_p<version>_<proef>.apk` (e.g. `berea_p0.4.2_31.apk`; named so from proef 31, before that `Berea-trial.apk`), 29.3 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
-| Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 48.8 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
+| Version | **0.4.3**; trial build `0.4.3-proef.34` (versionCode 403034). Before it: `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
+| Android | `berea_p<version>_<proef>.apk` (e.g. `berea_p0.4.3_34.apk`; named so from proef 34, before that `Berea-trial.apk`), 29.5 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps (checked in the published APK's manifest) | GitHub release `trial` |
+| Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 49.2 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
 | Google Play bundle | `berea_p<version>_<proef>.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
 | Last CI runs | Run 28 (0.4.1) passed; the published Linux build was checked to hold the theses pack, the scroll pictures and both fixes. Run 26 (0.4.0) passed, including the Play bundle and the 16 KB check (98 libraries in the APK, 196 in the bundle, none misaligned). Pushes that change only Markdown, `docs/` or `relay/` no longer build | GitHub Actions |
