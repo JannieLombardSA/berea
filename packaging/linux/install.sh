@@ -13,7 +13,7 @@ ROOT="$HOME/.local/share/Berea"
 MENU="$HOME/.local/share/applications"
 ICONS="$HOME/.local/share/icons/hicolor/256x256/apps"
 ID="io.github.jannielombardsa.berea"
-TITLE="Berea"
+TITLE="Waterpoort"
 
 # Messages in a window where the desktop has one (KDE or GNOME), and in the terminal as well.
 say() {
@@ -51,7 +51,7 @@ cp uninstall.sh "$ROOT/uninstall.sh"
 cat > "$MENU/$ID.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Berea
+Name=Waterpoort
 GenericName=Bybelstudiegids
 Comment=’n Afrikaanse Bybelstudiegids: kategismus, belydenisse en geskiedenis
 Comment[en]=An Afrikaans Bible study guide: catechism, confessions and history
@@ -65,10 +65,10 @@ EOF
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$MENU" >/dev/null 2>&1 || true
 
 echo "Installed in $ROOT"
-if ask "Berea is geïnstalleer. Jy kry dit in die programkieslys.
+if ask "Waterpoort is geïnstalleer. Jy kry dit in die programkieslys.
 
 Maak dit nou oop?"; then
     "$ROOT/program/Berea" >/dev/null 2>&1 &
 elif ! command -v kdialog >/dev/null 2>&1 && ! command -v zenity >/dev/null 2>&1; then
-    echo "Klaar. Soek Berea in die programkieslys."
+    echo "Klaar. Soek Waterpoort in die programkieslys."
 fi

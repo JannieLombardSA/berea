@@ -4,13 +4,34 @@
   "thanksEn": "",
   "sections": [
     {
+      "headingAf": "Waarom Waterpoort?",
+      "headingEn": "Why Waterpoort?",
+      "entries": [
+        {
+          "name": "",
+          "af": "Die naam kom uit die Bybel. In Nehemia 8 het die volk ná die herbou van Jerusalem se muur op die plein voor die Waterpoort saamgekom en self gevra dat die boek van die wet van Moses gebring word. Daar is van vroegoggend tot middag voorgelees en verduidelik, sodat die mense kon verstaan wat hulle hoor. Die volgende dag het die familiehoofde weer bymekaargekom om self verder te ondersoek (Nehemia 8:1–18).",
+          "en": "The name comes from the Bible. In Nehemiah 8, after Jerusalem’s wall had been rebuilt, the people gathered in the square before the Water Gate (in Afrikaans, die Waterpoort) and themselves asked for the book of the law of Moses to be brought. It was read and explained from early morning until midday, so that the people could understand what they heard. The next day the heads of families gathered again to study further themselves (Nehemiah 8:1–18)."
+        },
+        {
+          "name": "",
+          "af": "’n Poort is ook ’n deurgang. In die westelike Soutpansberg in Limpopo breek die Sandrivier deur die berg by die kloof wat Waterpoort heet. Die trekke van Louis Trichardt en Hans van Rensburg het in 1836 in dié streek aangekom, en van 1848 tot 1867 het Zoutpansbergdorp, later Schoemansdal, aan die voet van die berg gestaan.",
+          "en": "A poort is also a passage. In the western Soutpansberg in Limpopo, the Sand River breaks through the mountain at the gorge called Waterpoort. The treks of Louis Trichardt and Hans van Rensburg reached this region in 1836, and from 1848 to 1867 Zoutpansbergdorp, later Schoemansdal, stood at the foot of the mountain."
+        },
+        {
+          "name": "",
+          "af": "Waterpoort wil so ’n plein wees: ’n plek waar geskrifte uit die kerk se geskiedenis bymekaargebring word, elkeen met sy bronne, sodat die leser self kan lees, nagaan en besluit.",
+          "en": "Waterpoort aims to be such a square: a place where writings from the history of the church are brought together, each with its sources, so that readers can read, check and decide for themselves."
+        }
+      ]
+    },
+    {
       "headingAf": "Medewerkers",
       "headingEn": "Contributors",
       "entries": [
         {
           "name": "Jan Louis Lombard",
-          "af": "Berea se ontwerp en ontwikkeling.",
-          "en": "Berea's design and development."
+          "af": "Waterpoort se ontwerp en ontwikkeling.",
+          "en": "Waterpoort's design and development."
         },
         {
           "name": "Johann Snyman",
@@ -25,13 +46,13 @@
       "entries": [
         {
           "name": "Die Heidelbergse Kategismus (1563)",
-          "af": "Afrikaans: Berea se eie vertaling, nagegaan teen die Duits van 1563. Engels: die tradisionele Engelse vertaling uit die Nederlands, publieke domein.",
-          "en": "Afrikaans: Berea's own translation, checked against the German of 1563. English: the traditional English translation from the Dutch, public domain."
+          "af": "Afrikaans: Waterpoort se eie vertaling, nagegaan teen die Duits van 1563. Engels: die tradisionele Engelse vertaling uit die Nederlands, publieke domein.",
+          "en": "Afrikaans: Waterpoort's own translation, checked against the German of 1563. English: the traditional English translation from the Dutch, public domain."
         },
         {
           "name": "Die Dordtse Leerreëls (1619)",
-          "af": "Afrikaans: Berea se eie vertaling uit die Latyn van 1619, nagegaan teen die Engels. Engels: die tradisionele Engelse vertaling, publieke domein.",
-          "en": "Afrikaans: Berea's own translation from the Latin of 1619, checked against the English. English: the traditional English translation, public domain."
+          "af": "Afrikaans: Waterpoort se eie vertaling uit die Latyn van 1619, nagegaan teen die Engels. Engels: die tradisionele Engelse vertaling, publieke domein.",
+          "en": "Afrikaans: Waterpoort's own translation from the Latin of 1619, checked against the English. English: the traditional English translation, public domain."
         },
         {
           "name": "Calvyn: Institusie van die Christelike godsdiens (1559)",
@@ -40,23 +61,23 @@
         },
         {
           "name": "Luther: Die 95 Stellings (1517)",
-          "af": "Afrikaans: Berea se eie vertaling uit die Latyn van 1517, nagegaan teen die Engels (1915) en die tradisionele Duitse vertaling. Engels: Works of Martin Luther, deel 1 (Philadelphia, 1915), publieke domein. Latyn: die Neurenbergse druk van Hieronymus Höltzel (1517), Staatsbibliothek zu Berlin.",
-          "en": "Afrikaans: Berea's own translation from the Latin of 1517, checked against the English (1915) and the traditional German translation. English: Works of Martin Luther, vol. 1 (Philadelphia, 1915), public domain. Latin: the Nuremberg print by Hieronymus Höltzel (1517), Staatsbibliothek zu Berlin."
+          "af": "Afrikaans: Waterpoort se eie vertaling uit die Latyn van 1517, nagegaan teen die Engels (1915) en die tradisionele Duitse vertaling. Engels: Works of Martin Luther, deel 1 (Philadelphia, 1915), publieke domein. Latyn: die Neurenbergse druk van Hieronymus Höltzel (1517), Staatsbibliothek zu Berlin.",
+          "en": "Afrikaans: Waterpoort's own translation from the Latin of 1517, checked against the English (1915) and the traditional German translation. English: Works of Martin Luther, vol. 1 (Philadelphia, 1915), public domain. Latin: the Nuremberg print by Hieronymus Höltzel (1517), Staatsbibliothek zu Berlin."
         },
         {
           "name": "Zwingli: Die 67 Artikels (1523)",
-          "af": "Afrikaans en Engels: Berea se eie vertalings uit die Duits (met Zwingli se Switserse lesings) en die Latyn van 1523, nagegaan teen die Engels van Samuel Macauley Jackson (Philadelphia, 1901). Duits en Latyn: Philip Schaff, The Creeds of Christendom, deel 3 (New York, 1877), publieke domein.",
-          "en": "Afrikaans and English: Berea's own translations from the German (with Zwingli's Swiss readings) and the Latin of 1523, checked against the English of Samuel Macauley Jackson (Philadelphia, 1901). German and Latin: Philip Schaff, The Creeds of Christendom, vol. 3 (New York, 1877), public domain."
+          "af": "Afrikaans en Engels: Waterpoort se eie vertalings uit die Duits (met Zwingli se Switserse lesings) en die Latyn van 1523, nagegaan teen die Engels van Samuel Macauley Jackson (Philadelphia, 1901). Duits en Latyn: Philip Schaff, The Creeds of Christendom, deel 3 (New York, 1877), publieke domein.",
+          "en": "Afrikaans and English: Waterpoort's own translations from the German (with Zwingli's Swiss readings) and the Latin of 1523, checked against the English of Samuel Macauley Jackson (Philadelphia, 1901). German and Latin: Philip Schaff, The Creeds of Christendom, vol. 3 (New York, 1877), public domain."
         },
         {
           "name": "Die Gelofte (1838)",
-          "af": "Afrikaanse bewoording soos op boereafrikana.com; Nederlandse bewoording soos op die gedenkplaat op die slagveld van Bloedrivier. Die Engelse vertalings en die agtergrond is Berea s’n; die agtergrond se feite kom van boereafrikana.com.",
-          "en": "Afrikaans wording as at boereafrikana.com; Dutch wording as on the memorial plaque on the Blood River battlefield. The English translations and the background are Berea's own; the background's facts are from boereafrikana.com."
+          "af": "Afrikaanse bewoording soos op boereafrikana.com; Nederlandse bewoording soos op die gedenkplaat op die slagveld van Bloedrivier. Die Engelse vertalings en die agtergrond is Waterpoort s’n; die agtergrond se feite kom van boereafrikana.com.",
+          "en": "Afrikaans wording as at boereafrikana.com; Dutch wording as on the memorial plaque on the Blood River battlefield. The English translations and the background are Waterpoort's own; the background's facts are from boereafrikana.com."
         },
         {
           "name": "",
-          "af": "Berea gee geen Bybelteks nie, net Skrifverwysings.",
-          "en": "Berea gives no Bible text, only Scripture references."
+          "af": "Waterpoort gee geen Bybelteks nie, net Skrifverwysings.",
+          "en": "Waterpoort gives no Bible text, only Scripture references."
         }
       ]
     },
@@ -97,13 +118,13 @@
         },
         {
           "name": "Avalonia, .NET en CommunityToolkit.Mvvm",
-          "af": "Die oopbron-raamwerke waarop Berea gebou is, onder die MIT-lisensie.",
-          "en": "The open-source frameworks Berea is built on, under the MIT licence."
+          "af": "Die oopbron-raamwerke waarop Waterpoort gebou is, onder die MIT-lisensie.",
+          "en": "The open-source frameworks Waterpoort is built on, under the MIT licence."
         },
         {
           "name": "",
-          "af": "Berea self is vrye sagteware onder die GNU General Public License, weergawe 3.",
-          "en": "Berea itself is free software under the GNU General Public License, version 3."
+          "af": "Waterpoort self is vrye sagteware onder die GNU General Public License, weergawe 3.",
+          "en": "Waterpoort itself is free software under the GNU General Public License, version 3."
         }
       ]
     }

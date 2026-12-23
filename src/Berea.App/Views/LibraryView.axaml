@@ -26,7 +26,10 @@
         <StackPanel Classes="shelves">
           <StackPanel Classes="library-header">
             <TextBlock Classes="library-brand" Text="{x:Static res:Strings.Library_Brand}" />
-            <TextBlock Classes="library-title" Text="{x:Static res:Strings.Library_Title}" />
+            <!-- One word on one line: shrunk to fit a narrow phone at a large text size, never broken in two. -->
+            <Viewbox Classes="title-fit">
+              <TextBlock Classes="library-title" Text="{x:Static res:Strings.Library_Title}" />
+            </Viewbox>
             <TextBlock Classes="library-pick" Text="{x:Static res:Strings.Library_Pick}" />
           </StackPanel>
 
@@ -45,7 +48,10 @@
                     <Panel Classes="book-area">
                       <Image Classes="book" Source="{Binding ShelfPicture, Converter={x:Static conv:PictureConverter.Instance}}" />
                       <controls:QuadDecorator Corners="{Binding TitleCorners}" BoxHeight="{x:Static vm:WorkTileViewModel.TitleBoxHeight}">
-                        <TextBlock Classes="cover-title" Classes.scroll="{Binding IsScroll}" Text="{Binding CoverTitle}" />
+                        <!-- Shrinks the words, never grows them, so a long title or a larger font still fits the frame. -->
+                        <Viewbox Classes="cover-fit">
+                          <TextBlock Classes="cover-title" Classes.scroll="{Binding IsScroll}" Text="{Binding CoverTitle}" />
+                        </Viewbox>
                       </controls:QuadDecorator>
                       <controls:QuadDecorator Corners="{Binding YearCorners}" BoxHeight="{x:Static vm:WorkTileViewModel.YearBoxHeight}">
                         <TextBlock Classes="cover-year" Classes.scroll="{Binding IsScroll}" Text="{Binding Year}" />

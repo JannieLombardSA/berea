@@ -6,7 +6,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="App_Title" xml:space="preserve"><value>Berea</value><comment>Window title and app name.</comment></data>
+  <data name="App_Title" xml:space="preserve"><value>Waterpoort</value><comment>Window title and app name.</comment></data>
   <data name="Nav_Feed" xml:space="preserve"><value>Stroom</value><comment>Bottom navigation: the card feed.</comment></data>
   <data name="Nav_Search" xml:space="preserve"><value>Soek</value><comment>Bottom navigation: search.</comment></data>
   <data name="Feed_Previous" xml:space="preserve"><value>Vorige kaartjie</value><comment>Button and screen-reader name.</comment></data>
@@ -35,7 +35,7 @@
   <data name="Settings_MotionSystem" xml:space="preserve"><value>Volg die toestel se instelling</value><comment>Animation option: follow the phone's or computer's own setting.</comment></data>
   <data name="Settings_MotionOn" xml:space="preserve"><value>Aan</value><comment>Animation option: always animate.</comment></data>
   <data name="Settings_MotionOff" xml:space="preserve"><value>Af</value><comment>Animation option: never animate.</comment></data>
-  <data name="Settings_RestartNotice" xml:space="preserve"><value>Die verandering geld wanneer Berea weer oopmaak.</value><comment>Shown after the language or animation setting changes.</comment></data>
+  <data name="Settings_RestartNotice" xml:space="preserve"><value>Die verandering geld wanneer Waterpoort weer oopmaak.</value><comment>Shown after the language or animation setting changes.</comment></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Opdaterings</value><comment>Heading: updates.</comment></data>
   <data name="Settings_Version" xml:space="preserve"><value>Weergawe {0}</value><comment>{0} = this installation's version, e.g. 0.1.0-proef.12.</comment></data>
   <data name="Settings_CheckNow" xml:space="preserve"><value>Kyk vir opdaterings</value><comment>Button: ask whether a newer version exists.</comment></data>
@@ -63,8 +63,8 @@
   <data name="Scroll_English" xml:space="preserve"><value>{0} · Engels</value><comment>On a scroll, over the English text. {0} = the passage's label, e.g. Stelling 2.</comment></data>
   <data name="Share_Copied" xml:space="preserve"><value>Die prentjie is gekopieer. Plak dit in WhatsApp, Facebook of ’n dokument.</value><comment>Desktop: after Deel, the card's picture is on the clipboard.</comment></data>
   <data name="Share_Failed" xml:space="preserve"><value>Kon nie die prentjie maak nie.</value><comment>Shown if sharing fails.</comment></data>
-  <data name="Share_Footer" xml:space="preserve"><value>Berea · Bybelstudiegids</value><comment>Printed at the bottom of a shared picture.</comment></data>
-  <data name="Share_Attribution" xml:space="preserve"><value>— Berea, Bybelstudiegids</value><comment>Last line of shared text.</comment></data>
+  <data name="Share_Footer" xml:space="preserve"><value>Waterpoort · Bybelstudiegids</value><comment>Printed at the bottom of a shared picture.</comment></data>
+  <data name="Share_Attribution" xml:space="preserve"><value>— Waterpoort, Bybelstudiegids</value><comment>Last line of shared text.</comment></data>
   <data name="Share_LookUp" xml:space="preserve"><value>Slaan na: {0}</value><comment>Shared text. {0} = the Scripture references.</comment></data>
   <data name="Feedback_Heading" xml:space="preserve"><value>Terugvoer</value><comment>Settings card heading.</comment></data>
   <data name="Feedback_Intro" xml:space="preserve"><value>Werk iets nie, of is ’n teks verkeerd? Of het jy ’n idee? Laat weet ons; dit word direk uit die toep gestuur.</value><comment>Settings card text above the two feedback buttons.</comment></data>
@@ -75,7 +75,7 @@
   <data name="Feedback_Missing" xml:space="preserve"><value>Iets is nog nie ingevul nie: kyk na die rooi lyne hierbo.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
   <data name="Feedback_Next" xml:space="preserve"><value>Volgende</value><comment>Feedback button: to the check step.</comment></data>
   <data name="Feedback_CheckIntro" xml:space="preserve"><value>Dit is presies wat gestuur sal word. Niks is nog gestuur nie.</value><comment>Check step, above the preview.</comment></data>
-  <data name="Feedback_HowDirect" xml:space="preserve"><value>Berea stuur dit dadelik. Jy het geen rekening nodig nie, en niks behalwe die teks hierbo word gestuur nie. Dit word op Berea se openbare projekbladsy geplaas, so moet niks privaats insluit nie.</value><comment>Check step, with a relay.</comment></data>
+  <data name="Feedback_HowDirect" xml:space="preserve"><value>Waterpoort stuur dit dadelik. Jy het geen rekening nodig nie, en niks behalwe die teks hierbo word gestuur nie. Dit word op Waterpoort se openbare projekbladsy geplaas, so moet niks privaats insluit nie.</value><comment>Check step, with a relay.</comment></data>
   <data name="Feedback_Send" xml:space="preserve"><value>Stuur</value><comment>Button.</comment></data>
   <data name="Feedback_Sending" xml:space="preserve"><value>Stuur…</value><comment>Status while sending.</comment></data>
   <data name="Feedback_FailedNetwork" xml:space="preserve"><value>Dit kon nie gestuur word nie: daar is geen internetverbinding nie, of die bediener het nie geantwoord nie. Niks wat jy getik het, is verlore nie; probeer oor ’n oomblik weer.</value><comment>Send failed: network.</comment></data>
@@ -123,9 +123,9 @@
   <data name="Notice_Later" xml:space="preserve"><value>Later</value><comment>Pop-up button: closes it.</comment></data>
   <data name="Notice_Ok" xml:space="preserve"><value>Goed</value><comment>Notice button: closes it.</comment></data>
   <data name="Notice_Report" xml:space="preserve"><value>Meld aan</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
-  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie. Berea word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself opdateer nie. Laai dus ’n nuwe weergawe self af by die aflaaibladsy.</value><comment>Under the update card's heading.</comment></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Waterpoort kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie. Waterpoort word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself opdateer nie. Laai dus ’n nuwe weergawe self af by die aflaaibladsy.</value><comment>Under the update card's heading.</comment></data>
   <data name="Nav_Back" xml:space="preserve"><value>Terug</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
-  <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welkom by Berea</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welkom by Waterpoort</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Welcome_Text" xml:space="preserve"><value>’n Bybelstudiegids om saam met jou eie Bybel te gebruik: die Heidelbergse Kategismus, die mense van die Hervorming en ons geloofsgeskiedenis. Hier is ’n kort stap-vir-stap gids.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Text" xml:space="preserve"><value>Elke dag bring nuwe kaarte. Swiep links of regs om te blaai, of druk die knoppies onder die kaart.</value><comment>First-start step-by-step guide.</comment></data>
@@ -156,26 +156,26 @@
   <data name="Settings_ThemeSystem" xml:space="preserve"><value>Volg die toestel se instelling</value><comment>Theme option.</comment></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Lig</value><comment>Theme option.</comment></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Donker</value><comment>Theme option.</comment></data>
-  <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>Hierdie weergawe van Berea kan nog nie terugvoer stuur nie; die volgende opdatering maak dit reg. Niks wat jy getik het, is verlore nie.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
+  <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>Hierdie weergawe van Waterpoort kan nog nie terugvoer stuur nie; die volgende opdatering maak dit reg. Niks wat jy getik het, is verlore nie.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
   <data name="Reader_Sections" xml:space="preserve"><value>Sondae</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
   <data name="Report_WhereMissing" xml:space="preserve"><value>Kies hier waar die probleem is: tik op een van die lyne hierbo.</value><comment>Under the list of areas when Volgende is pressed without one chosen.</comment></data>
   <data name="Feedback_FieldMissing" xml:space="preserve"><value>Vul hierdie veld in.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
   <data name="Feed_Card" xml:space="preserve"><value>Kaart {0}</value><comment>Under the card in the feed, which has no end: which card this is.</comment></data>
   <data name="Feed_Cards" xml:space="preserve"><value>Kaarte {0}–{1}</value><comment>Under two cards side by side (wide windows).</comment></data>
-  <data name="Library_Brand" xml:space="preserve"><value>Berea</value><comment>Library home: the small name above the heading, as on the mock-up. The app's name, the same in both languages.</comment></data>
+  <data name="Library_Brand" xml:space="preserve"><value>Waterpoort</value><comment>Library home: the small name above the heading, as on the mock-up. The app's name, the same in both languages.</comment></data>
   <data name="Library_Title" xml:space="preserve"><value>Biblioteek</value><comment>Library home: the heading above the shelf.</comment></data>
   <data name="Library_Pick" xml:space="preserve"><value>Kies ’n boek op die rak.</value><comment>Library home: the line under the heading.</comment></data>
   <data name="Library_Credits" xml:space="preserve"><value>Erkennings</value><comment>Library shelf label and the Erkennings page's heading.</comment></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Dankwoord</value><comment>Erkennings page: heading over Jan's own thank-you.</comment></data>
   <data name="Update_NoticeTitle" xml:space="preserve"><value>Nuwe weergawe</value><comment>Heading of the start-up pop-up about a new version.</comment></data>
-  <data name="Update_Notice" xml:space="preserve"><value>Weergawe {0} is beskikbaar ({1}). Berea word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself installeer nie. Druk Laai af: die nuwe weergawe word in jou blaaier afgelaai, en dan installeer jy dit self.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
+  <data name="Update_Notice" xml:space="preserve"><value>Weergawe {0} is beskikbaar ({1}). Waterpoort word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n app homself installeer nie. Druk Laai af: die nuwe weergawe word in jou blaaier afgelaai, en dan installeer jy dit self.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
   <data name="Update_Downloading" xml:space="preserve"><value>Die nuwe weergawe word afgelaai. Kyk in die kennisgewings bo-aan jou skerm: tik daarop wanneer dit klaar is, en installeer dit. Jy kry dit ook later in Downloads.</value><comment>After Laai af on Android: the new version went to the system downloader (notification bar, Downloads).</comment></data>
   <data name="Update_GoToPage" xml:space="preserve"><value>Laai af</value><comment>Button: downloads the new version (the APK on Android, the archive on Linux) in the browser; the download page if that fails.</comment></data>
-  <data name="Update_FromStore" xml:space="preserve"><value>Google Play hou Berea op datum.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
-  <data name="Settings_ShareApp" xml:space="preserve"><value>Deel Berea met iemand</value><comment>Instellings: shares an invitation to Berea with its download link (issue #9).</comment></data>
-  <data name="Settings_ShareAppText" xml:space="preserve"><value>Berea is ’n gratis Afrikaanse Bybelstudiegids: die Heidelbergse Kategismus, die Dordtse Leerreëls, Calvyn, Luther se 95 stellings en meer. Laai dit hier af: {0}</value><comment>The invitation's words; {0} is where to download this copy (the trial page, or Google Play for the Play copy).</comment></data>
+  <data name="Update_FromStore" xml:space="preserve"><value>Google Play hou Waterpoort op datum.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
+  <data name="Settings_ShareApp" xml:space="preserve"><value>Deel Waterpoort met iemand</value><comment>Instellings: shares an invitation to Berea with its download link (issue #9).</comment></data>
+  <data name="Settings_ShareAppText" xml:space="preserve"><value>Waterpoort is ’n gratis Afrikaanse Bybelstudiegids: die Heidelbergse Kategismus, die Dordtse Leerreëls, Calvyn, Luther se 95 stellings en meer. Laai dit hier af: {0}</value><comment>The invitation's words; {0} is where to download this copy (the trial page, or Google Play for the Play copy).</comment></data>
   <data name="Share_CopiedWords" xml:space="preserve"><value>Die woorde is gekopieer; plak dit waar jy dit wil deel.</value><comment>After sharing words where there is no share menu (the desktop).</comment></data>
   <data name="Settings_Privacy" xml:space="preserve"><value>Privaatheidsbeleid</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>
   <data name="Privacy_Date" xml:space="preserve"><value>Datum: {0}</value><comment>Under the privacy policy's heading. {0} = the date it took effect.</comment></data>
-  <data name="Feedback_PublicNotice" xml:space="preserve"><value>Jou boodskap word ’n openbare ‘issue’ op Berea se projekbladsy op GitHub: enigiemand kan dit lees. Moet asseblief nie jou naam, e-posadres of ander persoonlike besonderhede insit nie.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>
+  <data name="Feedback_PublicNotice" xml:space="preserve"><value>Jou boodskap word ’n openbare ‘issue’ op Waterpoort se projekbladsy op GitHub: enigiemand kan dit lees. Moet asseblief nie jou naam, e-posadres of ander persoonlike besonderhede insit nie.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>
 </root>

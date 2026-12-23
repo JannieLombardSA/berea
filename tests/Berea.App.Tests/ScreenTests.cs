@@ -407,7 +407,7 @@ public sealed class ScreenTests
                 Run(0.5);
 
                 string label = theses.Reader.AllPassages[passage].Label;
-                Assert.Equal($"*{label}*\nLuther: Die 95 Stellings (1517)\n— Berea, Bybelstudiegids", sharer.Text);
+                Assert.Equal($"*{label}*\nLuther: Die 95 Stellings (1517)\n— Waterpoort, Bybelstudiegids", sharer.Text);
                 using Bitmap picture = new(sharer.PicturePath!);
                 Assert.Equal(1350, picture.PixelSize.Width);
                 string? folder = Environment.GetEnvironmentVariable("BEREA_SCREENSHOTS");
@@ -460,6 +460,75 @@ public sealed class ScreenTests
             library.Opening.Skip();
             Run(0.3);
         }
+    }
+
+    /// <summary>
+    /// At the largest text size (Groter) the pages are laid out narrower, so everything must still wrap and fit: the
+    /// shelf's cover titles, a scroll's passage heading beside its icons, the size choices and the buttons in
+    /// Instellings. Each was cut off or squeezed before (tester's report, 23 December 2026).
+    /// </summary>
+    [AvaloniaFact]
+    public void EveryScreenFitsAtTheLargestTextSize()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        shell.Settings.IsTextLarger = true;
+        Window window = Show(shell);
+
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        Save(window, "groter-library");
+        shell.Library.Works[5].OpenCommand.Execute(null);
+        window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
+        Run(0.5);
+        Save(window, "groter-scroll");
+
+        // The passage heading keeps its whole word on one line; the buttons go to the next line instead.
+        TextBlock heading = window.GetVisualDescendants().OfType<TextBlock>()
+            .First(text => text.Classes.Contains("scroll-label") && text.Text == "Agtergrond");
+        Assert.Single(heading.TextLayout.TextLines);
+        shell.Library.BackCommand.Execute(null);
+        window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
+        Run(0.3);
+        shell.Library.OpenCreditsCommand.Execute(null);
+        Run(0.3);
+        Save(window, "groter-credits");
+        shell.Library.BackCommand.Execute(null);
+
+        shell.ShowSettingsCommand.Execute(null);
+        Run(0.3);
+        Save(window, "groter-settings");
+        ScrollViewer scroller = window.GetVisualDescendants().OfType<SettingsView>().First()
+            .GetVisualDescendants().OfType<ScrollViewer>().First();
+        scroller.Offset = new Vector(0, scroller.Extent.Height);
+        Run(0.3);
+        Save(window, "groter-settings-end");
+
+        // No button's words run past its edge: they wrap inside it.
+        foreach (Button button in window.GetVisualDescendants().OfType<SettingsView>().First()
+            .GetVisualDescendants().OfType<Button>().Where(button => button.IsEffectivelyVisible))
+        {
+            foreach (TextBlock text in button.GetVisualDescendants().OfType<TextBlock>())
+            {
+                Point? right = text.TranslatePoint(new Point(text.Bounds.Width, 0), button);
+                Assert.True(right is { } edge && edge.X <= button.Bounds.Width + 0.5,
+                    $"'{text.Text}' runs past its button.");
+            }
+        }
+
+        window.Close();
+
+        // A narrower phone at the same size: one book to a shelf.
+        Window narrow = Show(shell, 340, PhoneHeight);
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        Save(narrow, "groter-library-narrow");
+        shell.ShowSettingsCommand.Execute(null);
+        Run(0.3);
+        Save(narrow, "groter-settings-narrow");
+        narrow.Close();
     }
 
     /// <summary>

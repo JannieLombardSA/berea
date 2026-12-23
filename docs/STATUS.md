@@ -74,8 +74,9 @@ Britannica as a source.
 
 Nothing is closed or commented on GitHub without Jan's say-so.
 
-Held for the next release (Jan, 23 Dec): at text size Groot and Groter the passage label beside the three icons is
-squeezed into a narrow column on the scroll ("Ag / ter / gr / ond"); the label and icons must wrap properly.
+Name (Jan, 23 Dec): the app is **Waterpoort** (from 0.4.5); the publisher is **Rateltaai Software** (as registered
+with Google). Checked on Google Play, the App Store and the web; the CIPC trade mark register was not searched (it
+needs registration). Internal names (code, app ID, data folders, repository) stay `berea`.
 
 ## 5. Not done yet (Alpha, from the release plan)
 

@@ -19,7 +19,7 @@ namespace Berea.Android;
 /// Berea's only Android screen.
 /// </summary>
 [Activity(
-    Label = "Berea",
+    Label = "Waterpoort",
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true,

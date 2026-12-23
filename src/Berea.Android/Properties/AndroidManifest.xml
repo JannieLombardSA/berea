@@ -8,7 +8,7 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
   <uses-permission android:name="android.permission.INTERNET" />
-  <application android:label="Berea" android:icon="@drawable/Icon" android:allowBackup="false">
+  <application android:label="Waterpoort" android:icon="@drawable/Icon" android:allowBackup="false">
     <!-- Lets the app a card is shared to read its picture; nothing else (Resources/xml/update_paths.xml). The
          authority keeps its first name, ".updates", so nothing that already refers to it changes. -->
     <provider

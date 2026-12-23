@@ -2,6 +2,19 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 11,
+      "af": [
+        "Weergawe 0.4.5.",
+        "Die app se nuwe naam is Waterpoort. Op die Erkennings-bladsy in die Biblioteek lees jy waarom.",
+        "By die groot teksgroottes (Groot en Groter) pas alles weer: die knoppies, die opskrifte op die rolle, die titels op die boeke en die keuses in Instellings."
+      ],
+      "en": [
+        "Version 0.4.5.",
+        "The app's new name is Waterpoort. The Erkennings page in the Biblioteek tells you why.",
+        "At the large text sizes (Groot and Groter) everything fits again: the buttons, the headings on the scrolls, the titles on the books and the choices in Instellings."
+      ]
+    },
+    {
       "id": 10,
       "af": [
         "Weergawe 0.4.4.",

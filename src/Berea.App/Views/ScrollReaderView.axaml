@@ -45,10 +45,12 @@
             <StackPanel Classes="scroll-passage">
               <TextBlock Classes="scroll-title" Text="{Binding WorkTitle}" IsVisible="{Binding IsFirst}" />
               <Border Classes="scroll-rule" />
-              <!-- The buttons stand on their own passage's heading, so it is plain which passage they belong to. -->
-              <Grid ColumnDefinitions="*,Auto">
+              <!-- The buttons stand on their own passage's heading, so it is plain which passage they belong to. A
+                   wrapping row: at a large text size the buttons go to the next line rather than squeezing the
+                   heading into a narrow column. -->
+              <WrapPanel Classes="scroll-heading">
                 <TextBlock Classes="scroll-label" Text="{Binding Label}" />
-                <StackPanel Grid.Column="1" Classes="scroll-actions">
+                <StackPanel Classes="scroll-actions">
                   <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
                           AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}"
                           ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
@@ -60,7 +62,7 @@
                   </Button>
                   <controls:ShareButton Classes="link icon" Letter="{Binding Letter}" />
                 </StackPanel>
-              </Grid>
+              </WrapPanel>
               <TextBlock Classes="scroll-text" Text="{Binding Answer}" />
               <TextBlock Classes="scroll-small" IsVisible="{Binding HasReferences}">
                 <Run Text="{x:Static res:Strings.Card_References}" />

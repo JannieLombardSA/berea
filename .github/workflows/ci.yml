@@ -101,13 +101,13 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # The downloads are named after the version and the proef (trial build) number, e.g. berea_p0.4.2_31.apk
+      # The downloads are named after the version and the proef (trial build) number, e.g. waterpoort_p0.4.5_36.apk
       # for 0.4.2-proef.31 (Jan's naming: "p" for proef). The version comes from Directory.Build.props, so it is
       # set in one place only.
       - name: Name the downloads
         run: |
           VER=$(dotnet msbuild src/Berea.App -getProperty:Version)
-          echo "TRIAL_NAME=berea_p${VER}_${{ github.run_number }}" >> "$GITHUB_ENV"
+          echo "TRIAL_NAME=waterpoort_p${VER}_${{ github.run_number }}" >> "$GITHUB_ENV"
 
       # A trial APK on every push, numbered with this run's number (BereaBuildNumber, Directory.Build.props), so
       # each build has a higher versionCode than the last. For testing only, never for handing out.

@@ -11,10 +11,20 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.3: the Gelofte as a scroll, common questions from every work, Deel Berea, the new download names.
 0.4.4: Laai af through Android's downloader, Zwingli's 67 Articles as a scroll, the scroll's title page held, and the
 "what changed" note back after updates.
+0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
+large text sizes.
 
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- The app's name is now Waterpoort, everywhere a person sees it: the window and app label, the Biblioteek, shared
+  text, the privacy policy, the Erkennings page, the Linux menu entry and the downloads
+  (`waterpoort_p<version>_<proef>`). "Waarom Waterpoort?" opens the Erkennings page. Internal names stay as they were
+  so nothing breaks for installed copies: the code's `Berea.*` names, the app ID `io.github.jannielombardsa.berea`, the
+  data folders and the GitHub repository. The Heidelberg and Gelofte packs are 1.1.1 and 1.0.2 (their notes named the
+  app).
+- A screen test at the largest text size (Groter), on a normal and a narrow phone, that checks no button's words run
+  past its edge and that a scroll's passage heading stays on one line.
 - Zwingli's 67 Articles (1523) on the shelf as a scroll, between the 95 Theses and the Gelofte: the preface, the 67
   articles under Zwingli's own headings, and the closing, in Berea's own Afrikaans and English from Schaff's German
   (with Zwingli's Swiss readings) and the Latin of 1523, checked against Jackson's English of 1901. The Gelofte pack
@@ -78,6 +88,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
 ### Fixed
+- At Groot and Groter: a scroll's passage heading was squeezed beside its buttons ("Ag/ter/gr/ond"); the buttons now
+  move to the next line. Buttons with an icon and words (Instellings) cut their words off; the words now wrap. The
+  size and language choices' circles sat above their words; they are level now. The Biblioteek heading broke in the
+  middle of the word on a narrow phone, and the book titles could be cut off; both now shrink to fit instead.
 - No "what changed" note was shown after 0.4.1, 0.4.2 and 0.4.3: none had been written. Note 10 covers 0.4.1 to 0.4.4.
 - A scroll's title page now stays still for 1.5 seconds once unrolled, so it can be read before the text comes.
 - Search: "Terug na die vrae" above the results leads back to the common questions; before, the words had to be

@@ -6,7 +6,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="App_Title" xml:space="preserve"><value>Berea</value><comment>Window title and app name.</comment></data>
+  <data name="App_Title" xml:space="preserve"><value>Waterpoort</value><comment>Window title and app name.</comment></data>
   <data name="Nav_Feed" xml:space="preserve"><value>Feed</value><comment>Bottom navigation: the card feed.</comment></data>
   <data name="Nav_Search" xml:space="preserve"><value>Search</value><comment>Bottom navigation: search.</comment></data>
   <data name="Feed_Previous" xml:space="preserve"><value>Previous card</value><comment>Button and screen-reader name.</comment></data>
@@ -35,7 +35,7 @@
   <data name="Settings_MotionSystem" xml:space="preserve"><value>Follow the device's setting</value><comment>Animation option: follow the phone's or computer's own setting.</comment></data>
   <data name="Settings_MotionOn" xml:space="preserve"><value>On</value><comment>Animation option: always animate.</comment></data>
   <data name="Settings_MotionOff" xml:space="preserve"><value>Off</value><comment>Animation option: never animate.</comment></data>
-  <data name="Settings_RestartNotice" xml:space="preserve"><value>The change takes effect when Berea opens again.</value><comment>Shown after the language or animation setting changes.</comment></data>
+  <data name="Settings_RestartNotice" xml:space="preserve"><value>The change takes effect when Waterpoort opens again.</value><comment>Shown after the language or animation setting changes.</comment></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Updates</value><comment>Heading: updates.</comment></data>
   <data name="Settings_Version" xml:space="preserve"><value>Version {0}</value><comment>{0} = this installation's version, e.g. 0.1.0-proef.12.</comment></data>
   <data name="Settings_CheckNow" xml:space="preserve"><value>Check for updates</value><comment>Button: ask whether a newer version exists.</comment></data>
@@ -63,8 +63,8 @@
   <data name="Scroll_English" xml:space="preserve"><value>{0} · English</value><comment>On a scroll, over the English text. {0} = the passage's label, e.g. Stelling 2.</comment></data>
   <data name="Share_Copied" xml:space="preserve"><value>The picture has been copied. Paste it into WhatsApp, Facebook or a document.</value><comment>Desktop: after Deel, the card's picture is on the clipboard.</comment></data>
   <data name="Share_Failed" xml:space="preserve"><value>Could not make the picture.</value><comment>Shown if sharing fails.</comment></data>
-  <data name="Share_Footer" xml:space="preserve"><value>Berea · Bible study guide</value><comment>Printed at the bottom of a shared picture.</comment></data>
-  <data name="Share_Attribution" xml:space="preserve"><value>— Berea, Afrikaans Bible study guide</value><comment>Last line of shared text.</comment></data>
+  <data name="Share_Footer" xml:space="preserve"><value>Waterpoort · Bible study guide</value><comment>Printed at the bottom of a shared picture.</comment></data>
+  <data name="Share_Attribution" xml:space="preserve"><value>— Waterpoort, Afrikaans Bible study guide</value><comment>Last line of shared text.</comment></data>
   <data name="Share_LookUp" xml:space="preserve"><value>Look up: {0}</value><comment>Shared text. {0} = the Scripture references.</comment></data>
   <data name="Feedback_Heading" xml:space="preserve"><value>Feedback</value><comment>Settings card heading.</comment></data>
   <data name="Feedback_Intro" xml:space="preserve"><value>Is something not working, or is a text wrong? Or do you have an idea? Let us know; it is sent straight from the app.</value><comment>Settings card text above the two feedback buttons.</comment></data>
@@ -75,7 +75,7 @@
   <data name="Feedback_Missing" xml:space="preserve"><value>Something is not filled in yet: look at the red lines above.</value><comment>Shown when Volgende is pressed with a required box empty.</comment></data>
   <data name="Feedback_Next" xml:space="preserve"><value>Next</value><comment>Feedback button: to the check step.</comment></data>
   <data name="Feedback_CheckIntro" xml:space="preserve"><value>This is exactly what will be sent. Nothing has been sent yet.</value><comment>Check step, above the preview.</comment></data>
-  <data name="Feedback_HowDirect" xml:space="preserve"><value>Berea sends it straight away. You need no account, and nothing but the text above is sent. It is posted on Berea's public project page, so don't include anything private.</value><comment>Check step, with a relay.</comment></data>
+  <data name="Feedback_HowDirect" xml:space="preserve"><value>Waterpoort sends it straight away. You need no account, and nothing but the text above is sent. It is posted on Waterpoort's public project page, so don't include anything private.</value><comment>Check step, with a relay.</comment></data>
   <data name="Feedback_Send" xml:space="preserve"><value>Send</value><comment>Button.</comment></data>
   <data name="Feedback_Sending" xml:space="preserve"><value>Sending…</value><comment>Status while sending.</comment></data>
   <data name="Feedback_FailedNetwork" xml:space="preserve"><value>It could not be sent: there is no internet connection, or the server did not answer. Nothing you typed is lost; try again in a moment.</value><comment>Send failed: network.</comment></data>
@@ -123,9 +123,9 @@
   <data name="Notice_Later" xml:space="preserve"><value>Later</value><comment>Pop-up button: closes it.</comment></data>
   <data name="Notice_Ok" xml:space="preserve"><value>OK</value><comment>Notice button: closes it.</comment></data>
   <data name="Notice_Report" xml:space="preserve"><value>Report it</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
-  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Berea checks for a new version every time it opens. Only the version number is asked for; nothing about you is sent. Berea is being made ready for Google Play, and Google Play's rules do not allow an app to update itself. So download a new version yourself from the download page.</value><comment>Under the update card's heading.</comment></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Waterpoort checks for a new version every time it opens. Only the version number is asked for; nothing about you is sent. Waterpoort is being made ready for Google Play, and Google Play's rules do not allow an app to update itself. So download a new version yourself from the download page.</value><comment>Under the update card's heading.</comment></data>
   <data name="Nav_Back" xml:space="preserve"><value>Back</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
-  <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welcome to Berea</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welcome to Waterpoort</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Welcome_Text" xml:space="preserve"><value>A Bible study guide to use with your own Bible: the Heidelberg Catechism, the people of the Reformation and our history of faith. Here is a short step-by-step guide.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Text" xml:space="preserve"><value>Every day brings new cards. Swipe left or right to turn them, or press the buttons under the card.</value><comment>First-start step-by-step guide.</comment></data>
@@ -156,26 +156,26 @@
   <data name="Settings_ThemeSystem" xml:space="preserve"><value>Follow the device’s setting</value><comment>Theme option.</comment></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Light</value><comment>Theme option.</comment></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value><comment>Theme option.</comment></data>
-  <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>This version of Berea cannot send feedback yet; the next update puts that right. Nothing you typed is lost.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
+  <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>This version of Waterpoort cannot send feedback yet; the next update puts that right. Nothing you typed is lost.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
   <data name="Reader_Sections" xml:space="preserve"><value>Sundays</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
   <data name="Report_WhereMissing" xml:space="preserve"><value>Choose where the problem is: tap one of the lines above.</value><comment>Under the list of areas when Volgende is pressed without one chosen.</comment></data>
   <data name="Feedback_FieldMissing" xml:space="preserve"><value>Fill in this field.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
   <data name="Feed_Card" xml:space="preserve"><value>Card {0}</value><comment>Under the card in the feed, which has no end: which card this is.</comment></data>
   <data name="Feed_Cards" xml:space="preserve"><value>Cards {0}–{1}</value><comment>Under two cards side by side (wide windows).</comment></data>
-  <data name="Library_Brand" xml:space="preserve"><value>Berea</value><comment>Library home: the small name above the heading, as on the mock-up. The app's name, the same in both languages.</comment></data>
+  <data name="Library_Brand" xml:space="preserve"><value>Waterpoort</value><comment>Library home: the small name above the heading, as on the mock-up. The app's name, the same in both languages.</comment></data>
   <data name="Library_Title" xml:space="preserve"><value>Library</value><comment>Library home: the heading above the shelf.</comment></data>
   <data name="Library_Pick" xml:space="preserve"><value>Choose a book from the shelf.</value><comment>Library home: the line under the heading.</comment></data>
   <data name="Library_Credits" xml:space="preserve"><value>Acknowledgements</value><comment>Library shelf label and the Erkennings page's heading.</comment></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>A word of thanks</value><comment>Erkennings page: heading over Jan's own thank-you.</comment></data>
   <data name="Update_NoticeTitle" xml:space="preserve"><value>New version</value><comment>Heading of the start-up pop-up about a new version.</comment></data>
-  <data name="Update_Notice" xml:space="preserve"><value>Version {0} is available ({1}). Berea is being made ready for Google Play, and Google Play's rules do not allow an app to install itself. Tap Download: the new version downloads in your browser, and then you install it yourself.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
+  <data name="Update_Notice" xml:space="preserve"><value>Version {0} is available ({1}). Waterpoort is being made ready for Google Play, and Google Play's rules do not allow an app to install itself. Tap Download: the new version downloads in your browser, and then you install it yourself.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
   <data name="Update_Downloading" xml:space="preserve"><value>The new version is downloading. Look in the notifications at the top of your screen: tap it when it has finished, and install it. You will also find it in Downloads later.</value><comment>After Laai af on Android: the new version went to the system downloader (notification bar, Downloads).</comment></data>
   <data name="Update_GoToPage" xml:space="preserve"><value>Download</value><comment>Button: downloads the new version (the APK on Android, the archive on Linux) in the browser; the download page if that fails.</comment></data>
-  <data name="Update_FromStore" xml:space="preserve"><value>Google Play keeps Berea up to date.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
-  <data name="Settings_ShareApp" xml:space="preserve"><value>Share Berea with someone</value><comment>Instellings: shares an invitation to Berea with its download link (issue #9).</comment></data>
-  <data name="Settings_ShareAppText" xml:space="preserve"><value>Berea is a free Afrikaans Bible study guide: the Heidelberg Catechism, the Canons of Dort, Calvin, Luther’s 95 Theses and more. Download it here: {0}</value><comment>The invitation's words; {0} is where to download this copy (the trial page, or Google Play for the Play copy).</comment></data>
+  <data name="Update_FromStore" xml:space="preserve"><value>Google Play keeps Waterpoort up to date.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
+  <data name="Settings_ShareApp" xml:space="preserve"><value>Share Waterpoort with someone</value><comment>Instellings: shares an invitation to Berea with its download link (issue #9).</comment></data>
+  <data name="Settings_ShareAppText" xml:space="preserve"><value>Waterpoort is a free Afrikaans Bible study guide: the Heidelberg Catechism, the Canons of Dort, Calvin, Luther’s 95 Theses and more. Download it here: {0}</value><comment>The invitation's words; {0} is where to download this copy (the trial page, or Google Play for the Play copy).</comment></data>
   <data name="Share_CopiedWords" xml:space="preserve"><value>The words were copied; paste them where you want to share them.</value><comment>After sharing words where there is no share menu (the desktop).</comment></data>
   <data name="Settings_Privacy" xml:space="preserve"><value>Privacy policy</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>
   <data name="Privacy_Date" xml:space="preserve"><value>Date: {0}</value><comment>Under the privacy policy's heading. {0} = the date it took effect.</comment></data>
-  <data name="Feedback_PublicNotice" xml:space="preserve"><value>Your message becomes a public issue on Berea's project page on GitHub: anyone can read it. Please do not include your name, email address or other personal details.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>
+  <data name="Feedback_PublicNotice" xml:space="preserve"><value>Your message becomes a public issue on Waterpoort's project page on GitHub: anyone can read it. Please do not include your name, email address or other personal details.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>
 </root>

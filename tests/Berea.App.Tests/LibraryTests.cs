@@ -256,6 +256,6 @@ public sealed class LibraryTests
 
         Assert.StartsWith("*Vraag 3: Waaruit ken jy jou ellende?*", third.ShareText, StringComparison.Ordinal);
         Assert.Contains("_Slaan na: Rom. 3:20_", third.ShareText, StringComparison.Ordinal);
-        Assert.EndsWith("— Berea, Bybelstudiegids", third.ShareText, StringComparison.Ordinal);
+        Assert.EndsWith("— Waterpoort, Bybelstudiegids", third.ShareText, StringComparison.Ordinal);
     }
 }

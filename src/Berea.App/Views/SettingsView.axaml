@@ -79,10 +79,10 @@
           <StackPanel Spacing="8" IsVisible="{Binding ChecksForUpdates}">
             <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_UpdatesHint}" />
             <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,0" Command="{Binding CheckForUpdatesCommand}">
-              <StackPanel Classes="iconText">
+              <Grid Classes="iconText" ColumnDefinitions="Auto,*">
                 <Path Classes="icon" Data="{StaticResource IconUpdate}" />
-                <TextBlock Text="{x:Static res:Strings.Settings_CheckNow}" />
-              </StackPanel>
+                <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Settings_CheckNow}" />
+              </Grid>
             </Button>
             <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding UpdateStatus}" />
             <Button Classes="primary" HorizontalAlignment="Left" IsVisible="{Binding IsUpdateAvailable}"
@@ -100,33 +100,34 @@
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_Intro}" />
           <Button Classes="link" HorizontalAlignment="Left"
                   Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Problem}">
-            <StackPanel Classes="iconText">
+            <Grid Classes="iconText" ColumnDefinitions="Auto,*">
               <Path Classes="icon" Data="{StaticResource IconReport}" />
-              <TextBlock Text="{x:Static res:Strings.Feedback_Report}" />
-            </StackPanel>
+              <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Feedback_Report}" />
+            </Grid>
           </Button>
           <Button Classes="link" HorizontalAlignment="Left"
                   Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Suggestion}">
-            <StackPanel Classes="iconText">
+            <Grid Classes="iconText" ColumnDefinitions="Auto,*">
               <Path Classes="icon" Data="{StaticResource IconSuggest}" />
-              <TextBlock Text="{x:Static res:Strings.Feedback_Suggest}" />
-            </StackPanel>
+              <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Feedback_Suggest}" />
+            </Grid>
           </Button>
           <Button Classes="link" HorizontalAlignment="Left" Command="{Binding ShowGuideCommand}">
-            <StackPanel Classes="iconText">
+            <Grid Classes="iconText" ColumnDefinitions="Auto,*">
               <Path Classes="icon" Data="{StaticResource IconQuestion}" />
-              <TextBlock Text="{x:Static res:Strings.Settings_Guide}" />
-            </StackPanel>
+              <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Settings_Guide}" />
+            </Grid>
           </Button>
           <!-- Share Berea itself: words and a link, not a picture (issue #9). -->
           <controls:ShareButton Classes="link" HorizontalAlignment="Left" WordsOnly="True" ShareText="{Binding InviteText}">
-            <StackPanel Classes="iconText">
+            <Grid Classes="iconText" ColumnDefinitions="Auto,*">
               <Path Classes="icon" Data="{StaticResource IconShare}" />
-              <TextBlock Text="{x:Static res:Strings.Settings_ShareApp}" />
-            </StackPanel>
+              <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Settings_ShareApp}" />
+            </Grid>
           </controls:ShareButton>
-          <Button Classes="link" HorizontalAlignment="Left" Command="{Binding OpenPrivacyCommand}"
-                  Content="{x:Static res:Strings.Settings_Privacy}" />
+          <Button Classes="link" HorizontalAlignment="Left" Command="{Binding OpenPrivacyCommand}">
+            <TextBlock Classes="wrap" Text="{x:Static res:Strings.Settings_Privacy}" />
+          </Button>
           <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FeedbackNotice}"
                      IsVisible="{Binding FeedbackNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         </StackPanel>

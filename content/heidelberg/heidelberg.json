@@ -1,6 +1,6 @@
 {
   "id": "heidelberg",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "titleAf": "Die Heidelbergse Kategismus (1563)",
   "englishSource": "The Heidelberg Catechism in the traditional English translation from the Dutch, as used in the Reformed Dutch churches since the 19th century, with the Catechism's own Scripture references. Public domain. Transcription: github.com/RubeRad/dailycc (hc/hc_orig.txt).",
   "licence": "Trial pack, the whole Catechism (Sondag 1-52). The English text and the references are in the public domain. The Afrikaans is the project's own translation, checked against the German of 1563, and may still change. Where the Catechism quotes Scripture at length (Q. 77, 92, 119), the Afrikaans gives the content and the reference, not Bible text.",
@@ -1683,7 +1683,7 @@
       "questionEn": "Where has Christ promised that he will as certainly feed and nourish believers with his body and bleed, as they eat of this broken bread, and drink of this cup?",
       "answerEn": "In the institution of the supper, which is thus expressed: \"The Lord Jesus, the same night in which he was betrayed, took bread, and when he had given thanks, he brake it, and: said: eat, this is my body, which is broken for you; this do in remembrance of me. After the same manner also he took the cup, when he had supped, saying: this cup is the new testament in my blood; this do ye, as often as ye drink it, in remembrance of me. For, as often as ye eat this bread, and drink this cup, ye do show the Lord's death till he come.\" 1 Cor.11:23-26. This promise is repeated by the holy apostle Paul, where he says \"The cup of blessing which we bless, is it not the communion of the blood of Christ? The bread which we break, is it not the communion of the body of Christ? For we being many are one bread, and one body: for we are all partakers of that one bread.\" 1 Cor.10:16,17.",
       "sourceRef": "Lord's Day 28, Q. 77",
-      "noteAf": "Die Kategismus haal hier 1 Korintiërs 11:23–26 en 1 Korintiërs 10:16–17 volledig aan; Berea gee die inhoud in die Kategismus se eie woorde. Lees die woorde in jou eie Bybel.",
+      "noteAf": "Die Kategismus haal hier 1 Korintiërs 11:23–26 en 1 Korintiërs 10:16–17 volledig aan; Waterpoort gee die inhoud in die Kategismus se eie woorde. Lees die woorde in jou eie Bybel.",
       "scriptureRefs": [
         "1 Kor. 11:23–25",
         "Matt. 26:26–28",
@@ -1968,7 +1968,7 @@
       "questionEn": "What is the law of God?",
       "answerEn": "God spake all these words, Exodus 20:1-17 and Deuteronomy 5:6-21, saying: I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage. 1st commandment: Thou shalt have no other gods before me. 2nd commandment: Thou shalt not make unto thee any graven image, or any likeness of any thing that is in heaven above, or that is in the earth beneath, or that is in the water under the earth. Thou shalt not bow down thyself to them, nor serve them; for I the LORD thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me, and shewing mercy unto thousands of them that love me, and keep my commandments. 3rd commandment: Thou shalt not take the name of the LORD thy God in vain; for the LORD will not hold him guiltless that taketh his name in vain. 4th commandment: Remember the sabbath day, to keep it holy. Six days shalt thou labour, and do all thy work; but the seventh day is the sabbath of the LORD thy God: in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy manservant, nor thy maidservant, nor thy cattle, nor thy stranger that is within thy gates. For in six days the LORD made heaven and earth, the sea, and all that in them is, and rested the seventh day: wherefore the LORD blessed the sabbath day, and hallowed it. 5th commandment: Honour thy father and thy mother: that thy days may be long upon the land which the LORD thy God giveth thee. 6th commandment: Thou shalt not kill. 7th commandment: Thou shalt not commit adultery. 8th commandment: Thou shalt not steal. 9th commandment: Thou shalt not bear false witness against thy neighbour. 10th commandment: Thou shalt not covet thy neighbour's house, thou shalt not covet thy neighbour's wife, nor his manservant, nor his maidservant, nor his ox, nor his ass, nor any thing that is thy neighbour's.",
       "sourceRef": "Lord's Day 34, Q. 92",
-      "noteAf": "Die Kategismus haal hier die volle teks van die Tien Gebooie aan uit Eksodus 20:1–17 en Deuteronomium 5:6–21. Berea gee net die kern van elke gebod; lees die volle woorde, met hulle beloftes en redes, in jou eie Bybel.",
+      "noteAf": "Die Kategismus haal hier die volle teks van die Tien Gebooie aan uit Eksodus 20:1–17 en Deuteronomium 5:6–21. Waterpoort gee net die kern van elke gebod; lees die volle woorde, met hulle beloftes en redes, in jou eie Bybel.",
       "scriptureRefs": [
         "Eks. 20:1–17",
         "Deut. 5:6–21"
@@ -2546,7 +2546,7 @@
       "questionEn": "What are the words of that prayer?",
       "answerEn": "Our Father which art in heaven, 1 Hallowed be thy name. 2 Thy kingdom come. 3 Thy will be done on earth, as it is in heaven. 4 Give us this day our daily bread. 5 And forgive us our debts, as we forgive our debtors. 6 And lead us not into temptation, but deliver us from evil. For thine is the kingdom, and the power, and the glory, for ever. Amen.",
       "sourceRef": "Lord's Day 45, Q. 119",
-      "noteAf": "Die Kategismus haal hier die volle Onse Vader aan uit Matteus 6:9–13 (vgl. Lukas 11:2–4). Berea noem die dele daarvan; bid dit uit jou eie Bybel. Sondag 46 tot 52 verklaar dit bede vir bede.",
+      "noteAf": "Die Kategismus haal hier die volle Onse Vader aan uit Matteus 6:9–13 (vgl. Lukas 11:2–4). Waterpoort noem die dele daarvan; bid dit uit jou eie Bybel. Sondag 46 tot 52 verklaar dit bede vir bede.",
       "scriptureRefs": [
         "Matt. 6:9–13",
         "Luk. 11:2–4"

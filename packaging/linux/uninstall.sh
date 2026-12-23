@@ -4,7 +4,7 @@
 
 ROOT="$HOME/.local/share/Berea"
 ID="io.github.jannielombardsa.berea"
-TITLE="Berea"
+TITLE="Waterpoort"
 
 ask() {
     if command -v kdialog >/dev/null 2>&1; then kdialog --title "$TITLE" --yesno "$1" 2>/dev/null
@@ -16,12 +16,12 @@ ask() {
     fi
 }
 
-ask "Verwyder Berea van hierdie rekenaar?" || exit 0
+ask "Verwyder Waterpoort van hierdie rekenaar?" || exit 0
 
 rm -rf "$ROOT/program" "$ROOT/program.new" "$ROOT/program.old" "$ROOT/.installed"
 rm -f "$HOME/.local/share/applications/$ID.desktop" "$HOME/.local/share/icons/hicolor/256x256/apps/$ID.png"
 
-if ask "Berea is verwyder. Verwyder ook jou instellings en boekmerke?"; then
+if ask "Waterpoort is verwyder. Verwyder ook jou instellings en boekmerke?"; then
     rm -rf "$ROOT"
 else
     rm -f "$ROOT/uninstall.sh"
