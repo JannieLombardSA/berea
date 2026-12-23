@@ -24,6 +24,7 @@ secrets/
 # Content packs are built by tools/Berea.PackBuilder. Only the bundled ones in the app's assets are kept in Git.
 *.berea
 !src/Berea.App/Assets/Packs/*.berea
+!tests/Berea.Core.Tests/Fixtures/*.berea
 
 # Operating-system clutter.
 .DS_Store
