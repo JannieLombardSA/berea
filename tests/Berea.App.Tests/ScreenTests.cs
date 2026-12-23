@@ -119,8 +119,20 @@ public sealed class ScreenTests
         library.Opening.Skip();
         Run(0.5);
 
-        // The Vow of 1838, the second scroll.
+        // Zwingli's 67 Articles of 1523, the second scroll: the opening at the top, then one of Zwingli's own headings.
         shell.Library.Works[4].OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+        Save(window, "library-2f-zwingli-top");
+        shell.Library.Works[4].Reader.OpenSection(shell.Library.Works[4].Reader.Sections[2]);
+        Run(0.5);
+        Save(window, "library-2f-zwingli");
+        shell.Library.BackCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+
+        // The Vow of 1838, the third scroll.
+        shell.Library.Works[5].OpenCommand.Execute(null);
         library.Opening.Skip();
         Run(0.5);
         Save(window, "library-2e-gelofte");

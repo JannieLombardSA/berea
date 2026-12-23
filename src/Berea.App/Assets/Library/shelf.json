@@ -51,6 +51,18 @@
       }
     },
     {
+      "packId": "zwingli-artikels",
+      "colour": "scroll",
+      "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },
+      "coverTitle": "Zwingli: 67 Artikels",
+      "year": "1523",
+      "titleTop": "Die 67 Artikels",
+      "titleBottom": "van Huldrych Zwingli",
+      "imprint": "Zürich, Christoph Froschauer",
+      "yearRoman": "MDXXIII",
+      "letter": { "placeAndDate": "Zürich, 29 Januarie 1523", "source": "Zwingli: Die 67 Artikels" }
+    },
+    {
       "packId": "gelofte",
       "colour": "scroll",
       "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },

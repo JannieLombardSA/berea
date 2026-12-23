@@ -65,6 +65,12 @@ internal sealed class BookOpening
     /// <summary>The fade's length when animations are off, in milliseconds.</summary>
     private const double PlainFade = 220;
 
+    /// <summary>
+    /// How long an unrolled scroll's title page stays still before the reader comes, in milliseconds: long enough to
+    /// read its title, place and year. A book's title page is seen while its cover swings, so books do not pause.
+    /// </summary>
+    public const double ScrollTitleHold = 1500;
+
     /// <summary>The layer over the library that holds the opening.</summary>
     private readonly Panel _layer;
 
@@ -223,7 +229,7 @@ internal sealed class BookOpening
 
         // Asked every frame, not once at the start: the book's binding to the work being opened may only catch up
         // after the opening has begun.
-        bool scroll = _book.DataContext is WorkTileViewModel { IsScroll: true };
+        bool scroll = IsScroll;
 
         double width = _book.Bounds.Width > 0 ? _book.Bounds.Width : _book.Width;
         double height = _book.Bounds.Height > 0 ? _book.Bounds.Height : _book.Height;
@@ -416,10 +422,16 @@ internal sealed class BookOpening
             moment = ZoomEnd + (elapsed / PlainFade * (Total - ZoomEnd));
             finished = moment >= Total;
         }
-        else
+        else if (_closing || !IsScroll)
         {
             moment = _closing ? ZoomEnd - elapsed : elapsed;
             finished = _closing ? moment <= 0 : moment >= Total;
+        }
+        else
+        {
+            // A scroll stops once unrolled so its title page can be read, then goes on as before.
+            moment = elapsed < OpenEnd ? elapsed : Math.Max(OpenEnd, elapsed - ScrollTitleHold);
+            finished = moment >= Total;
         }
 
         if (finished)
@@ -431,6 +443,12 @@ internal sealed class BookOpening
         ShowAt(moment);
         RequestFrame();
     }
+
+    /// <summary>
+    /// Gets a value indicating whether the work being opened is a scroll; asked when needed, since the book's binding
+    /// to the work may only catch up after the opening has begun.
+    /// </summary>
+    private bool IsScroll => _book.DataContext is WorkTileViewModel { IsScroll: true };
 
     /// <summary>Hide the layer, put everything back for next time, and say it is done.</summary>
     private void Finish()

@@ -1,11 +1,11 @@
 {
   "id": "gelofte",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "titleAf": "Die Gelofte (1838)",
   "englishSource": "Afrikaans wording as given at boereafrikana.com ('Die Gelofte'); Dutch wording as on the memorial plaque on the Blood River battlefield (photographed on that page). The English of both, and the background in Afrikaans and English, are Berea's own; the background's facts are from boereafrikana.com.",
   "licence": "The Vow of 1838 is in the public domain. The English translations and the background are the project's own. boereafrikana.com does not name the source of the Afrikaans wording.",
   "descriptionAf": "Die gelofte wat die Voortrekkers in Desember 1838 voor die slag van Bloedrivier aan God gedoen het.",
-  "order": 4,
+  "order": 5,
   "passages": [
     {
       "number": 0,

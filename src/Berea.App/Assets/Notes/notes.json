@@ -2,6 +2,31 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 10,
+      "af": [
+        "Weergawe 0.4.4.",
+        "Laai af werk nou op die foon: die nuwe weergawe word in die kennisgewings bo-aan jou skerm afgelaai. Tik daarop as dit klaar is, en installeer dit. Geen blaaier nodig nie.",
+        "Nuwe rol op die rak: Zwingli se 67 Artikels van 1523, in Afrikaans en Engels.",
+        "Die Gelofte van 16 Desember 1838 is op die rak, as ’n rol.",
+        "Luther se 95 Stellings is op die rak, as ’n rol. Kort geskrifte soos stellings, artikels en briewe is rolle; lang werke is boeke.",
+        "’n Rol bly oop en jy lees binne-in dit. As dit oopgaan, staan die titelblad nou ’n oomblik stil sodat jy dit kan lees.",
+        "Algemene vrae kom nou uit elke werk op die rak, nie net die Kategismus nie, en ’n knoppie neem jou terug na die vrae.",
+        "Deel Berea met iemand onder Instellings.",
+        "Die blokkies op die bruin agtergrond is weg, en lang werke gaan vinniger oop."
+      ],
+      "en": [
+        "Version 0.4.4.",
+        "Laai af now works on the phone: the new version downloads in the notifications at the top of your screen. Tap it when it has finished, and install it. No browser needed.",
+        "New scroll on the shelf: Zwingli's 67 Articles of 1523, in Afrikaans and English.",
+        "The Vow of 16 December 1838 is on the shelf, as a scroll.",
+        "Luther's 95 Theses are on the shelf, as a scroll. Short writings such as theses, articles and letters are scrolls; long works are books.",
+        "A scroll stays open and you read inside it. When it opens, its title page now stays still for a moment so you can read it.",
+        "Common questions now come from every work on the shelf, not only the Catechism, and a button takes you back to the questions.",
+        "Share Berea with someone, under Instellings.",
+        "The squares on the brown background are gone, and long works open faster."
+      ]
+    },
+    {
       "id": 8,
       "af": [
         "Alfa 2 (weergawe 0.3.0).",

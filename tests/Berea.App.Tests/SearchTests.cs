@@ -27,7 +27,7 @@ public sealed class SearchTests
         Assert.True(search.IsEmpty);
         Assert.NotEmpty(search.Questions);
         Assert.Equal(
-            ["heidelberg", "dordt", "calvyn-institusie", "luther-stellings", "gelofte"],
+            ["heidelberg", "dordt", "calvyn-institusie", "luther-stellings", "zwingli-artikels", "gelofte"],
             search.Questions.Select(question => question.PackId).Distinct());
 
         foreach (CommonQuestionViewModel question in search.Questions)

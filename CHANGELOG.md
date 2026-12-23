@@ -9,10 +9,21 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.1: the new-version button fixed on Android, the grain fixed, and the 95 Theses on the shelf.
 0.4.2: the 95 Theses read on the open scroll.
 0.4.3: the Gelofte as a scroll, common questions from every work, Deel Berea, the new download names.
+0.4.4: Laai af through Android's downloader, Zwingli's 67 Articles as a scroll, the scroll's title page held, and the
+"what changed" note back after updates.
 
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Zwingli's 67 Articles (1523) on the shelf as a scroll, between the 95 Theses and the Gelofte: the preface, the 67
+  articles under Zwingli's own headings, and the closing, in Berea's own Afrikaans and English from Schaff's German
+  (with Zwingli's Swiss readings) and the Latin of 1523, checked against Jackson's English of 1901. The Gelofte pack
+  is 1.0.1 (it moved one place along the shelf).
+- On Android, Laai af hands the new APK to Android's own downloader (`IDownloadService`,
+  `AndroidDownloadService`): it downloads in the notification bar and tapping the finished download installs it. The
+  browser had opened the link in a small window inside Berea, where the APK never finished. The desktop still opens
+  the download in the browser.
+- A test that the newest "what changed" note names this version.
 - The Gelofte (16 December 1838) on the shelf as a scroll, read on the open scroll: the background (from 28 November
   to the battle on 16 December, in Berea's own words), the Afrikaans wording, and the Dutch wording as on the
   memorial plaque on the battlefield, each with an English translation of Berea's own.
@@ -67,6 +78,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
 ### Fixed
+- No "what changed" note was shown after 0.4.1, 0.4.2 and 0.4.3: none had been written. Note 10 covers 0.4.1 to 0.4.4.
+- A scroll's title page now stays still for 1.5 seconds once unrolled, so it can be read before the text comes.
 - Search: "Terug na die vrae" above the results leads back to the common questions; before, the words had to be
   deleted by hand (issue #5).
 - A work whose id shares its first part with another's (luther-stellings and a later luther-…) could hide it,

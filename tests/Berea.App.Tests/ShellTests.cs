@@ -10,6 +10,7 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.App.ViewModels;
@@ -209,6 +210,23 @@ public sealed class ShellTests
         Assert.Empty(links.Opened);
         Assert.True(shell.HasNotice);
         Assert.Equal(Strings.Update_Downloading, shell.NoticeText);
+    }
+
+    /// <summary>
+    /// Every version has its own "what changed" note, so people who update are told what is new: the newest note
+    /// names this version (0.4.1 to 0.4.3 went out without one, and nothing was shown after those updates).
+    /// </summary>
+    [AvaloniaFact]
+    public void TheNewestNoteNamesThisVersion()
+    {
+        using ServiceProvider services = Build(null);
+        NotesFile notes = services.GetRequiredService<ContentLoader>().LoadNotes();
+        string version = services.GetRequiredService<AppVersion>().Display.Split('-')[0];
+
+        NoteSource newest = notes.Notes.MaxBy(note => note.Id)!;
+        Assert.Contains(version, newest.Af[0], StringComparison.Ordinal);
+        Assert.Contains(version, newest.En[0], StringComparison.Ordinal);
+        Assert.Equal(newest.Af.Count, newest.En.Count);
     }
 
     /// <summary>
