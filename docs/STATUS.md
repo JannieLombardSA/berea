@@ -5,14 +5,14 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **23 December 2026, 21:35 (SAST)**, after CI run 37 (commit `49b64b0`) had built and published 0.4.6-proef.37.
+Last checked: **23 December 2026, 23:40 (SAST)**, after CI run 38 (commit `020f330`) had built and published 0.4.7-proef.38.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.6** (Waterpoort); trial build `0.4.6-proef.37` (versionCode 406037). Before it: `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
-| Android | `berea_p<version>_<proef>.apk` `waterpoort_p<version>_<proef>.apk` from proef 36 (e.g. `waterpoort_p0.4.6_37.apk`; `berea_p…` for proef 34–35, `Berea-trial.apk` before), 29.6 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps. From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
+| Version | **0.4.7** (Waterpoort); trial build `0.4.7-proef.38` (versionCode 407038). Before it: `0.4.6-proef.37`, `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
+| Android | `berea_p<version>_<proef>.apk` `waterpoort_p<version>_<proef>.apk` from proef 36 (e.g. `waterpoort_p0.4.7_38.apk`; `berea_p…` for proef 34–35, `Berea-trial.apk` before), 29.6 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps. From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
 | Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 49.2 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
 | Google Play bundle | `berea_p<version>_<proef>.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
@@ -128,15 +128,17 @@ working until someone has.
 | Linux packaging | `packaging/linux/` |
 | Copies for the Claude project | `claude/berea-STATUS.md`, `claude/berea-RELEASE-PLAN.md`, `claude/berea-STANDARD.md` |
 
-## Burgon, The Revision Revised (1883): plan (Jan, 23 Dec)
+## Burgon, The Revision Revised (1883) (Jan, 23 Dec)
 
-- **English PDF**: typeset from the public-domain transcription (Project Gutenberg eBook 36722, credited in the
-  colophon; the PG licence and header are left out, as its licence allows): 461 pages, royal octavo, Cardo, all
-  1,156 footnotes, the 1883 page numbers in the margin with the page references and indexes linked to them. Not in
-  the repository yet; it will be a release asset with a download button on the book's title page in the Biblioteek.
-- **Afrikaans**: part by part, each reviewed before it ships. First part: Dedication, Preface and Article I (about
-  45,000 words); then Article II, Article III, the Letter to Bishop Ellicott, the Appendix. Burgon's quotations of
-  Bible wording are kept as part of his argument (Jan's decision); the app's own content still gives references
-  only. The app neither endorses nor rejects the book.
-- **Daily cards**: the feed draws passage cards from the Catechism only (`DailyFeedPlanner`); a daily card from the
-  other works on the shelf, Burgon included, is new work for that release. Search already covers every pack.
+- **On the shelf from 0.4.7**, a green book (pack `burgon-hersiening` 1.0.0, order 3, between Calvin and the 95
+  Theses): **part 1** in Waterpoort's own Afrikaans: Scrivener's verdict, the Dedication, the Preface and Article I
+  pp. 1-20 (about 15,000 words, 68 passages, footnotes per passage, labels "Bladsy <1883 page>"). Jan asked for about
+  15,000 words at a time. **Next part starts at Article I, p. 21** ("But, (we shall perhaps be asked,) has any critical
+  Editor..."). Burgon's quotations of Scripture are translated as part of his argument (Jan's decision).
+- **English PDF**: `books/burgon-revision-revised-1883.pdf` (461 pages, made with `tools/books/revision-revised/`),
+  offered under the title in the reader via `pdf` in `shelf.json` (raw.githubusercontent address).
+- **Daily cards**: from 0.4.7 a daily "Uit die Biblioteek" card takes one passage from the works other than the
+  Catechism, a work a day in turn. Search covers every pack; three common questions point into Burgon.
+- **Updater (GitHub copy)**: from 0.4.7 the app hands the finished APK to Android's PackageInstaller and holds
+  REQUEST_INSTALL_PACKAGES; verified in the published APK's manifest. Phones on 0.4.6 or older still update the old
+  way once (Files app). Not yet tested on a phone.
