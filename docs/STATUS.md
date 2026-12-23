@@ -5,14 +5,14 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **23 December 2026, 19:45 (SAST)**, after CI run 36 (commit `b630be1`) had built and published 0.4.5-proef.36.
+Last checked: **23 December 2026, 21:35 (SAST)**, after CI run 37 (commit `49b64b0`) had built and published 0.4.6-proef.37.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.5** (Waterpoort); trial build `0.4.5-proef.36` (versionCode 405036). Before it: `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
-| Android | `berea_p<version>_<proef>.apk` `waterpoort_p<version>_<proef>.apk` from proef 36 (e.g. `waterpoort_p0.4.5_36.apk`; `berea_p…` for proef 34–35, `Berea-trial.apk` before), 29.6 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps. From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
+| Version | **0.4.6** (Waterpoort); trial build `0.4.6-proef.37` (versionCode 406037). Before it: `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
+| Android | `berea_p<version>_<proef>.apk` `waterpoort_p<version>_<proef>.apk` from proef 36 (e.g. `waterpoort_p0.4.6_37.apk`; `berea_p…` for proef 34–35, `Berea-trial.apk` before), 29.6 MB, on the `trial` pre-release, signed with the trial key. No permission to install apps. From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
 | Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 49.2 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
 | Google Play bundle | `berea_p<version>_<proef>.aab`, built by CI on every push as an artifact only (`-p:BereaStore=Play`); nothing sent to Play | GitHub Actions artifacts |
@@ -127,3 +127,16 @@ working until someone has.
 | Feedback relay | `relay/berea-relay.gs`; deployed as Apps Script "Berea terugvoer" |
 | Linux packaging | `packaging/linux/` |
 | Copies for the Claude project | `claude/berea-STATUS.md`, `claude/berea-RELEASE-PLAN.md`, `claude/berea-STANDARD.md` |
+
+## Burgon, The Revision Revised (1883): plan (Jan, 23 Dec)
+
+- **English PDF**: typeset from the public-domain transcription (Project Gutenberg eBook 36722, credited in the
+  colophon; the PG licence and header are left out, as its licence allows): 461 pages, royal octavo, Cardo, all
+  1,156 footnotes, the 1883 page numbers in the margin with the page references and indexes linked to them. Not in
+  the repository yet; it will be a release asset with a download button on the book's title page in the Biblioteek.
+- **Afrikaans**: part by part, each reviewed before it ships. First part: Dedication, Preface and Article I (about
+  45,000 words); then Article II, Article III, the Letter to Bishop Ellicott, the Appendix. Burgon's quotations of
+  Bible wording are kept as part of his argument (Jan's decision); the app's own content still gives references
+  only. The app neither endorses nor rejects the book.
+- **Daily cards**: the feed draws passage cards from the Catechism only (`DailyFeedPlanner`); a daily card from the
+  other works on the shelf, Burgon included, is new work for that release. Search already covers every pack.
