@@ -376,7 +376,8 @@ desktop get the same rules, so a tablet in either orientation gets them too.
 - No information is carried by motion alone.
 - **Text is not selectable** on cards: selection works poorly on phones. Every card has a **Deel** button
   instead, which shares a picture of the card exactly as it looks (buttons hidden, "Berea · Bybelstudiegids" at
-  the bottom) with its text formatted for WhatsApp (`Controls/ShareButton.cs`, `IShareService`).
+  the bottom) with its text formatted for WhatsApp (`Controls/ShareButton.cs`, `IShareService`). A passage on a scroll is
+  shared as an old letter instead (`Views/LetterView`), with a short caption; only scrolls do this.
 
 **Animation:**
 

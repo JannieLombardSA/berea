@@ -44,7 +44,23 @@
           <DataTemplate x:DataType="vm:PassageViewModel">
             <StackPanel Classes="scroll-passage">
               <TextBlock Classes="scroll-title" Text="{Binding WorkTitle}" IsVisible="{Binding IsFirst}" />
-              <TextBlock Classes="scroll-label" Text="{Binding Label}" />
+              <Border Classes="scroll-rule" />
+              <!-- The buttons stand on their own passage's heading, so it is plain which passage they belong to. -->
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="scroll-label" Text="{Binding Label}" />
+                <StackPanel Grid.Column="1" Classes="scroll-actions">
+                  <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
+                          AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}"
+                          ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
+                    <Path Classes="icon" Data="{StaticResource IconEnglish}" />
+                  </Button>
+                  <Button Classes="link icon" Classes.marked="{Binding IsMarked}" Command="{Binding ToggleMarkCommand}"
+                          AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
+                    <Path Classes="icon" Data="{StaticResource IconBookmark}" />
+                  </Button>
+                  <controls:ShareButton Classes="link icon" Letter="{Binding Letter}" />
+                </StackPanel>
+              </Grid>
               <TextBlock Classes="scroll-text" Text="{Binding Answer}" />
               <TextBlock Classes="scroll-small" IsVisible="{Binding HasReferences}">
                 <Run Text="{x:Static res:Strings.Card_References}" />
@@ -52,19 +68,12 @@
                 <Run Text="{Binding References}" />
               </TextBlock>
               <TextBlock Classes="scroll-small scroll-note" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
-              <TextBlock Classes="scroll-english" Text="{Binding AnswerEn}" IsVisible="{Binding ShowEnglish}" />
-              <StackPanel Classes="scroll-actions">
-                <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
-                        AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}"
-                        ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
-                  <Path Classes="icon" Data="{StaticResource IconEnglish}" />
-                </Button>
-                <Button Classes="link icon" Classes.marked="{Binding IsMarked}" Command="{Binding ToggleMarkCommand}"
-                        AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
-                  <Path Classes="icon" Data="{StaticResource IconBookmark}" />
-                </Button>
-                <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
-              </StackPanel>
+              <Border Classes="scroll-english" IsVisible="{Binding ShowEnglish}">
+                <StackPanel>
+                  <TextBlock Classes="scroll-english-label" Text="{Binding EnglishLabel}" />
+                  <TextBlock Classes="scroll-english" Text="{Binding AnswerEn}" />
+                </StackPanel>
+              </Border>
             </StackPanel>
           </DataTemplate>
         </ItemsControl.ItemTemplate>

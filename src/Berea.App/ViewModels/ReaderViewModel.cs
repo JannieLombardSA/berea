@@ -4,6 +4,7 @@
 
 using System.Globalization;
 using System.Text;
+using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.Core.Packs;
@@ -97,12 +98,19 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// </summary>
     public bool IsScroll { get; init; }
 
+    /// <summary>Gets what the letters shared from the scroll say about the work; null if the shelf file has none.</summary>
+    public LetterSource? LetterLook { get; init; }
+
     /// <summary>
     /// Gets every passage of the work in order, for the scroll; made once, the first time it is asked for.
     /// </summary>
     public IReadOnlyList<PassageViewModel> AllPassages =>
         _allPassages ??= [.. _sections.SelectMany(section => section)
-            .Select((passage, index) => new PassageViewModel(_packId, _title, passage, _bookmarks) { IsFirst = index == 0 })];
+            .Select((passage, index) => new PassageViewModel(_packId, _title, passage, _bookmarks)
+            {
+                IsFirst = index == 0,
+                Letter = new LetterViewModel(_title, PassageViewModel.LabelOf(passage), passage.AnswerAf, LetterLook),
+            })];
 
     /// <summary>Gets where in <see cref="AllPassages"/> the open section starts, so the scroll can go there.</summary>
     public int SectionStart => _sections.Take(Index).Sum(section => section.Count());

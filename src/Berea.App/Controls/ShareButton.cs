@@ -1,7 +1,8 @@
 // SHARE BUTTON ("Deel"): makes a picture of a card exactly as it looks (parchment, fonts, colours) and shares it
 // with the card's text: on Android through the share sheet, on the desktop by copying the picture to the
 // clipboard. While the picture is taken, the card's buttons are hidden and Berea's name is shown at the bottom
-// (style classes "capturing" and "captureOnly" in the style file).
+// (style classes "capturing" and "captureOnly" in the style file). A passage on a scroll has no card around it: there the
+// button is given a letter, and the picture is that letter (Views/LetterView), drawn just outside the window.
 //
 // This is view code, not view-model code, because only the view can draw a control into a picture. The platform's
 // share service is given to the button once at start-up (App.axaml.cs), as views are created by XAML.
@@ -14,6 +15,8 @@ using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Berea.App.Resources;
+using Berea.App.ViewModels;
+using Berea.App.Views;
 using Berea.Core.Platform;
 using IconShape = Avalonia.Controls.Shapes.Path;
 
@@ -32,10 +35,17 @@ public class ShareButton : Button
     public static readonly StyledProperty<string?> ShareTextProperty =
         AvaloniaProperty.Register<ShareButton, string?>(nameof(ShareText));
 
+    /// <summary>Defines the <see cref="Letter"/> property.</summary>
+    public static readonly StyledProperty<LetterViewModel?> LetterProperty =
+        AvaloniaProperty.Register<ShareButton, LetterViewModel?>(nameof(Letter));
+
     /// <summary>
     /// The picture's resolution: 2.5 times the screen's logical pixels, so text stays sharp in WhatsApp.
     /// </summary>
     private const double PictureScale = 2.5;
+
+    /// <summary>How far left of the window a letter is put while it is drawn: more than its own width.</summary>
+    private const double OffScreen = 10_000;
 
     /// <summary>The resolution of one logical pixel, in dots per inch.</summary>
     private const double LogicalDpi = 96;
@@ -64,6 +74,15 @@ public class ShareButton : Button
     }
 
     /// <summary>
+    /// Gets or sets the letter to share instead of a card, with its own caption. Only the passages on a scroll have one.
+    /// </summary>
+    public LetterViewModel? Letter
+    {
+        get => GetValue(LetterProperty);
+        set => SetValue(LetterProperty, value);
+    }
+
+    /// <summary>
     /// Create the button with its icon, the sealed letter, and its name "Deel" for screen readers and as a tooltip,
     /// so a view only says what to share.
     /// </summary>
@@ -86,7 +105,7 @@ public class ShareButton : Button
     {
         base.OnClick();
         Control? target = Target ?? EnclosingCard();
-        if (target is null)
+        if (Letter is null && target is null)
         {
             return;
         }
@@ -94,7 +113,14 @@ public class ShareButton : Button
         try
         {
             IsEnabled = false;
-            await ShareAsync(target).ConfigureAwait(true);
+            using RenderTargetBitmap? picture = Letter is { } letter ? DrawLetter(letter) : Capture(target!);
+            if (picture is null)
+            {
+                ShowMessage(Strings.Share_Failed);
+                return;
+            }
+
+            await ShareAsync(picture, Letter?.Caption ?? ShareText ?? string.Empty).ConfigureAwait(true);
         }
         catch (IOException)
         {
@@ -125,19 +151,19 @@ public class ShareButton : Button
     }
 
     /// <summary>
-    /// Draw the target into a PNG file and hand it to the share service, or copy it to the clipboard.
+    /// Write the picture to a PNG file and hand it to the share service, or copy it to the clipboard.
     /// </summary>
-    /// <param name="target">The control to take a picture of.</param>
+    /// <param name="picture">The picture.</param>
+    /// <param name="text">The text that goes with it.</param>
     /// <returns>A task that finishes when the picture has been handed over.</returns>
-    private async Task ShareAsync(Control target)
+    private async Task ShareAsync(RenderTargetBitmap picture, string text)
     {
-        using RenderTargetBitmap picture = Capture(target);
         if (Service is not null)
         {
             Directory.CreateDirectory(Service.PictureFolder);
             string path = Path.Combine(Service.PictureFolder, "berea-kaartjie.png");
             picture.Save(path, PngBitmapEncoderOptions.Default);
-            if (await Service.ShareAsync(ShareText ?? string.Empty, path).ConfigureAwait(true))
+            if (await Service.ShareAsync(text, path).ConfigureAwait(true))
             {
                 return;
             }
@@ -148,6 +174,34 @@ public class ShareButton : Button
         {
             await clipboard.SetBitmapAsync(picture).ConfigureAwait(true);
             ShowMessage(Strings.Share_Copied);
+        }
+    }
+
+    /// <summary>
+    /// Draw a letter. A control has its styles only while it is in a window, so the letter is put in the window's
+    /// overlay for the moment it takes to draw it, beyond the window's edge where nobody sees it.
+    /// </summary>
+    /// <param name="letter">The letter.</param>
+    /// <returns>The picture; null if the window has no overlay to draw it in.</returns>
+    private RenderTargetBitmap? DrawLetter(LetterViewModel letter)
+    {
+        OverlayLayer? overlay = OverlayLayer.GetOverlayLayer(this);
+        if (overlay is null)
+        {
+            return null;
+        }
+
+        LetterView view = new() { DataContext = letter };
+        Canvas.SetLeft(view, -OffScreen);
+        overlay.Children.Add(view);
+        try
+        {
+            overlay.UpdateLayout();
+            return Draw(view);
+        }
+        finally
+        {
+            overlay.Children.Remove(view);
         }
     }
 
@@ -165,18 +219,28 @@ public class ShareButton : Button
             target.Measure(new Size(target.Bounds.Width, double.PositiveInfinity));
             target.Arrange(new Rect(target.Bounds.Position, new Size(target.Bounds.Width, target.DesiredSize.Height)));
 
-            PixelSize size = new(
-                (int)Math.Ceiling(target.Bounds.Width * PictureScale),
-                (int)Math.Ceiling(target.Bounds.Height * PictureScale));
-            RenderTargetBitmap picture = new(size, new Vector(LogicalDpi * PictureScale, LogicalDpi * PictureScale));
-            picture.Render(target);
-            return picture;
+            return Draw(target);
         }
         finally
         {
             target.Classes.Remove("capturing");
             target.InvalidateMeasure();
         }
+    }
+
+    /// <summary>
+    /// Draw a control that is laid out into a picture.
+    /// </summary>
+    /// <param name="control">The control.</param>
+    /// <returns>The picture, at <see cref="PictureScale"/>.</returns>
+    private static RenderTargetBitmap Draw(Control control)
+    {
+        PixelSize size = new(
+            (int)Math.Ceiling(control.Bounds.Width * PictureScale),
+            (int)Math.Ceiling(control.Bounds.Height * PictureScale));
+        RenderTargetBitmap picture = new(size, new Vector(LogicalDpi * PictureScale, LogicalDpi * PictureScale));
+        picture.Render(control);
+        return picture;
     }
 
     /// <summary>

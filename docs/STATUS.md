@@ -50,7 +50,7 @@ Last checked: **22 December 2026, 20:30 (SAST)**, after CI run 30 (commit `587d5
 
 Books and scrolls (Jan, 22 Dec): long bound works with chapters are books on the shelf; short single documents
 (theses, articles, letters, declarations, notes) are scrolls, read on the open scroll. A scroll needs only
-`"colour": "scroll"` in `shelf.json`.
+`"colour": "scroll"` in `shelf.json`, and `"letter"` with its place and date for the letters shared from it.
 
 Rules that apply to all of it: Scripture references only, never Bible text (where the Catechism quotes Scripture at
 length, Q77, 92 and 119, the Afrikaans gives the content and the reference); one church, no preaching; every fact
@@ -93,6 +93,7 @@ working until someone has.
 - The bookshelf and the book opening on a real phone (seen on a real Linux desktop, under a virtual screen, 22 Dec).
 - *0.4.1:* the Laai af button on a phone, the grain drawn tile by tile on a phone, and the scroll unrolling.
 - *0.4.2:* reading on the open scroll on a phone (scrolling between the rolls, the buttons on the paper).
+- Sharing a passage of a scroll as a letter from a phone (WhatsApp and others).
 - The 0.4.0 update arriving through the old updater on a phone, and the new-version pop-up after it.
 - The two-cards-side-by-side feed on a real tablet.
 

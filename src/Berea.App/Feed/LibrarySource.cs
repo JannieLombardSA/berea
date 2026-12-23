@@ -23,6 +23,7 @@ public sealed record ShelfFile(string PeoplePortrait, IReadOnlyList<ShelfBookSou
 /// <param name="TitleBottom">The title page's second line.</param>
 /// <param name="Imprint">Where the first edition was printed, and by whom where known.</param>
 /// <param name="YearRoman">The first edition's year in Roman numerals, as old title pages give it.</param>
+/// <param name="Letter">What a scroll's shared letters say about the work; only scrolls have it.</param>
 public sealed record ShelfBookSource(
     string PackId,
     string Colour,
@@ -32,7 +33,15 @@ public sealed record ShelfBookSource(
     string TitleTop,
     string TitleBottom,
     string Imprint,
-    string YearRoman);
+    string YearRoman,
+    LetterSource? Letter = null);
+
+/// <summary>
+/// What the letters shared from a scroll say about the work.
+/// </summary>
+/// <param name="PlaceAndDate">Where and when the work was written, e.g. "Wittenberg, 31 Oktober 1517".</param>
+/// <param name="Source">The work's name at the foot of the letter, e.g. "Luther: Die 95 Stellings".</param>
+public sealed record LetterSource(string PlaceAndDate, string Source);
 
 /// <summary>
 /// The gilt frame on a 390 x 640 shelf picture, in the picture's own pixels. The cover is seen at an angle, so its top

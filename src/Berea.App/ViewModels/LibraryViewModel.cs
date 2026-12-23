@@ -64,6 +64,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
             ReaderViewModel reader = new(work, settings, bookmarks)
             {
                 IsScroll = look.Colour == WorkTileViewModel.ScrollColour,
+                LetterLook = look.Letter,
             };
             return new WorkTileViewModel(reader, look, Open);
         })];
