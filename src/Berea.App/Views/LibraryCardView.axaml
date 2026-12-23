@@ -1,0 +1,31 @@
+<!--
+  LIBRARY CARD: "Uit die Biblioteek", the work, its section and the passage's place, then the passage with its buttons
+  (PassageView), laid out like the Catechism's card.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:views="using:Berea.App.Views"
+             xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
+             x:Class="Berea.App.Views.LibraryCardView"
+             x:DataType="vm:LibraryCardViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <controls:CardFrame Classes="card" Classes.revealed="{Binding IsRevealed}" Classes.bilingual="{Binding Passage.ShowEnglish}"
+                        VerticalAlignment="Top">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{x:Static res:Strings.Feed_FromLibrary}" />
+        <TextBlock Classes="heading" Text="{Binding Passage.WorkTitle}" />
+        <WrapPanel Classes="actions">
+          <TextBlock Classes="label" Text="{Binding Passage.Section}" />
+          <TextBlock Classes="label" Text="·" />
+          <TextBlock Classes="label" Text="{Binding Passage.Label}" />
+        </WrapPanel>
+        <Border Classes="rule" />
+
+        <views:PassageView DataContext="{Binding Passage}" />
+
+      </StackPanel>
+    </controls:CardFrame>
+  </ScrollViewer>
+</UserControl>

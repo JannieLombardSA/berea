@@ -101,6 +101,28 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// <summary>Gets what the letters shared from the scroll say about the work; null if the shelf file has none.</summary>
     public LetterSource? LetterLook { get; init; }
 
+    /// <summary>Gets where the whole book can be downloaded as a PDF; null for a work without one.</summary>
+    public Uri? PdfAddress { get; init; }
+
+    /// <summary>Gets what opens a web address, for the PDF; null where there is nothing to open.</summary>
+    public ILinkOpener? Links { get; init; }
+
+    /// <summary>Gets a value indicating whether the work has a PDF to download.</summary>
+    public bool HasPdf => PdfAddress is not null && Links is not null;
+
+    /// <summary>
+    /// Download the whole book as a PDF: the address opens in the device's browser, which saves it.
+    /// </summary>
+    /// <returns>A task that completes once the browser has been asked.</returns>
+    [RelayCommand]
+    private async Task OpenPdfAsync()
+    {
+        if (PdfAddress is not null && Links is not null)
+        {
+            _ = await Links.OpenAsync(PdfAddress).ConfigureAwait(true);
+        }
+    }
+
     /// <summary>
     /// Gets every passage of the work in order, for the scroll; made once, the first time it is asked for.
     /// </summary>

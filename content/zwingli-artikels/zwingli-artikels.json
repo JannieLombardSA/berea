@@ -1,11 +1,11 @@
 {
   "id": "zwingli-artikels",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "titleAf": "Zwingli: Die 67 Artikels (1523)",
   "englishSource": "Huldrych Zwingli, the Sixty-seven Articles (Schlussreden), presented at the first Zurich Disputation, 29 January 1523. German: Philip Schaff, The Creeds of Christendom, vol. 3 (New York, 1877), pp. 197-207, High German with Zwingli's Swiss readings in the footnotes, and the Latin of 1523 beside it; public domain; transcription: ccel.org/ccel/schaff/creeds3.iv.ii.html. The English is the project's own translation from the German and the Latin.",
   "licence": "The Afrikaans and the English are the project's own translations, made from Schaff's German text with Zwingli's Swiss readings and checked against the Latin of 1523 and the English of Samuel Macauley Jackson, Selected Works of Huldreich Zwingli (Philadelphia, 1901). No earlier Afrikaans translation was found to compare with. They may still change. The German and the Latin are in the public domain. Scripture references are given only where an article quotes or names a passage; section headings are Zwingli's own, except 'Artikels 1 tot 16'.",
   "descriptionAf": "Die 67 artikels wat Huldrych Zwingli op 29 Januarie 1523 by die eerste dispuut in Zürich verdedig het.",
-  "order": 4,
+  "order": 5,
   "passages": [
     {
       "number": 0,

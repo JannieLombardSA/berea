@@ -24,6 +24,7 @@ public sealed record ShelfFile(string PeoplePortrait, IReadOnlyList<ShelfBookSou
 /// <param name="Imprint">Where the first edition was printed, and by whom where known.</param>
 /// <param name="YearRoman">The first edition's year in Roman numerals, as old title pages give it.</param>
 /// <param name="Letter">What a scroll's shared letters say about the work; only scrolls have it.</param>
+/// <param name="Pdf">Where the whole book can be downloaded as a PDF, in its original language; most works have none.</param>
 public sealed record ShelfBookSource(
     string PackId,
     string Colour,
@@ -34,7 +35,8 @@ public sealed record ShelfBookSource(
     string TitleBottom,
     string Imprint,
     string YearRoman,
-    LetterSource? Letter = null);
+    LetterSource? Letter = null,
+    string? Pdf = null);
 
 /// <summary>
 /// What the letters shared from a scroll say about the work.

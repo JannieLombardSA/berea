@@ -1,5 +1,5 @@
 {
-  "note": "The Biblioteek shelf. Each book: its pack, the colour of its pictures (shelf-<colour>.webp seen from the side, front-<colour>.webp seen from the front; colour \"scroll\" is a scroll instead of a book, with open-scroll.webp as its unrolled page), where the gilt frame lies on the 390 x 640 shelf picture (so the title can be laid on in the picture's own perspective), the words on its cover, and its title page in the old style with the place and year of the first edition. A scroll also has \"letter\": the place and date, and the work's name, on the letters shared from it. A work with no entry gets the next colour and its own title.",
+  "note": "The Biblioteek shelf. Each book: its pack, the colour of its pictures (brown, red, black, green) (shelf-<colour>.webp seen from the side, front-<colour>.webp seen from the front; colour \"scroll\" is a scroll instead of a book, with open-scroll.webp as its unrolled page), where the gilt frame lies on the 390 x 640 shelf picture (so the title can be laid on in the picture's own perspective), the words on its cover, and its title page in the old style with the place and year of the first edition. A scroll also has \"letter\": the place and date, and the work's name, on the letters shared from it. A work with no entry gets the next colour and its own title. \"pdf\", where present, is the address of the whole book as a PDF, offered under the title in the reader.",
   "peoplePortrait": "calvyn.jpg",
   "books": [
     {
@@ -34,6 +34,18 @@
       "titleBottom": "van die Christelike godsdiens",
       "imprint": "Genève, Robertus Stephanus",
       "yearRoman": "MDLIX"
+    },
+    {
+      "packId": "burgon-hersiening",
+      "colour": "green",
+      "frame": { "left": 75, "right": 370, "topLeft": 25, "topRight": 45, "bottomLeft": 615, "bottomRight": 598 },
+      "coverTitle": "Burgon: Die Hersiening",
+      "year": "1883",
+      "titleTop": "Die Hersiening",
+      "titleBottom": "Hersien",
+      "imprint": "Londen, John Murray",
+      "yearRoman": "MDCCCLXXXIII",
+      "pdf": "https://raw.githubusercontent.com/JannieLombardSA/berea/main/books/burgon-revision-revised-1883.pdf"
     },
     {
       "packId": "luther-stellings",

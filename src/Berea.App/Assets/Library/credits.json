@@ -75,9 +75,14 @@
           "en": "Afrikaans wording as at boereafrikana.com; Dutch wording as on the memorial plaque on the Blood River battlefield. The English translations and the background are Waterpoort's own; the background's facts are from boereafrikana.com."
         },
         {
+          "name": "Burgon: Die Hersiening Hersien (1883)",
+          "af": "Afrikaans: Waterpoort se eie vertaling uit die Engels van 1883, in dele; deel 1 (Scrivener se oordeel, die Opdrag, die Voorwoord en Artikel I tot bladsy 20) is op die rak. Engels: John William Burgon, The Revision Revised (Londen: John Murray, 1883), publieke domein, volgens die elektroniese afskrif van Colin Bell, Daniel J. Mount, Dave Morgan, David King en die Online Distributed Proofreading Team (Project Gutenberg, e-boek 36722). Die PDF van die hele Engelse boek is nuut deur Waterpoort geset.",
+          "en": "Afrikaans: Waterpoort's own translation from the English of 1883, in parts; part 1 (Scrivener's verdict, the Dedication, the Preface and Article I to page 20) is on the shelf. English: John William Burgon, The Revision Revised (London: John Murray, 1883), public domain, from the electronic transcription by Colin Bell, Daniel J. Mount, Dave Morgan, David King and the Online Distributed Proofreading Team (Project Gutenberg, eBook 36722). The PDF of the whole English book was newly typeset by Waterpoort."
+        },
+        {
           "name": "",
-          "af": "Waterpoort gee geen Bybelteks nie, net Skrifverwysings.",
-          "en": "Waterpoort gives no Bible text, only Scripture references."
+          "af": "Waterpoort gee geen Bybelteks nie, net Skrifverwysings. Waar ’n skrywer self die Skrif aanhaal, soos Burgon, word sy aanhaling as deel van sy betoog vertaal.",
+          "en": "Waterpoort gives no Bible text, only Scripture references. Where a writer quotes Scripture himself, as Burgon does, his quotation is translated as part of his argument."
         }
       ]
     },
@@ -92,8 +97,8 @@
         },
         {
           "name": "Die boeke op die rak",
-          "af": "Die boeke, die boekmerk, die raam en die sertifikaat op die rak is met Grok (xAI) gemaak. Dit is KI-gegenereerde beelde.",
-          "en": "The books, the bookmark, the frame and the certificate on the shelf were made with Grok (xAI). They are AI-generated images."
+          "af": "Die boeke, die boekmerk, die raam en die sertifikaat op die rak is met Grok (xAI) gemaak. Dit is KI-gegenereerde beelde. Die groen boek is die rooi een, net van kleur verander.",
+          "en": "The books, the bookmark, the frame and the certificate on the shelf were made with Grok (xAI). They are AI-generated images. The green book is the red one, recoloured."
         }
       ]
     },

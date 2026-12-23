@@ -19,6 +19,7 @@ namespace Berea.App.Services;
 /// <param name="IncludeMap">Whether the map card is shown today (every third day, so it stays special).</param>
 /// <param name="HistoryDay">The entry for today, or else the next one in the calendar; null if there are none.</param>
 /// <param name="IsToday">Whether <paramref name="HistoryDay"/> fell on today's date.</param>
+/// <param name="FromLibrary">The day's passage from another work on the shelf; null when there are no other works.</param>
 public sealed record DailyPlan(
     string Section,
     IReadOnlyList<Passage> Questions,
@@ -27,7 +28,16 @@ public sealed record DailyPlan(
     CardSource Timeline,
     bool IncludeMap,
     DaySource? HistoryDay,
-    bool IsToday);
+    bool IsToday,
+    LibraryPick? FromLibrary = null);
+
+/// <summary>
+/// One passage from a work on the shelf, for the feed.
+/// </summary>
+/// <param name="PackId">The work's pack.</param>
+/// <param name="WorkTitle">The work's title.</param>
+/// <param name="Passage">The passage.</param>
+public sealed record LibraryPick(string PackId, string WorkTitle, Passage Passage);
 
 /// <summary>
 /// Plans each day's feed.
@@ -49,13 +59,21 @@ public sealed class DailyFeedPlanner
     /// <summary>The Persone profiles.</summary>
     private readonly IReadOnlyList<PersonSource> _people;
 
+    /// <summary>The other works on the shelf, each with its passages that have words, for the library card.</summary>
+    private readonly List<WorkSource> _library;
+
     /// <summary>
     /// Create the planner.
     /// </summary>
     /// <param name="catechism">The Catechism's passages in reading order.</param>
     /// <param name="content">The feed content.</param>
     /// <param name="people">The Persone profiles.</param>
-    public DailyFeedPlanner(IReadOnlyList<Passage> catechism, FeedContent content, IReadOnlyList<PersonSource> people)
+    /// <param name="library">The other works on the shelf, in shelf order; one passage a day comes from them in turn.</param>
+    public DailyFeedPlanner(
+        IReadOnlyList<Passage> catechism,
+        FeedContent content,
+        IReadOnlyList<PersonSource> people,
+        IReadOnlyList<WorkSource>? library = null)
     {
         ArgumentNullException.ThrowIfNull(catechism);
         ArgumentNullException.ThrowIfNull(content);
@@ -63,6 +81,10 @@ public sealed class DailyFeedPlanner
         _sections = catechism.GroupBy(passage => passage.Section).ToList();
         _content = content;
         _people = people;
+        _library = (library ?? [])
+            .Select(work => work with { Passages = [.. work.Passages.Where(passage => passage.AnswerAf.Length > 0)] })
+            .Where(work => work.Passages.Count > 0)
+            .ToList();
     }
 
     /// <summary>Gets everyone in the Persone gallery, for a feed that wants someone not yet shown.</summary>
@@ -92,7 +114,26 @@ public sealed class DailyFeedPlanner
             _content.Timelines[n % _content.Timelines.Count],
             n % MapEveryNthDay == 0,
             NextHistoryDay(day),
-            _content.Days.Any(d => d.Month == day.Month && d.Day == day.Day));
+            _content.Days.Any(d => d.Month == day.Month && d.Day == day.Day),
+            FromLibrary(n));
+    }
+
+    /// <summary>
+    /// Choose the day's passage from the library: the works take turns, a day each, and each work goes through its
+    /// passages in order, so over the weeks every passage of every work comes round.
+    /// </summary>
+    /// <param name="n">The day's number.</param>
+    /// <returns>The work and passage; null when there are no other works.</returns>
+    private LibraryPick? FromLibrary(int n)
+    {
+        if (_library.Count == 0)
+        {
+            return null;
+        }
+
+        WorkSource work = _library[n % _library.Count];
+        Passage passage = work.Passages[(n / _library.Count) % work.Passages.Count];
+        return new LibraryPick(work.PackId, work.Title, passage);
     }
 
     /// <summary>

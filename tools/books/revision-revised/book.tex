@@ -1,0 +1,188 @@
+% The Revision Revised (J. W. Burgon, 1883), newly typeset.
+% Build: xelatex book.tex (three runs, for the contents and links).
+\documentclass[11pt,twoside,openany]{book}
+
+% ----- Page: royal octavo, room in the outer margin for page numbers -----
+\usepackage[paperwidth=156mm,paperheight=234mm,
+            inner=19mm,outer=25mm,top=21mm,bottom=24mm,
+            marginparwidth=12mm,marginparsep=3mm,
+            headsep=6mm,footskip=10mm]{geometry}
+
+% ----- Fonts: Cardo carries the Greek; FreeSans the few Syriac words -----
+\usepackage{fontspec}
+\setmainfont{Cardo}[
+  Path=/usr/share/fonts/truetype/google-fonts/ofl/cardo/,
+  UprightFont=Cardo-Regular.ttf, ItalicFont=Cardo-Italic.ttf,
+  BoldFont=Cardo-Bold.ttf, Ligatures=TeX, Numbers=OldStyle]
+\newfontfamily\syriacfont{FreeSans}[Script=Syriac, Scale=0.95]
+\TeXXeTstate=1
+\newcommand{\syr}[1]{{\syriacfont\beginR #1\endR}}
+\newcommand{\alephsig}{\mbox{א}}
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{markgrey}{gray}{0.45}
+\definecolor{linkbrown}{RGB}{110,60,20}
+
+% ----- Footnotes numbered afresh on each page, as in 1883 -----
+\usepackage[perpage,hang,multiple]{footmisc}
+\setlength{\footnotemargin}{1.1em}
+\setlength{\skip\footins}{9pt plus 3pt}
+\renewcommand{\footnotelayout}{\raggedright}
+\interfootnotelinepenalty=10000
+
+\usepackage{longtable,booktabs}
+\usepackage{marginnote}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% ----- Original page numbers in the outer margin -----
+% Each [n] marks where page n of the 1883 edition begins.
+\renewcommand*{\marginfont}{\footnotesize\color{markgrey}\upshape}
+\newcommand{\origpage}[1]{\marginnote{[#1]}}
+
+% ----- The overline over a contracted Greek word (ΘΣ for ΘΕΟΣ) -----
+\newcommand{\contraction}[1]{%
+  \setbox0\hbox{#1}%
+  \rlap{\raisebox{\dimexpr\ht0+0.7pt\relax}{\rule{\wd0}{0.4pt}}}\box0\relax}
+
+% ----- Headings -----
+\newcommand{\currenttitle}{}
+\newcommand{\bookchapter}[2][]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#2}%
+  \markboth{#1}{#1}%
+  \vspace*{14mm}%
+  {\centering\Large\scshape #2\par}%
+  \vspace{10mm}%
+  \noindent}
+\newcommand{\plainchapter}[1]{%
+  \clearpage
+  \markboth{#1}{#1}%
+  \vspace*{14mm}%
+  {\centering\Large\scshape #1\par}%
+  \vspace{10mm}}
+\makeatletter
+\renewcommand{\tableofcontents}{\plainchapter{Contents}{\hypersetup{linkcolor=black}\@starttoc{toc}}}
+\renewcommand*{\l@chapter}[2]{\addpenalty{-\@highpenalty}\vskip .5em
+  \@dottedtocline{0}{0em}{1.5em}{\scshape #1}{#2}}
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.5em}{1.8em}}
+\makeatother
+\newcommand{\booksection}[1]{%
+  \par\vspace{12pt plus 4pt}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  {\centering\normalsize\itshape #1\par\nopagebreak}%
+  \vspace{6pt}\noindent}
+
+% ----- Running heads: title on the left, the part on the right -----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\footnotesize\thepage\hfill\scshape The Revision Revised}
+\fancyhead[RO]{\footnotesize\scshape\nouppercase{\leftmark}\hfill\upshape\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}}
+
+% ----- Quotations, lines, indexes -----
+\renewenvironment{quotation}
+  {\list{}{\leftmargin=1.6em\rightmargin=0.8em\listparindent=1em
+   \itemindent=\listparindent\parsep=0pt\topsep=5pt plus 2pt}\item\relax\small}
+  {\endlist}
+\newenvironment{lines}{\par\small\begin{list}{}{\leftmargin=2em\topsep=4pt}\item\relax}{\end{list}}
+\newenvironment{epigraphpage}
+  {\clearpage\thispagestyle{empty}\vspace*{\fill}\small}
+  {\vspace*{\fill}\clearpage}
+\newenvironment{bookindex}
+  {\footnotesize\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+   \begin{multicols}{2}\raggedright}
+  {\end{multicols}}
+\newcommand{\indexline}[1]{\par\hangindent=1.5em\hangafter=1 #1}
+\newcommand{\indexsub}{\hspace*{1em}}
+
+\setlength{\parindent}{1.2em}
+\linespread{1.04}
+\emergencystretch=2.5em
+\hbadness=4000
+
+\usepackage[hidelinks=false,colorlinks=true,linkcolor=linkbrown,
+            urlcolor=linkbrown,bookmarksnumbered=false,
+            pdftitle={The Revision Revised},
+            pdfauthor={John William Burgon},
+            pdfsubject={Three articles reprinted from the Quarterly Review (1883)},
+            pdfcreator={Waterpoort, Rateltaai Software}]{hyperref}
+
+\urlstyle{same}
+\begin{document}
+\frontmatter
+\pagestyle{empty}
+
+% ----- Half title -----
+\vspace*{60mm}
+\begin{center}{\LARGE\scshape The Revision Revised}\end{center}
+\clearpage
+\mbox{}\clearpage
+
+% ----- Title page, after the 1883 edition -----
+\begin{center}
+\vspace*{2mm}
+{\huge\scshape The Revision Revised.}\par\vspace{5mm}
+{\small Three Articles}\par
+{\small Reprinted from the “Quarterly Review.”}\par\vspace{4mm}
+{\large I. The New Greek Text.}\par\vspace{1mm}
+{\large II. The New English Version.}\par\vspace{1mm}
+{\large III. Westcott and Hort’s New Textual Theory.}\par\vspace{4mm}
+{\small To which is added a}\par\vspace{1mm}
+{\large Reply to Bishop Ellicott’s Pamphlet}\par\vspace{1mm}
+{\small in defence of}\par
+{\small the Revisers and their Greek Text of the New Testament:}\par
+{\small including a vindication of the traditional reading of 1 Timothy iii.\ 16.}\par
+\vspace{7mm}
+{\large By John William Burgon, B.D.}\par
+{\small\scshape Dean of Chichester.}\par
+\vspace{7mm}
+{\footnotesize
+“It is happened unto them according to the true proverb, Κύων ἐπιστρέψας ἐπὶ τὸ ἴδιον ἐξέραμα· καί, Ὗς λουσαμένη εἰς κύλισμα βορβόρου.”—2 Peter ii.\ 22.\par\vspace{2mm}
+“Little children,—Keep yourselves from idols.”—1 John v.\ 21.\par}
+\vspace*{\fill}
+{\small\scshape London:}\par
+{\small John Murray, Albemarle Street.}\par
+{\small 1883.}\par
+\end{center}
+\clearpage
+
+% ----- Edition notice -----
+{\footnotesize\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\vspace*{\fill}
+\textit{The Revision Revised} by John William Burgon (1813–1888), Dean of
+Chichester, was published in London by John Murray in 1883. The text is in
+the public domain.
+
+This edition is part of the library of \textit{Waterpoort}, a free Afrikaans
+Bible study guide by Rateltaai Software. It reproduces the words of the 1883
+edition without change; only the setting is new.
+
+The text follows the electronic transcription made by Colin Bell, Daniel J.
+Mount, Dave Morgan, David King and the Online Distributed Proofreading Team
+(\url{https://www.pgdp.net}), published by Project Gutenberg as eBook
+no.~36722 (\url{https://www.gutenberg.org/ebooks/36722}).
+
+\textbf{About this edition.} The numbers in square brackets in the outer
+margin, such as [48], show where each page of the 1883 edition begins. The
+page references in Burgon’s text and in the three Indexes are to those
+original pages, and each one is a link to its place. Footnotes are numbered
+afresh on every page, as in 1883. A line over Greek letters, as in
+\contraction{ΘΣ}, marks a contracted word, as it does in the manuscripts
+Burgon describes. The transcribers’ notes have been left out.
+
+Typeset in Cardo, 2026.\par}
+\clearpage
+
+\pagestyle{fancy}
+\renewcommand{\contentsname}{Contents}
+{\small\tableofcontents}
+
+\input{body.tex}
+
+\end{document}

@@ -116,7 +116,8 @@ public static class AppServices
         services.AddSingleton(provider => new DailyFeedPlanner(
             provider.GetRequiredService<CatechismSource>().Passages,
             provider.GetRequiredService<FeedContent>(),
-            provider.GetRequiredService<PeopleFile>().People));
+            provider.GetRequiredService<PeopleFile>().People,
+            [.. provider.GetRequiredService<WorksFile>().All.Where(work => work.PackId != CatechismSource.PackId)]));
         services.AddSingleton<ReleaseNotes>();
         return services;
     }

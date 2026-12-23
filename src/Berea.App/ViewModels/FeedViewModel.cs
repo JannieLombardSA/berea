@@ -200,6 +200,12 @@ public sealed partial class FeedViewModel : ViewModelBase
 
         PersonSource person = Fresh(plan.Person, _planner.People);
         Cards.Add(new PersonCardViewModel(person, id => PersonRequested?.Invoke(this, id)));
+        if (plan.FromLibrary is not null)
+        {
+            // One passage from another work on the shelf; the works take turns from day to day.
+            Cards.Add(new LibraryCardViewModel(plan.FromLibrary, _bookmarks));
+        }
+
         Cards.Add(new FactCardViewModel(Fresh(plan.Facts[0], content.Facts)));
         Cards.Add(new TimelineCardViewModel(Fresh(plan.Timeline, content.Timelines)));
         Cards.Add(new FactCardViewModel(Fresh(plan.Facts[1], content.Facts)));

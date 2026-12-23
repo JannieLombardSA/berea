@@ -14,10 +14,22 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.7: Burgon's The Revision Revised, part 1, with the whole English book as a PDF; a daily card from the other works;
+the downloaded update opens Android's installer.
 
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- 0.4.7: Burgon, The Revision Revised (1883), as a green book on the shelf (pack `burgon-hersiening` 1.0.0): part 1 in
+  Waterpoort's own Afrikaans (Scrivener's verdict, the Dedication, the Preface and Article I to p. 20, about 15,000
+  words, 68 passages with footnotes), the English alongside, three common questions. The whole English book, newly
+  typeset (461 pages, `books/`, made with `tools/books/revision-revised/`), is offered under the title in the reader
+  through the shelf file's new `pdf` address.
+- 0.4.7: a daily "Uit die Biblioteek" card (LibraryCardViewModel): one passage from the other works on the shelf, the
+  works in turn day by day.
+- 0.4.7, Android (GitHub copy only): when the downloaded APK is complete, the app gives it to Android's
+  PackageInstaller (InstallSession.cs), which opens Android's own update page; this copy now holds
+  REQUEST_INSTALL_PACKAGES. Before, tapping the downloader's notification asked for an installer and then did nothing.
 - 0.4.6: a page-width container (`page`, in ShellView) measured after the text size is applied, with a NARROW PAGE
   rule under 360: tighter card margins and padding, and full-width buttons in Instellings. The buttons under feed
   cards sit in a wrapping row. The Groter screen test now also checks a 340-wide phone: no word in an Instellings

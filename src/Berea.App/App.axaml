@@ -28,6 +28,9 @@
     <DataTemplate DataType="vm:CatechismCardViewModel">
       <views:CatechismCardView />
     </DataTemplate>
+    <DataTemplate DataType="vm:LibraryCardViewModel">
+      <views:LibraryCardView />
+    </DataTemplate>
     <DataTemplate DataType="vm:MapCardViewModel">
       <views:MapCardView />
     </DataTemplate>

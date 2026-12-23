@@ -3,8 +3,10 @@
   ANDROID MANIFEST: what Berea asks of the phone.
   - INTERNET: for checking whether a new version is out (the copy from GitHub), and for sending a problem report or
     suggestion the user writes.
-  Nothing else: no location, contacts, storage or other permissions. Berea no longer installs its own updates (Google
-  Play's rules forbid it for apps on Play), so it does not ask to install apps either.
+  - REQUEST_INSTALL_PACKAGES, in the GitHub copy only (added by InstallSession.cs, never in the Google Play copy): so
+    that after Laai af the app can open Android's own "update this app?" page. Android asks the person once to allow
+    it, and asks again for every update; nothing installs without that tap.
+  Nothing else: no location, contacts, storage or other permissions.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
   <uses-permission android:name="android.permission.INTERNET" />

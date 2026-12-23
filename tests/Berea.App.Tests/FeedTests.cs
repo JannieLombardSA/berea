@@ -16,8 +16,8 @@ namespace Berea.App.Tests;
 public sealed class FeedTests
 {
     /// <summary>
-    /// A day's feed starts with the day's Sondag, then a day from the faith history, a person, facts, a timeline and
-    /// the map, and ends with the end card: about ten cards, not four.
+    /// A day's feed starts with the day's Sondag, then a day from the faith history, a person, a passage from another
+    /// work on the shelf, facts, a timeline and the map, and ends with the end card: about a dozen cards, not four.
     /// </summary>
     [AvaloniaFact]
     public void DayHasItsSondagThenTheOtherKinds()
@@ -33,8 +33,9 @@ public sealed class FeedTests
         Assert.Equal(3, feed.Cards.OfType<FactCardViewModel>().Count());
         Assert.Single(feed.Cards.OfType<TimelineCardViewModel>());
         Assert.Single(feed.Cards.OfType<MapCardViewModel>());
+        Assert.IsType<LibraryCardViewModel>(feed.Cards[questions + 2]);
         Assert.IsType<EndCardViewModel>(feed.Cards[^1]);
-        Assert.InRange(feed.Cards.Count, 10, 13);
+        Assert.InRange(feed.Cards.Count, 11, 14);
     }
 
     /// <summary>
@@ -172,6 +173,26 @@ public sealed class FeedTests
     internal static ServiceProvider Build(DateOnly day)
     {
         return AppServices.Build(s => s.AddSingleton<TimeProvider>(new FixedTime(day)));
+    }
+
+    /// <summary>
+    /// The day's passage from the library comes from every other work on the shelf in turn, Burgon included, and never
+    /// from the Catechism, which has its own cards.
+    /// </summary>
+    [AvaloniaFact]
+    public void LibraryCardTakesEveryWorkInTurn()
+    {
+        using ServiceProvider services = Build(FixedTime.MapDay);
+        DailyFeedPlanner planner = services.GetRequiredService<DailyFeedPlanner>();
+        int others = services.GetRequiredService<WorksFile>().All.Count(work => work.PackId != CatechismSource.PackId);
+
+        List<string> works = Enumerable.Range(0, others)
+            .Select(day => planner.Plan(new DateOnly(2027, 3, 1).AddDays(day)).FromLibrary!.PackId)
+            .ToList();
+
+        Assert.Equal(others, works.Distinct().Count());
+        Assert.Contains("burgon-hersiening", works);
+        Assert.DoesNotContain(CatechismSource.PackId, works);
     }
 
     /// <summary>

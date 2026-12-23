@@ -21,6 +21,14 @@
     <StackPanel Grid.Row="0" Margin="20,0,20,4" Spacing="2">
       <TextBlock Classes="heading" Text="{Binding Title}" />
       <TextBlock Classes="title" Text="{Binding Section}" />
+      <!-- A book that also exists whole as a PDF (in its own language) offers it here. -->
+      <Button Classes="link" HorizontalAlignment="Left" Margin="0,6,0,2" IsVisible="{Binding HasPdf}"
+              Command="{Binding OpenPdfCommand}">
+        <Grid Classes="iconText" ColumnDefinitions="Auto,*">
+          <Path Classes="icon" Data="{StaticResource IconUpdate}" />
+          <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Reader_Pdf}" />
+        </Grid>
+      </Button>
     </StackPanel>
 
     <!-- Only the cards on screen are built (a virtualising list), so a long chapter opens without a pause. -->

@@ -2,6 +2,21 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 13,
+      "af": [
+        "Weergawe 0.4.7.",
+        "Nuwe boek op die rak: Burgon se Die Hersiening Hersien (1883). Deel 1 is in Afrikaans: Scrivener se oordeel, die Opdrag, die Voorwoord en die begin van Artikel I. Die res volg in dele. Die hele boek in Engels kan as PDF afgelaai word, onder die titel.",
+        "Elke dag bring die voer nou ook ’n gedeelte uit die ander werke op die rak, om die beurt, nie net uit die Kategismus nie.",
+        "Laai af: as die nuwe weergawe klaar afgelaai is, maak Waterpoort self Android se bladsy oop om die program by te werk. Die eerste keer vra Android of Waterpoort programme mag installeer; laat dit toe."
+      ],
+      "en": [
+        "Version 0.4.7.",
+        "New book on the shelf: Burgon's The Revision Revised (1883). Part 1 is in Afrikaans: Scrivener's verdict, the Dedication, the Preface and the beginning of Article I. The rest follows in parts. The whole book in English can be downloaded as a PDF, under the title.",
+        "Each day the feed now also brings a passage from the other works on the shelf, in turn, not only from the Catechism.",
+        "Download: once the new version has downloaded, Waterpoort opens Android's own page to update the programme. The first time, Android asks whether Waterpoort may install programmes; allow it."
+      ]
+    },
+    {
       "id": 12,
       "af": [
         "Weergawe 0.4.6.",

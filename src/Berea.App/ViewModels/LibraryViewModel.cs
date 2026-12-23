@@ -42,6 +42,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
     /// <param name="shelf">How each work looks as a book.</param>
     /// <param name="credits">The Erkennings page's content.</param>
     /// <param name="privacy">The privacy policy.</param>
+    /// <param name="links">Opens a web address, for a book's PDF.</param>
     public LibraryViewModel(
         WorksFile works,
         PeopleFile people,
@@ -49,7 +50,8 @@ public sealed partial class LibraryViewModel : ViewModelBase
         Bookmarks bookmarks,
         ShelfFile shelf,
         CreditsFile credits,
-        PrivacyFile privacy)
+        PrivacyFile privacy,
+        ILinkOpener links)
     {
         ArgumentNullException.ThrowIfNull(works);
         ArgumentNullException.ThrowIfNull(people);
@@ -58,6 +60,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(shelf);
         ArgumentNullException.ThrowIfNull(credits);
         ArgumentNullException.ThrowIfNull(privacy);
+        ArgumentNullException.ThrowIfNull(links);
         Works = [.. works.All.Select((work, index) =>
         {
             ShelfBookSource look = LookOf(work, index, shelf);
@@ -65,6 +68,8 @@ public sealed partial class LibraryViewModel : ViewModelBase
             {
                 IsScroll = look.Colour == WorkTileViewModel.ScrollColour,
                 LetterLook = look.Letter,
+                PdfAddress = Uri.TryCreate(look.Pdf, UriKind.Absolute, out Uri? pdf) ? pdf : null,
+                Links = links,
             };
             return new WorkTileViewModel(reader, look, Open);
         })];
