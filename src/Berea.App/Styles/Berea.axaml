@@ -150,6 +150,8 @@
       <FontFamily x:Key="ReadingFont">avares://Berea.App/Assets/Fonts#EB Garamond</FontFamily>
       <FontFamily x:Key="ReadingSemiBoldFont">avares://Berea.App/Assets/Fonts#EB Garamond SemiBold</FontFamily>
       <FontFamily x:Key="DisplayFont">avares://Berea.App/Assets/Fonts#IM FELL English SC</FontFamily>
+      <!-- The quill hand of the letters shared from a scroll; only the bold is bundled, so always use it bold. -->
+      <FontFamily x:Key="HandFont">avares://Berea.App/Assets/Fonts#Tangerine</FontFamily>
 
       <!-- Type sizes, in device-independent pixels. Body text 19 reads like a printed book page on a phone. -->
       <x:Double x:Key="SizeSmall">14</x:Double>
@@ -1345,7 +1347,14 @@
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontSize" Value="15" />
     <Setter Property="LetterSpacing" Value="0.5" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+  </Style>
+  <!-- A thin red line between one passage and the next. -->
+  <Style Selector="Border.scroll-rule">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="#598E1D17" />
   </Style>
   <Style Selector="TextBlock.scroll-text">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
@@ -1370,14 +1379,24 @@
     <Setter Property="FontStyle" Value="Italic" />
     <Setter Property="LineHeight" Value="23" />
     <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
-    <Setter Property="Opacity" Value="0.85" />
     <Setter Property="TextWrapping" Value="Wrap" />
-    <Setter Property="Margin" Value="0,4,0,0" />
+  </Style>
+  <!-- The English in a faint red wash of its own under its passage, headed with the passage's label. -->
+  <Style Selector="Border.scroll-english">
+    <Setter Property="Background" Value="#128E1D17" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,8,12,10" />
+    <Setter Property="Margin" Value="0,6,0,0" />
+  </Style>
+  <Style Selector="TextBlock.scroll-english-label">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="StackPanel.scroll-actions">
     <Setter Property="Orientation" Value="Horizontal" />
-    <Setter Property="Spacing" Value="4" />
-    <Setter Property="Margin" Value="-8,0,0,0" />
+    <Setter Property="Spacing" Value="0" />
   </Style>
   <!-- The buttons on the paper: red ink, borderless, a faint wash when marked or touched. -->
   <Style Selector=":is(UserControl).scroll-reader :is(Button).link">
@@ -1396,6 +1415,75 @@
     <Setter Property="Background" Value="#1A8E1D17" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+  </Style>
+  <!--
+    ===== The letter shared from a scroll (Views/LetterView) =====
+    Drawn only into a picture, so its sizes are the picture's own and do not follow the reading size.
+  -->
+  <Style Selector=":is(UserControl).letter">
+    <Setter Property="Width" Value="540" />
+    <Setter Property="MinHeight" Value="720" />
+    <Setter Property="Background" Value="{StaticResource WallBrush}" />
+  </Style>
+  <Style Selector="Border.letter-paper">
+    <Setter Property="Margin" Value="14" />
+  </Style>
+  <Style Selector="Grid.letter-page">
+    <Setter Property="Margin" Value="68,60,64,56" />
+  </Style>
+  <Style Selector="TextBlock.letter-hand, controls|InitialTextBlock.letter-hand">
+    <Setter Property="FontFamily" Value="{StaticResource HandFont}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.letter-date">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="TextAlignment" Value="Right" />
+    <Setter Property="Margin" Value="0,0,6,16" />
+  </Style>
+  <Style Selector="TextBlock.letter-label">
+    <Setter Property="FontSize" Value="44" />
+    <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+  </Style>
+  <Style Selector="controls|InitialTextBlock.letter-text">
+    <Setter Property="FontSize" Value="47" />
+    <!-- No fixed line height: the first line needs more room, for its large initial. -->
+    <Setter Property="LineHeight" Value="NaN" />
+    <Setter Property="InitialFontSize" Value="82" />
+    <Setter Property="InitialFontFamily" Value="{StaticResource HandFont}" />
+    <Setter Property="InitialBrush" Value="{StaticResource TitleRedBrush}" />
+    <Setter Property="Margin" Value="0,12,0,0" />
+  </Style>
+  <Style Selector="controls|InitialTextBlock.letter-text.medium">
+    <Setter Property="FontSize" Value="37" />
+    <Setter Property="InitialFontSize" Value="65" />
+  </Style>
+  <Style Selector="controls|InitialTextBlock.letter-text.long">
+    <Setter Property="FontSize" Value="34" />
+    <Setter Property="InitialFontSize" Value="60" />
+  </Style>
+  <!-- The foot keeps clear of the seal on its right, and the text above keeps clear of the seal's top. -->
+  <Style Selector="StackPanel.letter-foot">
+    <Setter Property="Width" Value="250" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Margin" Value="0,110,0,0" />
+    <Setter Property="Spacing" Value="10" />
+  </Style>
+  <Style Selector="TextBlock.letter-source">
+    <Setter Property="FontSize" Value="30" />
+  </Style>
+  <Style Selector="TextBlock.letter-name">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
+  </Style>
+  <Style Selector="Image.letter-seal">
+    <Setter Property="Width" Value="112" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Margin" Value="0,0,52,26" />
+    <Setter Property="RenderTransform" Value="rotate(7deg)" />
   </Style>
   <!-- Behind the open scroll, the library's wall in both themes, as during the opening (Views/LibraryView). -->
   <Style Selector="Grid.wall">

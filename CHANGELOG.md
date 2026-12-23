@@ -12,6 +12,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Licensed under the GNU GPL version 3.
 
 ### Added
+- Deel on a scroll shares the passage as an old letter: handwriting on worn paper with a wax seal, the place and date of
+  the work, and a short caption (`Views/LetterView`, `ViewModels/LetterViewModel`). Only scrolls do this; cards are still
+  shared as they look. A new scroll gets its place and date from `"letter"` in `shelf.json`.
 - The 95 Theses are read on the open scroll itself (`Views/ScrollReaderView`): after unrolling it stays open, filling
   the page against the shelf's wall, with the top roll and the bottom roll with the seal fixed and the theses
   scrolling on the paper between them, in ink, with English, bookmark and share on each. Search and bookmarks open
@@ -53,6 +56,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 - Nine new "Op hierdie dag" days, five facts and a timeline of the Hervormde Kerk in Transvaal (Engelbrecht 1953).
 
 ### Fixed
+- Deel did nothing on the 95 Theses: the button looked for the card around it, and a scroll has none.
+- On a scroll it was not plain which passage the buttons belonged to, because they stood between two passages. They now
+  stand on their own passage's heading, a thin line parts the passages, and the English carries its passage's label.
 - Opening and closing the 95 Theses froze on a phone, so the animation never showed and the scroll suddenly
   appeared: the scroll built all 95 theses at once (1,800 controls). The readers now build only the passages on
   screen (a virtualising list): opening the scroll went from 1.2 s to 0.13 s and going back from 3.7 s to 0.05 s

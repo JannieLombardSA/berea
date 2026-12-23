@@ -60,6 +60,7 @@
   <data name="Person_Born" xml:space="preserve"><value>Born</value><comment>Profile label.</comment></data>
   <data name="Person_Died" xml:space="preserve"><value>Died</value><comment>Profile label.</comment></data>
   <data name="Person_KeyYears" xml:space="preserve"><value>Key years</value><comment>Profile heading above the key years.</comment></data>
+  <data name="Scroll_English" xml:space="preserve"><value>{0} · English</value><comment>On a scroll, over the English text. {0} = the passage's label, e.g. Stelling 2.</comment></data>
   <data name="Share_Copied" xml:space="preserve"><value>The picture has been copied. Paste it into WhatsApp, Facebook or a document.</value><comment>Desktop: after Deel, the card's picture is on the clipboard.</comment></data>
   <data name="Share_Failed" xml:space="preserve"><value>Could not make the picture.</value><comment>Shown if sharing fails.</comment></data>
   <data name="Share_Footer" xml:space="preserve"><value>Berea · Bible study guide</value><comment>Printed at the bottom of a shared picture.</comment></data>

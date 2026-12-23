@@ -1,0 +1,32 @@
+<!--
+  LETTER: one passage of a scroll written by hand on old paper, with a wax seal. Never on screen: a scroll's Deel button
+  draws it into the picture it shares (Controls/ShareButton.cs). It has a fixed width and grows with its text.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
+             x:Class="Berea.App.Views.LetterView"
+             x:DataType="vm:LetterViewModel"
+             Classes="letter">
+  <Panel>
+    <!-- The paper is a background, not a picture of its own size: the text decides how long the letter is. -->
+    <Border Classes="letter-paper">
+      <Border.Background>
+        <ImageBrush Source="avares://Berea.App/Assets/Library/letter-paper.webp" Stretch="Fill" />
+      </Border.Background>
+    </Border>
+    <Grid Classes="letter-page" RowDefinitions="Auto,Auto,*,Auto">
+      <TextBlock Grid.Row="0" Classes="letter-hand letter-date" Text="{Binding PlaceAndDate}" />
+      <TextBlock Grid.Row="1" Classes="letter-hand letter-label" Text="{Binding Label}" />
+      <controls:InitialTextBlock Grid.Row="2" Classes="letter-hand letter-text" Classes.medium="{Binding IsMedium}"
+                                 Classes.long="{Binding IsLong}" Paragraph="{Binding Text}" />
+      <StackPanel Grid.Row="3" Classes="letter-foot">
+        <TextBlock Classes="letter-hand letter-source" Text="{Binding Source}" />
+        <TextBlock Classes="letter-name" Text="{x:Static res:Strings.Share_Footer}" />
+      </StackPanel>
+    </Grid>
+    <Image Classes="letter-seal" Source="avares://Berea.App/Assets/Library/letter-seal.webp" />
+  </Panel>
+</UserControl>

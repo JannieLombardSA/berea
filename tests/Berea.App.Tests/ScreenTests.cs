@@ -344,6 +344,72 @@ public sealed class ScreenTests
     }
 
     /// <summary>
+    /// Pressing Deel on a scroll shares that passage as an old letter, with a short caption: a short thesis on a page of
+    /// the usual height, the long heading on a longer one. Pressing it on the second thesis shares the second, not the
+    /// one above it. The pictures are saved with the screenshots.
+    /// </summary>
+    [AvaloniaFact]
+    public void DeelOnAScrollSharesALetter()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        RecordingShareService sharer = new();
+        Controls.ShareButton.Service = sharer;
+        try
+        {
+            Window window = Show(shell);
+            shell.ShowLibraryCommand.Execute(null);
+            Run(0.3);
+            LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+            WorkTileViewModel theses = shell.Library.Works[3];
+            theses.OpenCommand.Execute(null);
+            library.Opening.Skip();
+            theses.Reader.OpenSection(theses.Reader.Sections[0]);
+            Run(0.3);
+
+            int[] passages = [0, 2, 5];
+            int[] pictureHeights = [.. passages.Select(passage =>
+            {
+                ItemsControl list = window.GetVisualDescendants().OfType<ItemsControl>()
+                    .First(items => items.IsEffectivelyVisible && items.ItemsPanelRoot is VirtualizingStackPanel);
+                list.ScrollIntoView(passage);
+                Run(0.2);
+                Controls.ShareButton deel = list.ContainerFromIndex(passage)!.GetVisualDescendants()
+                    .OfType<Controls.ShareButton>().Single();
+                deel.BringIntoView();
+                Run(0.2);
+                Point centre = deel.TranslatePoint(new Point(deel.Bounds.Width / 2, deel.Bounds.Height / 2), window)!.Value;
+                window.MouseDown(centre, MouseButton.Left);
+                window.MouseUp(centre, MouseButton.Left);
+                Run(0.5);
+
+                string label = theses.Reader.AllPassages[passage].Label;
+                Assert.Equal($"*{label}*\nLuther: Die 95 Stellings (1517)\n— Berea, Bybelstudiegids", sharer.Text);
+                using Bitmap picture = new(sharer.PicturePath!);
+                Assert.Equal(1350, picture.PixelSize.Width);
+                string? folder = Environment.GetEnvironmentVariable("BEREA_SCREENSHOTS");
+                if (!string.IsNullOrEmpty(folder))
+                {
+                    Directory.CreateDirectory(folder);
+                    File.Copy(sharer.PicturePath!, Path.Combine(folder, $"shared-letter-{passage}.png"), overwrite: true);
+                }
+
+                return picture.PixelSize.Height;
+            })];
+
+            Assert.Equal(1800, pictureHeights[1]);
+            Assert.True(pictureHeights[0] > pictureHeights[1]);
+            window.Close();
+        }
+        finally
+        {
+            Controls.ShareButton.Service = null;
+        }
+    }
+
+    /// <summary>
     /// Opening a work builds only the passages on screen, not the whole work: the scroll (all 95 theses) and a long
     /// chapter of the Dordtse Leerreëls each build a handful. Building every passage at once took seconds on a phone,
     /// which froze the opening animation until the reader suddenly appeared, and again on the way back.

@@ -24,6 +24,9 @@ public sealed partial class PassageViewModel : ViewModelBase
     /// <summary>"Slaan na: {0}", prepared once.</summary>
     private static readonly CompositeFormat LookUpFormat = CompositeFormat.Parse(Strings.Share_LookUp);
 
+    /// <summary>"{0} · Engels", prepared once.</summary>
+    private static readonly CompositeFormat EnglishFormat = CompositeFormat.Parse(Strings.Scroll_English);
+
     /// <summary>What separates references on screen.</summary>
     private const string ReferenceSeparator = "  ·  ";
 
@@ -119,6 +122,12 @@ public sealed partial class PassageViewModel : ViewModelBase
 
     /// <summary>Gets a value indicating whether this is the work's first passage, which the scroll heads with the title.</summary>
     public bool IsFirst { get; init; }
+
+    /// <summary>Gets the passage as the letter a scroll shares; null where passages are shown on cards.</summary>
+    public LetterViewModel? Letter { get; init; }
+
+    /// <summary>Gets the heading over the English on a scroll, e.g. "Stelling 2 · Engels".</summary>
+    public string EnglishLabel => string.Format(CultureInfo.CurrentCulture, EnglishFormat, Label);
 
     /// <summary>Gets the text that goes with a shared picture, formatted for WhatsApp.</summary>
     public string ShareText { get; }
