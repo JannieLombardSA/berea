@@ -5,13 +5,13 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **24 December 2026 (SAST)**, after CI run 40 (commit `8944e79`) had built and published 0.4.9-proef.40.
+Last checked: **24 December 2026 (SAST)**, after CI run 41 (commit `2084c27`) had built and published 0.4.10-proef.41.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.9** (Waterpoort); trial build `0.4.9-proef.40` (versionCode 409040). Before it: `0.4.8-proef.39`, `0.4.7-proef.38`, `0.4.6-proef.37`, `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
+| Version | **0.4.10** (Waterpoort); trial build `0.4.10-proef.41` (versionCode 410041). Before it: `0.4.9-proef.40`, `0.4.8-proef.39`, `0.4.7-proef.38`, `0.4.6-proef.37`, `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
 | Android | `berea_p<version>_<proef>.apk` `waterpoort_p<version>_<proef>.apk` from proef 36 (e.g. `waterpoort_p0.4.7_38.apk`; `berea_p…` for proef 34–35, `Berea-trial.apk` before), 29.6 MB, on the `trial` pre-release, signed with the trial key. Since 0.4.7 the app asks Android to install the update it downloaded (REQUEST_INSTALL_PACKAGES, GitHub build only). From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
 | Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 49.2 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
