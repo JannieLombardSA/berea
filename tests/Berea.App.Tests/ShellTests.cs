@@ -205,7 +205,7 @@ public sealed class ShellTests
         await shell.StartAsync();
 
         shell.NoticeActCommand.Execute(null);
-        Assert.Equal([(new Uri("https://example.test/berea_p9.9.9_1.apk"), "berea_p9.9.9_1.apk", "Berea 9.9.9")],
+        Assert.Equal([(new Uri("https://example.test/berea_p9.9.9_1.apk"), "berea_p9.9.9_1.apk", "Waterpoort 9.9.9")],
             downloads.Taken);
         Assert.Empty(links.Opened);
         Assert.True(shell.HasNotice);

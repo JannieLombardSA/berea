@@ -14,7 +14,9 @@
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
       <controls:CardFrame Classes="card" VerticalAlignment="Top" Margin="12,4,12,16">
         <StackPanel Spacing="8">
-          <TextBlock Classes="heading" Text="{Binding Heading}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{Binding Heading}" />
+          </controls:WordFit>
           <TextBlock Classes="label" Text="{Binding StepText}" />
 
           <!-- Step 1: fill in. -->
@@ -23,12 +25,17 @@
               <TextBlock Classes="body" Text="{x:Static res:Strings.Report_Where}" />
               <!-- Each area with a round option mark, so it is plain that one must be chosen. The mark follows the
                    list's own selection; a tap anywhere on the line chooses it. -->
+              <!-- No sideways scrolling, and the words wrap: a long area such as "Die Kategismus (teks of
+                   verwysings)" goes onto a second line on a narrow phone instead of running off the card. -->
               <ListBox Classes="choices options" Classes.missing="{Binding IsAreaMissing}"
+                       ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                        ItemsSource="{Binding Areas}" SelectedIndex="{Binding AreaIndex}">
                 <ListBox.ItemTemplate>
                   <DataTemplate x:DataType="x:String">
-                    <RadioButton Classes="mark" Content="{Binding}" IsHitTestVisible="False" Focusable="False"
-                                 IsChecked="{Binding $parent[ListBoxItem].IsSelected}" />
+                    <RadioButton Classes="mark" IsHitTestVisible="False" Focusable="False"
+                                 IsChecked="{Binding $parent[ListBoxItem].IsSelected}">
+                      <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                    </RadioButton>
                   </DataTemplate>
                 </ListBox.ItemTemplate>
               </ListBox>

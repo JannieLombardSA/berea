@@ -14,12 +14,37 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.8: fixes only (text size scaled twice, page-by-page books with contents, shared card picture, narrow screens, old name).
 0.4.7: Burgon's The Revision Revised, part 1, with the whole English book as a PDF; a daily card from the other works;
 the downloaded update opens Android's installer.
 
 - Licensed under the GNU GPL version 3.
 
+### Fixed
+- 0.4.8: the text sizes scaled the pages twice: the desktop "fluid" and shelf LayoutTransformControls took the text
+  size's LayoutTransform from the one around them, so Groot drew at 1.32 and Groter at 1.69 instead of 1.15 and 1.3
+  (issue #11). Both now start at no scaling in the style file; a screen test checks 1.0, 1.15 and 1.3.
+- 0.4.8: the shared card picture: rendered at 2.5 × 96 dpi, the frame was drawn at size but everything inside it 2.5
+  times too large. It is now drawn at 96 dpi through a VisualBrush scaled 2.5, laid out at least 360 wide, keeps its
+  margin, and is called waterpoort-kaartjie.png. A test compares it with a plain drawing of the card.
+- 0.4.8: a new section starts at its top (it kept the last section's scroll position).
+- 0.4.8: narrow phones at large text sizes: WordFit shrinks a heading just enough that no word is broken; the feedback
+  form's areas wrap; the page headings of Privaatheidsbeleid and Erkennings shrink to fit; text box hints end in "…";
+  the timeline's year column is as wide as a year; the end card's logo fits its card; the guide's buttons wrap; the
+  guide and pop-ups follow the text size.
+- 0.4.8: the old name: the end card's logo (new waterpoort-logo.png and -gilt.png: the same mark, the word
+  Waterpoort), the download notification's title, the feedback's device line, the trial release's title and the
+  Linux download's folder (waterpoort/). The relay's issue footer says Waterpoort in relay/berea-relay.gs, which
+  takes effect once the script is pasted into Apps Script again.
+- 0.4.8: words that described only the Catechism (guide, bookmarks, reader buttons, feedback area) now fit every
+  work; the update notice no longer says the browser downloads the update; two quotation marks in a Heidelberg note
+  (pack 1.1.2).
+
 ### Added
+- 0.4.8: books turn page by page (ReaderView.axaml.cs): a page is a screenful less a line; at a section's end the
+  next arrow opens the next section, at its start the previous arrow the previous section's end. The label shows the
+  page of the whole book, counted in letters per page as e-readers do (ReaderViewModel.Pages.cs). An "Inhoud" pane
+  lists every section, the open section's passages, and a slider to any page.
 - 0.4.7: Burgon, The Revision Revised (1883), as a green book on the shelf (pack `burgon-hersiening` 1.0.0): part 1 in
   Waterpoort's own Afrikaans (Scrivener's verdict, the Dedication, the Preface and Article I to p. 20, about 15,000
   words, 68 passages with footnotes), the English alongside, three common questions. The whole English book, newly

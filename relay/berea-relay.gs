@@ -144,7 +144,7 @@ function takeHourlySlot_() {
 function createIssue_(message) {
   var settings = PropertiesService.getScriptProperties();
   var repo = settings.getProperty('GITHUB_REPO');
-  var footer = '\n\n---\n_Gestuur uit Berea ' + message.version +
+  var footer = '\n\n---\n_Gestuur uit Waterpoort ' + message.version +
       ', sonder ’n GitHub-rekening._\n';
   var response = UrlFetchApp.fetch(
       'https://api.github.com/repos/' + repo + '/issues', {

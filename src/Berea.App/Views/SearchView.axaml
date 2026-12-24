@@ -24,7 +24,9 @@
     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsEmpty}">
       <controls:CardFrame Classes="card">
         <StackPanel Spacing="4">
-          <TextBlock Classes="heading" Text="{x:Static res:Strings.Search_Questions}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Search_Questions}" />
+          </controls:WordFit>
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Search_QuestionsHint}"
                      Margin="0,0,0,6" />
           <ItemsControl ItemsSource="{Binding Questions}">

@@ -1,6 +1,6 @@
 {
   "id": "heidelberg",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "titleAf": "Die Heidelbergse Kategismus (1563)",
   "englishSource": "The Heidelberg Catechism in the traditional English translation from the Dutch, as used in the Reformed Dutch churches since the 19th century, with the Catechism's own Scripture references. Public domain. Transcription: github.com/RubeRad/dailycc (hc/hc_orig.txt).",
   "licence": "Trial pack, the whole Catechism (Sondag 1-52). The English text and the references are in the public domain. The Afrikaans is the project's own translation, checked against the German of 1563, and may still change. Where the Catechism quotes Scripture at length (Q. 77, 92, 119), the Afrikaans gives the content and the reference, not Bible text.",
@@ -49,7 +49,7 @@
       "questionEn": "How many things are necessary for thee to know, that thou, enjoying this comfort, mayest live and die happily?",
       "answerEn": "Three; the first, how great my sins and miseries are; the second, how I may be delivered from all my sins and miseries; the third, how I shall express my gratitude to God for such deliverance.",
       "sourceRef": "Lord's Day 1, Q. 2",
-      "noteAf": "Die Engels se \"happily\" weerspieël die Duits \"seliglich\": dit gaan oor saligheid, nie oor geluk in die gewone sin nie.",
+      "noteAf": "Die Engels se “happily” weerspieël die Duits “seliglich”: dit gaan oor saligheid, nie oor geluk in die gewone sin nie.",
       "scriptureRefs": [
         "Matt. 11:28–30",
         "Luk. 24:46–48",

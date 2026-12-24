@@ -18,7 +18,9 @@
     <!-- Afrikaans, and English when asked for: one under the other, or side by side on a wide window (style file). -->
     <controls:LanguagesPanel Classes="languages">
     <StackPanel Spacing="6">
-    <TextBlock Classes="title reveal" Text="{Binding Question}" IsVisible="{Binding HasQuestion}" />
+    <controls:WordFit Classes="reveal" IsVisible="{Binding HasQuestion}">
+      <TextBlock Classes="title" Text="{Binding Question}" />
+    </controls:WordFit>
     <!-- The answer opens with a large red initial (Controls/InitialTextBlock). -->
     <controls:InitialTextBlock Classes="body reveal late" Paragraph="{Binding Answer}" Margin="0,8,0,0" />
 

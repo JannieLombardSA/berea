@@ -101,7 +101,7 @@ public sealed partial class FeedbackViewModel : ViewModelBase
         _version = version.Display;
         Areas = [.. file.Areas.Select(Words.Get)];
         Frequencies = [Strings.Report_Always, Strings.Report_Sometimes, Strings.Report_Once];
-        DeviceText = "Berea " + _version + ", " + RuntimeInformation.RuntimeIdentifier + ", "
+        DeviceText = "Waterpoort " + _version + ", " + RuntimeInformation.RuntimeIdentifier + ", "
             + RuntimeInformation.OSDescription;
     }
 

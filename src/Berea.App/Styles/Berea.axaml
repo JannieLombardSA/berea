@@ -442,6 +442,38 @@
     <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
   </Style>
 
+  <!-- The reader's contents pane: a card over the reader, as tall as the screen allows. -->
+  <Style Selector="controls|CardFrame.card.contents">
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="MaxWidth" Value="{StaticResource ContentMaxWidth}" />
+    <Setter Property="Margin" Value="10,16,10,16" />
+  </Style>
+  <Style Selector="Button.contents-section">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="6,8" />
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+  </Style>
+  <Style Selector="Button.contents-section.current">
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.contents-passage">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldLightBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+  </Style>
+
   <!-- The guide's large icon, in the app's red. -->
   <Style Selector="Path.guide">
     <Setter Property="Width" Value="64" />
@@ -472,6 +504,18 @@
   <!-- Instellings' word buttons hug their words; on a narrow page they take the card's width (NARROW PAGE). -->
   <Style Selector="views|SettingsView :is(Button).link">
     <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+
+  <!--
+    The inner scalings (desktop "fluid", the wide-window shelves) start at no scaling. Without this they took the text
+    size's scaling of the LayoutTransformControl around them as well, so Groot drew everything 1.15 × 1.15 and Groter
+    1.3 × 1.3 = 1.69 times its size instead of 1.3: the main cause of the words and buttons cut off at the large text
+    sizes (issue #11). The container queries further down set the real scalings on wide windows.
+  -->
+  <Style Selector="LayoutTransformControl.fluid, LayoutTransformControl.shelf-scale">
+    <Setter Property="LayoutTransform">
+      <ScaleTransform ScaleX="1" ScaleY="1" />
+    </Setter>
   </Style>
 
   <!-- A row of icon buttons under a card: a button that has no room goes to the next line, never off the card. -->
@@ -757,6 +801,11 @@
        48-high row (a value a style cannot change), so it is moved down by the difference's half. -->
   <Style Selector="RadioButton /template/ Border#RootBorder > Grid > Grid">
     <Setter Property="Margin" Value="0,8,0,0" />
+  </Style>
+  <!-- A text box's hint (for example "Soek, byvoorbeeld troos of genade") ends in "…" when the box is too narrow,
+       rather than being cut off in the middle of a letter. -->
+  <Style Selector="TextBox /template/ TextBlock">
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
   </Style>
   <Style Selector="ProgressBar">
     <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />

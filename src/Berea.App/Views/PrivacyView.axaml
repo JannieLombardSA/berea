@@ -1,9 +1,10 @@
 <!--
-  PRIVACY POLICY: Berea's privacy policy as a plain reading page. Opened from Instellings it has its own back
+  PRIVACY POLICY: Waterpoort's privacy policy as a plain reading page. Opened from Instellings it has its own back
   button; inside the Biblioteek the library's back button is above it.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Berea.App.Controls"
              xmlns:vm="using:Berea.App.ViewModels"
              xmlns:res="using:Berea.App.Resources"
              x:Class="Berea.App.Views.PrivacyView"
@@ -12,13 +13,18 @@
     <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" IsVisible="{Binding HasBack}" />
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
       <StackPanel Classes="reading-page">
-        <TextBlock Classes="page-heading" Text="{x:Static res:Strings.Settings_Privacy}" />
+        <!-- One long word ("Privaatheidsbeleid"): shrunk to fit a narrow page rather than broken in the middle. -->
+        <Viewbox Classes="title-fit">
+          <TextBlock Classes="page-heading" TextWrapping="NoWrap" Text="{x:Static res:Strings.Settings_Privacy}" />
+        </Viewbox>
         <TextBlock Classes="caption" Text="{Binding DateText}" />
         <ItemsControl ItemsSource="{Binding Sections}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:PrivacySectionViewModel">
               <StackPanel Spacing="6">
-                <TextBlock Classes="section-heading" Text="{Binding Heading}" />
+                <controls:WordFit>
+                  <TextBlock Classes="section-heading" Text="{Binding Heading}" />
+                </controls:WordFit>
                 <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Text}" />
               </StackPanel>
             </DataTemplate>

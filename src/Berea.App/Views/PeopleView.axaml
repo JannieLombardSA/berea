@@ -11,7 +11,9 @@
              x:DataType="vm:PeopleViewModel">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="12,0,12,16" Spacing="8">
-      <TextBlock Classes="title" Margin="8,0" Text="{x:Static res:Strings.Library_People}" />
+      <controls:WordFit>
+        <TextBlock Classes="title" Margin="8,0" Text="{x:Static res:Strings.Library_People}" />
+      </controls:WordFit>
       <TextBlock Classes="caption" Margin="8,0" TextWrapping="Wrap" Text="{Binding Note}" />
       <ItemsControl ItemsSource="{Binding Tiles}">
         <ItemsControl.ItemsPanel>

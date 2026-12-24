@@ -203,12 +203,12 @@ jobs:
             "$CODE" "$VERSION" "$LURL" "$LSHA" "$LSIZE" > out/version-linux.json
           cat out/version-linux.json
           if ! gh release view trial > /dev/null 2>&1; then
-            gh release create trial --prerelease --target main --title "Berea (proef)" \
+            gh release create trial --prerelease --target main --title "Waterpoort (proef)" \
               --notes "Proefweergawe vir toetsfone. Laai die nuutste weergawe hier af en installeer dit."
           fi
           gh release upload trial "out/$APK" "out/$LINUX" --clobber
           gh release upload trial out/version.json out/version-linux.json --clobber
-          gh release edit trial --title "Berea $VERSION (proef)"
+          gh release edit trial --title "Waterpoort $VERSION (proef)"
           # Earlier builds' downloads (the old fixed names too); never the version files or this build's own.
           gh release view trial --json assets -q '.assets[].name' | while read -r OLD; do
             case "$OLD" in
@@ -270,14 +270,14 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           mkdir dist
-          cp out/android-arm64/*-Signed.apk "dist/Berea-$VERSION-arm64.apk"
-          cp out/android-universal/*-Signed.apk "dist/Berea-$VERSION-universal.apk"
-          packaging/linux/make-archive.sh out/linux-x64 "dist/Berea-$VERSION-linux-x64.tar.gz"
-          (cd out && zip -qr "../dist/Berea-$VERSION-win-x64.zip" win-x64)
+          cp out/android-arm64/*-Signed.apk "dist/Waterpoort-$VERSION-arm64.apk"
+          cp out/android-universal/*-Signed.apk "dist/Waterpoort-$VERSION-universal.apk"
+          packaging/linux/make-archive.sh out/linux-x64 "dist/Waterpoort-$VERSION-linux-x64.tar.gz"
+          (cd out && zip -qr "../dist/Waterpoort-$VERSION-win-x64.zip" win-x64)
           (cd dist && sha256sum * > SHA256SUMS)
 
       # A draft, so nothing reaches users until Jan has checked it.
       - name: Create draft release
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --title "Berea $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --title "Waterpoort $GITHUB_REF_NAME" --notes-file CHANGELOG.md
         env:
           GH_TOKEN: ${{ github.token }}

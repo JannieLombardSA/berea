@@ -12,14 +12,17 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="14" HorizontalAlignment="Center">
-        <!-- The logo in blue on parchment and in gilt on leather; the theme decides which shows. -->
-        <Panel HorizontalAlignment="Center">
-          <Image Opacity="{DynamicResource LogoBlueOpacity}" Source="avares://Berea.App/Assets/Images/berea-logo.png" Width="190"
+        <!-- The logo in blue on parchment and in gilt on leather; the theme decides which shows. At most 190 wide, and
+             smaller on a narrow card, so it never runs past the frame. -->
+        <Panel HorizontalAlignment="Stretch">
+          <Image Opacity="{DynamicResource LogoBlueOpacity}" Source="avares://Berea.App/Assets/Images/waterpoort-logo.png" MaxWidth="190" Stretch="Uniform"
                HorizontalAlignment="Center" Margin="0,10,0,4" />
-          <Image Opacity="{DynamicResource LogoGiltOpacity}" Source="avares://Berea.App/Assets/Images/berea-logo-gilt.png" Width="190"
+          <Image Opacity="{DynamicResource LogoGiltOpacity}" Source="avares://Berea.App/Assets/Images/waterpoort-logo-gilt.png" MaxWidth="190" Stretch="Uniform"
                HorizontalAlignment="Center" Margin="0,10,0,4" />
         </Panel>
-        <TextBlock Classes="title" Text="{x:Static res:Strings.End_Title}" TextAlignment="Center" />
+        <controls:WordFit>
+          <TextBlock Classes="title" Text="{x:Static res:Strings.End_Title}" TextAlignment="Center" />
+        </controls:WordFit>
         <TextBlock Classes="body" Text="{x:Static res:Strings.End_Body}" TextAlignment="Center" />
         <Button Classes="primary" HorizontalAlignment="Center" Margin="0,6,0,0"
                 Content="{Binding ReadOnLabel}" Command="{Binding OpenReaderCommand}" />

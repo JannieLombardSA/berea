@@ -2,6 +2,27 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 14,
+      "af": [
+        "Weergawe 0.4.8: herstelwerk.",
+        "Groot en Groter teksgrootte maak alles nou werklik 1,15 en 1,3 keer groter. Voorheen is dit per ongeluk twee keer vergroot (Groter was byna 1,7 keer), en daarom is woorde en knoppies oral afgesny.",
+        "Boeke blaai nou soos ’n e-leser: die pyltjies blaai ’n bladsy op ’n slag, en onder die teks staan die bladsy van die hele boek. Inhoud wys al die dele, die gedeeltes van die oop deel, en ’n skuifbalk na enige bladsy.",
+        "’n Nuwe deel begin nou bo, nie onder nie.",
+        "’n Gedeelde kaart wys nou die hele kaart, nie net die hoek links bo nie.",
+        "Die gids, die keuses by Meld ’n probleem aan, lang woorde in opskrifte en die tydlyn pas nou op ’n smal skerm.",
+        "Waar die ou naam nog gestaan het (die logo aan die einde van die dag, die aflaaikennisgewing), staan nou Waterpoort."
+      ],
+      "en": [
+        "Version 0.4.8: fixes.",
+        "The Groot and Groter text sizes now really make everything 1.15 and 1.3 times larger. Before, it was enlarged twice by mistake (Groter was almost 1.7 times), which is why words and buttons were cut off everywhere.",
+        "Books now turn like an e-reader: the arrows turn one page at a time, and under the text stands the page of the whole book. Contents shows every section, the passages of the open section, and a slider to any page.",
+        "A new section now starts at its top, not at its bottom.",
+        "A shared card now shows the whole card, not only its top-left corner.",
+        "The guide, the choices under Meld ’n probleem aan, long words in headings and the timeline now fit on a narrow screen.",
+        "Where the old name still stood (the logo at the end of the day, the download notification), it now says Waterpoort."
+      ]
+    },
+    {
       "id": 13,
       "af": [
         "Weergawe 0.4.7.",

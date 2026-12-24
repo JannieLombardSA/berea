@@ -15,7 +15,9 @@
                         VerticalAlignment="Top">
       <StackPanel Spacing="6">
         <TextBlock Classes="label" Text="{x:Static res:Strings.Feed_FromLibrary}" />
-        <TextBlock Classes="heading" Text="{Binding Passage.WorkTitle}" />
+        <controls:WordFit>
+          <TextBlock Classes="heading" Text="{Binding Passage.WorkTitle}" />
+        </controls:WordFit>
         <WrapPanel Classes="actions">
           <TextBlock Classes="label" Text="{Binding Passage.Section}" />
           <TextBlock Classes="label" Text="·" />

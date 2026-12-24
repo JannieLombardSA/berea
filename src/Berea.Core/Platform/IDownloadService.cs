@@ -15,7 +15,7 @@ public interface IDownloadService
     /// </summary>
     /// <param name="address">Where the file is (https).</param>
     /// <param name="fileName">The name to save it under, e.g. <c>berea_p0.4.3_34.apk</c>.</param>
-    /// <param name="title">What the download is called in the notification, e.g. "Berea 0.4.3-proef.34".</param>
+    /// <param name="title">What the download is called in the notification, e.g. "Waterpoort 0.4.3-proef.34".</param>
     /// <returns>True when the downloader took the file; false when this platform has none or it refused.</returns>
     Task<bool> DownloadAsync(Uri address, string fileName, string title);
 }

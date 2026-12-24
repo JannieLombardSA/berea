@@ -360,7 +360,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         if (file is not null)
         {
             string name = Path.GetFileName(file.AbsolutePath);
-            string title = string.Format(CultureInfo.CurrentCulture, "Berea {0}", AvailableUpdate!.Version);
+            string title = string.Format(CultureInfo.CurrentCulture, "Waterpoort {0}", AvailableUpdate!.Version);
             if (await _downloads.DownloadAsync(file, name, title).ConfigureAwait(true))
             {
                 DownloadStarted?.Invoke(this, EventArgs.Empty);

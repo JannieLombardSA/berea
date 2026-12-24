@@ -51,7 +51,7 @@ stays the same, so the app needs no update.
 - At most 30 issues an hour, so a flood of junk cannot bury real reports;
   after that the app says to try again later.
 - Problem reports are labelled `bug`, suggestions `enhancement`, and each
-  issue ends with "Gestuur uit Berea" and the version.
+  issue ends with "Gestuur uit Waterpoort" and the version (before 24 December 2026: "Gestuur uit Berea").
 - The app says above Stuur that the message is posted on Berea's public
   project page, so people leave out anything private. No name, email or
   device identifier is asked for or sent.

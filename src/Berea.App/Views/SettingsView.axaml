@@ -17,7 +17,9 @@
       <!-- Language of buttons and messages. -->
       <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
-          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Language}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Language}" />
+          </controls:WordFit>
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_LanguageHint}" />
           <RadioButton GroupName="language" Content="{x:Static res:Strings.Settings_Afrikaans}"
                        IsChecked="{Binding IsAfrikaans}" />
@@ -29,7 +31,9 @@
       <!-- Animations. -->
       <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
-          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_TextSize}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_TextSize}" />
+          </controls:WordFit>
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_TextSizeHint}" />
           <RadioButton GroupName="textsize" Content="{x:Static res:Strings.Settings_TextNormal}"
                        IsChecked="{Binding IsTextNormal}" />
@@ -42,7 +46,9 @@
 
       <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
-          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Motion}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Motion}" />
+          </controls:WordFit>
           <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionSystem}"
                        IsChecked="{Binding IsMotionSystem}" />
           <RadioButton GroupName="motion" Content="{x:Static res:Strings.Settings_MotionOn}"
@@ -55,7 +61,9 @@
       <!-- Theme: parchment by day, or the same old book by candlelight. -->
       <controls:CardFrame Classes="card">
         <StackPanel Spacing="6">
-          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Theme}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Theme}" />
+          </controls:WordFit>
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_ThemeHint}" />
           <RadioButton GroupName="theme" Content="{x:Static res:Strings.Settings_ThemeSystem}"
                        IsChecked="{Binding IsThemeSystem}" />
@@ -73,7 +81,9 @@
       <!-- Updates. -->
       <controls:CardFrame x:Name="UpdatesCard" Classes="card">
         <StackPanel Spacing="8">
-          <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Updates}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Updates}" />
+          </controls:WordFit>
           <TextBlock Classes="body" Text="{Binding VersionText}" />
           <!-- The copy from GitHub checks and offers the download page; the copy from Google Play leaves it to Play. -->
           <StackPanel Spacing="8" IsVisible="{Binding ChecksForUpdates}">
@@ -96,7 +106,9 @@
       <!-- Feedback: report a problem or suggest something. -->
       <controls:CardFrame Classes="card">
         <StackPanel Spacing="8">
-          <TextBlock Classes="heading" Text="{x:Static res:Strings.Feedback_Heading}" />
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Feedback_Heading}" />
+          </controls:WordFit>
           <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Feedback_Intro}" />
           <Button Classes="link"
                   Command="{Binding OpenFeedbackCommand}" CommandParameter="{x:Static fb:FeedbackKind.Problem}">

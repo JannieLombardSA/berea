@@ -424,7 +424,7 @@ volg die toestel) works at once. A colour that serves both as a background and a
 paper or leather grain (`Assets/Images/grain-*.png`), a gilt double rule, a gold-tooled dotted line and a corner
 piece in each corner; the feed's cards also get a headpiece (the `Headpiece` geometry). Answers open with a large
 red initial (`Controls/InitialTextBlock`). The page has the grain and a candlelit gradient (`PageBrush`). The logo
-is blue on parchment and gilt on leather (`berea-logo-gilt.png`). Ornaments are shapes in code and geometries in the
+is blue on parchment and gilt on leather (`waterpoort-logo-gilt.png`). Ornaments are shapes in code and geometries in the
 style file; their colours come from the style file only.
 
 **Every button style sets its hovered and pressed colours and border** (`:pointerover` and `:pressed` on the
@@ -705,7 +705,7 @@ These are the plan's principles, written as rules for whoever prepares a text.
   keeps that copy up to date) and a check that every native library suits 16 KB memory pages
   (`packaging/android/check-page-size.py`). The bundle is kept as an artifact only; nothing goes to Play.
 - **Linux, on the same pushes:** `waterpoort_p<version>_<proef>_linux-x64.tar.gz` (made by `packaging/linux/make-archive.sh`) and
-  its `version-linux.json` go on the same pre-release. The archive holds `berea/install.sh`, which copies Berea
+  its `version-linux.json` go on the same pre-release. The archive holds `waterpoort/install.sh`, which copies Waterpoort
   into `~/.local/share/Berea/program` and adds the menu entry, with no password. Berea checks
   `version-linux.json` the same way as on the phone and opens the download page; running the new download's
   `install.sh` puts the new version in place. Settings, bookmarks and packs in `~/.local/share/Berea` are never

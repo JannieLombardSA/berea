@@ -11,8 +11,12 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="6">
-        <TextBlock Classes="heading" Text="{Binding Heading}" />
-        <TextBlock Classes="title" Text="{Binding Title}" />
+        <controls:WordFit>
+          <TextBlock Classes="heading" Text="{Binding Heading}" />
+        </controls:WordFit>
+        <controls:WordFit>
+          <TextBlock Classes="title" Text="{Binding Title}" />
+        </controls:WordFit>
 
         <Border Classes="mapFrame">
           <controls:RouteMapControl ImageName="{Binding ImageName}"

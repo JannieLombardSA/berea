@@ -142,7 +142,7 @@ public sealed class PackTests
     [Fact]
     public void HeidelbergPackHasItsQuestions()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-1.1.1.berea");
+        string path = Path.Combine(AppContext.BaseDirectory, "Packs", "heidelberg-1.1.2.berea");
         using ContentPack pack = ContentPack.Open(path);
         IReadOnlyList<Passage> passages = pack.ReadPassages();
         Assert.Equal(129, passages.Count);

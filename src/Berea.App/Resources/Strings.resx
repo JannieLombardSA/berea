@@ -47,8 +47,8 @@
   <data name="Library_CatechismHint" xml:space="preserve"><value>Lees Sondag vir Sondag, met die Engelse bron en die Skrifverwysings.</value><comment>Library home: what the Catechism reader offers.</comment></data>
   <data name="Library_People" xml:space="preserve"><value>Persone</value><comment>Library home and gallery heading.</comment></data>
   <data name="Library_Back" xml:space="preserve"><value>‹ Terug</value><comment>Back button inside the library.</comment></data>
-  <data name="Reader_Previous" xml:space="preserve"><value>Vorige Sondag</value><comment>Reader button and screen-reader name.</comment></data>
-  <data name="Reader_Next" xml:space="preserve"><value>Volgende Sondag</value><comment>Reader button and screen-reader name.</comment></data>
+  <data name="Reader_Previous" xml:space="preserve"><value>Vorige deel</value><comment>Reader button and screen-reader name.</comment></data>
+  <data name="Reader_Next" xml:space="preserve"><value>Volgende deel</value><comment>Reader button and screen-reader name.</comment></data>
   <data name="Card_References" xml:space="preserve"><value>Slaan self na</value><comment>Label above a passage's Scripture references. References only; the reader looks them up in their own Bible.</comment></data>
   <data name="Card_Note" xml:space="preserve"><value>Nota</value><comment>Label above an editorial note.</comment></data>
   <data name="Card_Share" xml:space="preserve"><value>Deel</value><comment>Button: share a picture of the card (WhatsApp, Facebook, …).</comment></data>
@@ -100,7 +100,7 @@
   <data name="Suggest_HeadingIdea" xml:space="preserve"><value>Wat dit moet doen</value><comment>Heading in the sent text.</comment></data>
   <data name="Suggest_HeadingReason" xml:space="preserve"><value>Hoe dit sal help</value><comment>Heading in the sent text.</comment></data>
   <data name="Area_Feed" xml:space="preserve"><value>Stroom (die kaarte van die dag)</value><comment>Report area.</comment></data>
-  <data name="Area_Catechism" xml:space="preserve"><value>Die Kategismus (teks of verwysings)</value><comment>Report area.</comment></data>
+  <data name="Area_Catechism" xml:space="preserve"><value>Die boeke (teks of verwysings)</value><comment>Report area.</comment></data>
   <data name="Area_People" xml:space="preserve"><value>Persone</value><comment>Report area.</comment></data>
   <data name="Area_Search" xml:space="preserve"><value>Soek</value><comment>Report area.</comment></data>
   <data name="Area_Share" xml:space="preserve"><value>Deel</value><comment>Report area.</comment></data>
@@ -114,29 +114,29 @@
   <data name="Card_Bookmark" xml:space="preserve"><value>Boekmerk</value><comment>Button under a passage: mark it.</comment></data>
   <data name="Card_Bookmarked" xml:space="preserve"><value>Gemerk</value><comment>The same button once the passage is marked; pressing it removes the mark.</comment></data>
   <data name="Library_Bookmarks" xml:space="preserve"><value>Boekmerke</value><comment>Library home tile and page heading.</comment></data>
-  <data name="Bookmarks_Empty" xml:space="preserve"><value>Nog niks gemerk nie. Druk Boekmerk onder ’n vraag, en dit word hier gebêre.</value><comment>Bookmarks page when empty.</comment></data>
+  <data name="Bookmarks_Empty" xml:space="preserve"><value>Nog niks gemerk nie. Druk Boekmerk onder ’n gedeelte, en dit word hier gebêre.</value><comment>Bookmarks page when empty.</comment></data>
   <data name="Feedback_Thanks" xml:space="preserve"><value>Dankie! Jou boodskap is gestuur.</value><comment>Shown on the feedback card in Instellings once a report or suggestion was sent.</comment></data>
   <data name="Day_Today" xml:space="preserve"><value>Op hierdie dag</value><comment>Heading of the history card when the entry fell on today's date.</comment></data>
   <data name="Day_Other" xml:space="preserve"><value>Uit ons geloofsgeskiedenis</value><comment>Heading of the history card on other days.</comment></data>
   <data name="Day_Culture" xml:space="preserve"><value>af-ZA</value><comment>Culture used to write the history card's date; not shown.</comment></data>
-  <data name="Update_Offline" xml:space="preserve"><value>Ons het probeer om te kyk vir nuwe weergawes, maar dit blyk dat die internet af is of dat daar 'n koppelingsfout is. As jou internet wel werk en die probleem duur voort, meld dit asb aan sodat die produksie span daarna kan kyk. Jammer vir die ongerief.</value><comment>Notice when the start-up update check fails. Afrikaans wording as Jan gave it; do not change.</comment></data>
+  <data name="Update_Offline" xml:space="preserve"><value>Ons het probeer om te kyk vir nuwe weergawes, maar dit blyk dat die internet af is of dat daar ’n koppelingsfout is. As jou internet wel werk en die probleem duur voort, meld dit asb aan sodat die produksiespan daarna kan kyk. Jammer vir die ongerief.</value><comment>Notice when the start-up update check fails. Afrikaans wording as Jan gave it; do not change.</comment></data>
   <data name="Notice_Later" xml:space="preserve"><value>Later</value><comment>Pop-up button: closes it.</comment></data>
   <data name="Notice_Ok" xml:space="preserve"><value>Goed</value><comment>Notice button: closes it.</comment></data>
   <data name="Notice_Report" xml:space="preserve"><value>Meld aan</value><comment>Notice button: opens Meld 'n probleem aan.</comment></data>
-  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Waterpoort kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie. Waterpoort word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n program homself opdateer nie. Laai dus ’n nuwe weergawe self af by die aflaaibladsy.</value><comment>Under the update card's heading.</comment></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Waterpoort kyk elke keer as dit oopmaak of daar ’n nuwe weergawe is. Net die weergawenommer word gevra; niks oor jou word gestuur nie. Druk Laai af wanneer daar een is: die nuwe weergawe word afgelaai, en dan installeer jy dit self wanneer jou toestel vra. Wanneer Waterpoort op Google Play is, hou Google Play dit op datum.</value><comment>Under the update card's heading.</comment></data>
   <data name="Nav_Back" xml:space="preserve"><value>Terug</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
   <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welkom by Waterpoort</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Welcome_Text" xml:space="preserve"><value>’n Bybelstudiegids om saam met jou eie Bybel te gebruik: die Heidelbergse Kategismus, die mense van die Hervorming en ons geloofsgeskiedenis. Hier is ’n kort stap-vir-stap gids.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Welcome_Text" xml:space="preserve"><value>’n Bybelstudiegids om saam met jou eie Bybel te gebruik: die belydenisskrifte, die geskrifte van die Hervormers en ander skrywers, die mense van die Hervorming en ons geloofsgeskiedenis. Hier is ’n kort stap-vir-stap gids.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Text" xml:space="preserve"><value>Elke dag bring nuwe kaarte. Swiep links of regs om te blaai, of druk die knoppies onder die kaart.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Library_Title" xml:space="preserve"><value>Biblioteek</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Library_Text" xml:space="preserve"><value>Lees die Kategismus Sondag vir Sondag, ontmoet die Persone, en vind jou boekmerke terug.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Library_Text" xml:space="preserve"><value>Kies ’n boek of ’n rol op die rak: die Kategismus, die Dordtse Leerreëls, Calvyn, Burgon, Luther, Zwingli en meer. Ontmoet die Persone, en vind jou boekmerke terug.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Search_Title" xml:space="preserve"><value>Soek</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Search_Text" xml:space="preserve"><value>Soek in alles, in Afrikaans of in die Engelse bron.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_English_Title" xml:space="preserve"><value>Wys Engels</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_English_Text" xml:space="preserve"><value>Die oop bladsye onder ’n vraag wys die Engelse bron langs die Afrikaans, sodat jy self kan vergelyk.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_English_Text" xml:space="preserve"><value>Die oop bladsye onder ’n gedeelte wys die Engelse bron langs die Afrikaans, sodat jy self kan vergelyk.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Bookmark_Title" xml:space="preserve"><value>Boekmerk</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Bookmark_Text" xml:space="preserve"><value>Die lint merk ’n vraag. Jou boekmerke bly net op jou toestel.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Bookmark_Text" xml:space="preserve"><value>Die lint merk ’n gedeelte. Jou boekmerke bly net op jou toestel.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Share_Title" xml:space="preserve"><value>Deel</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Share_Text" xml:space="preserve"><value>Die verseëlde brief deel ’n kaart as ’n prentjie, net soos dit lyk, op WhatsApp of Facebook.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Settings_Title" xml:space="preserve"><value>Instellings</value><comment>First-start step-by-step guide.</comment></data>
@@ -157,7 +157,7 @@
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Lig</value><comment>Theme option.</comment></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Donker</value><comment>Theme option.</comment></data>
   <data name="Feedback_FailedUnavailable" xml:space="preserve"><value>Hierdie weergawe van Waterpoort kan nog nie terugvoer stuur nie; die volgende opdatering maak dit reg. Niks wat jy getik het, is verlore nie.</value><comment>Send failed: this build has no feedback relay address.</comment></data>
-  <data name="Reader_Sections" xml:space="preserve"><value>Sondae</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
+  <data name="Reader_Sections" xml:space="preserve"><value>Dele van die werk</value><comment>Screen-reader name of the list of Sondae beside the Catechism on wide windows.</comment></data>
   <data name="Report_WhereMissing" xml:space="preserve"><value>Kies hier waar die probleem is: tik op een van die lyne hierbo.</value><comment>Under the list of areas when Volgende is pressed without one chosen.</comment></data>
   <data name="Feedback_FieldMissing" xml:space="preserve"><value>Vul hierdie veld in.</value><comment>Under a required box left empty when Volgende is pressed.</comment></data>
   <data name="Feed_Card" xml:space="preserve"><value>Kaart {0}</value><comment>Under the card in the feed, which has no end: which card this is.</comment></data>
@@ -168,13 +168,17 @@
   <data name="Library_Credits" xml:space="preserve"><value>Erkennings</value><comment>Library shelf label and the Erkennings page's heading.</comment></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Dankwoord</value><comment>Erkennings page: heading over Jan's own thank-you.</comment></data>
   <data name="Update_NoticeTitle" xml:space="preserve"><value>Nuwe weergawe</value><comment>Heading of the start-up pop-up about a new version.</comment></data>
-  <data name="Update_Notice" xml:space="preserve"><value>Weergawe {0} is beskikbaar ({1}). Waterpoort word gereed gemaak vir Google Play, en Google Play se reëls laat nie toe dat ’n program homself installeer nie. Druk Laai af: die nuwe weergawe word in jou blaaier afgelaai, en dan installeer jy dit self.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Berea opens while a newer version exists.</comment></data>
+  <data name="Update_Notice" xml:space="preserve"><value>Weergawe {0} is beskikbaar ({1}). Druk Laai af: die nuwe weergawe word afgelaai, en dan installeer jy dit self wanneer jou toestel vra. Sodra Waterpoort op Google Play is, werk Google Play dit self by.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Waterpoort opens while a newer version exists.</comment></data>
   <data name="Reader_Pdf" xml:space="preserve"><value>Laai die hele boek in Engels af (PDF)</value><comment>Reader: under a book's title, when the whole book can be downloaded as a PDF (Burgon's The Revision Revised, in English).</comment></data>
   <data name="Feed_FromLibrary" xml:space="preserve"><value>Uit die Biblioteek</value><comment>Feed: the small label above the day's passage from another work on the shelf (LibraryCardView).</comment></data>
+  <data name="Reader_Page" xml:space="preserve"><value>Bladsy {0} van {1}</value><comment>Reader: under the text, the open page of the whole book (estimated for sections not yet opened).</comment></data>
+  <data name="Reader_GoToPage" xml:space="preserve"><value>Gaan na bladsy {0}</value><comment>Reader contents pane: the button under the page slider.</comment></data>
+  <data name="Reader_Contents" xml:space="preserve"><value>Inhoud</value><comment>Reader: the button that opens the contents pane, and its heading.</comment></data>
+  <data name="Reader_Close" xml:space="preserve"><value>Maak toe</value><comment>Reader contents pane: closes it.</comment></data>
   <data name="Update_Downloading" xml:space="preserve"><value>Die nuwe weergawe word afgelaai; jy sien hoe ver dit is in die kennisgewings bo-aan jou skerm. Bly in Waterpoort: as dit klaar is, maak Android self die bladsy oop om die program by te werk. Die eerste keer vra Android of Waterpoort programme mag installeer; laat dit toe en gaan terug. Jy kry die lêer ook later in Downloads.</value><comment>After Laai af on Android: the new version went to the system downloader (notification bar, Downloads).</comment></data>
   <data name="Update_GoToPage" xml:space="preserve"><value>Laai af</value><comment>Button: downloads the new version (the APK on Android, the archive on Linux) in the browser; the download page if that fails.</comment></data>
   <data name="Update_FromStore" xml:space="preserve"><value>Google Play hou Waterpoort op datum.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>
-  <data name="Settings_ShareApp" xml:space="preserve"><value>Deel Waterpoort met iemand</value><comment>Instellings: shares an invitation to Berea with its download link (issue #9).</comment></data>
+  <data name="Settings_ShareApp" xml:space="preserve"><value>Deel Waterpoort met iemand</value><comment>Instellings: shares an invitation to Waterpoort with its download link (issue #9).</comment></data>
   <data name="Settings_ShareAppText" xml:space="preserve"><value>Waterpoort is ’n gratis Afrikaanse Bybelstudiegids: die Heidelbergse Kategismus, die Dordtse Leerreëls, Calvyn, Luther se 95 stellings en meer. Laai dit hier af: {0}</value><comment>The invitation's words; {0} is where to download this copy (the trial page, or Google Play for the Play copy).</comment></data>
   <data name="Share_CopiedWords" xml:space="preserve"><value>Die woorde is gekopieer; plak dit waar jy dit wil deel.</value><comment>After sharing words where there is no share menu (the desktop).</comment></data>
   <data name="Settings_Privacy" xml:space="preserve"><value>Privaatheidsbeleid</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>

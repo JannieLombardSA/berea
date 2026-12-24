@@ -1,6 +1,6 @@
 // SHARE BUTTON ("Deel"): makes a picture of a card exactly as it looks (parchment, fonts, colours) and shares it
 // with the card's text: on Android through the share sheet, on the desktop by copying the picture to the
-// clipboard. While the picture is taken, the card's buttons are hidden and Berea's name is shown at the bottom
+// clipboard. While the picture is taken, the card's buttons are hidden and Waterpoort's name is shown at the bottom
 // (style classes "capturing" and "captureOnly" in the style file). A passage on a scroll has no card around it: there the
 // button is given a letter, and the picture is that letter (Views/LetterView), drawn just outside the window.
 //
@@ -13,6 +13,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Berea.App.Resources;
 using Berea.App.ViewModels;
@@ -55,6 +56,13 @@ public class ShareButton : Button
     private const double LogicalDpi = 96;
 
     /// <summary>
+    /// The narrowest a card is laid out for its picture, in logical pixels: a phone's card at the usual text size. At
+    /// Groot or Groter, or in a narrow window, the card on screen is narrower than this; its picture is laid out at
+    /// this width instead, so a shared card always looks like a card and not like a narrow strip.
+    /// </summary>
+    private const double PictureMinWidth = 360;
+
+    /// <summary>
     /// Gets or sets the platform's share service. Set once at start-up; until then the button copies to the
     /// clipboard, as on the desktop.
     /// </summary>
@@ -79,7 +87,7 @@ public class ShareButton : Button
 
     /// <summary>
     /// Gets or sets a value indicating whether only <see cref="ShareText"/> is shared, without a picture (the
-    /// invitation to Berea in Instellings). Where there is no share menu the words are copied instead.
+    /// invitation to Waterpoort in Instellings). Where there is no share menu the words are copied instead.
     /// </summary>
     public bool WordsOnly
     {
@@ -201,7 +209,7 @@ public class ShareButton : Button
         if (Service is not null)
         {
             Directory.CreateDirectory(Service.PictureFolder);
-            string path = Path.Combine(Service.PictureFolder, "berea-kaartjie.png");
+            string path = Path.Combine(Service.PictureFolder, "waterpoort-kaartjie.png");
             picture.Save(path, PngBitmapEncoderOptions.Default);
             if (await Service.ShareAsync(text, path).ConfigureAwait(true))
             {
@@ -246,18 +254,25 @@ public class ShareButton : Button
     }
 
     /// <summary>
-    /// Draw the target as it would look shared: buttons hidden, Berea's name shown.
+    /// Draw the target as it would look shared: buttons hidden, Waterpoort's name shown, laid out at least
+    /// <see cref="PictureMinWidth"/> wide.
     /// </summary>
     /// <param name="target">The control to take a picture of.</param>
     /// <returns>The picture.</returns>
-    private static RenderTargetBitmap Capture(Control target)
+    internal static RenderTargetBitmap Capture(Control target)
     {
         target.Classes.Add("capturing");
         try
         {
-            // Hiding the buttons changes the card's height: lay it out again before drawing.
-            target.Measure(new Size(target.Bounds.Width, double.PositiveInfinity));
-            target.Arrange(new Rect(target.Bounds.Position, new Size(target.Bounds.Width, target.DesiredSize.Height)));
+            // Hiding the buttons changes the card's height: lay it out again before drawing, at least the width of a
+            // phone's card. Its own layout comes back afterwards (InvalidateMeasure below).
+            // Layout sizes include the card's margin, its bounds do not: the margin is added so the card keeps its
+            // width instead of losing the margin each time.
+            Thickness margin = target.Margin;
+            double width = Math.Max(target.Bounds.Width, PictureMinWidth) + margin.Left + margin.Right;
+            Point slot = new(target.Bounds.X - margin.Left, target.Bounds.Y - margin.Top);
+            target.Measure(new Size(width, double.PositiveInfinity));
+            target.Arrange(new Rect(slot, new Size(width, target.DesiredSize.Height)));
 
             return Draw(target);
         }
@@ -271,15 +286,33 @@ public class ShareButton : Button
     /// <summary>
     /// Draw a control that is laid out into a picture.
     /// </summary>
+    /// <remarks>
+    /// The picture is made at the screen's ordinary resolution and the control is painted into it enlarged, through a
+    /// brush that shows the control. A picture made at a higher resolution instead (2.5 times 96 dots per inch) drew
+    /// the card's frame at the right size but everything inside it 2.5 times too large, so the shared card showed
+    /// only its top-left corner, with the words cut off on the right (tester's report, 24 December 2026).
+    /// </remarks>
     /// <param name="control">The control.</param>
-    /// <returns>The picture, at <see cref="PictureScale"/>.</returns>
+    /// <returns>The picture, <see cref="PictureScale"/> times the control's size.</returns>
     private static RenderTargetBitmap Draw(Control control)
     {
+        Size area = control.Bounds.Size;
         PixelSize size = new(
-            (int)Math.Ceiling(control.Bounds.Width * PictureScale),
-            (int)Math.Ceiling(control.Bounds.Height * PictureScale));
-        RenderTargetBitmap picture = new(size, new Vector(LogicalDpi * PictureScale, LogicalDpi * PictureScale));
-        picture.Render(control);
+            (int)Math.Ceiling(area.Width * PictureScale),
+            (int)Math.Ceiling(area.Height * PictureScale));
+        RenderTargetBitmap picture = new(size, new Vector(LogicalDpi, LogicalDpi));
+        VisualBrush look = new(control)
+        {
+            Stretch = Stretch.None,
+            AlignmentX = AlignmentX.Left,
+            AlignmentY = AlignmentY.Top,
+        };
+        using (DrawingContext canvas = picture.CreateDrawingContext())
+        using (canvas.PushTransform(Matrix.CreateScale(PictureScale, PictureScale)))
+        {
+            canvas.FillRectangle(look, new Rect(area));
+        }
+
         return picture;
     }
 

@@ -12,10 +12,14 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <controls:CardFrame Classes="card" VerticalAlignment="Top">
       <StackPanel Spacing="8">
-        <TextBlock Classes="heading" Text="{x:Static res:Strings.Card_PersonLabel}" />
+        <controls:WordFit>
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Card_PersonLabel}" />
+        </controls:WordFit>
         <Border Classes="rule" />
         <controls:PortraitFrame Classes="frame" HorizontalAlignment="Center" Margin="0,6,0,4" Person="{Binding Person}" />
-        <TextBlock Classes="title" TextAlignment="Center" Text="{Binding Person.FullName}" />
+        <controls:WordFit>
+          <TextBlock Classes="title" TextAlignment="Center" Text="{Binding Person.FullName}" />
+        </controls:WordFit>
         <TextBlock Classes="label" HorizontalAlignment="Center" Text="{Binding Person.Dates}" />
         <TextBlock Classes="caption" TextAlignment="Center" Text="{Binding Person.Role}" />
         <TextBlock Classes="body" Text="{Binding Person.Summary}" Margin="0,6,0,0" />

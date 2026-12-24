@@ -36,7 +36,7 @@ ask() {
     fi
 }
 
-[ -x program/Berea ] || fail "Begin dit uit die uitgepakte berea-gids. (Run this from inside the unpacked berea folder.)"
+[ -x program/Berea ] || fail "Begin dit uit die uitgepakte waterpoort-gids. (Run this from inside the unpacked waterpoort folder.)"
 
 # The program: copied next to the old one, then swapped in, so a failed copy never breaks a working install.
 mkdir -p "$ROOT" "$MENU" "$ICONS"
@@ -44,7 +44,7 @@ rm -rf "$ROOT/program.new"
 cp -r program "$ROOT/program.new"
 rm -rf "$ROOT/program"
 mv "$ROOT/program.new" "$ROOT/program"
-cp berea.png "$ICONS/$ID.png"
+cp waterpoort.png "$ICONS/$ID.png"
 cp uninstall.sh "$ROOT/uninstall.sh"
 
 # The menu entry, with this computer's own path to the program.

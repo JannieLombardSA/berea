@@ -8,6 +8,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -467,6 +468,170 @@ public sealed class ScreenTests
             library.Opening.Skip();
             Run(0.3);
         }
+    }
+
+    /// <summary>
+    /// A book turns its pages like an e-reader: the next arrow scrolls one screenful, the label counts the pages of
+    /// the whole book, at the end of a section the next arrow opens the next section at its top with the following
+    /// page number, and the previous arrow at a section's start opens the previous section at its end (Jan,
+    /// 24 December 2026: "very much like Kindle").
+    /// </summary>
+    [AvaloniaFact]
+    public void BooksTurnPageByPage()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        Window window = Show(shell);
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+        ReaderViewModel dordt = shell.Library.Works[1].Reader;
+        dordt.GoToSection(0);
+        shell.Library.Works[1].OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.6);
+
+        ReaderView view = window.GetVisualDescendants().OfType<ReaderView>().First();
+        ScrollViewer list = view.GetVisualDescendants().OfType<ScrollViewer>().First();
+        Button next = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "NextPage");
+        Button previous = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "PreviousPage");
+        Assert.Equal(1, dordt.PageNumber);
+        Assert.True(dordt.PageCount > dordt.Sections.Count, "The book should have more pages than sections.");
+        Assert.StartsWith("Bladsy 1 van ", dordt.PagePosition, StringComparison.Ordinal);
+
+        next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Run(0.3);
+        Assert.True(list.Offset.Y > list.Viewport.Height / 2, "One page on should scroll about a screenful.");
+        Assert.Equal(2, dordt.PageNumber);
+
+        // On to the end of the section, then over into the next one.
+        int guard = 0;
+        while (dordt.Index == 0 && guard++ < 200)
+        {
+            next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Run(0.15);
+        }
+
+        Run(0.4);
+        Assert.Equal(1, dordt.Index);
+        Assert.Equal(0, list.Offset.Y);
+        int firstOfSecond = dordt.PageNumber;
+        Assert.True(firstOfSecond > 2);
+
+        // Back over the edge: the first section again, at its end.
+        previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Run(0.6);
+        Assert.Equal(0, dordt.Index);
+        Assert.True(list.Offset.Y > 0, "Going back a section should open it at its end.");
+        Assert.Equal(firstOfSecond - 1, dordt.PageNumber);
+    }
+
+    /// <summary>
+    /// The contents pane goes to any section, and to any passage of the open section, which then stands at the top;
+    /// its slider goes to a page of the book.
+    /// </summary>
+    [AvaloniaFact]
+    public void TheContentsGoToASectionAPassageOrAPage()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        Window window = Show(shell);
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+        ReaderViewModel catechism = shell.Library.Works[0].Reader;
+        shell.Library.Works[0].OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.6);
+
+        catechism.ToggleContentsCommand.Execute(null);
+        Run(0.3);
+        Assert.True(catechism.IsContentsOpen);
+        Save(window, "reader-contents");
+        Assert.Equal(catechism.Sections.Count, catechism.Contents.Count);
+
+        // Sondag 10 (two questions), its second question.
+        catechism.Contents[9].Passages[1].OpenCommand.Execute(null);
+        Run(0.6);
+        Assert.False(catechism.IsContentsOpen);
+        Assert.Equal(9, catechism.Index);
+
+        // A page near the end of the book.
+        catechism.ToggleContentsCommand.Execute(null);
+        catechism.JumpPage = catechism.PageCount;
+        catechism.GoToChosenPageCommand.Execute(null);
+        Run(0.8);
+        Assert.Equal(catechism.Sections.Count - 1, catechism.Index);
+    }
+
+    /// <summary>
+    /// The text sizes draw the pages 1.15 and 1.3 times larger, not more. The desktop's own scaling took the text
+    /// size's scaling as well, so Groter drew everything 1.69 times larger and words and buttons were cut off all over
+    /// (issue #11).
+    /// </summary>
+    [AvaloniaFact]
+    public void TheTextSizeScalesThePagesOnce()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        try
+        {
+            foreach ((bool large, bool larger, double scale) in new[] { (false, false, 1.0), (true, false, 1.15), (false, true, 1.3) })
+            {
+                shell.Settings.IsTextNormal = !large && !larger;
+                shell.Settings.IsTextLarge = large;
+                shell.Settings.IsTextLarger = larger;
+                Window window = Show(shell);
+                shell.ShowSettingsCommand.Execute(null);
+                Run(0.3);
+                TextBlock heading = window.GetVisualDescendants().OfType<SettingsView>().First()
+                    .GetVisualDescendants().OfType<TextBlock>().First(t => t.IsEffectivelyVisible);
+                Matrix? toWindow = heading.TransformToVisual(window);
+                Assert.NotNull(toWindow);
+                Assert.Equal(scale, toWindow.Value.M11, 3);
+                window.Close();
+            }
+        }
+        finally
+        {
+            shell.Settings.IsTextNormal = true;
+        }
+    }
+
+    /// <summary>
+    /// Turning to the next section of a book starts that section at its top. Before, the list kept the scroll
+    /// position of the section just read, so the next one opened at its bottom (tester's report, 24 December 2026).
+    /// </summary>
+    [AvaloniaFact]
+    public void TheNextSectionStartsAtTheTop()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        Window window = Show(shell);
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+        shell.Library.Works[1].OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+
+        ScrollViewer list = window.GetVisualDescendants().OfType<ReaderView>().First()
+            .GetVisualDescendants().OfType<ScrollViewer>().First();
+        list.Offset = new Vector(0, list.Extent.Height);
+        Run(0.3);
+        Assert.True(list.Offset.Y > 100, "The section could not be scrolled down for the test.");
+
+        shell.Library.Works[1].Reader.NextCommand.Execute(null);
+        Run(0.5);
+        Assert.Equal(0, list.Offset.Y);
     }
 
     /// <summary>

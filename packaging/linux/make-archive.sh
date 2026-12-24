@@ -7,8 +7,9 @@
 # The publish folder comes from:
 #   dotnet publish src/Berea.Desktop -c Release -r linux-x64 --self-contained -o <publish folder>
 #
-# Layout inside the archive:
-#   berea/install.sh  berea/uninstall.sh  berea/berea.png  berea/program/Berea  berea/program/…
+# Layout inside the archive (the folder people see is named after the programme; the program file inside keeps
+# its internal name, Berea, which the menu entry and the installed copy use):
+#   waterpoort/install.sh  waterpoort/uninstall.sh  waterpoort/waterpoort.png  waterpoort/program/Berea  …
 
 set -euo pipefail
 
@@ -17,12 +18,12 @@ output="$2"
 here="$(cd "$(dirname "$0")" && pwd)"
 stage="$(mktemp -d)"
 
-mkdir -p "$stage/berea/program"
-cp -a "$publish"/. "$stage/berea/program/"
-cp "$here/install.sh" "$here/uninstall.sh" "$stage/berea/"
-cp "$here/../../src/Berea.App/Assets/Images/berea-icon.png" "$stage/berea/berea.png"
-chmod 755 "$stage/berea/install.sh" "$stage/berea/uninstall.sh" "$stage/berea/program/Berea"
+mkdir -p "$stage/waterpoort/program"
+cp -a "$publish"/. "$stage/waterpoort/program/"
+cp "$here/install.sh" "$here/uninstall.sh" "$stage/waterpoort/"
+cp "$here/../../src/Berea.App/Assets/Images/berea-icon.png" "$stage/waterpoort/waterpoort.png"
+chmod 755 "$stage/waterpoort/install.sh" "$stage/waterpoort/uninstall.sh" "$stage/waterpoort/program/Berea"
 
 # --owner/--group 0: the archive says nothing about the build machine's users.
-tar --owner=0 --group=0 -czf "$output" -C "$stage" berea
+tar --owner=0 --group=0 -czf "$output" -C "$stage" waterpoort
 rm -rf "$stage"
