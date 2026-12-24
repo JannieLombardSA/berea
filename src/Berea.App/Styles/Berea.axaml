@@ -452,6 +452,32 @@
   </Style>
 
   <!-- A pop-up over the screen: the page dimmed behind it, the message on a card in the middle. -->
+  <!-- The verse picker over a scroll (Views/ScrollReaderView): each verse a tick box with its label over its text. -->
+  <Style Selector="CheckBox.verse-choice">
+    <Setter Property="Margin" Value="0,6" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <Style Selector="TextBlock.verse-choice-label">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.verse-choice-text">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="StackPanel.verse-share">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Spacing" Value="8" />
+    <Setter Property="Margin" Value="0,10,0,0" />
+  </Style>
+  <Style Selector="StackPanel.verse-share:disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+  <Style Selector="TextBlock.verse-share-label">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
   <Style Selector="Border.scrim">
     <Setter Property="Background" Value="#99201206" />
   </Style>

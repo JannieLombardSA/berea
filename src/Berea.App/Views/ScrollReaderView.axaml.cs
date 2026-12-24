@@ -1,9 +1,11 @@
 // SCROLL READER (code-behind): goes to the open section when the scroll is shown or another section is asked for
-// (search and bookmarks open a work at a section), by bringing that section's first passage into view.
+// (search and bookmarks open a work at a section), by bringing that section's first passage into view; and closes the
+// verse picker when the dimmed scroll beside it is tapped.
 
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Threading;
 using Berea.App.ViewModels;
 
@@ -88,5 +90,25 @@ public partial class ScrollReaderView : UserControl
                 }
             },
             DispatcherPriority.Loaded);
+    }
+
+    /// <summary>
+    /// A tap beside the verse picker, on the dimmed scroll, closes the picker.
+    /// </summary>
+    /// <param name="sender">The dimmed background.</param>
+    /// <param name="e">The tap.</param>
+    private void OnPickerScrimPressed(object? sender, PointerPressedEventArgs e)
+    {
+        _reader?.VersePicker?.CloseCommand.Execute(null);
+    }
+
+    /// <summary>
+    /// A tap on the picker itself does not reach the background behind it.
+    /// </summary>
+    /// <param name="sender">The picker.</param>
+    /// <param name="e">The tap.</param>
+    private void OnPickerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        e.Handled = true;
     }
 }

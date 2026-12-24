@@ -1,5 +1,5 @@
 {
-  "note": "The Biblioteek shelf. Each book: its pack, the colour of its pictures (brown, red, black, green) (shelf-<colour>.webp seen from the side, front-<colour>.webp seen from the front; colour \"scroll\" is a scroll instead of a book, with open-scroll.webp as its unrolled page), where the gilt frame lies on the 390 x 640 shelf picture (so the title can be laid on in the picture's own perspective), the words on its cover, and its title page in the old style with the place and year of the first edition. A scroll also has \"letter\": the place and date, and the work's name, on the letters shared from it. A work with no entry gets the next colour and its own title. \"pdf\", where present, is the address of the whole book as a PDF, offered under the title in the reader.",
+  "note": "The Biblioteek shelf. Each book: its pack, the colour of its pictures (brown, red, black, green) (shelf-<colour>.webp seen from the side, front-<colour>.webp seen from the front; colour \"scroll\" is a scroll instead of a book, with open-scroll.webp as its unrolled page), where the gilt frame lies on the 390 x 640 shelf picture (so the title can be laid on in the picture's own perspective), the words on its cover, and its title page in the old style with the place and year of the first edition. A scroll also has \"letter\": the place and date, and the work's name, on the letters shared from it. A work with no entry gets the next colour and its own title. \"pdf\", where present, is the address of the whole book as a PDF, offered under the title in the reader. \"shareTogether\", where present, names the parts of a scroll made of many short verses that are shared through one Deel button with a verse picker.",
   "peoplePortrait": "calvyn.jpg",
   "books": [
     {
@@ -22,7 +22,8 @@
       "titleTop": "Die Drie",
       "titleBottom": "Geloofsbelydenisse",
       "imprint": "",
-      "yearRoman": "SÆC. IV–VIII"
+      "yearRoman": "SÆC. IV–VIII",
+      "shareTogether": ["Geloofsbelydenis van Athanasius"]
     },
     {
       "packId": "dordt",

@@ -234,4 +234,17 @@ public sealed class ShareTests
         window.Close();
     }
 
+    /// <summary>
+    /// The heading of a letter of several verses: runs become ranges and "vers" becomes "verse"; labels numbered
+    /// differently are listed.
+    /// </summary>
+    [Fact]
+    public void ChosenVersesAreHeadedWithTheirRange()
+    {
+        Assert.Equal("Athanasius, vers 3", VersePickerViewModel.HeadingOf(["Athanasius, vers 3"]));
+        Assert.Equal("Athanasius, verse 3–5", VersePickerViewModel.HeadingOf(["Athanasius, vers 3", "Athanasius, vers 4", "Athanasius, vers 5"]));
+        Assert.Equal("Athanasius, verse 3–4, 9", VersePickerViewModel.HeadingOf(["Athanasius, vers 3", "Athanasius, vers 4", "Athanasius, vers 9"]));
+        Assert.Equal("Agtergrond: Athanasius; Athanasius, vers 1", VersePickerViewModel.HeadingOf(["Agtergrond: Athanasius", "Athanasius, vers 1"]));
+    }
+
 }

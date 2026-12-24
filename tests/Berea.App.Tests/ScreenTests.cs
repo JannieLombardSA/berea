@@ -894,6 +894,73 @@ public sealed class ScreenTests
     /// <summary>
     /// A share service that only records what it was given.
     /// </summary>
+    /// <summary>
+    /// In the Athanasian Creed the verses have no Deel button each: the part's first passage carries one, which opens
+    /// a picker; the ticked verses go out together on one letter headed with their range (tester's request,
+    /// 24 December 2026). The other creeds keep their own Deel buttons.
+    /// </summary>
+    [AvaloniaFact]
+    public void TheAthanasianVersesAreSharedTogether()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        RecordingShareService sharer = new();
+        Controls.ShareButton.Service = sharer;
+        try
+        {
+            Window window = Show(shell);
+            shell.ShowLibraryCommand.Execute(null);
+            Run(0.3);
+            LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+            WorkTileViewModel creeds = shell.Library.Works[1];
+            creeds.OpenCommand.Execute(null);
+            library.Opening.Skip();
+            Run(0.3);
+
+            IReadOnlyList<PassageViewModel> all = creeds.Reader.AllPassages;
+            List<PassageViewModel> athanasius = [.. all.Where(passage => passage.Section == "Geloofsbelydenis van Athanasius")];
+            Assert.All(all.Where(passage => passage.Section != "Geloofsbelydenis van Athanasius"), passage => Assert.True(passage.CanShareAlone));
+            Assert.All(athanasius, passage => Assert.False(passage.CanShareAlone));
+            Assert.True(athanasius[0].CanShareVerses);
+            Assert.All(athanasius.Skip(1), passage => Assert.False(passage.CanShareVerses));
+
+            athanasius[0].ShareVersesCommand!.Execute(null);
+            Run(0.3);
+            VersePickerViewModel picker = creeds.Reader.VersePicker!;
+            Assert.False(picker.HasChoice);
+            picker.Choices.Single(choice => choice.Label == "Athanasius, vers 3").IsChosen = true;
+            picker.Choices.Single(choice => choice.Label == "Athanasius, vers 4").IsChosen = true;
+            picker.Choices.Single(choice => choice.Label == "Athanasius, vers 5").IsChosen = true;
+            Run(0.3);
+            Save(window, "scroll-verse-picker");
+            Assert.Equal("Athanasius, verse 3–5", picker.Letter!.Label);
+
+            Controls.ShareButton deel = window.GetVisualDescendants().OfType<Controls.ShareButton>()
+                .Single(button => button.IsEffectivelyVisible && button.Letter == picker.Letter);
+            Point centre = deel.TranslatePoint(new Point(deel.Bounds.Width / 2, deel.Bounds.Height / 2), window)!.Value;
+            window.MouseDown(centre, MouseButton.Left);
+            window.MouseUp(centre, MouseButton.Left);
+            Run(0.5);
+            Assert.StartsWith("*Athanasius, verse 3–5*\nDie Drie Geloofsbelydenisse", sharer.Text, StringComparison.Ordinal);
+            string? folder = Environment.GetEnvironmentVariable("BEREA_SCREENSHOTS");
+            if (!string.IsNullOrEmpty(folder))
+            {
+                Directory.CreateDirectory(folder);
+                File.Copy(sharer.PicturePath!, Path.Combine(folder, "shared-verses.png"), overwrite: true);
+            }
+
+            picker.CloseCommand.Execute(null);
+            Assert.False(creeds.Reader.IsVersePickerOpen);
+            window.Close();
+        }
+        finally
+        {
+            Controls.ShareButton.Service = null;
+        }
+    }
+
     private sealed class RecordingShareService : IShareService
     {
         /// <inheritdoc />

@@ -25,6 +25,8 @@ public sealed record ShelfFile(string PeoplePortrait, IReadOnlyList<ShelfBookSou
 /// <param name="YearRoman">The first edition's year in Roman numerals, as old title pages give it.</param>
 /// <param name="Letter">What a scroll's shared letters say about the work; only scrolls have it.</param>
 /// <param name="Pdf">Where the whole book can be downloaded as a PDF, in its original language; most works have none.</param>
+/// <param name="ShareTogether">The parts of a scroll made of many short verses (e.g. the Athanasian Creed), shared through
+/// one Deel button that lets the reader choose the verses, rather than a button on every verse; most works have none.</param>
 public sealed record ShelfBookSource(
     string PackId,
     string Colour,
@@ -36,7 +38,8 @@ public sealed record ShelfBookSource(
     string Imprint,
     string YearRoman,
     LetterSource? Letter = null,
-    string? Pdf = null);
+    string? Pdf = null,
+    IReadOnlyList<string>? ShareTogether = null);
 
 /// <summary>
 /// What the letters shared from a scroll say about the work.

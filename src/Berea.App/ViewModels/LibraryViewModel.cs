@@ -68,6 +68,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
             {
                 IsScroll = look.Colour == WorkTileViewModel.ScrollColour,
                 LetterLook = look.Letter,
+                ShareTogether = look.ShareTogether ?? [],
                 PdfAddress = Uri.TryCreate(look.Pdf, UriKind.Absolute, out Uri? pdf) ? pdf : null,
                 Links = links,
             };

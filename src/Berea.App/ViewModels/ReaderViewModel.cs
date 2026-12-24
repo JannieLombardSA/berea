@@ -126,13 +126,67 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// <summary>
     /// Gets every passage of the work in order, for the scroll; made once, the first time it is asked for.
     /// </summary>
-    public IReadOnlyList<PassageViewModel> AllPassages =>
-        _allPassages ??= [.. _sections.SelectMany(section => section)
-            .Select((passage, index) => new PassageViewModel(_packId, _title, passage, _bookmarks)
+    public IReadOnlyList<PassageViewModel> AllPassages => _allPassages ??= MakeAllPassages();
+
+    /// <summary>
+    /// Gets the parts of the scroll whose verses are shared together through the verse picker, e.g. the Athanasian
+    /// Creed; empty for a work without such parts.
+    /// </summary>
+    public IReadOnlyList<string> ShareTogether { get; init; } = [];
+
+    /// <summary>
+    /// Make every passage of the work for the scroll. A passage has its own Deel button, except in a part whose
+    /// verses are shared together: there the part's first passage carries one Deel button that opens the picker.
+    /// </summary>
+    /// <returns>The passages, in order.</returns>
+    private List<PassageViewModel> MakeAllPassages()
+    {
+        List<PassageViewModel> all = [];
+        foreach (IGrouping<string, Passage> section in _sections)
+        {
+            bool together = ShareTogether.Contains(section.Key);
+            int start = all.Count;
+            foreach (Passage passage in section)
             {
-                IsFirst = index == 0,
-                Letter = new LetterViewModel(_title, PassageViewModel.LabelOf(passage), passage.AnswerAf, LetterLook),
-            })];
+                all.Add(new PassageViewModel(_packId, _title, passage, _bookmarks)
+                {
+                    IsFirst = all.Count == 0,
+                    Letter = together
+                        ? null
+                        : new LetterViewModel(_title, PassageViewModel.LabelOf(passage), passage.AnswerAf, LetterLook),
+                    ShareVersesCommand = together && all.Count == start
+                        ? new RelayCommand(() => OpenVersePicker(section.Key))
+                        : null,
+                });
+            }
+        }
+
+        return all;
+    }
+
+    /// <summary>
+    /// Gets or sets the verse picker that is open over the scroll; null when none is.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsVersePickerOpen))]
+    private VersePickerViewModel? _versePicker;
+
+    /// <summary>Gets a value indicating whether the verse picker is open.</summary>
+    public bool IsVersePickerOpen => VersePicker is not null;
+
+    /// <summary>
+    /// Open the verse picker for one part of the scroll.
+    /// </summary>
+    /// <param name="section">The part, e.g. "Geloofsbelydenis van Athanasius".</param>
+    public void OpenVersePicker(string section)
+    {
+        VersePicker = new VersePickerViewModel(
+            section,
+            _title,
+            AllPassages.Where(passage => passage.Section == section),
+            LetterLook,
+            () => VersePicker = null);
+    }
 
     /// <summary>Gets where in <see cref="AllPassages"/> the open section starts, so the scroll can go there.</summary>
     public int SectionStart => _sections.Take(Index).Sum(section => section.Count());

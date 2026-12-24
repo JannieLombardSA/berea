@@ -14,6 +14,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.12: the Athanasian Creed's verses are shared together through a verse picker.
 0.4.11: a shared letter fits its whole passage; Athanasian verses name their creed.
 0.4.10: the three creeds as a scroll next to the Catechism.
 0.4.9: whole lines on every page and a slim running head with a menu.
@@ -22,6 +23,13 @@ large text sizes.
 the downloaded update opens Android's installer.
 
 - Licensed under the GNU GPL version 3.
+
+### Added
+- 0.4.12: a verse picker for parts of a scroll made of many short verses (shelf.json "shareTogether"; for now the
+  Athanasian Creed). Those verses have no Deel button each; the part's first passage carries one, which opens
+  VersePickerViewModel over the scroll (ScrollReaderView). The ticked verses are shared on one letter, headed by
+  VersePickerViewModel.HeadingOf (e.g. "Athanasius, verse 3–5"). Tests: TheAthanasianVersesAreSharedTogether,
+  ChosenVersesAreHeadedWithTheirRange.
 
 ### Fixed
 - 0.4.11: a letter shared from a scroll was cut off at the window's height (the overlay it is drawn in is only as

@@ -123,8 +123,23 @@ public sealed partial class PassageViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether this is the work's first passage, which the scroll heads with the title.</summary>
     public bool IsFirst { get; init; }
 
-    /// <summary>Gets the passage as the letter a scroll shares; null where passages are shown on cards.</summary>
+    /// <summary>
+    /// Gets the passage as the letter a scroll shares; null where passages are shown on cards, and for a verse of a
+    /// part shared through the verse picker.
+    /// </summary>
     public LetterViewModel? Letter { get; init; }
+
+    /// <summary>Gets a value indicating whether the passage has a Deel button of its own.</summary>
+    public bool CanShareAlone => Letter is not null;
+
+    /// <summary>
+    /// Gets what opens the verse picker for the passage's part; set only on the first passage of a part whose verses
+    /// are shared together (the Athanasian Creed), which carries the part's one Deel button.
+    /// </summary>
+    public IRelayCommand? ShareVersesCommand { get; init; }
+
+    /// <summary>Gets a value indicating whether the passage carries its part's Deel button.</summary>
+    public bool CanShareVerses => ShareVersesCommand is not null;
 
     /// <summary>Gets the heading over the English on a scroll, e.g. "Stelling 2 · Engels".</summary>
     public string EnglishLabel => string.Format(CultureInfo.CurrentCulture, EnglishFormat, Label);

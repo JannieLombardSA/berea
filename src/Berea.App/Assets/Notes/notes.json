@@ -2,6 +2,17 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 18,
+      "af": [
+        "Weergawe 0.4.12: Kies watter verse jy deel.",
+        "In die Geloofsbelydenis van Athanasius het die verse nie meer elkeen ’n eie Deel-knoppie nie. Een Deel-knoppie bo-aan maak ’n lys oop waarin jy die verse merk wat jy wil deel; hulle gaan saam op een brief, met ’n opskrif soos “Athanasius, verse 3–5”."
+      ],
+      "en": [
+        "Version 0.4.12: Choose which verses to share.",
+        "In the Athanasian Creed the verses no longer each have a Deel button. One Deel button at the top opens a list in which you tick the verses you want to share; they go together on one letter, headed for example \"Athanasius, verse 3–5\"."
+      ]
+    },
+    {
       "id": 17,
       "af": [
         "Weergawe 0.4.11: ’n Gedeelde brief van ’n rol pas nou die hele teks.",

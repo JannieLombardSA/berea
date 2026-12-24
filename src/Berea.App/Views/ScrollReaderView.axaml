@@ -3,7 +3,8 @@
   bottom roll with the seal stay where they are, the paper between them stretches to the window's height, and the
   text scrolls on the paper, fading where it meets the rolls. Every passage is on one long page; the heading first.
   The text is written in ink on the paper in both themes. The scroll is never wider than MaxScrollWidth, so on a
-  wide window it stands in the middle.
+  wide window it stands in the middle. A part made of many short verses (the Athanasian Creed) has one Deel button,
+  which opens a picker to choose the verses shared together.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -60,7 +61,14 @@
                           AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
                     <Path Classes="icon" Data="{StaticResource IconBookmark}" />
                   </Button>
-                  <controls:ShareButton Classes="link icon" Letter="{Binding Letter}" />
+                  <controls:ShareButton Classes="link icon" Letter="{Binding Letter}" IsVisible="{Binding CanShareAlone}" />
+                  <!-- In a part whose verses are shared together, its first passage carries the one Deel button,
+                       which opens the verse picker below. -->
+                  <Button Classes="link icon" Command="{Binding ShareVersesCommand}" IsVisible="{Binding CanShareVerses}"
+                          AutomationProperties.Name="{x:Static res:Strings.Reader_ShareVerses}"
+                          ToolTip.Tip="{x:Static res:Strings.Reader_ShareVerses}">
+                    <Path Classes="icon" Data="{StaticResource IconShare}" />
+                  </Button>
                 </StackPanel>
               </WrapPanel>
               <TextBlock Classes="scroll-text" Text="{Binding Answer}" />
@@ -81,5 +89,46 @@
         </ItemsControl.ItemTemplate>
       </ItemsControl>
     </Grid>
+
+    <!-- The verse picker: the part's verses with a tick box each; the ticked ones are shared together on one letter.
+         It lies over the whole scroll, on a dimmed background that closes it when tapped beside the list. -->
+    <Border Grid.Row="0" Grid.RowSpan="3" Classes="scrim" IsVisible="{Binding IsVersePickerOpen}"
+            PointerPressed="OnPickerScrimPressed">
+      <controls:CardFrame Classes="card contents" DataContext="{Binding VersePicker}" x:DataType="vm:VersePickerViewModel"
+                          PointerPressed="OnPickerPressed">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <controls:WordFit>
+              <TextBlock Classes="heading" Text="{x:Static res:Strings.Reader_ChooseVerses}" />
+            </controls:WordFit>
+            <Button Grid.Column="1" Classes="link" Content="{x:Static res:Strings.Reader_Close}"
+                    Command="{Binding CloseCommand}" VerticalAlignment="Top" />
+          </Grid>
+          <WrapPanel Grid.Row="1" Classes="actions">
+            <Button Classes="link" Content="{x:Static res:Strings.Reader_ChooseAll}" Command="{Binding ChooseAllCommand}" />
+            <Button Classes="link" Content="{x:Static res:Strings.Reader_ChooseNone}" Command="{Binding ChooseNoneCommand}" />
+          </WrapPanel>
+          <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding Choices}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:VerseChoiceViewModel">
+                  <CheckBox Classes="verse-choice" IsChecked="{Binding IsChosen}">
+                    <StackPanel>
+                      <TextBlock Classes="verse-choice-label" Text="{Binding Label}" />
+                      <TextBlock Classes="verse-choice-text" Text="{Binding Text}" />
+                    </StackPanel>
+                  </CheckBox>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <!-- The one Deel for the ticked verses; it does nothing until at least one is ticked. -->
+          <StackPanel Grid.Row="3" Classes="verse-share" IsEnabled="{Binding HasChoice}">
+            <controls:ShareButton Classes="link icon" Letter="{Binding Letter}" />
+            <TextBlock Classes="verse-share-label" Text="{x:Static res:Strings.Card_Share}" />
+          </StackPanel>
+        </Grid>
+      </controls:CardFrame>
+    </Border>
   </Grid>
 </UserControl>

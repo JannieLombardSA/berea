@@ -184,4 +184,8 @@
   <data name="Settings_Privacy" xml:space="preserve"><value>Privaatheidsbeleid</value><comment>Link on Instellings and Erkennings, and the privacy policy page's heading.</comment></data>
   <data name="Privacy_Date" xml:space="preserve"><value>Datum: {0}</value><comment>Under the privacy policy's heading. {0} = the date it took effect.</comment></data>
   <data name="Feedback_PublicNotice" xml:space="preserve"><value>Jou boodskap word ’n openbare ‘issue’ op Waterpoort se projekbladsy op GitHub: enigiemand kan dit lees. Moet asseblief nie jou naam, e-posadres of ander persoonlike besonderhede insit nie.</value><comment>On the feedback form, before sending (privacy policy and Google Play's Data safety rules).</comment></data>
+  <data name="Reader_ShareVerses" xml:space="preserve"><value>Deel verse</value><comment>Scroll: the one Deel button of a part whose verses are shared together (the Athanasian Creed); opens the verse picker.</comment></data>
+  <data name="Reader_ChooseVerses" xml:space="preserve"><value>Kies die verse om te deel</value><comment>Verse picker: its heading.</comment></data>
+  <data name="Reader_ChooseAll" xml:space="preserve"><value>Almal</value><comment>Verse picker: ticks every verse.</comment></data>
+  <data name="Reader_ChooseNone" xml:space="preserve"><value>Geen</value><comment>Verse picker: unticks every verse.</comment></data>
 </root>
