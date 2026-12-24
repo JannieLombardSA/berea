@@ -14,12 +14,20 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.10: the three creeds as a scroll next to the Catechism.
 0.4.9: whole lines on every page and a slim running head with a menu.
 0.4.8: fixes only (text size scaled twice, page-by-page books with contents, shared card picture, narrow screens, old name).
 0.4.7: Burgon's The Revision Revised, part 1, with the whole English book as a PDF; a daily card from the other works;
 the downloaded update opens Android's installer.
 
 - Licensed under the GNU GPL version 3.
+
+### Added
+- 0.4.10: Die Drie Geloofsbelydenisse (content/geloofsbelydenisse, pack 1.0.0, order 0 so it stands next to the
+  Catechism): the Apostles' Creed (wording from a church card), the Nicene Creed (NG Kerk, Handboek vir die
+  Erediens, 1988) and the Athanasian Creed (40 verses, from a copy naming no source; three print errors corrected and
+  two omitted words restored from the Latin, listed in the pack's licence). English: Schaff, Creeds of Christendom
+  II (1877). A scroll on the shelf (shelf.json), three common questions, and an entry on the Erkennings page.
 
 ### Fixed
 - 0.4.9: a book's page began and ended halfway through a line (tester's screenshot). ReaderView.axaml.cs now finds

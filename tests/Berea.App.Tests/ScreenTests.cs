@@ -67,7 +67,7 @@ public sealed class ScreenTests
         Run(0.3);
 
         // A book taken off the shelf: drawn at moments along the opening, then left to finish on its own.
-        shell.Library.Works[1].OpenCommand.Execute(null);
+        shell.Library.Works[2].OpenCommand.Execute(null);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
         library.Opening.Hold();
         Run(0.1);
@@ -89,22 +89,22 @@ public sealed class ScreenTests
         Run(2.0);
         Assert.Null(shell.Library.Animating);
         Assert.True(shell.Library.IsHome);
-        shell.Library.Works[2].OpenCommand.Execute(null);
-        shell.Library.Works[2].Reader.OpenSection(shell.Library.Works[2].Reader.Sections[1]);
+        shell.Library.Works[3].OpenCommand.Execute(null);
+        shell.Library.Works[3].Reader.OpenSection(shell.Library.Works[3].Reader.Sections[1]);
         Run(2.0);
         Save(window, "library-2c-calvyn");
         shell.Library.BackCommand.Execute(null);
         Run(2.0);
 
         // Burgon: a book with its English PDF offered under the title.
-        shell.Library.Works[3].OpenCommand.Execute(null);
+        shell.Library.Works[4].OpenCommand.Execute(null);
         Run(2.0);
         Save(window, "library-2c-burgon");
         shell.Library.BackCommand.Execute(null);
         Run(2.0);
 
         // The 95 Theses: a scroll that unrolls instead of a cover that swings open.
-        shell.Library.Works[4].OpenCommand.Execute(null);
+        shell.Library.Works[5].OpenCommand.Execute(null);
         library.Opening.Hold();
         Run(0.1);
         foreach (double moment in new[] { 0.0, 450, 700, 900, 1080, 1300, 1480 })
@@ -116,11 +116,11 @@ public sealed class ScreenTests
 
         // The scroll stays open and is the reader: the heading at the top, the theses scrolling on its paper.
         library.Opening.Skip();
-        shell.Library.Works[4].Reader.OpenSection(shell.Library.Works[4].Reader.Sections[0]);
+        shell.Library.Works[5].Reader.OpenSection(shell.Library.Works[5].Reader.Sections[0]);
         Run(0.5);
         Save(window, "library-2d-stellings-top");
-        shell.Library.Works[4].Reader.OpenSection(shell.Library.Works[4].Reader.Sections[2]);
-        shell.Library.Works[4].Reader.AllPassages[26].ToggleEnglishCommand.Execute(null);
+        shell.Library.Works[5].Reader.OpenSection(shell.Library.Works[5].Reader.Sections[2]);
+        shell.Library.Works[5].Reader.AllPassages[26].ToggleEnglishCommand.Execute(null);
         Run(0.5);
         Save(window, "library-2d-stellings");
         shell.Library.BackCommand.Execute(null);
@@ -128,11 +128,11 @@ public sealed class ScreenTests
         Run(0.5);
 
         // Zwingli's 67 Articles of 1523, the second scroll: the opening at the top, then one of Zwingli's own headings.
-        shell.Library.Works[5].OpenCommand.Execute(null);
+        shell.Library.Works[6].OpenCommand.Execute(null);
         library.Opening.Skip();
         Run(0.5);
         Save(window, "library-2f-zwingli-top");
-        shell.Library.Works[5].Reader.OpenSection(shell.Library.Works[5].Reader.Sections[2]);
+        shell.Library.Works[6].Reader.OpenSection(shell.Library.Works[6].Reader.Sections[2]);
         Run(0.5);
         Save(window, "library-2f-zwingli");
         shell.Library.BackCommand.Execute(null);
@@ -140,10 +140,22 @@ public sealed class ScreenTests
         Run(0.5);
 
         // The Vow of 1838, the third scroll.
-        shell.Library.Works[6].OpenCommand.Execute(null);
+        shell.Library.Works[7].OpenCommand.Execute(null);
         library.Opening.Skip();
         Run(0.5);
         Save(window, "library-2e-gelofte");
+
+        // The three creeds, the scroll next to the Catechism: the Apostles' Creed, then the Athanasian Creed's verses.
+        shell.Library.BackCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+        shell.Library.Works[1].OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.5);
+        Save(window, "library-2g-geloofsbelydenisse");
+        shell.Library.Works[1].Reader.OpenSection(shell.Library.Works[1].Reader.Sections[2]);
+        Run(0.5);
+        Save(window, "library-2g-athanasius");
         shell.Library.BackCommand.Execute(null);
         Run(2.0);
         shell.Library.OpenCreditsCommand.Execute(null);
@@ -189,7 +201,7 @@ public sealed class ScreenTests
         Save(window, "dark-library");
         shell.Library.OpenReaderAt("Sondag 1");
         shell.Library.BackCommand.Execute(null);
-        shell.Library.Works[4].OpenCommand.Execute(null);
+        shell.Library.Works[5].OpenCommand.Execute(null);
         window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
         Run(0.5);
         Save(window, "dark-stellings");
@@ -274,7 +286,7 @@ public sealed class ScreenTests
         Save(window, $"width-{width}-2-library");
 
         // The first moments of a book coming off the shelf, at this width: it must start on its picture.
-        shell.Library.Works[1].OpenCommand.Execute(null);
+        shell.Library.Works[2].OpenCommand.Execute(null);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
         library.Opening.Hold();
         Run(0.1);
@@ -302,7 +314,7 @@ public sealed class ScreenTests
         // The scroll at this width: as wide as the window up to its own width, in the middle beyond that.
         shell.Library.BackCommand.Execute(null);
         Run(0.3);
-        shell.Library.Works[4].OpenCommand.Execute(null);
+        shell.Library.Works[5].OpenCommand.Execute(null);
         library.Opening.Skip();
         Run(0.5);
         Save(window, $"width-{width}-3b-stellings");
@@ -392,7 +404,7 @@ public sealed class ScreenTests
             shell.ShowLibraryCommand.Execute(null);
             Run(0.3);
             LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
-            WorkTileViewModel theses = shell.Library.Works[4];
+            WorkTileViewModel theses = shell.Library.Works[5];
             theses.OpenCommand.Execute(null);
             library.Opening.Skip();
             theses.Reader.OpenSection(theses.Reader.Sections[0]);
@@ -455,7 +467,7 @@ public sealed class ScreenTests
         Run(0.3);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
 
-        foreach (int work in new[] { 1, 3, 4 })
+        foreach (int work in new[] { 2, 4, 5 })
         {
             shell.Library.Works[work].OpenCommand.Execute(null);
             library.Opening.Skip();
@@ -487,9 +499,9 @@ public sealed class ScreenTests
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
-        ReaderViewModel dordt = shell.Library.Works[1].Reader;
+        ReaderViewModel dordt = shell.Library.Works[2].Reader;
         dordt.GoToSection(0);
-        shell.Library.Works[1].OpenCommand.Execute(null);
+        shell.Library.Works[2].OpenCommand.Execute(null);
         library.Opening.Skip();
         Run(0.6);
 
@@ -678,7 +690,7 @@ public sealed class ScreenTests
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
-        shell.Library.Works[1].OpenCommand.Execute(null);
+        shell.Library.Works[2].OpenCommand.Execute(null);
         library.Opening.Skip();
         Run(0.5);
 
@@ -688,7 +700,7 @@ public sealed class ScreenTests
         Run(0.3);
         Assert.True(list.Offset.Y > 100, "The section could not be scrolled down for the test.");
 
-        shell.Library.Works[1].Reader.NextCommand.Execute(null);
+        shell.Library.Works[2].Reader.NextCommand.Execute(null);
         Run(0.5);
         Assert.Equal(0, list.Offset.Y);
     }
@@ -714,7 +726,7 @@ public sealed class ScreenTests
             shell.ShowLibraryCommand.Execute(null);
             Run(0.3);
             Save(window, "groter-library");
-            shell.Library.Works[6].OpenCommand.Execute(null);
+            shell.Library.Works[7].OpenCommand.Execute(null);
             window.GetVisualDescendants().OfType<LibraryView>().First().Opening.Skip();
             Run(0.5);
             Save(window, "groter-scroll");

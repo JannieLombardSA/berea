@@ -14,6 +14,17 @@
       "yearRoman": "MDLXIII"
     },
     {
+      "packId": "geloofsbelydenisse",
+      "colour": "scroll",
+      "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },
+      "coverTitle": "Die Drie Belydenisse",
+      "year": "IV–VIII",
+      "titleTop": "Die Drie",
+      "titleBottom": "Geloofsbelydenisse",
+      "imprint": "",
+      "yearRoman": "SÆC. IV–VIII"
+    },
+    {
       "packId": "dordt",
       "colour": "red",
       "frame": { "left": 75, "right": 370, "topLeft": 25, "topRight": 45, "bottomLeft": 615, "bottomRight": 598 },

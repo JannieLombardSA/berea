@@ -2,6 +2,19 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 16,
+      "af": [
+        "Weergawe 0.4.10: Die Drie Geloofsbelydenisse.",
+        "’n Nuwe rol staan langs die Kategismus op die rak: die Apostoliese Geloofsbelydenis, die Geloofsbelydenis van Nicea en die Geloofsbelydenis van Athanasius, in die bewoording wat in die kerke gebruik word, met die Engels van Philip Schaff (1877) langsaan.",
+        "Die geloofsbelydenisse is deel van die soektog en van die kaarte uit die Biblioteek."
+      ],
+      "en": [
+        "Version 0.4.10: The Three Creeds.",
+        "A new scroll stands next to the Catechism on the shelf: the Apostles' Creed, the Nicene Creed and the Athanasian Creed, in the wording used in the churches, with Philip Schaff's English (1877) beside it.",
+        "The creeds are part of search and of the cards from the Library."
+      ]
+    },
+    {
       "id": 15,
       "af": [
         "Weergawe 0.4.9: boeke lees soos ’n e-leser.",
