@@ -14,6 +14,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.11: a shared letter fits its whole passage; Athanasian verses name their creed.
 0.4.10: the three creeds as a scroll next to the Catechism.
 0.4.9: whole lines on every page and a slim running head with a menu.
 0.4.8: fixes only (text size scaled twice, page-by-page books with contents, shared card picture, narrow screens, old name).
@@ -21,6 +22,14 @@ large text sizes.
 the downloaded update opens Android's installer.
 
 - Licensed under the GNU GPL version 3.
+
+### Fixed
+- 0.4.11: a letter shared from a scroll was cut off at the window's height (the overlay it is drawn in is only as
+  tall as the window), so the Nicene Creed stopped mid-sentence. ShareButton.FitLetter lays the letter out with no
+  limit on its height, at the narrowest of 540, 640, 760 and 900 that keeps it at most 1.9 times as tall as wide.
+  ShareTests.EveryLetterHoldsItsWholePassage checks every scroll passage.
+- 0.4.11: the Athanasian Creed's verses are labelled "Athanasius, vers N" and the backgrounds "Agtergrond: Nicea" /
+  "Agtergrond: Athanasius", so a shared letter says which creed it is from (pack 1.0.1).
 
 ### Added
 - 0.4.10: Die Drie Geloofsbelydenisse (content/geloofsbelydenisse, pack 1.0.0, order 0 so it stands next to the

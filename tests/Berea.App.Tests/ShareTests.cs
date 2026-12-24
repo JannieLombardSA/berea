@@ -1,10 +1,12 @@
 // SHARE TESTS: the picture of a card that "Deel" shares. It must show the whole card at its true proportions: in
 // version 0.4.7 the words inside the frame were drawn 2.5 times too large, so a shared card showed only its top-left
-// corner (tester's report, 24 December 2026), and at Groter the card was a narrow strip.
+// corner (tester's report, 24 December 2026), and at Groter the card was a narrow strip. A letter shared from a scroll
+// must hold its whole passage: in 0.4.10 a long one (the Nicene Creed) was cut off at the height of the window.
 
 using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Media.Imaging;
@@ -192,4 +194,44 @@ public sealed class ShareTests
             Dispatcher.UIThread.RunJobs();
         }
     }
+    /// <summary>
+    /// Every passage of every scroll fits whole in its letter: the passage's text is laid out to its full height,
+    /// and the letter is no taller than 1.9 times its width unless it is already at its widest.
+    /// </summary>
+    [AvaloniaFact]
+    public void EveryLetterHoldsItsWholePassage()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        Window window = new() { Width = 412, Height = 915, Content = new Border() };
+        window.Show();
+        OverlayLayer overlay = OverlayLayer.GetOverlayLayer(window.Content as Visual ?? window)!;
+        int letters = 0;
+        foreach (WorkTileViewModel work in shell.Library.Works.Where(tile => tile.IsScroll))
+        {
+            foreach (PassageViewModel passage in work.Reader.AllPassages)
+            {
+                LetterView view = new() { DataContext = new LetterViewModel(work.Reader.Title, passage.Label, passage.Answer, null) };
+                Canvas.SetLeft(view, -10_000);
+                overlay.Children.Add(view);
+                overlay.UpdateLayout();
+                ShareButton.FitLetter(view);
+                // The letter must be as tall as its whole content needs at the width it was given.
+                double height = view.Bounds.Height;
+                view.Measure(new Size(view.Bounds.Width, double.PositiveInfinity));
+                Assert.True(
+                    height + 0.5 >= view.DesiredSize.Height,
+                    $"{work.Reader.Title}, {passage.Label}: the letter needs {view.DesiredSize.Height} but has {height}.");
+                Assert.True(
+                    view.Bounds.Height <= view.Bounds.Width * 1.9 + 0.5 || view.Bounds.Width >= 900,
+                    $"{work.Reader.Title}, {passage.Label}: {view.Bounds.Width} wide and {view.Bounds.Height} tall.");
+                overlay.Children.Remove(view);
+                letters++;
+            }
+        }
+
+        Assert.True(letters > 100, $"Only {letters} letters were tried.");
+        window.Close();
+    }
+
 }

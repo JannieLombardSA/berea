@@ -1,6 +1,6 @@
 {
   "id": "geloofsbelydenisse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "titleAf": "Die Drie Geloofsbelydenisse",
   "englishSource": "Afrikaans: the Apostles' Creed as printed on a church card in the editor's possession (no publisher or copyright notice on it); the Nicene Creed and its background from Die Handboek vir die Erediens van die Nederduitse Gereformeerde Kerk (1988); the Athanasian Creed and its background from a copy supplied by the editor (no source named on it). English: Philip Schaff, The Creeds of Christendom, vol. 2 (New York, 1877): the Apostles' Creed (received form), the Nicene Creed (Western received form) and the Athanasian Creed ('old translation revised'), with Schaff's bracketed renderings; public domain; transcription at ccel.org. The English of the two backgrounds is Waterpoort's own.",
   "licence": "The three creeds themselves are ancient and in the public domain; the Afrikaans wordings are those used in the churches, given as printed. In the Athanasian Creed, three print errors in the copy were corrected: 'nodige' (verse 1), 'éé' (16), 'geër' (25); and two missing words were restored from the Latin: 'deur' in verse 19 and 'wil' in verse 26. Its numbering (40 verses) differs from Schaff's (44); the English of each verse is Schaff's matching verse or verses.",
@@ -29,7 +29,7 @@
       "sourceRef": "Nicene Creed, background",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Agtergrond"
+      "labelAf": "Agtergrond: Nicea"
     },
     {
       "number": 2,
@@ -53,7 +53,7 @@
       "sourceRef": "Athanasian Creed, background",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Agtergrond"
+      "labelAf": "Agtergrond: Athanasius"
     },
     {
       "number": 4,
@@ -65,7 +65,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 1 (Schaff verse 1, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 1"
+      "labelAf": "Athanasius, vers 1"
     },
     {
       "number": 5,
@@ -77,7 +77,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 2 (Schaff verse 2, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 2"
+      "labelAf": "Athanasius, vers 2"
     },
     {
       "number": 6,
@@ -89,7 +89,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 3 (Schaff verse 3, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 3"
+      "labelAf": "Athanasius, vers 3"
     },
     {
       "number": 7,
@@ -101,7 +101,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 4 (Schaff verse 4, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 4"
+      "labelAf": "Athanasius, vers 4"
     },
     {
       "number": 8,
@@ -113,7 +113,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 5 (Schaff verse 5, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 5"
+      "labelAf": "Athanasius, vers 5"
     },
     {
       "number": 9,
@@ -125,7 +125,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 6 (Schaff verse 6, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 6"
+      "labelAf": "Athanasius, vers 6"
     },
     {
       "number": 10,
@@ -137,7 +137,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 7 (Schaff verse 7, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 7"
+      "labelAf": "Athanasius, vers 7"
     },
     {
       "number": 11,
@@ -149,7 +149,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 8 (Schaff verse 8, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 8"
+      "labelAf": "Athanasius, vers 8"
     },
     {
       "number": 12,
@@ -161,7 +161,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 9 (Schaff verse 9, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 9"
+      "labelAf": "Athanasius, vers 9"
     },
     {
       "number": 13,
@@ -173,7 +173,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 10 (Schaff verse 10, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 10"
+      "labelAf": "Athanasius, vers 10"
     },
     {
       "number": 14,
@@ -185,7 +185,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 11 (Schaff verse 11, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 11"
+      "labelAf": "Athanasius, vers 11"
     },
     {
       "number": 15,
@@ -197,7 +197,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 12 (Schaff verse 12, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 12"
+      "labelAf": "Athanasius, vers 12"
     },
     {
       "number": 16,
@@ -209,7 +209,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 13 (Schaff verse 13, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 13"
+      "labelAf": "Athanasius, vers 13"
     },
     {
       "number": 17,
@@ -221,7 +221,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 14 (Schaff verse 14, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 14"
+      "labelAf": "Athanasius, vers 14"
     },
     {
       "number": 18,
@@ -233,7 +233,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 15 (Schaff verse 15, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 15"
+      "labelAf": "Athanasius, vers 15"
     },
     {
       "number": 19,
@@ -245,7 +245,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 16 (Schaff verse 16, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 16"
+      "labelAf": "Athanasius, vers 16"
     },
     {
       "number": 20,
@@ -257,7 +257,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 17 (Schaff verse 17, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 17"
+      "labelAf": "Athanasius, vers 17"
     },
     {
       "number": 21,
@@ -269,7 +269,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 18 (Schaff verse 18, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 18"
+      "labelAf": "Athanasius, vers 18"
     },
     {
       "number": 22,
@@ -281,7 +281,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 19 (Schaff verse 19-20, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 19"
+      "labelAf": "Athanasius, vers 19"
     },
     {
       "number": 23,
@@ -293,7 +293,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 20 (Schaff verse 21, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 20"
+      "labelAf": "Athanasius, vers 20"
     },
     {
       "number": 24,
@@ -305,7 +305,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 21 (Schaff verse 22, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 21"
+      "labelAf": "Athanasius, vers 21"
     },
     {
       "number": 25,
@@ -317,7 +317,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 22 (Schaff verse 23, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 22"
+      "labelAf": "Athanasius, vers 22"
     },
     {
       "number": 26,
@@ -329,7 +329,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 23 (Schaff verse 24, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 23"
+      "labelAf": "Athanasius, vers 23"
     },
     {
       "number": 27,
@@ -341,7 +341,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 24 (Schaff verse 25-26, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 24"
+      "labelAf": "Athanasius, vers 24"
     },
     {
       "number": 28,
@@ -353,7 +353,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 25 (Schaff verse 27, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 25"
+      "labelAf": "Athanasius, vers 25"
     },
     {
       "number": 29,
@@ -365,7 +365,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 26 (Schaff verse 28, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 26"
+      "labelAf": "Athanasius, vers 26"
     },
     {
       "number": 30,
@@ -377,7 +377,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 27 (Schaff verse 29, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 27"
+      "labelAf": "Athanasius, vers 27"
     },
     {
       "number": 31,
@@ -389,7 +389,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 28 (Schaff verse 30, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 28"
+      "labelAf": "Athanasius, vers 28"
     },
     {
       "number": 32,
@@ -401,7 +401,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 29 (Schaff verse 31, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 29"
+      "labelAf": "Athanasius, vers 29"
     },
     {
       "number": 33,
@@ -413,7 +413,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 30 (Schaff verse 32, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 30"
+      "labelAf": "Athanasius, vers 30"
     },
     {
       "number": 34,
@@ -425,7 +425,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 31 (Schaff verse 33, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 31"
+      "labelAf": "Athanasius, vers 31"
     },
     {
       "number": 35,
@@ -437,7 +437,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 32 (Schaff verse 34, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 32"
+      "labelAf": "Athanasius, vers 32"
     },
     {
       "number": 36,
@@ -449,7 +449,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 33 (Schaff verse 35, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 33"
+      "labelAf": "Athanasius, vers 33"
     },
     {
       "number": 37,
@@ -461,7 +461,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 34 (Schaff verse 36, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 34"
+      "labelAf": "Athanasius, vers 34"
     },
     {
       "number": 38,
@@ -473,7 +473,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 35 (Schaff verse 37, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 35"
+      "labelAf": "Athanasius, vers 35"
     },
     {
       "number": 39,
@@ -485,7 +485,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 36 (Schaff verse 38, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 36"
+      "labelAf": "Athanasius, vers 36"
     },
     {
       "number": 40,
@@ -497,7 +497,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 37 (Schaff verse 39-40, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 37"
+      "labelAf": "Athanasius, vers 37"
     },
     {
       "number": 41,
@@ -509,7 +509,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 38 (Schaff verse 41-42, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 38"
+      "labelAf": "Athanasius, vers 38"
     },
     {
       "number": 42,
@@ -521,7 +521,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 39 (Schaff verse 43, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 39"
+      "labelAf": "Athanasius, vers 39"
     },
     {
       "number": 43,
@@ -533,7 +533,7 @@
       "sourceRef": "Athanasian Creed, Afrikaans verse 40 (Schaff verse 44, Creeds of Christendom II)",
       "noteAf": "",
       "scriptureRefs": [],
-      "labelAf": "Vers 40"
+      "labelAf": "Athanasius, vers 40"
     }
   ],
   "commonQuestions": [

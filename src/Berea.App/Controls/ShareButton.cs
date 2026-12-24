@@ -63,6 +63,16 @@ public class ShareButton : Button
     private const double PictureMinWidth = 360;
 
     /// <summary>
+    /// The widths a letter may be laid out at, in logical pixels, narrowest first. A long passage takes the first
+    /// width at which the letter is no taller than <see cref="LetterMaxAspect"/> times its width, so it stays a
+    /// letter rather than a strip; the widest is used however long the text is.
+    /// </summary>
+    private static readonly double[] LetterWidths = [540, 640, 760, 900];
+
+    /// <summary>How many times taller than wide a letter may be before a wider one is tried.</summary>
+    private const double LetterMaxAspect = 1.9;
+
+    /// <summary>
     /// Gets or sets the platform's share service. Set once at start-up; until then the button copies to the
     /// clipboard, as on the desktop.
     /// </summary>
@@ -245,12 +255,36 @@ public class ShareButton : Button
         try
         {
             overlay.UpdateLayout();
+            FitLetter(view);
             return Draw(view);
         }
         finally
         {
             overlay.Children.Remove(view);
         }
+    }
+
+    /// <summary>
+    /// Lay a letter out to fit its whole text, in width and in length. The overlay it is drawn in is only as tall
+    /// as the window, and cut a long letter off at the screen's foot (tester's report, 24 December 2026: the Nicene
+    /// Creed stopped mid-sentence). So the letter is laid out here with no limit on its height, at the narrowest of
+    /// <see cref="LetterWidths"/> that keeps it no taller than <see cref="LetterMaxAspect"/> times its width.
+    /// </summary>
+    /// <param name="view">The letter, already in the window's overlay so that it has its styles.</param>
+    internal static void FitLetter(Control view)
+    {
+        ArgumentNullException.ThrowIfNull(view);
+        foreach (double width in LetterWidths)
+        {
+            view.Width = width;
+            view.Measure(new Size(width, double.PositiveInfinity));
+            if (view.DesiredSize.Height <= width * LetterMaxAspect)
+            {
+                break;
+            }
+        }
+
+        view.Arrange(new Rect(new Point(Canvas.GetLeft(view), 0), view.DesiredSize));
     }
 
     /// <summary>

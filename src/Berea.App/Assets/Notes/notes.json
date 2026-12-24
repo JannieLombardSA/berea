@@ -2,6 +2,19 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 17,
+      "af": [
+        "Weergawe 0.4.11: ’n Gedeelde brief van ’n rol pas nou die hele teks.",
+        "’n Lang gedeelte, soos die Geloofsbelydenis van Nicea, is afgesny waar die skerm eindig. Die brief word nou so lank (en indien nodig so breed) as wat die teks vra.",
+        "Elke vers van die Geloofsbelydenis van Athanasius sê nou ook waarvandaan dit kom, byvoorbeeld “Athanasius, vers 3”."
+      ],
+      "en": [
+        "Version 0.4.11: A letter shared from a scroll now fits the whole text.",
+        "A long passage, such as the Nicene Creed, was cut off where the screen ends. The letter now grows as long (and, if needed, as wide) as the text asks.",
+        "Each verse of the Athanasian Creed now also says where it comes from, for example \"Athanasius, vers 3\"."
+      ]
+    },
+    {
       "id": 16,
       "af": [
         "Weergawe 0.4.10: Die Drie Geloofsbelydenisse.",
