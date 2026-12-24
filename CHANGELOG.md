@@ -14,6 +14,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.9: whole lines on every page and a slim running head with a menu.
 0.4.8: fixes only (text size scaled twice, page-by-page books with contents, shared card picture, narrow screens, old name).
 0.4.7: Burgon's The Revision Revised, part 1, with the whole English book as a PDF; a daily card from the other works;
 the downloaded update opens Android's installer.
@@ -21,6 +22,13 @@ the downloaded update opens Android's installer.
 - Licensed under the GNU GPL version 3.
 
 ### Fixed
+- 0.4.9: a book's page began and ended halfway through a line (tester's screenshot). ReaderView.axaml.cs now finds
+  every line and button of the passages on screen (Rows), cuts the list off under the last whole line (a clip), starts
+  the next page with the line that was cut off, ends the page before just above the current first line, and after
+  scrolling by hand settles on the nearest whole line. A screen test turns Burgon's Voorwoord at Groter and dark.
+- 0.4.9: the reader's header took almost half the phone's screen (title, section, Inhoud and the PDF button). It is
+  now a slim running head: a menu button (new IconMenu) and one line each for the work and the section. The work's
+  title and the PDF button moved into the contents pane.
 - 0.4.8: the text sizes scaled the pages twice: the desktop "fluid" and shelf LayoutTransformControls took the text
   size's LayoutTransform from the one around them, so Groot drew at 1.32 and Groter at 1.69 instead of 1.15 and 1.3
   (issue #11). Both now start at no scaling in the style file; a screen test checks 1.0, 1.15 and 1.3.

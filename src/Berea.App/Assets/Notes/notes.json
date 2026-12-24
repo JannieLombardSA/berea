@@ -2,6 +2,19 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 15,
+      "af": [
+        "Weergawe 0.4.9: boeke lees soos ’n e-leser.",
+        "’n Bladsy begin en eindig nou op ’n hele reël; geen reël word meer halfpad afgesny nie.",
+        "Bo die teks staan net ’n smal strook met die boek en die deel. Die spyskaartknoppie (drie strepies) maak die inhoud oop: die dele, die gedeeltes, ’n skuifbalk na enige bladsy, en die PDF waar daar een is. So kry die boek die skerm."
+      ],
+      "en": [
+        "Version 0.4.9: books read like an e-reader.",
+        "A page now begins and ends on a whole line; no line is cut in half any more.",
+        "Above the text is only a slim strip with the book and the section. The menu button (three bars) opens the contents: the sections, the passages, a slider to any page, and the PDF where there is one. So the book has the screen."
+      ]
+    },
+    {
       "id": 14,
       "af": [
         "Weergawe 0.4.8: herstelwerk.",

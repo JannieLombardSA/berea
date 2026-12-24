@@ -529,6 +529,65 @@ public sealed class ScreenTests
     }
 
     /// <summary>
+    /// A page shows whole lines only: it starts at the top of a line and the text is cut off under the last line that
+    /// fits, turning on or back (Jan's screenshot of Burgon's Voorwoord, 24 December 2026, Groter and dark, where a
+    /// page began and ended halfway through a line). The running head is one slim bar, so the text has the screen.
+    /// </summary>
+    [AvaloniaFact]
+    public void APageShowsWholeLinesOnly()
+    {
+        using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { GuideSeen = true });
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        shell.Settings.IsThemeDark = true;
+        shell.Settings.IsTextLarger = true;
+        Window window = Show(shell);
+        shell.ShowLibraryCommand.Execute(null);
+        Run(0.3);
+        LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
+        WorkTileViewModel burgon = shell.Library.Works.First(w => w.Reader.Title.StartsWith("Burgon", StringComparison.Ordinal));
+        burgon.Reader.GoToSection(2);
+        burgon.OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.6);
+
+        ReaderView view = window.GetVisualDescendants().OfType<ReaderView>().First();
+        ScrollViewer list = view.GetVisualDescendants().OfType<ScrollViewer>().First();
+        ItemsControl passages = view.GetVisualDescendants().OfType<ItemsControl>().First(c => c.Name == "PassageList");
+        Button next = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "NextPage");
+        Button previous = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "PreviousPage");
+        // The list measures before the text size scales it; on the screen it is 1.3 times taller. Before the slim
+        // running head the text had under half the screen.
+        double shown = list.Viewport.Height * shell.Settings.TextScale;
+        Assert.True(shown > window.Height * 0.62, $"The text should have most of the screen, not {shown} of {window.Height}.");
+
+        void AssertWholeLines(string when)
+        {
+            double top = list.Offset.Y;
+            double bottom = top + (passages.Clip?.Bounds.Height ?? list.Viewport.Height);
+            foreach ((double rowTop, double rowBottom) in view.Rows())
+            {
+                Assert.False(rowTop < top - 0.5 && rowBottom > top + 0.5, $"{when}: a line is cut at the top ({rowTop}-{rowBottom}, page at {top}).");
+                Assert.False(rowTop < bottom - 0.5 && rowBottom > bottom + 0.5, $"{when}: a line is cut at the bottom ({rowTop}-{rowBottom}, page ends {bottom}).");
+            }
+        }
+
+        AssertWholeLines("first page");
+        for (int page = 0; page < 4; page++)
+        {
+            next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Run(0.3);
+            AssertWholeLines($"after {page + 1} pages on");
+        }
+
+        Save(window, "reader-whole-lines");
+        previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Run(0.4);
+        AssertWholeLines("a page back");
+    }
+
+    /// <summary>
     /// The contents pane goes to any section, and to any passage of the open section, which then stands at the top;
     /// its slider goes to a page of the book.
     /// </summary>

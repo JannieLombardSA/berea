@@ -5,9 +5,12 @@
 // text size, which passages show their English). So the view turns the pages, counts them, and tells the view model
 // the page number for the label under the text.
 //
-// - The arrows turn one page: the list scrolls by a screenful less a little overlap, so a line cut off at the
-//   bottom is seen whole at the top of the next page. At the end of a section the next arrow opens the next section
-//   at its first page; at the start of one, the previous arrow opens the previous section at its last page.
+// - A page shows whole lines only, as on an e-reader: the text is cut off under the last line that fits (a clip
+//   on the list), and the next page starts with the line that was cut off. Turning back, the page before ends just
+//   above the line the current one starts with. After scrolling with a finger the text settles on the nearest whole
+//   line (tester's report, 24 December 2026: a page began and ended halfway through a line).
+// - At the end of a section the next arrow opens the next section at its first page; at the start of one, the
+//   previous arrow opens the previous section at its last page.
 // - A new section starts at its top. Before, the list kept the scroll position of the section just read, so the
 //   next one opened at its bottom (tester's report, 24 December 2026).
 // - The book's page number: the open section's pages are counted exactly; the other sections' pages are estimated
@@ -18,6 +21,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Berea.App.ViewModels;
@@ -29,8 +33,11 @@ namespace Berea.App.Views;
 /// </summary>
 public partial class ReaderView : UserControl
 {
-    /// <summary>How much of a page is seen again on the next one, in logical pixels: about one line.</summary>
-    private const double Overlap = 36;
+    /// <summary>How close to the end of a section counts as its last page, in logical pixels (about a heading).</summary>
+    private const double EndSlack = 100;
+
+    /// <summary>How long scrolling must have stopped before the text settles on a whole line, in milliseconds.</summary>
+    private const int SettleDelay = 250;
 
     /// <summary>The smallest page turn, for a very short window.</summary>
     private const double SmallestStep = 60;
@@ -56,6 +63,18 @@ public partial class ReaderView : UserControl
     /// <summary>The screen size and text size the letters per page were measured for.</summary>
     private (double Width, double Height, double Scale) _measuredFor;
 
+    /// <summary>Waits for scrolling to stop, then settles the text on a whole line.</summary>
+    private readonly DispatcherTimer _settle = new() { Interval = TimeSpan.FromMilliseconds(SettleDelay) };
+
+    /// <summary>True while the view itself moves the list, so that move is not taken for a finger's.</summary>
+    private bool _moving;
+
+    /// <summary>
+    /// Where a page turned back must end (the top of the page it came from), and the offset that applies to; NaN
+    /// when there is no such limit.
+    /// </summary>
+    private (double End, double ForOffset) _pageEnd = (double.NaN, double.NaN);
+
     /// <summary>
     /// Create the view and load its XAML.
     /// </summary>
@@ -63,6 +82,14 @@ public partial class ReaderView : UserControl
     {
         InitializeComponent();
         PassageList.TemplateApplied += (_, _) => Dispatcher.UIThread.Post(AttachScroller, DispatcherPriority.Loaded);
+        // Passages are built and laid out as they come on screen (and change height when their English is shown):
+        // each time, cut the text off again under its last whole line. Setting the clip does not lay anything out.
+        PassageList.LayoutUpdated += (_, _) => ClipToWholeLines();
+        _settle.Tick += (_, _) =>
+        {
+            _settle.Stop();
+            SettleOnLine();
+        };
     }
 
     /// <summary>Where a newly opened section is scrolled to.</summary>
@@ -156,7 +183,13 @@ public partial class ReaderView : UserControl
                 // The list builds only what is on screen, so its height is known exactly only once the end has
                 // been laid out: scroll there, then once more after that layout.
                 _scroller.ScrollToEnd();
-                Dispatcher.UIThread.Post(() => _scroller?.ScrollToEnd(), DispatcherPriority.Loaded);
+                Dispatcher.UIThread.Post(
+                    () =>
+                    {
+                        _scroller?.ScrollToEnd();
+                        Dispatcher.UIThread.Post(() => MoveTo(StartOfRow(_scroller?.Offset.Y ?? 0)), DispatcherPriority.Loaded);
+                    },
+                    DispatcherPriority.Loaded);
                 break;
             case Landing.Page:
                 GoToPageInSection(_landingPage);
@@ -266,7 +299,7 @@ public partial class ReaderView : UserControl
                 if (_scroller is not null && PassageList.ContainerFromIndex(passage) is Control card
                     && card.TranslatePoint(new Point(0, 0), _scroller) is Point top)
                 {
-                    _scroller.Offset = new Vector(0, Math.Clamp(_scroller.Offset.Y + top.Y, 0, MaxOffset()));
+                    MoveTo(Math.Clamp(_scroller.Offset.Y + top.Y, 0, MaxOffset()));
                 }
 
                 CountPages();
@@ -288,7 +321,16 @@ public partial class ReaderView : UserControl
 
         if (_scroller.Offset.Y < MaxOffset() - 1)
         {
-            _scroller.Offset = new Vector(0, Math.Min(_scroller.Offset.Y + Step(), MaxOffset()));
+            // The next page starts with the line the clip cut off at the bottom of this one.
+            double bottom = _scroller.Offset.Y + Step();
+            double start = StartOfRow(bottom);
+            if (start <= _scroller.Offset.Y + 1)
+            {
+                // A single line or picture taller than the screen: just go on a screenful.
+                start = bottom;
+            }
+
+            MoveTo(Math.Min(start, MaxOffset()));
         }
         else if (_reader.NextCommand.CanExecute(null))
         {
@@ -311,7 +353,24 @@ public partial class ReaderView : UserControl
 
         if (_scroller.Offset.Y > 1)
         {
-            _scroller.Offset = new Vector(0, Math.Max(_scroller.Offset.Y - Step(), 0));
+            // The page before ends just above this page's first line. Its top is a screenful up, moved down to the
+            // next whole line once the passages there have been built.
+            double end = _scroller.Offset.Y;
+            MoveTo(Math.Max(end - Step(), 0));
+            Dispatcher.UIThread.Post(
+                () =>
+                {
+                    if (_scroller is null)
+                    {
+                        return;
+                    }
+
+                    double top = _scroller.Offset.Y <= 0 ? 0 : Math.Min(EndOfRow(_scroller.Offset.Y), end);
+                    MoveTo(top);
+                    _pageEnd = (end, top);
+                    ClipToWholeLines();
+                },
+                DispatcherPriority.Loaded);
         }
         else if (_reader.PreviousCommand.CanExecute(null))
         {
@@ -328,6 +387,184 @@ public partial class ReaderView : UserControl
     private void OnScrolled(object? sender, ScrollChangedEventArgs e)
     {
         CountPages();
+        ClipToWholeLines();
+        if (!_moving && e.OffsetDelta.Y != 0)
+        {
+            // A finger or the mouse wheel: settle on a whole line once the scrolling stops.
+            _pageEnd = (double.NaN, double.NaN);
+            _settle.Stop();
+            _settle.Start();
+        }
+    }
+
+    /// <summary>
+    /// Move the list to an offset, as the view's own move (not a finger's).
+    /// </summary>
+    /// <param name="offset">The new offset.</param>
+    private void MoveTo(double offset)
+    {
+        if (_scroller is null)
+        {
+            return;
+        }
+
+        _moving = true;
+        try
+        {
+            _scroller.Offset = new Vector(0, Math.Clamp(offset, 0, MaxOffset()));
+        }
+        finally
+        {
+            _moving = false;
+        }
+
+        ClipToWholeLines();
+    }
+
+    /// <summary>
+    /// After scrolling by hand: put the nearest whole line at the top of the screen.
+    /// </summary>
+    private void SettleOnLine()
+    {
+        if (_scroller is null || _scroller.Offset.Y <= 0 || _scroller.Offset.Y >= MaxOffset() - 1)
+        {
+            return;
+        }
+
+        double offset = _scroller.Offset.Y;
+        double up = StartOfRow(offset);
+        double down = EndOfRow(offset);
+        MoveTo(offset - up <= down - offset ? up : down);
+    }
+
+    /// <summary>
+    /// Cut the text off under the last whole line on screen, so no line shows only its top half.
+    /// </summary>
+    private void ClipToWholeLines()
+    {
+        if (_scroller is null || _scroller.Viewport.Height <= 0)
+        {
+            return;
+        }
+
+        double offset = _scroller.Offset.Y;
+        double bottom = offset + _scroller.Viewport.Height;
+        double cut = StartOfRow(bottom);
+        if (!double.IsNaN(_pageEnd.End) && Math.Abs(_pageEnd.ForOffset - offset) < 0.5)
+        {
+            cut = Math.Min(cut, _pageEnd.End);
+        }
+
+        PassageList.Clip = cut >= bottom - 0.5
+            ? null
+            : new RectangleGeometry(new Rect(0, 0, PassageList.Bounds.Width, Math.Max(0, cut - offset)));
+    }
+
+    /// <summary>
+    /// Where the line (or button, or picture) that a height cuts through begins; the height itself when it cuts
+    /// through none.
+    /// </summary>
+    /// <param name="y">A height in the list, from the top of the section.</param>
+    /// <returns>The top of the row cut through, in the same measure.</returns>
+    private double StartOfRow(double y)
+    {
+        double start = y;
+        foreach ((double top, double bottom) in Rows())
+        {
+            if (top < y - 0.5 && bottom > y + 0.5)
+            {
+                start = Math.Min(start, top);
+            }
+        }
+
+        return start;
+    }
+
+    /// <summary>
+    /// Where the line (or button, or picture) that a height cuts through ends; the height itself when it cuts
+    /// through none.
+    /// </summary>
+    /// <param name="y">A height in the list, from the top of the section.</param>
+    /// <returns>The bottom of the row cut through, in the same measure.</returns>
+    private double EndOfRow(double y)
+    {
+        double end = y;
+        foreach ((double top, double bottom) in Rows())
+        {
+            if (top < y - 0.5 && bottom > y + 0.5)
+            {
+                end = Math.Max(end, bottom);
+            }
+        }
+
+        return end;
+    }
+
+    /// <summary>
+    /// The rows of the passages built so far: every line of text, and every button, as a top and a bottom measured
+    /// from the top of the section. A page may begin or end only between rows.
+    /// </summary>
+    /// <returns>The rows, in no particular order.</returns>
+    internal IEnumerable<(double Top, double Bottom)> Rows()
+    {
+        if (_scroller is null)
+        {
+            yield break;
+        }
+
+        double offset = _scroller.Offset.Y;
+        for (int index = 0; index < PassageList.ItemCount; index++)
+        {
+            if (PassageList.ContainerFromIndex(index) is not Control card || !card.IsEffectivelyVisible)
+            {
+                continue;
+            }
+
+            foreach (Visual part in card.GetVisualDescendants())
+            {
+                if (part is Button button && button.IsEffectivelyVisible && button.Bounds.Height > 0)
+                {
+                    if (Span(button, 0, button.Bounds.Height, offset) is (double, double) row)
+                    {
+                        yield return row;
+                    }
+                }
+                else if (part is TextBlock text && text.IsEffectivelyVisible && text.FindAncestorOfType<Button>() is null)
+                {
+                    // Each line of the text block, from its own top (inside its padding).
+                    double y = text.Padding.Top;
+                    foreach (Avalonia.Media.TextFormatting.TextLine line in text.TextLayout.TextLines)
+                    {
+                        if (Span(text, y, y + line.Height, offset) is (double, double) row)
+                        {
+                            yield return row;
+                        }
+
+                        y += line.Height;
+                    }
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// A stretch of a control, from one height in it to another, measured from the top of the section.
+    /// </summary>
+    /// <param name="part">The control.</param>
+    /// <param name="from">The top, in the control.</param>
+    /// <param name="to">The bottom, in the control.</param>
+    /// <param name="offset">How far the list is scrolled.</param>
+    /// <returns>The stretch, or null when the control is not in the list.</returns>
+    private (double, double)? Span(Visual part, double from, double to, double offset)
+    {
+        // Through TranslatePoint, so a heading shrunk to fit (WordFit) is measured as it shows.
+        if (part.TranslatePoint(new Point(0, from), _scroller!) is Point top
+            && part.TranslatePoint(new Point(0, to), _scroller!) is Point bottom)
+        {
+            return (top.Y + offset, bottom.Y + offset);
+        }
+
+        return null;
     }
 
     /// <summary>
@@ -410,7 +647,8 @@ public partial class ReaderView : UserControl
     private int PageInSection(IReadOnlyList<int> letters, int pages)
     {
         double offset = _scroller!.Offset.Y;
-        if (offset >= MaxOffset() - 1 && offset > 0)
+        // The last page of a section may stop a little short of the end, on a whole line.
+        if (offset >= MaxOffset() - EndSlack && offset > 0)
         {
             return pages;
         }
@@ -436,12 +674,12 @@ public partial class ReaderView : UserControl
     }
 
     /// <summary>
-    /// How far one page turn scrolls: a screenful less <see cref="Overlap"/>.
+    /// How far one page turn scrolls at most: a screenful (the clip then hides the line cut off at the bottom).
     /// </summary>
     /// <returns>The distance, in logical pixels.</returns>
     private double Step()
     {
-        return _scroller is null ? SmallestStep : Math.Max(SmallestStep, _scroller.Viewport.Height - Overlap);
+        return _scroller is null ? SmallestStep : Math.Max(SmallestStep, _scroller.Viewport.Height);
     }
 
     /// <summary>

@@ -1,9 +1,10 @@
 <!--
   READER: a book, a section at a time (a scroll, the 95 Theses, is read in ScrollReaderView instead). Each question
   and answer is a card of its own (PassageCardView, through App.axaml). The previous and next buttons turn a page (a
-  screenful), as an e-reader does, and go on to the next section at the end of one; under the text stands the page
-  of the whole book (ReaderView.axaml.cs, ReaderViewModel.Pages.cs). "Inhoud" opens the contents pane: every
-  section, the open section's passages, and a slider to any page. On a wide window the list of sections also stands
+  screenful of whole lines), as an e-reader does, and go on to the next section at the end of one; under the text
+  stands the page of the whole book (ReaderView.axaml.cs, ReaderViewModel.Pages.cs). Over the text is only a slim
+  running head; its menu button opens the contents pane: the work's title, the PDF where there is one, a slider to
+  any page, every section, and the open section's passages. On a wide window the list of sections also stands
   on the left (style file), so any section is one click away.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
@@ -23,30 +24,19 @@
              AutomationProperties.Name="{x:Static res:Strings.Reader_Sections}" />
   </Border>
   <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
-    <StackPanel Grid.Row="0" Margin="20,0,20,4" Spacing="2">
-      <controls:WordFit>
-        <TextBlock Classes="heading" Text="{Binding Title}" />
-      </controls:WordFit>
-      <controls:WordFit>
-        <TextBlock Classes="title" Text="{Binding Section}" />
-      </controls:WordFit>
-      <WrapPanel Classes="actions" Margin="0,6,0,2">
-        <!-- The contents pane: sections, passages and pages. -->
-        <Button Classes="link" Command="{Binding ToggleContentsCommand}">
-          <Grid Classes="iconText" ColumnDefinitions="Auto,*">
-            <Path Classes="icon" Data="{StaticResource IconCatechism}" />
-            <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Reader_Contents}" />
-          </Grid>
-        </Button>
-        <!-- A book that also exists whole as a PDF (in its own language) offers it here. -->
-        <Button Classes="link" IsVisible="{Binding HasPdf}" Command="{Binding OpenPdfCommand}">
-          <Grid Classes="iconText" ColumnDefinitions="Auto,*">
-            <Path Classes="icon" Data="{StaticResource IconUpdate}" />
-            <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Reader_Pdf}" />
-          </Grid>
-        </Button>
-      </WrapPanel>
-    </StackPanel>
+    <!-- The running head: a menu button and one slim line (work, then section), so the book has the screen. The menu
+         opens the contents pane, which holds the rest (sections, passages, pages, the PDF). -->
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="8,0,16,2">
+      <Button x:Name="MenuButton" Grid.Column="0" Classes="link icon" Command="{Binding ToggleContentsCommand}"
+              AutomationProperties.Name="{x:Static res:Strings.Reader_Contents}"
+              ToolTip.Tip="{x:Static res:Strings.Reader_Contents}">
+        <Path Classes="icon" Data="{StaticResource IconMenu}" />
+      </Button>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0,0,0">
+        <TextBlock Classes="running" Text="{Binding Title}" />
+        <TextBlock Classes="running section" Text="{Binding Section}" />
+      </StackPanel>
+    </Grid>
 
     <!-- Only the cards on screen are built (a virtualising list), so a long chapter opens without a pause. -->
     <ItemsControl x:Name="PassageList" Grid.Row="1" ItemsSource="{Binding Passages}">
@@ -83,13 +73,19 @@
       <Grid RowDefinitions="Auto,Auto,*">
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
           <controls:WordFit>
-            <TextBlock Classes="heading" Text="{x:Static res:Strings.Reader_Contents}" />
+            <TextBlock Classes="heading" Text="{Binding Title}" />
           </controls:WordFit>
           <Button Grid.Column="1" Classes="link" Content="{x:Static res:Strings.Reader_Close}"
-                  Command="{Binding ToggleContentsCommand}" />
+                  Command="{Binding ToggleContentsCommand}" VerticalAlignment="Top" />
         </Grid>
-        <!-- Any page of the book. -->
+        <!-- Any page of the book; and a book that also exists whole as a PDF (in its own language) offers it here. -->
         <StackPanel Grid.Row="1" Spacing="4" Margin="0,8,0,8">
+          <Button Classes="link" IsVisible="{Binding HasPdf}" Command="{Binding OpenPdfCommand}" HorizontalAlignment="Left">
+            <Grid Classes="iconText" ColumnDefinitions="Auto,*">
+              <Path Classes="icon" Data="{StaticResource IconUpdate}" />
+              <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Reader_Pdf}" TextWrapping="Wrap" />
+            </Grid>
+          </Button>
           <Slider Minimum="1" Maximum="{Binding PageCount}" Value="{Binding JumpPage}"
                   SmallChange="1" LargeChange="10" IsSnapToTickEnabled="True" TickFrequency="1"
                   AutomationProperties.Name="{x:Static res:Strings.Reader_Contents}" />
