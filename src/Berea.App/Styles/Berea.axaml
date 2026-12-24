@@ -197,9 +197,10 @@
       <!-- Instellings: a hand-forged key, laid diagonally so it fills its square like the others. -->
       <StreamGeometry x:Key="IconSettings">M22.5,32.5 A7,7 0 1 1 8.5,32.5 A7,7 0 1 1 22.5,32.5 Z M18.0,32.5 A2.5,2.5 0 1 1 13.0,32.5 A2.5,2.5 0 1 1 18.0,32.5 Z M10.6,27.5 L8.4,25.4 M20.5,37.4 L22.6,39.6 M10.6,37.4 L9.2,38.8 M20.5,27.5 L36.7,11.3 M20.8,23.6 L24.4,27.2 M31.1,16.9 L36.7,22.6 L38.8,20.5 L36.7,18.3 L38.5,16.6 L40.6,18.7 L42.4,16.9 L36.7,11.3</StreamGeometry>
       <!--
-        Button icons, in the same woodcut manner, for the actions on cards and screens. Each one is an object a
-        reader of the 1500s would know: a sealed letter to send, a ribbon in a book, facing pages, a printers'
-        pointing hand, a bell to sound, a candle for an idea, and the printing press for a new edition.
+        Button icons, in the same woodcut manner, for the actions on cards and screens. Most are objects a reader of
+        the 1500s would know: a sealed letter to send, a ribbon in a book, facing pages, a bell to sound, a candle
+        for an idea, and the printing press for a new edition. The way back is a plain broad arrow (chosen by the
+        tester, 24 December 2026, over the earlier printers' pointing hand).
       -->
       <!-- Deel: a sealed letter. -->
       <StreamGeometry x:Key="IconShare">M9,13 H39 A1,1 0 0 1 40,14 V34 A1,1 0 0 1 39,35 H9 A1,1 0 0 1 8,34 V14 A1,1 0 0 1 9,13 Z M8,13 L24,26 L40,13 M28,29 A4,4 0 1 1 20,29 A4,4 0 1 1 28,29 Z</StreamGeometry>
@@ -207,8 +208,8 @@
       <StreamGeometry x:Key="IconBookmark">M12,7 H34 A2,2 0 0 1 36,9 V38 A2,2 0 0 1 34,40 H12 A2,2 0 0 1 10,38 V9 A2,2 0 0 1 12,7 Z M14,7 V40 M27,7 V24 L30.5,20.5 L34,24 V7</StreamGeometry>
       <!-- Wys Engels: facing pages, Afrikaans (A) on the left and English (E) on the right. -->
       <StreamGeometry x:Key="IconEnglish">M24,14 C18,10 11,10 6,12 V34 C11,32 18,32 24,36 Z M24,14 C30,10 37,10 42,12 V34 C37,32 30,32 24,36 Z M12,28 L15,19 L18,28 M13.2,25 H16.8 M31,19 H35 M31,19 V28 H35 M31,23.5 H34</StreamGeometry>
-      <!-- Terug: a printers' pointing hand (the "manicule" of 16th-century margins), pointing back. -->
-      <StreamGeometry x:Key="IconBack">M43,19 H35 V33 H43 Z M35,21 C31,19 27,19 24,21 H8 C5.5,21 5.5,25 8,25 H22 M24,25 C21,25 21,28.5 24,28.5 M24,28.5 C21,28.5 21,32 24,32 M24,32 C22,32 22,34.5 25,34.5 H30 C33,34.5 35,32 35,32</StreamGeometry>
+      <!-- Terug: a broad arrow pointing back, its head and shaft drawn as one outline with softened corners. -->
+      <StreamGeometry x:Key="IconBack">M6,24 L18.5,11.5 C20,10 22.3,11 21.9,13 L20.8,19 H40 C41.5,19 42,19.6 42,21 V27 C42,28.4 41.5,29 40,29 H20.8 L21.9,35 C22.3,37 20,38 18.5,36.5 Z</StreamGeometry>
       <!-- Meld 'n probleem aan: a bell. -->
       <StreamGeometry x:Key="IconReport">M15,33 C15,21 17,12 24,12 C31,12 33,21 33,33 Z M11,33 H37 M26.5,37 A2.5,2.5 0 1 1 21.5,37 A2.5,2.5 0 1 1 26.5,37 Z M24,12 V8 M25.5,6.5 A1.5,1.5 0 1 1 22.5,6.5 A1.5,1.5 0 1 1 25.5,6.5 Z</StreamGeometry>
       <!-- Stel iets voor: a candle, light for a new idea. -->
@@ -708,7 +709,7 @@
     <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
   </Style>
   <!-- The way back inside the library: quiet, top left. -->
-  <!-- The way back: the pointing hand, the same on every screen, so no view sets its content. -->
+  <!-- The way back: the arrow, the same on every screen, so no view sets its content. -->
   <Style Selector="Button.back:pointerover /template/ ContentPresenter, Button.back:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />

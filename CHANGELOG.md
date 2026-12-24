@@ -29,6 +29,9 @@ the downloaded update opens Android's installer.
   two omitted words restored from the Latin, listed in the pack's licence). English: Schaff, Creeds of Christendom
   II (1877). A scroll on the shelf (shelf.json), three common questions, and an entry on the Erkennings page.
 
+### Changed
+- 0.4.10: the back button is a broad arrow (IconBack) instead of the printers' pointing hand.
+
 ### Fixed
 - 0.4.9: a book's page began and ended halfway through a line (tester's screenshot). ReaderView.axaml.cs now finds
   every line and button of the passages on screen (Rows), cuts the list off under the last whole line (a clip), starts

@@ -406,7 +406,7 @@ object is one a reader of the 1500s would know):
 | Deel | sealed letter |
 | Boekmerk | ribbon in a closed book |
 | Wys Engels | facing pages, A and E |
-| Terug | printers' pointing hand |
+| Terug | broad arrow (replaced the printers' pointing hand in 0.4.10) |
 | Meld 'n probleem aan, Stel iets voor | bell, candle |
 | Kategismus, Persone (Biblioteek tiles; Boekmerke uses the ribbon) | clasped book, portrait in an oval frame |
 | A common question (Soek), the step-by-step guide | quill question mark |
