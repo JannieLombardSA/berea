@@ -5,13 +5,13 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **23 December 2026, 23:40 (SAST)**, after CI run 38 (commit `020f330`) had built and published 0.4.7-proef.38.
+Last checked: **24 December 2026 (SAST)**, after CI run 39 (commit `4a604d4`) had built and published 0.4.8-proef.39.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.7** (Waterpoort); trial build `0.4.7-proef.38` (versionCode 407038). Before it: `0.4.6-proef.37`, `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
+| Version | **0.4.8** (Waterpoort); trial build `0.4.8-proef.39` (versionCode 408039). Before it: `0.4.7-proef.38`, `0.4.6-proef.37`, `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
 | Android | `berea_p<version>_<proef>.apk` `waterpoort_p<version>_<proef>.apk` from proef 36 (e.g. `waterpoort_p0.4.7_38.apk`; `berea_p…` for proef 34–35, `Berea-trial.apk` before), 29.6 MB, on the `trial` pre-release, signed with the trial key. Since 0.4.7 the app asks Android to install the update it downloaded (REQUEST_INSTALL_PACKAGES, GitHub build only). From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
 | Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 49.2 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
