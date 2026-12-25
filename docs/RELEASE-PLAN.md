@@ -119,6 +119,35 @@ few testers.
 - TalkBack walk-through done, with problems listed
 - testers' reports sorted into "before 1.0" and "later"
 
+## Pipeline: the first version after Waterpoort is public on Google Play
+
+Agreed by Jan on 25 December 2026. Built and released only once the app is publicly available on Google Play,
+not before.
+
+**Afrikaans and English throughout, kept that way by a test.** The aim is that the app can later be offered
+in English as fully as in Afrikaans.
+
+- Every new feed card, day, timeline entry, map card and Persone profile is written in both languages from
+  then on.
+- The existing feed (28 facts, 37 days, 4 timelines, the map card) and the 11 Persone profiles get their
+  English, sourced as the Afrikaans is.
+- A test fails the build when:
+  - `Strings.resx` and `Strings.en.resx` do not have the same entries
+  - any entry in `feed.json` or `persone.json` lacks its English.
+
+**State on 25 December 2026:**
+
+- the two words files match (194 entries each), but nothing checks it
+- the texts in the packs, the privacy policy, the Erkennings page and the update notes are already in both
+  languages
+- the feed and Persone are Afrikaans only.
+
+**Proposed next, waiting for Jan's go:** these would make the app unique in both languages.
+
+1. The original beside the translation: the 1563 German, 1619 Latin and 1523 texts next to the Afrikaans and
+   English, a tapped word showing the original word, and a link to a scan of the old print.
+2. The South African Reformation story (Weergawe 4) brought forward, told from the sources.
+
 ## 0.8–0.9: Beta
 
 **Goal:** nothing new. Finish, polish and check.
