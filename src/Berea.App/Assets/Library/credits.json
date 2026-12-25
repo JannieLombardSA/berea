@@ -4,6 +4,32 @@
   "thanksEn": "",
   "sections": [
     {
+      "headingAf": "Eienaarskap en kopiereg",
+      "headingEn": "Ownership and copyright",
+      "entries": [
+        {
+          "name": "",
+          "af": "Waterpoort se sagteware is deur Jan Louis Lombard ontwerp en ontwikkel. Dit is vrye sagteware onder die GNU General Public License, weergawe 3. Buiten die sagteware en Waterpoort se eie vertalings maak die ontwikkelaar geen aanspraak op eienaarskap van die werke in die program nie.",
+          "en": "Waterpoort's software was designed and developed by Jan Louis Lombard. It is free software under the GNU General Public License, version 3. Apart from the software and Waterpoort's own translations, the developer claims no ownership of the works in the app."
+        },
+        {
+          "name": "",
+          "af": "Die geskrifte in Waterpoort is nie die ontwikkelaar se oorspronklike werk nie. Die belydenisskrifte, die geskrifte van die Hervormers en ander werke word elkeen aan sy skrywer toegeskryf. Waar ’n vertaling gegee word, word die vertaler genoem. Johann Snyman se vertaling van Calvyn bly sy werk en word met sy toestemming gebruik.",
+          "en": "The writings in Waterpoort are not the developer's original work. The confessions, the writings of the Reformers and the other works are each credited to their authors. Where a translation is given, the translator is named. Johann Snyman's translation of Calvin remains his work and is used with his permission."
+        },
+        {
+          "name": "",
+          "af": "Waterpoort gee geen Bybelteks nie, net Skrifverwysings. By elke werk, en op hierdie bladsy, word die bronne, uitgawes en vertalings genoem waaruit gewerk is.",
+          "en": "Waterpoort gives no Bible text, only Scripture references. Each work, and this page, names the sources, editions and translations used."
+        },
+        {
+          "name": "",
+          "af": "Daar word moeite gedoen om niemand se kopiereg te skend nie. Skend enige materiaal in Waterpoort iemand se regte, of word ’n bron nie behoorlik erken nie, kan dit deur die terugvoervorm in die program gemeld word. Die materiaal word dan verwyder of die erkenning word reggestel, of toestemming vir die gebruik daarvan word gevra.",
+          "en": "Care is taken not to infringe anyone's copyright. If any material in Waterpoort infringes someone's rights, or a source is not properly credited, it can be reported through the feedback form in the app. The material will then be removed, the credit corrected, or permission sought for its use."
+        }
+      ]
+    },
+    {
       "headingAf": "Waarom Waterpoort?",
       "headingEn": "Why Waterpoort?",
       "entries": [

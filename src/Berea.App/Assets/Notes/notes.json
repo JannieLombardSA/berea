@@ -2,6 +2,17 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 21,
+      "af": [
+        "Weergawe 0.4.15: ’n afdeling oor eienaarskap en kopiereg op die bladsy Erkennings.",
+        "Die nuwe afdeling stel wie die sagteware en die vertalings besit, dat die geskrifte aan hulle skrywers en vertalers toegeskryf word, en hoe materiaal wat iemand se regte skend, gemeld kan word."
+      ],
+      "en": [
+        "Version 0.4.15: a section on ownership and copyright on the Acknowledgements page.",
+        "The new section states who owns the software and the translations, that the writings are credited to their authors and translators, and how material that infringes someone's rights can be reported."
+      ]
+    },
+    {
       "id": 20,
       "af": [
         "Weergawe 0.4.14: die rak in die Biblioteek is herstel.",

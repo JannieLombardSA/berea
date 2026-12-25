@@ -155,8 +155,8 @@ public sealed class LibraryTests
     }
 
     /// <summary>
-    /// The Erkennings page thanks the contributors and marks the shelf's pictures as AI-generated; the thank-you
-    /// stays hidden until it is written.
+    /// The Erkennings page opens with the statement on ownership and copyright, thanks the contributors and marks
+    /// the shelf's pictures as AI-generated; the thank-you stays hidden until it is written.
     /// </summary>
     [AvaloniaFact]
     public void TheCreditsNameEveryContributor()
@@ -171,6 +171,8 @@ public sealed class LibraryTests
         Assert.Contains(entries, entry => entry.Name == "Jan Louis Lombard");
         Assert.Contains(entries, entry => entry.Text.Contains("Grok", StringComparison.Ordinal) && entry.Text.Contains("KI-gegenereer", StringComparison.Ordinal));
         Assert.False(credits.HasThanks);
+        Assert.Equal("Eienaarskap en kopiereg", credits.Sections[0].Heading);
+        Assert.Contains(credits.Sections[0].Entries, entry => entry.Text.Contains("terugvoervorm", StringComparison.Ordinal));
     }
 
     /// <summary>
