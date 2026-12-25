@@ -1,5 +1,6 @@
-// OX-WAGON: an ox-wagon with its canvas tent travels across the veld: the oxen walk, the wheels turn, a man walks
-// beside them with his whip, dust rises behind, and thorn trees pass by. For cards about journeys by ox-wagon (the
+// OX-WAGON: an ox-wagon with its canvas tent travels across the veld, to the left, the oxen in front pulling it: the
+// oxen walk, the wheels turn, a man walks beside them with his whip, dust rises behind the wagon, and thorn trees pass
+// by from left to right, as the veld seems to move past someone travelling left. For cards about journeys by ox-wagon (the
 // Voortrekkers, ds. Van der Hoff's travels through the Transvaal).
 
 namespace Berea.App.Controls.Scenes;
@@ -31,8 +32,8 @@ internal sealed class OxWagonScene : Scene
         double passed = seconds * Speed;
         for (int tree = 0; tree < 3; tree++)
         {
-            double x = ((tree * 160) - passed) % 480;
-            using (canvas.Move(x < -60 ? x + 480 : x, 0))
+            double x = (((tree * 160) + passed) % 480) - 60;
+            using (canvas.Move(x, 0))
             {
                 canvas.Line("#5A3A1E", 3, 40, 150, 44, 118);
                 canvas.Shape("#7D8B4A", "M14,118 C20,106 66,104 76,116 C60,122 30,122 14,118 Z");
@@ -41,8 +42,8 @@ internal sealed class OxWagonScene : Scene
 
         for (int tuft = 0; tuft < 8; tuft++)
         {
-            double x = ((tuft * 60) - (passed * 1.2)) % 480;
-            using (canvas.Move(x < -20 ? x + 480 : x, 0))
+            double x = (((tuft * 60) + (passed * 1.2)) % 480) - 20;
+            using (canvas.Move(x, 0))
             {
                 canvas.Shape(null, "M0,192 L4,182 M4,192 L6,180 M8,192 L12,184");
             }
@@ -69,7 +70,8 @@ internal sealed class OxWagonScene : Scene
         canvas.Shape("#F7F0DC", "M234,132 C234,92 330,92 330,132 Z");
         canvas.Shape(null, "M258,132 C258,102 262,98 266,97 M282,132 V96 M306,132 C306,102 302,98 298,97");
         canvas.Box("#7A5230", 228, 132, 108, 20);
-        double turn = seconds * Speed / 16 * 180 / Math.PI;
+        // Rolling left, the wheels turn against the clock.
+        double turn = -seconds * Speed / 16 * 180 / Math.PI;
         Wheel(canvas, 250, 160, 13, turn * 1.2);
         Wheel(canvas, 314, 156, 18, turn);
 
