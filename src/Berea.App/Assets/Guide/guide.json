@@ -12,6 +12,11 @@
       "since": 0
     },
     {
+      "icon": "IconFeed",
+      "words": "Guide_Scenes",
+      "since": 23
+    },
+    {
       "icon": "IconLibrary",
       "words": "Guide_Library",
       "since": 0

@@ -198,4 +198,6 @@
   <data name="Guide_Reader_Text" xml:space="preserve"><value>In ’n boek blaai die knoppies onder die bladsy vorentoe of terug. Die blaartjie regs bo maak die inhoud oop: elke afdeling, enige bladsy, en die PDF waar daar een is. ’n Rol rol jy af om verder te lees.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Select_Title" xml:space="preserve"><value>Kies en deel</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Select_Text" xml:space="preserve"><value>Hou jou vinger op ’n sin totdat ’n handjie langs hom verskyn. Tik dan op nog sinne om hulle by te voeg of weg te laat. Onder kan jy net daardie sinne kopieer, as teks deel of as ’n kaart deel, altyd met die bron daarby.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Scenes_Title" xml:space="preserve"><value>Prente</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Scenes_Text" xml:space="preserve"><value>Sommige kaarte het ’n klein prent wat beweeg en by die kaart se feit pas. Verkies jy stil prente, skakel animasies af in Instellings.</value><comment>First-start step-by-step guide.</comment></data>
 </root>

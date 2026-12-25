@@ -1,5 +1,6 @@
 <!--
-  FACT CARD ("Weet jy?"): one short fact in large type, with its source underneath.
+  FACT CARD ("Weet jy?"): one short fact in large type, with its source underneath. Some facts have a small cartoon
+  scene that fits them (Controls/SceneView), between the heading and the fact; the others stay plain pages.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -15,6 +16,7 @@
           <TextBlock Classes="heading" Text="{x:Static res:Strings.Fact_Heading}" />
         </controls:WordFit>
         <Border Classes="rule" />
+        <controls:SceneView Scene="{Binding Fact.Scene}" IsVisible="{Binding Fact.Scene, Converter={x:Static ObjectConverters.IsNotNull}}" />
         <controls:WordFit>
           <TextBlock Classes="title" Text="{Binding Fact.Text}" Margin="0,8,0,0" />
         </controls:WordFit>

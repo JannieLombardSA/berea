@@ -273,7 +273,7 @@ public sealed class SelectionTests
         GuideViewModel steps = Assert.IsType<GuideViewModel>(shell.Guide);
         int count = guide.Steps.Count(step => step.Since == newest);
         Assert.EndsWith(count.ToString(System.Globalization.CultureInfo.InvariantCulture), steps.Position, StringComparison.Ordinal);
-        Assert.Equal(Strings.Guide_Reader_Title, steps.Title);
+        Assert.Equal(Words.Get(guide.Steps.First(step => step.Since == newest).Words + "_Title"), steps.Title);
         for (int step = 1; step <= count; step++)
         {
             ScreenTests.Run(0.3);

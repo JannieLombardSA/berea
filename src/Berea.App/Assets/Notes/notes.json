@@ -2,6 +2,19 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 23,
+      "af": [
+        "Weergawe 0.4.17: klein bewegende prente op sommige Weet jy?-kaarte.",
+        "Die prente pas by die feit op die kaart: ’n drukpers, ’n sinode aan sy tafel, ’n ossewa op die veld en drie skepe in Tafelbaai. Die figure is eenvoudig en sonder gesigte, soos houtsneë uit die tyd. Met animasies af in Instellings staan die prente stil.",
+        "Die gids het ’n nuwe stap oor die prente."
+      ],
+      "en": [
+        "Version 0.4.17: small moving pictures on some Did you know? cards.",
+        "The pictures fit the fact on the card: a printing press, a synod at its table, an ox-wagon on the veld and three ships in Table Bay. The figures are simple and faceless, like woodcuts of the period. With animations off in Settings the pictures stand still.",
+        "The guide has a new step about the pictures."
+      ]
+    },
+    {
       "id": 22,
       "af": [
         "Weergawe 0.4.16: sinne kan gekies word, om net daardie woorde te kopieer of te deel.",

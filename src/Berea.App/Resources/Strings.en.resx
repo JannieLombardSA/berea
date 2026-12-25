@@ -198,4 +198,6 @@
   <data name="Guide_Reader_Text" xml:space="preserve"><value>In a book the buttons under the page turn forward or back. The leaf at the top right opens the contents: every section, any page, and the PDF where there is one. On a scroll you scroll down to read on.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Select_Title" xml:space="preserve"><value>Choose and share</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Select_Text" xml:space="preserve"><value>Hold your finger on a sentence until a small hand appears beside it. Then tap more sentences to add them or leave them out. At the bottom you can copy just those sentences, share them as text or share them as a card, always with their source.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Scenes_Title" xml:space="preserve"><value>Pictures</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Scenes_Text" xml:space="preserve"><value>Some cards have a small moving picture that fits the card’s fact. If you prefer still pictures, switch animations off in Settings.</value><comment>First-start step-by-step guide.</comment></data>
 </root>

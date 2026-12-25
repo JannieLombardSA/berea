@@ -1081,6 +1081,14 @@
 
   <!-- Animations off (system setting, or later the in-app "Animasies" setting): no transitions at all, and
        cards change without sliding. Everything simply appears in its final place. -->
+  <!-- A card's cartoon scene (Controls/SceneView): a thin gilt edge, and still when animations are off. -->
+  <Style Selector="controls|SceneView">
+    <Setter Property="EdgeBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="Margin" Value="0,6,0,2" />
+  </Style>
+  <Style Selector=".reduced-motion controls|SceneView">
+    <Setter Property="IsAnimated" Value="False" />
+  </Style>
   <Style Selector=".reduced-motion :is(Control).reveal">
     <Setter Property="Transitions">
       <Transitions />

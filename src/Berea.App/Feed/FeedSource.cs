@@ -62,7 +62,9 @@ public sealed record TimelineEntrySource(string Year, string Text);
 /// </summary>
 /// <param name="Text">The fact, in Afrikaans.</param>
 /// <param name="Source">Where it comes from.</param>
-public sealed record FactSource(string Text, string Source);
+/// <param name="Scene">The small cartoon at the top of its card (Controls/Scenes), e.g. "drukpers"; none for a plain
+/// card. A scene shows only what the fact's source says.</param>
+public sealed record FactSource(string Text, string Source, string? Scene = null);
 
 /// <summary>
 /// One day in the faith history of the Christian Afrikaner, for the "Op hierdie dag" card. Every entry names its

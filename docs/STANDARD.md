@@ -417,6 +417,13 @@ object is one a reader of the 1500s would know):
 
 Icon-only buttons carry their name for screen readers (`AutomationProperties.Name`) and as a tooltip.
 
+**Card scenes (0.4.17, Jan's choice of 25 Dec 2026).** Some cards carry a small, gentle cartoon that fits their
+words (`Controls/SceneView`, `Controls/Scenes`), to draw people into reading; most cards stay plain pages. The rules:
+figures are faceless and simple, as in the period's woodcuts; nothing is mocked and nothing is slapstick; God and
+Christ are never drawn (Heidelberg Catechism, questions 96 to 98); a scene shows only what its card's source says (so,
+for example, no hammer on the church door for 31 October 1517, where the letter to Albrecht is what is documented).
+Scenes are drawn in code, move only while on screen, and stand still under *Animasies af*.
+
 **Themes.** Every colour is a brush in the style file's `ThemeDictionaries`, once for *Light* (parchment) and once
 for *Dark* ("Leerband by kerslig": an oxblood leather page lit by a candle, cream ink, vermilion rubrics, gilt
 edges; never a plain black screen; Jan's choice of 21 Dec 2026, mix of options A and B), and is used through `DynamicResource`, so *Instellings > Tema* (lig, donker,
