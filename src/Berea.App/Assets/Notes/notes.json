@@ -2,6 +2,17 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 19,
+      "af": [
+        "Weergawe 0.4.13: Regstellings op die skerm.",
+        "Die boeke op die rak raak nie meer die kant van ’n tablet se skerm nie. Op ’n breë, lae skerm word ’n rol smaller geteken sodat daar meer teks tussen die rolle is. In die donker tema is die knoppies van die verselys weer leesbaar. Die terugvoervorm wys nie meer “###” nie, en “Hoe gereeld?” is nou ronde merkies in plaas van ’n aftreklys. Knoppies en opsies verloor nie meer hul laaste letters by Groter nie, en ’n Skrifverwysing breek nie meer oor twee reëls nie."
+      ],
+      "en": [
+        "Version 0.4.13: Display fixes.",
+        "The books on the shelf no longer touch the edge of a tablet's screen. On a wide, low screen a scroll is drawn narrower so more text shows between the rolls. In the dark theme the verse list's buttons can be read again. The feedback form no longer shows \"###\", and \"How often?\" is now round marks instead of a drop-down list. Buttons and options no longer lose their last letters at Groter, and a Bible reference no longer breaks over two lines."
+      ]
+    },
+    {
       "id": 18,
       "af": [
         "Weergawe 0.4.12: Kies watter verse jy deel.",

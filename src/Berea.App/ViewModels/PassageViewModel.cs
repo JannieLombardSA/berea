@@ -27,8 +27,12 @@ public sealed partial class PassageViewModel : ViewModelBase
     /// <summary>"{0} · Engels", prepared once.</summary>
     private static readonly CompositeFormat EnglishFormat = CompositeFormat.Parse(Strings.Scroll_English);
 
-    /// <summary>What separates references on screen.</summary>
-    private const string ReferenceSeparator = "  ·  ";
+    /// <summary>What separates references on screen. The spaces before the dot do not break, so a line never starts
+    /// with a dot.</summary>
+    private const string ReferenceSeparator = "\u00A0\u00A0·  ";
+
+    /// <summary>A space that never breaks a line, between the parts of one reference.</summary>
+    private const char NoBreakSpace = '\u00A0';
 
     /// <summary>Gets or sets a value indicating whether the English source is shown under the Afrikaans.</summary>
     [ObservableProperty]
@@ -70,7 +74,9 @@ public sealed partial class PassageViewModel : ViewModelBase
         Answer = passage.AnswerAf;
         QuestionEn = passage.QuestionEn;
         AnswerEn = passage.AnswerEn;
-        References = string.Join(ReferenceSeparator, passage.ScriptureRefs);
+        // Inside a reference the spaces do not break ("1 Kor. 6:11" stays on one line); the lines break only between
+        // references (display check, 24 December 2026).
+        References = string.Join(ReferenceSeparator, passage.ScriptureRefs.Select(reference => reference.Replace(' ', NoBreakSpace)));
         Note = passage.NoteAf ?? string.Empty;
         ShareText = BuildShareText(passage);
     }

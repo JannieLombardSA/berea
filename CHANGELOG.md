@@ -14,6 +14,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.13: display fixes only (shelf edges on a tablet, scroll on a low window, dark verse picker, feedback form, Groter, references).
 0.4.12: the Athanasian Creed's verses are shared together through a verse picker.
 0.4.11: a shared letter fits its whole passage; Athanasian verses name their creed.
 0.4.10: the three creeds as a scroll next to the Catechism.
@@ -23,6 +24,18 @@ large text sizes.
 the downloaded update opens Android's installer.
 
 - Licensed under the GNU GPL version 3.
+
+### Fixed
+- 0.4.13 (display check of every screen at four window sizes, both themes and three text sizes): on a tablet the
+  shelf's books reached the screen's edge and a short last row stood to the left; the shelves now keep 12 clear of
+  each side and centre every row (WrapPanel.shelf ItemsAlignment). On a wide, low window a scroll's rolls took most
+  of its height; ScrollReaderView.WidthFor draws it no wider than keeps the rolls within 45 % of the height (the book
+  opening uses the same width). The verse picker's buttons took the paper's dark red ink and could hardly be read on
+  the dark theme's card; they take the theme's red. The feedback form's check step showed GitHub's "###" heading
+  marks (FeedbackViewModel.Readable); its "how often" drop-down opened an unstyled grey pop-up over the help text and
+  is now round option marks; the suggestion's example wraps in its box; "issue" reads "melding". Main buttons and
+  options wrap their words instead of losing letters at Groter. An empty update line no longer leaves a gap in
+  Instellings. A Bible reference no longer breaks inside itself (no-break spaces). Tests: DisplayCheckTests.
 
 ### Added
 - 0.4.12: a verse picker for parts of a scroll made of many short verses (shelf.json "shareTogether"; for now the

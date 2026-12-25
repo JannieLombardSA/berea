@@ -43,8 +43,9 @@
             </StackPanel>
             <StackPanel Spacing="6" IsVisible="{Binding IsSuggestion}">
               <TextBlock Classes="body" Text="{x:Static res:Strings.Suggest_Title}" />
+              <!-- Wraps, so the example in the empty box is read whole on a phone instead of being cut off. -->
               <TextBox Classes="field" MaxLength="{x:Static vm:FeedbackViewModel.TitleLength}" Text="{Binding Title}"
-                       PlaceholderText="{x:Static res:Strings.Suggest_TitleHint}" />
+                       TextWrapping="Wrap" PlaceholderText="{x:Static res:Strings.Suggest_TitleHint}" />
               <TextBlock Classes="missing" IsVisible="{Binding IsTitleMissing}" Text="{x:Static res:Strings.Feedback_FieldMissing}" />
             </StackPanel>
 
@@ -58,7 +59,19 @@
 
             <StackPanel Spacing="6" IsVisible="{Binding IsProblem}">
               <TextBlock Classes="body" Text="{x:Static res:Strings.Report_HowOften}" />
-              <ComboBox Classes="choices" ItemsSource="{Binding Frequencies}" SelectedIndex="{Binding FrequencyIndex}" />
+              <!-- Round option marks, like the areas above: the drop-down list this replaced opened as an unstyled grey
+                   pop-up over the help text (tester's screenshot, 24 December 2026). -->
+              <ListBox Classes="choices options" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                       ItemsSource="{Binding Frequencies}" SelectedIndex="{Binding FrequencyIndex}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <RadioButton Classes="mark" IsHitTestVisible="False" Focusable="False"
+                                 IsChecked="{Binding $parent[ListBoxItem].IsSelected}">
+                      <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                    </RadioButton>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
             </StackPanel>
             <StackPanel Spacing="6" IsVisible="{Binding IsSuggestion}">
               <TextBlock Classes="body" Text="{x:Static res:Strings.Suggest_Reason}" />

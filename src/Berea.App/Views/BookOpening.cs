@@ -345,9 +345,10 @@ internal sealed class BookOpening
     {
         if (scroll)
         {
-            // The whole scroll, as wide as the scroll reader draws it (ScrollReaderView.MaxScrollWidth, or the
-            // window if narrower) and with its top where the reader's starts, so the reader takes over seamlessly.
-            double across = Math.Min(room.Width, ScrollReaderView.MaxScrollWidth);
+            // The whole scroll, as wide as the scroll reader draws it in the room under the back button
+            // (ScrollReaderView.WidthFor) and with its top where the reader's starts, so the reader takes over
+            // seamlessly.
+            double across = ScrollReaderView.WidthFor(room.Width, room.Height - ScrollTop - 6);
             double size = across / ScrollWidth;
             return new Pose(((room.Width - across) / 2) - (ScrollLeft * size), ScrollTop, size, size);
         }

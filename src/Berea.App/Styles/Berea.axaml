@@ -841,6 +841,15 @@
   <Style Selector="RadioButton">
     <Setter Property="Padding" Value="8,0,0,0" />
   </Style>
+  <!-- An option's words, and a main button's, wrap onto a second line when they have no room, rather than losing their
+       last letters: at Groter on a narrow phone "Volg die toestel se instelling" and "Lees Sondag 27 in die
+       Biblioteek" were cut off (display check, 24 December 2026). -->
+  <Style Selector="RadioButton /template/ ContentPresenter, Button.primary /template/ ContentPresenter">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="Button.primary /template/ ContentPresenter">
+    <Setter Property="TextAlignment" Value="Center" />
+  </Style>
   <!-- The circle level with the middle of its words. The theme pins the circle's 32-high box to the top of the
        48-high row (a value a style cannot change), so it is moved down by the difference's half. -->
   <Style Selector="RadioButton /template/ Border#RootBorder > Grid > Grid">
@@ -1045,10 +1054,14 @@
     <Setter Property="Foreground" Value="{StaticResource ShelfLabelBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
-  <!-- A shelf: its cells in a row, kept in the middle; a narrow window moves a cell to the next row. -->
+  <!-- A shelf: its cells in a row, kept in the middle; a narrow window moves a cell to the next row. The last row is
+       centred too, and the shelves keep clear of the window's edges, so no book or plank touches the side of a
+       tablet's screen (display check, 24 December 2026). -->
   <Style Selector="WrapPanel.shelf">
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="ItemsAlignment" Value="Center" />
+    <Setter Property="Margin" Value="12,0" />
   </Style>
   <!-- A book or other thing on the shelf: a button with no chrome of its own; the picture is the button. -->
   <Style Selector="Button.book">
@@ -1553,6 +1566,14 @@
     <Setter Property="Background" Value="#1A8E1D17" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
+  </Style>
+  <!-- The verse picker lies on a card of the theme, not on the paper, so its buttons take the theme's red again: the
+       paper's dark red ink could hardly be read on the dark theme's card (display check, 24 December 2026). -->
+  <Style Selector=":is(UserControl).scroll-reader controls|CardFrame.contents :is(Button).link">
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+  </Style>
+  <Style Selector=":is(UserControl).scroll-reader controls|CardFrame.contents :is(Button).link:pointerover /template/ ContentPresenter, :is(UserControl).scroll-reader controls|CardFrame.contents :is(Button).link:pressed /template/ ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
   </Style>
   <!--
     ===== The letter shared from a scroll (Views/LetterView) =====

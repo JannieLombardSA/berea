@@ -4,6 +4,7 @@
 
 using Avalonia.Headless.XUnit;
 using Berea.App.Feed;
+using Berea.App.Resources;
 using Berea.App.Services;
 using Berea.App.ViewModels;
 using Berea.Core.Feedback;
@@ -76,7 +77,7 @@ public sealed class FeedbackFormTests
 
         form.Title = "Twee tale langs mekaar";
         form.NextCommand.Execute(null);
-        Assert.StartsWith("Twee tale langs mekaar\n\n### ", form.Preview, StringComparison.Ordinal);
+        Assert.StartsWith("Twee tale langs mekaar\n\n" + Strings.Suggest_HeadingIdea + ":\n", form.Preview, StringComparison.Ordinal);
         Assert.DoesNotContain("help", form.Preview, StringComparison.OrdinalIgnoreCase);
     }
 

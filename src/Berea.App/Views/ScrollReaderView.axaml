@@ -2,8 +2,8 @@
   SCROLL READER: a work read as an open scroll (the 95 Theses). The scroll fills the page: its top roll and its
   bottom roll with the seal stay where they are, the paper between them stretches to the window's height, and the
   text scrolls on the paper, fading where it meets the rolls. Every passage is on one long page; the heading first.
-  The text is written in ink on the paper in both themes. The scroll is never wider than MaxScrollWidth, so on a
-  wide window it stands in the middle. A part made of many short verses (the Athanasian Creed) has one Deel button,
+  The text is written in ink on the paper in both themes. The scroll is never wider than MaxScrollWidth, nor so wide
+  that its rolls take most of a low window's height (code-behind WidthFor), so on a wide window it stands in the middle. A part made of many short verses (the Athanasian Creed) has one Deel button,
   which opens a picker to choose the verses shared together.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
@@ -15,7 +15,7 @@
              x:Class="Berea.App.Views.ScrollReaderView"
              x:DataType="vm:ReaderViewModel"
              Classes="scroll-reader">
-  <Grid RowDefinitions="Auto,*,Auto" MaxWidth="{x:Static views:ScrollReaderView.MaxScrollWidth}"
+  <Grid x:Name="Scroll" RowDefinitions="Auto,*,Auto" MaxWidth="{x:Static views:ScrollReaderView.MaxScrollWidth}"
         HorizontalAlignment="Stretch" Margin="0,0,0,6">
     <!-- The scroll's three pieces: the rolls keep their shape, the paper between them stretches. The paper reaches
          a little under both rolls, which are drawn over it, so no hairline can show where the pieces meet. -->

@@ -22,6 +22,20 @@ public partial class ScrollReaderView : UserControl
     /// </summary>
     public const double MaxScrollWidth = 720;
 
+    /// <summary>
+    /// The largest part of the scroll's height its two rolls may take. The rolls grow with the scroll's width, so on a
+    /// wide but low window (a tablet on its side, a computer) a full-width scroll left room for little more than one
+    /// passage between them; there the scroll is drawn narrower instead.
+    /// </summary>
+    public const double MaxRollShare = 0.45;
+
+    /// <summary>The scroll is never drawn narrower than this for want of height (unless the window is narrower).</summary>
+    public const double MinScrollWidth = 320;
+
+    /// <summary>The two rolls' height for each pixel of the scroll's width (the pictures are 879 wide, the top roll
+    /// 200 high and the bottom roll with its seal 416).</summary>
+    private const double RollsPerWidth = (200.0 + 416.0) / 879.0;
+
     /// <summary>The reader this view shows, while it is listened to.</summary>
     private ReaderViewModel? _reader;
 
@@ -31,6 +45,30 @@ public partial class ScrollReaderView : UserControl
     public ScrollReaderView()
     {
         InitializeComponent();
+    }
+
+    /// <summary>
+    /// How wide the scroll is drawn in a space of the given size: as wide as the space, but no wider than
+    /// MaxScrollWidth, and no wider than lets the rolls stay within MaxRollShare of the height. The book opening uses
+    /// the same width, so it ends on the scroll as the reader shows it.
+    /// </summary>
+    /// <param name="width">The space's width.</param>
+    /// <param name="height">The space's height.</param>
+    /// <returns>The scroll's width.</returns>
+    public static double WidthFor(double width, double height)
+    {
+        double byHeight = Math.Max(MinScrollWidth, height * MaxRollShare / RollsPerWidth);
+        return Math.Min(Math.Min(width, MaxScrollWidth), byHeight);
+    }
+
+    /// <summary>
+    /// Fit the scroll to the new size (see WidthFor).
+    /// </summary>
+    /// <param name="e">The old and new size.</param>
+    protected override void OnSizeChanged(SizeChangedEventArgs e)
+    {
+        base.OnSizeChanged(e);
+        Scroll.MaxWidth = WidthFor(e.NewSize.Width, e.NewSize.Height - Scroll.Margin.Bottom);
     }
 
     /// <summary>

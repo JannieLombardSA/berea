@@ -5,6 +5,7 @@
 
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using Berea.App.Feed;
 using Berea.App.Resources;
 using Berea.App.Services;
@@ -153,8 +154,12 @@ public sealed partial class FeedbackViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether anything required is still missing (the line by Volgende).</summary>
     public bool ShowMissing => IsAreaMissing || IsTitleMissing || IsTextMissing;
 
-    /// <summary>Gets the message exactly as it will be sent: the title, a blank line, then the text.</summary>
-    public string Preview => Message is null ? string.Empty : Message.Title + "\n\n" + Message.Body;
+    /// <summary>
+    /// Gets the message as it will be sent: the title, a blank line, then the text. The text's headings are written
+    /// for GitHub ("### Waar"); here each is shown as plain words with a colon, its answer on the next line, so the
+    /// check step shows no formatting marks (display check, 24 December 2026).
+    /// </summary>
+    public string Preview => Message is null ? string.Empty : Message.Title + "\n\n" + Readable(Message.Body);
 
     /// <summary>
     /// Go to the check step, if the required boxes are filled in.
@@ -250,6 +255,17 @@ public sealed partial class FeedbackViewModel : ViewModelBase
 
         Section(body, Strings.Feedback_HeadingDevice, DeviceText);
         return new FeedbackMessage(Kind, title, body.ToString().TrimEnd() + "\n", _version);
+    }
+
+    /// <summary>
+    /// The message's text as a person reads it: each "### heading" line, and the blank line after it, becomes
+    /// "heading:" directly above its answer.
+    /// </summary>
+    /// <param name="body">The text as it will be sent.</param>
+    /// <returns>The same words without the heading marks.</returns>
+    internal static string Readable(string body)
+    {
+        return Regex.Replace(body, @"^### (.+)\n\n", "$1:\n", RegexOptions.Multiline);
     }
 
     /// <summary>

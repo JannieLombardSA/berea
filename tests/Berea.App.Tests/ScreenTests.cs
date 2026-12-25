@@ -845,7 +845,7 @@ public sealed class ScreenTests
     /// <param name="width">The window's width in device-independent pixels.</param>
     /// <param name="height">The window's height in device-independent pixels.</param>
     /// <returns>The window.</returns>
-    private static Window Show(ShellViewModel shell, double width, double height)
+    internal static Window Show(ShellViewModel shell, double width, double height)
     {
         Window window = new()
         {
@@ -861,7 +861,7 @@ public sealed class ScreenTests
     /// Let the app run for a while: timers, animations and awaited delays all move on, and frames are drawn.
     /// </summary>
     /// <param name="seconds">How long to run, in seconds of real time.</param>
-    private static void Run(double seconds)
+    internal static void Run(double seconds)
     {
         DateTime until = DateTime.UtcNow.AddSeconds(seconds);
         while (DateTime.UtcNow < until)
@@ -878,7 +878,7 @@ public sealed class ScreenTests
     /// </summary>
     /// <param name="window">The window to draw.</param>
     /// <param name="name">The picture's file name, without extension.</param>
-    private static void Save(Window window, string name)
+    internal static void Save(Window window, string name)
     {
         using WriteableBitmap? frame = window.CaptureRenderedFrame();
         Assert.NotNull(frame);
