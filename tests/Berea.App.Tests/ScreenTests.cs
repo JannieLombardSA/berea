@@ -597,6 +597,11 @@ public sealed class ScreenTests
         previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Run(0.4);
         AssertWholeLines("a page back");
+
+        // The theme and text size are saved in the shared settings file, so they are put back for the other tests
+        // (left at Groter, they made SettingsTests.TextSizeWorksAtOnceAndIsSaved fail when it ran afterwards).
+        shell.Settings.IsTextNormal = true;
+        shell.Settings.IsThemeSystem = true;
     }
 
     /// <summary>
