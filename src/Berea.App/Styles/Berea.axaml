@@ -1054,14 +1054,10 @@
     <Setter Property="Foreground" Value="{StaticResource ShelfLabelBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
-  <!-- A shelf: its cells in a row, kept in the middle; a narrow window moves a cell to the next row. The last row is
-       centred too, and the shelves keep clear of the window's edges, so no book or plank touches the side of a
-       tablet's screen (display check, 24 December 2026). -->
+  <!-- A shelf: its cells in a row, kept in the middle; a narrow window moves a cell to the next row. -->
   <Style Selector="WrapPanel.shelf">
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="Orientation" Value="Horizontal" />
-    <Setter Property="ItemsAlignment" Value="Center" />
-    <Setter Property="Margin" Value="12,0" />
   </Style>
   <!-- A book or other thing on the shelf: a button with no chrome of its own; the picture is the button. -->
   <Style Selector="Button.book">

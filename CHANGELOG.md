@@ -14,6 +14,7 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.14: the shelf restored as it was before 0.4.13.
 0.4.13: display fixes only (shelf edges on a tablet, scroll on a low window, dark verse picker, feedback form, Groter, references).
 0.4.12: the Athanasian Creed's verses are shared together through a verse picker.
 0.4.11: a shared letter fits its whole passage; Athanasian verses name their creed.
@@ -26,6 +27,10 @@ the downloaded update opens Android's installer.
 - Licensed under the GNU GPL version 3.
 
 ### Fixed
+- 0.4.14: the shelf margin and centred last row added in 0.4.13 are removed; on a phone the margin pushed the third
+  book of each row to the next row (owner's screenshot). The shelf is as in 0.4.12. Its design changes only with the
+  owner's say-so; DisplayCheckTests.APhoneShelfHoldsThreeBooksARow guards it. The 0.4.13 note is reworded to state
+  plainly what changed.
 - 0.4.13 (display check of every screen at four window sizes, both themes and three text sizes): on a tablet the
   shelf's books reached the screen's edge and a short last row stood to the left; the shelves now keep 12 clear of
   each side and centre every row (WrapPanel.shelf ItemsAlignment). On a wide, low window a scroll's rolls took most

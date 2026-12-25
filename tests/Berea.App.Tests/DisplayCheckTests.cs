@@ -1,8 +1,8 @@
 // DISPLAY CHECK TESTS: the problems found when every screen was drawn at four window sizes, both themes and the three
-// text sizes before the first beta (24 December 2026). Each test holds one of them fixed: books and planks clear of a
-// tablet's edge, a scroll that leaves room to read on a low window, readable buttons on the dark verse picker, a check
+// text sizes before the first beta (24 December 2026). Each test holds one of them fixed: the phone's shelf as
+// approved, a scroll that leaves room to read on a low window, readable buttons on the dark verse picker, a check
 // step without formatting marks, an example and words that are not cut off, no empty gap in Instellings, Bible
-// references that stay whole, option marks instead of a drop-down list, and long titles that wrap in the reader.
+// references that stay whole, and option marks instead of a drop-down list.
 
 using Avalonia;
 using Avalonia.Controls;
@@ -31,33 +31,23 @@ public sealed class DisplayCheckTests
     private const double PhoneHeight = 892;
 
     /// <summary>
-    /// On an upright tablet the shelf's books keep clear of the screen's right edge, and a shelf's last, shorter row
-    /// stands in the middle like the others.
+    /// The shelf keeps its approved look: on a phone three books stand on a row, as before 0.4.13. A margin added in
+    /// 0.4.13 to keep a tablet's books off the screen's edge pushed a phone's third book to the next row (the owner's
+    /// screenshot, 25 December 2026); the shelf's design is changed only with the owner's say-so.
     /// </summary>
     [AvaloniaFact]
-    public void TheShelvesKeepClearOfATabletsEdge()
+    public void APhoneShelfHoldsThreeBooksARow()
     {
         using ServiceProvider services = Start(out ShellViewModel shell);
-        Window window = ScreenTests.Show(shell, 800, 1280);
+        Window window = ScreenTests.Show(shell, PhoneWidth, PhoneHeight);
         shell.ShowLibraryCommand.Execute(null);
         ScreenTests.Run(0.3);
 
         WrapPanel shelf = window.GetVisualDescendants().OfType<WrapPanel>().First(panel => panel.Classes.Contains("shelf"));
-        List<Button> books = [.. shelf.GetVisualDescendants().OfType<Button>().Where(button => button.Classes.Contains("book"))];
-        Assert.NotEmpty(books);
-        foreach (Button book in books)
-        {
-            Point? right = book.TranslatePoint(new Point(book.Bounds.Width, 0), window);
-            Assert.True(right is { } edge && edge.X <= window.Bounds.Width - 12 + 0.5, "A book reaches the edge of the screen.");
-        }
-
-        // The last row: as much room to its left as to its right.
-        List<Rect> places = [.. books.Select(book => new Rect(book.TranslatePoint(default, shelf)!.Value, book.Bounds.Size))];
-        double lastTop = places.Max(place => place.Y);
-        List<Rect> lastRow = [.. places.Where(place => Math.Abs(place.Y - lastTop) < 1)];
-        double left = lastRow.Min(place => place.X);
-        double rightGap = shelf.Bounds.Width - lastRow.Max(place => place.Right);
-        Assert.InRange(left - rightGap, -1, 1);
+        Assert.Equal(default, shelf.Margin);
+        List<double> tops = [.. shelf.GetVisualDescendants().OfType<Button>().Where(button => button.Classes.Contains("book"))
+            .Select(book => book.TranslatePoint(default, shelf)!.Value.Y)];
+        Assert.Equal(3, tops.Count(top => Math.Abs(top - tops.Min()) < 1));
         window.Close();
     }
 
