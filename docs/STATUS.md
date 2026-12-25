@@ -5,13 +5,13 @@ last column says where to check it again. When something changes, this page chan
 page and memory disagree, this page wins; if this page and the source disagree, the source wins and this page is
 corrected.
 
-Last checked: **25 December 2026 (SAST)**, after CI run 44 (commit `d0f1ae6`) had built and published 0.4.13-proef.44.
+Last checked: **25 December 2026 (SAST)**, after CI run 48 (commit `2daddc7`) had built and published 0.4.16-proef.48.
 
 ## 1. The build people have
 
 | What | Now | Checked against |
 |---|---|---|
-| Version | **0.4.13** (Waterpoort); trial build `0.4.13-proef.44` (versionCode 413044), display fixes only. Before it: `0.4.12-proef.43`, `0.4.11-proef.42`, `0.4.10-proef.41`, `0.4.9-proef.40`, `0.4.8-proef.39`, `0.4.7-proef.38`, `0.4.6-proef.37`, `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
+| Version | **0.4.16** (Waterpoort); trial build `0.4.16-proef.48` (versionCode 416048): long press chooses sentences to copy or share with their source, the book menu as a printer's leaf top right, the guide brought up to date with new steps offered after an update. Before it: `0.4.15-proef.47` (ownership and copyright on Erkennings), `0.4.14-proef.46`, `0.4.13-proef.44`, `0.4.12-proef.43`, `0.4.11-proef.42`, `0.4.10-proef.41`, `0.4.9-proef.40`, `0.4.8-proef.39`, `0.4.7-proef.38`, `0.4.6-proef.37`, `0.4.5-proef.36`, `0.4.4-proef.35`, `0.4.3-proef.34`, `0.4.2-proef.32` (the scroll letter, PR #10), `0.4.2-proef.30` | `Directory.Build.props`; trial `version.json` |
 | Android | `berea_p<version>_<proef>.apk` `waterpoort_p<version>_<proef>.apk` from proef 36 (e.g. `waterpoort_p0.4.7_38.apk`; `berea_p…` for proef 34–35, `Berea-trial.apk` before), 29.6 MB, on the `trial` pre-release, signed with the trial key. Since 0.4.7 the app asks Android to install the update it downloaded (REQUEST_INSTALL_PACKAGES, GitHub build only). From 0.4.4, Laai af hands the APK to Android's DownloadManager (notification bar; tapping it opens the installer); in 0.4.3 and earlier it opened the browser, whose in-app tab never finished the download, so phones on 0.4.3 or older still need the APK fetched by hand once | GitHub release `trial` |
 | Linux | `berea_p<version>_<proef>_linux-x64.tar.gz`, 49.2 MB, installed with `install.sh` into `~/.local/share/Berea`; a newer download's `install.sh` updates it | GitHub release `trial`; `version-linux.json` |
 | Windows | Built only on version tags; not released (planned for 1.1) | `.github/workflows/ci.yml` |
@@ -30,9 +30,9 @@ Last checked: **25 December 2026 (SAST)**, after CI run 44 (commit `d0f1ae6`) ha
 | Layout | Follows the window width (600 rail, 840 two panes, 1200 open book and EN/AF side by side, 1600 larger type), phone and desktop alike | `Styles/Berea.axaml`; test `LayoutFollowsTheWindowWidth` |
 | Themes | Light (parchment) and dark (leather by candlelight), or follow the device | `Styles/Berea.axaml` |
 | Biblioteek | A bookshelf: one book per work (Grok pictures, titles in perspective), bookmarks, Persone and Erkennings on the shelf below; a tapped book opens (lift, cover, title page) into its reader and closes back onto the shelf | `LibraryView.axaml`, `Views/BookOpening.cs`, `Library/CoverGeometry.cs`; tests in `LibraryTests`, `CoverGeometryTests`, screenshots in `ScreenTests` |
-| Other screens | Readers for each work, Soek with 11 common questions, Instellings, stap-vir-stap gids (8 steps), "what changed" pop-up | `Views/`, `Assets/` |
+| Other screens | Readers for each work, Soek with 11 common questions, Instellings, stap-vir-stap gids (10 steps; after an update "Wys my hoe" offers only the new ones), "what changed" pop-up, chosen sentences (long press, quill underline and pointing hand; Kopieer, Deel teks, Deel kaart) | `Views/`, `Assets/` |
 | Start screen (Android) | Ratel Taai Software logo on white | `src/Berea.Android/Resources` |
-| Tests | 109 pass (Core 51, App 58); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.2 commit |
+| Tests | 144 pass (Core 57, App 87); `dotnet format` clean; every project builds without warnings | last local run before the 0.4.16 commit |
 
 ## 3. Content in the app
 
