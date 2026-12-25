@@ -135,6 +135,36 @@ internal sealed class SceneCanvas(DrawingContext context)
     }
 
     /// <summary>
+    /// Draw a Boer or Voortrekker man walking, faceless as every figure is: long trousers, a shirt with its sleeves, a
+    /// belt, boots, and a wide-brimmed leather hat (Jan's description of how they looked). He walks to the left, his boots pointing that way; his legs swing with his
+    /// stride, and his right arm is raised to hold a whip, which the scene draws.
+    /// </summary>
+    /// <param name="x">The middle of the figure.</param>
+    /// <param name="floor">The ground he walks on.</param>
+    /// <param name="stride">How far his legs are swung, from -1 to 1.</param>
+    public void Boer(double x, double floor, double stride)
+    {
+        double hips = floor - 30;
+        foreach (double leg in new[] { stride, -stride })
+        {
+            using (Turn(14 * leg, x, hips))
+            {
+                Shape("#4A4038", $"M{x - 5},{hips} H{x + 5} L{x + 4},{floor - 4} H{x - 4} Z");
+                Oval("#2B1A0C", x - 2, floor - 2, 6, 3, false);
+            }
+        }
+
+        Shape("#EFE6CF", $"M{x - 12},{hips} C{x - 13},{hips - 20} {x - 10},{hips - 30} {x},{hips - 31} C{x + 10},{hips - 30} {x + 13},{hips - 20} {x + 12},{hips} Z");
+        Shape(null, $"M{x - 9},{hips - 26} C{x - 13},{hips - 16} {x - 13},{hips - 10} {x - 10},{hips - 4}");
+        Box("#5A3A1E", x - 12, hips - 4, 24, 4);
+        Line("#EFE6CF", 5, x + 8, hips - 26, x + 15, hips - 40);
+        Oval("#E9C9A0", x + 16, hips - 42, 3.5, 3.5, false);
+        Oval("#E9C9A0", x, hips - 41, 10, 10);
+        Shape("#6B4423", $"M{x - 8},{hips - 47} C{x - 8},{hips - 59} {x + 8},{hips - 59} {x + 8},{hips - 47} Z");
+        Oval("#6B4423", x, hips - 47, 17, 3.5);
+    }
+
+    /// <summary>
     /// Move what is drawn next.
     /// </summary>
     /// <param name="dx">How far right.</param>

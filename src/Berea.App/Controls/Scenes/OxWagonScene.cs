@@ -1,5 +1,5 @@
 // OX-WAGON: an ox-wagon with its canvas tent travels across the veld, to the left, the oxen in front pulling it: the
-// oxen walk, the wheels turn, a man walks beside them with his whip, dust rises behind the wagon, and thorn trees pass
+// oxen walk, the wheels turn, a Boer walks beside them with his whip, dust rises behind the wagon, and thorn trees pass
 // by from left to right, as the veld seems to move past someone travelling left. For cards about journeys by ox-wagon (the
 // Voortrekkers, ds. Van der Hoff's travels through the Transvaal).
 
@@ -75,12 +75,12 @@ internal sealed class OxWagonScene : Scene
         Wheel(canvas, 250, 160, 13, turn * 1.2);
         Wheel(canvas, 314, 156, 18, turn);
 
-        // The man walking beside the oxen with his whip.
-        double step = 1.5 * Sway(seconds, Period / 2);
-        using (canvas.Move(0, step))
+        // The Boer walking beside the oxen in his shirt, long trousers and leather hat, his whip raised.
+        double step = Sway(seconds, Period);
+        using (canvas.Move(0, -1.2 * Math.Abs(step)))
         {
-            canvas.Person(196, 186, "#5A4630", "#3B2410");
-            canvas.Shape(null, "M206,140 C214,104 190,86 160,92");
+            canvas.Boer(196, 188, step);
+            canvas.Shape(null, "M212,114 C218,86 192,72 160,80");
         }
     }
 
