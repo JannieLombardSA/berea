@@ -659,6 +659,28 @@ These are the plan's principles, written as rules for whoever prepares a text.
     example, Louis Tregardt's diary records no services, so no card claims
     one). Quotations are a few words from a public-domain original, in its own
     spelling. Each entry has its source with page numbers.
+12. **Faith first.** The app exists to strengthen faith in Christ through the
+    works themselves, for readers whose faith may be weak as well as strong.
+    History goes in where it shows that faith being lived. Politics and
+    present-day debates stay out, even where a case could be made. The app
+    carries no verdict of its own, and nobody's personal opinion.
+13. **The order of sources** (25 Dec 2026):
+    - first, documents from the time itself (journals, letters, minutes,
+      church acts, the original prints)
+    - then older works close to the events, preferably those that print the
+      documents
+    - later works (for example reference sets such as *Kennis*, 1987) only as a
+      cross-check. Where a later work adds to, softens or changes what the older
+      sources say, the older sources are followed, and the difference is put
+      to Jan before anything goes in.
+    - where sources disagree (for example on a number), the app gives the
+      figure with its source, or leaves it out.
+14. **A text that exists in more than one version names each version's
+    source.** No wording is shown as the only original when it was written
+    down later (for example the Gelofte, recorded in different versions).
+15. **History is told as the sources tell it,** with what is to the people's
+    credit and what is hard, in their own words. Nothing is hidden and
+    nothing is added.
 
 ## 12. Testing
 
