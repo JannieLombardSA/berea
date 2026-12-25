@@ -116,9 +116,18 @@
       </ScrollViewer>
     </Panel>
 
-    <!-- An open page, with the way back above it. -->
+    <!-- An open page, with the way back above it. A book also has its contents menu there, in the top right corner,
+         as the printer's leaf (❧); a scroll has no contents to open. -->
     <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsHome}" Classes.wall="{Binding IsScrollOpen}">
-      <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" />
+      <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+        <Button Grid.Column="0" Classes="back" Command="{Binding BackCommand}" />
+        <Button Grid.Column="2" Classes="link icon book-menu" IsVisible="{Binding HasBookMenu}"
+                Command="{Binding OpenBook.ToggleContentsCommand}"
+                AutomationProperties.Name="{x:Static res:Strings.Reader_Contents}"
+                ToolTip.Tip="{x:Static res:Strings.Reader_Contents}">
+          <Path Classes="icon" Data="{StaticResource IconMenu}" />
+        </Button>
+      </Grid>
       <ContentControl Grid.Row="1" Content="{Binding Page}" />
     </Grid>
 

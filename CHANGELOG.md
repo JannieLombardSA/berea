@@ -14,6 +14,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.16: long press chooses sentences (quill underline, pointing hand) to copy or share with their source; the
+book menu as a printer's leaf in the top right corner; the guide brought up to date, with new steps offered after an
+update.
 0.4.15: an "Eienaarskap en kopiereg" (ownership and copyright) section at the top of the Erkennings page.
 0.4.14: the shelf restored as it was before 0.4.13.
 0.4.13: display fixes only (shelf edges on a tablet, scroll on a low window, dark verse picker, feedback form, Groter, references).

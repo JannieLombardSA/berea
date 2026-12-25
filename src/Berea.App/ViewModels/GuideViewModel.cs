@@ -1,5 +1,6 @@
-// STEP-BY-STEP GUIDE: the short step-by-step guide shown the first time Berea opens, one step at a time: an icon from the app, a title and
-// a sentence or two. It can be skipped at any step, and opened again from Instellings.
+// STEP-BY-STEP GUIDE: the short step-by-step guide shown the first time Waterpoort opens, one step at a time: an icon
+// from the app, a title and a sentence or two. It can be skipped at any step, and opened again from Instellings. After
+// an update the pop-up on what changed offers only the steps that are new since the notes last seen ("Wys my hoe").
 
 using System.Globalization;
 using System.Text;
@@ -32,10 +33,26 @@ public sealed partial class GuideViewModel : ViewModelBase
     /// Start the guide at its first step.
     /// </summary>
     /// <param name="file">The steps.</param>
-    public GuideViewModel(GuideFile file)
+    /// <param name="newerThan">Show only the steps brought by update notes newer than this one; 0 for every step.</param>
+    public GuideViewModel(GuideFile file, int newerThan = 0)
     {
         ArgumentNullException.ThrowIfNull(file);
-        _steps = file.Steps;
+        List<GuideStepSource> newer = [.. file.Steps.Where(step => step.Since > newerThan)];
+
+        // A new installation, or nothing newer: the whole guide rather than an empty one.
+        _steps = newerThan <= 0 || newer.Count == 0 ? file.Steps : newer;
+    }
+
+    /// <summary>
+    /// Whether any step of the guide is newer than an update note, so the pop-up after an update offers them.
+    /// </summary>
+    /// <param name="file">The steps.</param>
+    /// <param name="note">The newest note seen before the update.</param>
+    /// <returns>True when at least one step came after that note.</returns>
+    public static bool HasStepsNewerThan(GuideFile file, int note)
+    {
+        ArgumentNullException.ThrowIfNull(file);
+        return file.Steps.Any(step => step.Since > note);
     }
 
     /// <summary>Raised when the guide is finished or skipped.</summary>

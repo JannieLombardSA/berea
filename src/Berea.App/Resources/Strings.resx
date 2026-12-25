@@ -130,7 +130,7 @@
   <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Text" xml:space="preserve"><value>Elke dag bring nuwe kaarte. Swiep links of regs om te blaai, of druk die knoppies onder die kaart.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Library_Title" xml:space="preserve"><value>Biblioteek</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Library_Text" xml:space="preserve"><value>Kies ’n boek of ’n rol op die rak: die Kategismus, die Dordtse Leerreëls, Calvyn, Burgon, Luther, Zwingli en meer. Ontmoet die Persone, en vind jou boekmerke terug.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Library_Text" xml:space="preserve"><value>Kies ’n boek of ’n rol op die rak: die Kategismus, Die Drie Belydenisse, die Dordtse Leerreëls, Calvyn, Burgon, Luther, Zwingli en die Gelofte. Ontmoet die Persone, vind jou boekmerke terug, en sien by die Erkennings waar alles vandaan kom.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Search_Title" xml:space="preserve"><value>Soek</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Search_Text" xml:space="preserve"><value>Soek in alles, in Afrikaans of in die Engelse bron.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_English_Title" xml:space="preserve"><value>Wys Engels</value><comment>First-start step-by-step guide.</comment></data>
@@ -138,9 +138,9 @@
   <data name="Guide_Bookmark_Title" xml:space="preserve"><value>Boekmerk</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Bookmark_Text" xml:space="preserve"><value>Die lint merk ’n gedeelte. Jou boekmerke bly net op jou toestel.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Share_Title" xml:space="preserve"><value>Deel</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Share_Text" xml:space="preserve"><value>Die verseëlde brief deel ’n kaart as ’n prentjie, net soos dit lyk, op WhatsApp of Facebook.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Share_Text" xml:space="preserve"><value>Die verseëlde brief deel die hele kaart as ’n prentjie, net soos dit lyk, op WhatsApp of Facebook.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Settings_Title" xml:space="preserve"><value>Instellings</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Settings_Text" xml:space="preserve"><value>Hier kies jy die teksgrootte en taal, sien jy nuwe weergawes, en meld jy ’n probleem aan of stel iets voor. Jy kan hierdie stap-vir-stap gids hier weer sien.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Settings_Text" xml:space="preserve"><value>Hier kies jy die taal, die teksgrootte, lig of donker, en of die kaarte beweeg; sien jy nuwe weergawes; meld jy ’n probleem aan of stel iets voor; en deel jy Waterpoort met ander. Hierdie stap-vir-stap gids is ook hier.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Next" xml:space="preserve"><value>Volgende</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Previous" xml:space="preserve"><value>Terug</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Skip" xml:space="preserve"><value>Slaan oor</value><comment>First-start step-by-step guide.</comment></data>
@@ -188,4 +188,14 @@
   <data name="Reader_ChooseVerses" xml:space="preserve"><value>Kies die verse om te deel</value><comment>Verse picker: its heading.</comment></data>
   <data name="Reader_ChooseAll" xml:space="preserve"><value>Almal</value><comment>Verse picker: ticks every verse.</comment></data>
   <data name="Reader_ChooseNone" xml:space="preserve"><value>Geen</value><comment>Verse picker: unticks every verse.</comment></data>
+  <data name="Select_Copy" xml:space="preserve"><value>Kopieer</value><comment>Bar for chosen sentences: copies them with their source.</comment></data>
+  <data name="Select_ShareText" xml:space="preserve"><value>Deel teks</value><comment>Bar for chosen sentences: shares them as words.</comment></data>
+  <data name="Select_ShareCard" xml:space="preserve"><value>Deel kaart</value><comment>Bar for chosen sentences: shares them as a picture.</comment></data>
+  <data name="Select_Close" xml:space="preserve"><value>Kies niks</value><comment>Bar for chosen sentences: lets every sentence go.</comment></data>
+  <data name="Select_Copied" xml:space="preserve"><value>Die woorde is gekopieer, met hulle bron daarby.</value><comment>After Kopieer on the bar for chosen sentences.</comment></data>
+  <data name="Notes_ShowMe" xml:space="preserve"><value>Wys my hoe</value><comment>Button on the pop-up after an update: shows the guide steps for what is new.</comment></data>
+  <data name="Guide_Reader_Title" xml:space="preserve"><value>Lees</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Reader_Text" xml:space="preserve"><value>In ’n boek blaai die knoppies onder die bladsy vorentoe of terug. Die blaartjie regs bo maak die inhoud oop: elke afdeling, enige bladsy, en die PDF waar daar een is. ’n Rol rol jy af om verder te lees.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Select_Title" xml:space="preserve"><value>Kies en deel</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Select_Text" xml:space="preserve"><value>Hou jou vinger op ’n sin totdat ’n handjie langs hom verskyn. Tik dan op nog sinne om hulle by te voeg of weg te laat. Onder kan jy net daardie sinne kopieer, as teks deel of as ’n kaart deel, altyd met die bron daarby.</value><comment>First-start step-by-step guide.</comment></data>
 </root>

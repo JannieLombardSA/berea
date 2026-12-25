@@ -3,7 +3,7 @@
   and answer is a card of its own (PassageCardView, through App.axaml). The previous and next buttons turn a page (a
   screenful of whole lines), as an e-reader does, and go on to the next section at the end of one; under the text
   stands the page of the whole book (ReaderView.axaml.cs, ReaderViewModel.Pages.cs). Over the text is only a slim
-  running head; its menu button opens the contents pane: the work's title, the PDF where there is one, a slider to
+  running head; the menu in the top right corner (the printer's leaf, in Views/LibraryView) opens the contents pane: the work's title, the PDF where there is one, a slider to
   any page, every section, and the open section's passages. On a wide window the list of sections also stands
   on the left (style file), so any section is one click away.
 -->
@@ -24,19 +24,13 @@
              AutomationProperties.Name="{x:Static res:Strings.Reader_Sections}" />
   </Border>
   <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
-    <!-- The running head: a menu button and one slim line (work, then section), so the book has the screen. The menu
-         opens the contents pane, which holds the rest (sections, passages, pages, the PDF). -->
-    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="8,0,16,2">
-      <Button x:Name="MenuButton" Grid.Column="0" Classes="link icon" Command="{Binding ToggleContentsCommand}"
-              AutomationProperties.Name="{x:Static res:Strings.Reader_Contents}"
-              ToolTip.Tip="{x:Static res:Strings.Reader_Contents}">
-        <Path Classes="icon" Data="{StaticResource IconMenu}" />
-      </Button>
-      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0,0,0">
-        <TextBlock Classes="running" Text="{Binding Title}" />
-        <TextBlock Classes="running section" Text="{Binding Section}" />
-      </StackPanel>
-    </Grid>
+    <!-- The running head: one slim line for the work and one for the section, across the whole width, so the book
+         has the screen. The contents menu (the printer's leaf) stands in the top right corner, beside the way back
+         (Views/LibraryView); it opens the contents pane, which holds the rest (sections, passages, pages, the PDF). -->
+    <StackPanel Grid.Row="0" Margin="20,0,16,4">
+      <TextBlock Classes="running" Text="{Binding Title}" />
+      <TextBlock Classes="running section" Text="{Binding Section}" />
+    </StackPanel>
 
     <!-- Only the cards on screen are built (a virtualising list), so a long chapter opens without a pause. -->
     <ItemsControl x:Name="PassageList" Grid.Row="1" ItemsSource="{Binding Passages}">

@@ -18,7 +18,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
 {
     /// <summary>Gets or sets the page open inside the library; null for the library's own home page.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsHome), nameof(IsScrollOpen))]
+    [NotifyPropertyChangedFor(nameof(IsHome), nameof(IsScrollOpen), nameof(OpenBook), nameof(HasBookMenu))]
     private ViewModelBase? _page;
 
     /// <summary>Gets or sets the book whose opening or closing the view is playing; null when none is.</summary>
@@ -112,6 +112,24 @@ public sealed partial class LibraryViewModel : ViewModelBase
 
     /// <summary>Gets a value indicating whether the open page is a scroll, which stands against the shelf's wall.</summary>
     public bool IsScrollOpen => Page is ReaderViewModel { IsScroll: true };
+
+    /// <summary>
+    /// Gets the book being read, when the open page is a book (not a scroll): its contents menu stands at the top
+    /// right, on the same row as the way back (Views/LibraryView).
+    /// </summary>
+    public ReaderViewModel? OpenBook => Page is ReaderViewModel { IsScroll: false } reader ? reader : null;
+
+    /// <summary>Gets a value indicating whether a book is open, so its menu shows.</summary>
+    public bool HasBookMenu => OpenBook is not null;
+
+    /// <summary>
+    /// Another page opened: words chosen on the one left are let go, so the bar for them does not stay behind.
+    /// </summary>
+    /// <param name="value">The new page.</param>
+    partial void OnPageChanged(ViewModelBase? value)
+    {
+        TextSelection.Current?.Clear();
+    }
 
     /// <summary>
     /// Open the reader at a Sondag.

@@ -138,7 +138,7 @@ public class ShareButton : Button
         base.OnClick();
         if (WordsOnly)
         {
-            await ShareWordsAsync(ShareText ?? string.Empty).ConfigureAwait(true);
+            await ShareWordsAsync(this, ShareText ?? string.Empty).ConfigureAwait(true);
             return;
         }
 
@@ -151,19 +151,19 @@ public class ShareButton : Button
         try
         {
             IsEnabled = false;
-            using RenderTargetBitmap? picture = Letter is { } letter ? DrawLetter(letter) : Capture(target!);
+            using RenderTargetBitmap? picture = Letter is { } letter ? DrawLetter(this, letter) : Capture(target!);
             if (picture is null)
             {
-                ShowMessage(Strings.Share_Failed);
+                ShowMessage(this, Strings.Share_Failed);
                 return;
             }
 
-            await ShareAsync(picture, Letter?.Caption ?? ShareText ?? string.Empty).ConfigureAwait(true);
+            await SharePictureAsync(this, picture, Letter?.Caption ?? ShareText ?? string.Empty).ConfigureAwait(true);
         }
         catch (IOException)
         {
             // The picture could not be written (for example a full phone): nothing is shared, and nothing breaks.
-            ShowMessage(Strings.Share_Failed);
+            ShowMessage(this, Strings.Share_Failed);
         }
         finally
         {
@@ -172,22 +172,37 @@ public class ShareButton : Button
     }
 
     /// <summary>
-    /// Share words alone: the share menu where there is one, otherwise the clipboard.
+    /// Share words alone: the share menu where there is one, otherwise the clipboard. Also used by the bar for chosen
+    /// sentences (Views/ShellView).
     /// </summary>
+    /// <param name="anchor">The control that asked, under which a message shows.</param>
     /// <param name="text">The words.</param>
     /// <returns>A task that finishes when the words are shared or copied.</returns>
-    private async Task ShareWordsAsync(string text)
+    internal static async Task ShareWordsAsync(Control anchor, string text)
     {
         if (Service is not null && await Service.ShareTextAsync(text).ConfigureAwait(true))
         {
             return;
         }
 
-        IClipboard? clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+        await CopyWordsAsync(anchor, text, Strings.Share_CopiedWords).ConfigureAwait(true);
+    }
+
+    /// <summary>
+    /// Copy words to the clipboard and say so under the control that asked.
+    /// </summary>
+    /// <param name="anchor">The control that asked.</param>
+    /// <param name="text">The words.</param>
+    /// <param name="message">What to say once they are copied.</param>
+    /// <returns>A task that finishes when the words are copied.</returns>
+    internal static async Task CopyWordsAsync(Control anchor, string text, string message)
+    {
+        ArgumentNullException.ThrowIfNull(anchor);
+        IClipboard? clipboard = TopLevel.GetTopLevel(anchor)?.Clipboard;
         if (clipboard is not null)
         {
             await clipboard.SetTextAsync(text).ConfigureAwait(true);
-            ShowMessage(Strings.Share_CopiedWords);
+            ShowMessage(anchor, message);
         }
     }
 
@@ -211,11 +226,14 @@ public class ShareButton : Button
     /// <summary>
     /// Write the picture to a PNG file and hand it to the share service, or copy it to the clipboard.
     /// </summary>
+    /// <param name="anchor">The control that asked, under which a message shows.</param>
     /// <param name="picture">The picture.</param>
     /// <param name="text">The text that goes with it.</param>
     /// <returns>A task that finishes when the picture has been handed over.</returns>
-    private async Task ShareAsync(RenderTargetBitmap picture, string text)
+    internal static async Task SharePictureAsync(Control anchor, RenderTargetBitmap picture, string text)
     {
+        ArgumentNullException.ThrowIfNull(anchor);
+        ArgumentNullException.ThrowIfNull(picture);
         if (Service is not null)
         {
             Directory.CreateDirectory(Service.PictureFolder);
@@ -227,11 +245,11 @@ public class ShareButton : Button
             }
         }
 
-        IClipboard? clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+        IClipboard? clipboard = TopLevel.GetTopLevel(anchor)?.Clipboard;
         if (clipboard is not null)
         {
             await clipboard.SetBitmapAsync(picture).ConfigureAwait(true);
-            ShowMessage(Strings.Share_Copied);
+            ShowMessage(anchor, Strings.Share_Copied);
         }
     }
 
@@ -239,29 +257,54 @@ public class ShareButton : Button
     /// Draw a letter. A control has its styles only while it is in a window, so the letter is put in the window's
     /// overlay for the moment it takes to draw it, beyond the window's edge where nobody sees it.
     /// </summary>
+    /// <param name="anchor">A control in the window to draw in.</param>
     /// <param name="letter">The letter.</param>
     /// <returns>The picture; null if the window has no overlay to draw it in.</returns>
-    private RenderTargetBitmap? DrawLetter(LetterViewModel letter)
+    internal static RenderTargetBitmap? DrawLetter(Visual anchor, LetterViewModel letter) =>
+        DrawAside(anchor, new LetterView { DataContext = letter }, FitLetter);
+
+    /// <summary>
+    /// Draw a view that is never on screen (a letter, a card of chosen words): it is put in the window's overlay, where
+    /// it has its styles, for the moment it takes to draw it, beyond the window's edge where nobody sees it.
+    /// </summary>
+    /// <param name="anchor">A control in the window to draw in.</param>
+    /// <param name="view">The view.</param>
+    /// <param name="fit">Lays the view out at the size it is drawn.</param>
+    /// <returns>The picture; null if the window has no overlay to draw it in.</returns>
+    internal static RenderTargetBitmap? DrawAside(Visual anchor, Control view, Action<Control> fit)
     {
-        OverlayLayer? overlay = OverlayLayer.GetOverlayLayer(this);
+        ArgumentNullException.ThrowIfNull(fit);
+        OverlayLayer? overlay = OverlayLayer.GetOverlayLayer(anchor);
         if (overlay is null)
         {
             return null;
         }
 
-        LetterView view = new() { DataContext = letter };
         Canvas.SetLeft(view, -OffScreen);
         overlay.Children.Add(view);
         try
         {
             overlay.UpdateLayout();
-            FitLetter(view);
+            fit(view);
             return Draw(view);
         }
         finally
         {
             overlay.Children.Remove(view);
         }
+    }
+
+    /// <summary>
+    /// Lay a view out at a fixed width and whatever height its text needs.
+    /// </summary>
+    /// <param name="view">The view, already in the window's overlay.</param>
+    /// <param name="width">The width, in logical pixels.</param>
+    internal static void FitWidth(Control view, double width)
+    {
+        ArgumentNullException.ThrowIfNull(view);
+        view.Width = width;
+        view.Measure(new Size(width, double.PositiveInfinity));
+        view.Arrange(new Rect(new Point(Canvas.GetLeft(view), 0), view.DesiredSize));
     }
 
     /// <summary>
@@ -351,12 +394,13 @@ public class ShareButton : Button
     }
 
     /// <summary>
-    /// Show a short message under the button, for example that the picture was copied.
+    /// Show a short message under a control, for example that the picture was copied.
     /// </summary>
+    /// <param name="anchor">The control.</param>
     /// <param name="message">The message.</param>
-    private void ShowMessage(string message)
+    internal static void ShowMessage(Control anchor, string message)
     {
         Flyout flyout = new() { Content = new TextBlock { Text = message, Classes = { "body" } } };
-        flyout.ShowAt(this);
+        flyout.ShowAt(anchor);
     }
 }

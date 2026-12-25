@@ -67,6 +67,12 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <summary>The "what changed" notes, shown once after an update.</summary>
     private readonly ReleaseNotes _notes;
 
+    /// <summary>The guide's steps.</summary>
+    private readonly GuideFile _guideFile;
+
+    /// <summary>Where the settings are kept, to remember that the guide was seen.</summary>
+    private readonly SettingsStore _store;
+
     /// <summary>
     /// Create the shell with its screens.
     /// </summary>
@@ -102,7 +108,14 @@ public sealed partial class ShellViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(motion);
         ArgumentNullException.ThrowIfNull(cutout);
         ArgumentNullException.ThrowIfNull(notes);
+        ArgumentNullException.ThrowIfNull(guide);
         _notes = notes;
+        _guideFile = guide;
+        _store = store;
+
+        // One choice of sentences for the whole app; the text controls find it here (Controls/InitialTextBlock).
+        Selection = new TextSelection();
+        TextSelection.Current = Selection;
 
         Feed = feed;
         Library = library;
@@ -116,22 +129,11 @@ public sealed partial class ShellViewModel : ViewModelBase
         feed.ReaderRequested += (_, section) => ShowInLibrary(() => library.OpenReaderAt(section));
         feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));
         feed.PersonRequested += (_, id) => ShowInLibrary(() => library.OpenPerson(id));
-        // The guide shows by itself the first time Berea opens, and again whenever Instellings asks for it.
-        void OpenGuide()
-        {
-            GuideViewModel steps = new(guide);
-            steps.Closed += (_, _) =>
-            {
-                store.Save(store.Load() with { GuideSeen = true });
-                Guide = null;
-            };
-            Guide = steps;
-        }
-
-        settings.GuideRequested += (_, _) => OpenGuide();
+        // The guide shows by itself the first time Waterpoort opens, and again whenever Instellings asks for it.
+        settings.GuideRequested += (_, _) => OpenGuide(0);
         if (!store.Load().GuideSeen)
         {
-            OpenGuide();
+            OpenGuide(0);
         }
 
         settings.FeedbackRequested += (_, kind) =>
@@ -155,6 +157,9 @@ public sealed partial class ShellViewModel : ViewModelBase
 
     /// <summary>Gets the card feed.</summary>
     public FeedViewModel Feed { get; }
+
+    /// <summary>Gets the sentences chosen with a long press, which the bar at the foot of the screen copies or shares.</summary>
+    public TextSelection Selection { get; }
 
     /// <summary>Gets the Biblioteek.</summary>
     public LibraryViewModel Library { get; }
@@ -208,9 +213,16 @@ public sealed partial class ShellViewModel : ViewModelBase
     public async Task StartAsync()
     {
         // First what changed in the version just installed, if it is new to this person.
+        // Where the update brought something the guide shows, the pop-up offers just those steps ("Wys my hoe").
         if (_notes.TakeUnseen() is { } changes)
         {
-            ShowNotice(changes, null, Strings.Notice_Ok, null, Strings.Notes_Title);
+            bool newSteps = GuideViewModel.HasStepsNewerThan(_guideFile, changes.SeenBefore);
+            ShowNotice(
+                changes.Text,
+                newSteps ? Strings.Notes_ShowMe : null,
+                Strings.Notice_Ok,
+                newSteps ? () => OpenGuide(changes.SeenBefore) : null,
+                Strings.Notes_Title);
         }
 
         // The copy from Google Play looks for nothing: Play keeps it up to date.
@@ -253,7 +265,11 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <returns>True when Berea went back; false when the phone may do its own back (leave the app).</returns>
     public bool GoBack()
     {
-        if (Guide is not null)
+        if (Selection.HasSelection)
+        {
+            Selection.Clear();
+        }
+        else if (Guide is not null)
         {
             Guide.SkipCommand.Execute(null);
         }
@@ -287,6 +303,30 @@ public sealed partial class ShellViewModel : ViewModelBase
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Open the guide: every step, or after an update only the steps newer than the notes seen before it.
+    /// </summary>
+    /// <param name="newerThan">The newest note seen before the update; 0 for the whole guide.</param>
+    private void OpenGuide(int newerThan)
+    {
+        GuideViewModel steps = new(_guideFile, newerThan);
+        steps.Closed += (_, _) =>
+        {
+            _store.Save(_store.Load() with { GuideSeen = true });
+            Guide = null;
+        };
+        Guide = steps;
+    }
+
+    /// <summary>
+    /// Another screen opened: words chosen on the one left are let go.
+    /// </summary>
+    /// <param name="value">The new screen.</param>
+    partial void OnCurrentPageChanged(ViewModelBase value)
+    {
+        Selection.Clear();
     }
 
     /// <summary>

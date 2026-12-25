@@ -404,6 +404,9 @@ object is one a reader of the 1500s would know):
 |---|---|
 | Stroom, Biblioteek, Soek, Instellings (menu) | scroll, book on a lectern, reading glass, key |
 | Deel | sealed letter |
+| Inhoud (a book's contents menu, top right) | printer's leaf, ❧ (replaced three bars in 0.4.16) |
+| A chosen sentence (in the margin) | pointing hand (manicule), with a quill underline |
+| Kopieer, Deel teks, Deel kaart (chosen sentences) | two written pages, quill, sealed letter |
 | Boekmerk | ribbon in a closed book |
 | Wys Engels | facing pages, A and E |
 | Terug | broad arrow (replaced the printers' pointing hand in 0.4.10) |
@@ -445,11 +448,20 @@ card.
 
 **Start-up:**
 
-- **The first time,** a short step-by-step guide (`Assets/Guide/guide.json`) shows the menu icons, swiping,
-  Wys Engels, Boekmerk, Deel and Instellings. It can be skipped and opened again from Instellings.
+- **The first time,** a short step-by-step guide (`Assets/Guide/guide.json`) shows everything: the menu icons,
+  swiping, reading, Wys Engels, Boekmerk, Deel, choosing sentences and Instellings. It can be skipped and opened
+  again from Instellings.
 - **After an update,** a pop-up shows *Wat het verander of bygekom* (`Assets/Notes/notes.json`, one numbered
-  note per build, Afrikaans and English), once. A new installation gets the guide instead. Pop-ups wait their
+  note per build, Afrikaans and English), once, in neutral words that state what changed and why, never
+  addressed to the reader (Jan, 25 Dec 2026). A new installation gets the guide instead. Pop-ups wait their
   turn, one at a time, so a notice never replaces another unseen.
+- **The guide is kept up to date with every release (Jan, 25 Dec 2026).** Every feature people can see gets a
+  guide step in the same release, and a step whose words no longer match the app is corrected in that release.
+  Each step carries `since`: the number of the update note that brought it. After an update the pop-up offers
+  *Wys my hoe*, which shows only the steps newer than the notes already seen; with no new steps there is no
+  button. A test (`SelectionTests.EveryGuideStepIsComplete`) checks each step's icon, its words in both
+  languages and that its `since` names an existing note; whether a feature was left out of the guide is checked
+  by hand before each release.
 - **Every time,** Berea checks for a new version. A new version shows a pop-up whose *Kyk* opens Instellings
   with the update card in the middle of the screen (a waiting request, `IsUpdateCardWanted`, which the settings
   view answers once laid out). A failed check is tried twice more (after 3 and 8 seconds), because just after

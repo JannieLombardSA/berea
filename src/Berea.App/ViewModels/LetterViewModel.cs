@@ -19,6 +19,12 @@ public sealed class LetterViewModel : ViewModelBase
     /// <summary>The shortest text, in characters, that is written smallest; the page then grows with it.</summary>
     private const int LongLength = 300;
 
+    /// <summary>The work's title, kept for a letter with other words (WithText).</summary>
+    private readonly string _workTitle;
+
+    /// <summary>The work's place, date and name, kept for a letter with other words (WithText).</summary>
+    private readonly LetterSource? _look;
+
     /// <summary>
     /// Prepare a letter.
     /// </summary>
@@ -29,6 +35,8 @@ public sealed class LetterViewModel : ViewModelBase
     public LetterViewModel(string workTitle, string label, string text, LetterSource? look)
     {
         ArgumentNullException.ThrowIfNull(text);
+        _workTitle = workTitle;
+        _look = look;
         Label = label;
         Text = text;
         PlaceAndDate = look?.PlaceAndDate ?? string.Empty;
@@ -59,4 +67,11 @@ public sealed class LetterViewModel : ViewModelBase
 
     /// <summary>Gets a value indicating whether the text is written smallest.</summary>
     public bool IsLong => Text.Length >= LongLength;
+
+    /// <summary>
+    /// The same letter with other words: the sentences chosen from this passage (TextSelection), shared as a letter.
+    /// </summary>
+    /// <param name="text">The words.</param>
+    /// <returns>A letter with this one's label, place, date and source, and the given words.</returns>
+    public LetterViewModel WithText(string text) => new(_workTitle, Label, text, _look);
 }

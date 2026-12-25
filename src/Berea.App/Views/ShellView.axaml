@@ -37,6 +37,50 @@
         </LayoutTransformControl>
       </LayoutTransformControl>
 
+      <!-- The bar for chosen sentences (ViewModels/TextSelection): where they come from, a way to let them all go, and
+           three ways to pass them on, always with their source: copy, share as words, share as a card. It rises over
+           the foot of the page while anything is chosen (a long press on a sentence) and goes when nothing is. Its
+           buttons work in the code-behind, as only a view can reach the clipboard and draw a card. -->
+      <LayoutTransformControl Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom"
+                              IsVisible="{Binding Selection.HasSelection}">
+        <LayoutTransformControl.LayoutTransform>
+          <ScaleTransform ScaleX="{Binding Settings.TextScale}" ScaleY="{Binding Settings.TextScale}" />
+        </LayoutTransformControl.LayoutTransform>
+      <Border x:Name="SelectionBar" Classes="selection-bar">
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+          <TextBlock Grid.Column="0" Classes="label selection-source" Text="{Binding Selection.Source}" />
+          <Button Grid.Column="1" Classes="link icon selection-close" Command="{Binding Selection.ClearCommand}"
+                  AutomationProperties.Name="{x:Static res:Strings.Select_Close}"
+                  ToolTip.Tip="{x:Static res:Strings.Select_Close}">
+            <Path Classes="icon" Data="{StaticResource IconClose}" />
+          </Button>
+          <UniformGrid Grid.Row="1" Grid.ColumnSpan="2" Columns="3">
+            <Button x:Name="CopyChosen" Classes="selection" Click="OnCopyChosenAsync"
+                    AutomationProperties.Name="{x:Static res:Strings.Select_Copy}">
+              <StackPanel>
+                <Path Classes="icon" Data="{StaticResource IconCopy}" />
+                <TextBlock Classes="selection-word" Text="{x:Static res:Strings.Select_Copy}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="ShareChosenText" Classes="selection" Click="OnShareChosenTextAsync"
+                    AutomationProperties.Name="{x:Static res:Strings.Select_ShareText}">
+              <StackPanel>
+                <Path Classes="icon" Data="{StaticResource IconQuill}" />
+                <TextBlock Classes="selection-word" Text="{x:Static res:Strings.Select_ShareText}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="ShareChosenCard" Classes="selection" Click="OnShareChosenCardAsync"
+                    AutomationProperties.Name="{x:Static res:Strings.Select_ShareCard}">
+              <StackPanel>
+                <Path Classes="icon" Data="{StaticResource IconShare}" />
+                <TextBlock Classes="selection-word" Text="{x:Static res:Strings.Select_ShareCard}" />
+              </StackPanel>
+            </Button>
+          </UniformGrid>
+        </Grid>
+      </Border>
+      </LayoutTransformControl>
+
       <!-- The navigation: at the bottom on a phone, within thumb reach; a rail on the left when wider (style file). -->
       <Border Classes="nav">
         <UniformGrid Classes="nav">

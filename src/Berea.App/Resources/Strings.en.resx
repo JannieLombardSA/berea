@@ -130,7 +130,7 @@
   <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Text" xml:space="preserve"><value>Every day brings new cards. Swipe left or right to turn them, or press the buttons under the card.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Library_Title" xml:space="preserve"><value>Biblioteek (library)</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Library_Text" xml:space="preserve"><value>Choose a book or a scroll on the shelf: the Catechism, the Canons of Dort, Calvin, Burgon, Luther, Zwingli and more. Meet the people, and find your bookmarks again.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Library_Text" xml:space="preserve"><value>Choose a book or a scroll on the shelf: the Catechism, the Three Creeds, the Canons of Dort, Calvin, Burgon, Luther, Zwingli and the Gelofte. Meet the people, find your bookmarks again, and see in the Acknowledgements where everything comes from.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Search_Title" xml:space="preserve"><value>Search</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Search_Text" xml:space="preserve"><value>Search everything, in Afrikaans or in the English source.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_English_Title" xml:space="preserve"><value>Show English</value><comment>First-start step-by-step guide.</comment></data>
@@ -138,9 +138,9 @@
   <data name="Guide_Bookmark_Title" xml:space="preserve"><value>Bookmark</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Bookmark_Text" xml:space="preserve"><value>The ribbon marks a passage. Your bookmarks stay on your device only.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Share_Title" xml:space="preserve"><value>Share</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Share_Text" xml:space="preserve"><value>The sealed letter shares a card as a picture, just as it looks, on WhatsApp or Facebook.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Share_Text" xml:space="preserve"><value>The sealed letter shares the whole card as a picture, just as it looks, on WhatsApp or Facebook.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Settings_Title" xml:space="preserve"><value>Settings</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Settings_Text" xml:space="preserve"><value>Here you choose the text size and language, see new versions, and report a problem or suggest something. You can see this step-by-step guide again here.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Settings_Text" xml:space="preserve"><value>Here you choose the language, the text size, light or dark, and whether the cards move; see new versions; report a problem or suggest something; and share Waterpoort with others. This step-by-step guide is here too.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Next" xml:space="preserve"><value>Next</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Previous" xml:space="preserve"><value>Back</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Skip" xml:space="preserve"><value>Skip</value><comment>First-start step-by-step guide.</comment></data>
@@ -188,4 +188,14 @@
   <data name="Reader_ChooseVerses" xml:space="preserve"><value>Choose the verses to share</value><comment>Verse picker: its heading.</comment></data>
   <data name="Reader_ChooseAll" xml:space="preserve"><value>All</value><comment>Verse picker: ticks every verse.</comment></data>
   <data name="Reader_ChooseNone" xml:space="preserve"><value>None</value><comment>Verse picker: unticks every verse.</comment></data>
+  <data name="Select_Copy" xml:space="preserve"><value>Copy</value><comment>Bar for chosen sentences: copies them with their source.</comment></data>
+  <data name="Select_ShareText" xml:space="preserve"><value>Share text</value><comment>Bar for chosen sentences: shares them as words.</comment></data>
+  <data name="Select_ShareCard" xml:space="preserve"><value>Share card</value><comment>Bar for chosen sentences: shares them as a picture.</comment></data>
+  <data name="Select_Close" xml:space="preserve"><value>Clear choice</value><comment>Bar for chosen sentences: lets every sentence go.</comment></data>
+  <data name="Select_Copied" xml:space="preserve"><value>The words have been copied, with their source.</value><comment>After Kopieer on the bar for chosen sentences.</comment></data>
+  <data name="Notes_ShowMe" xml:space="preserve"><value>Show me how</value><comment>Button on the pop-up after an update: shows the guide steps for what is new.</comment></data>
+  <data name="Guide_Reader_Title" xml:space="preserve"><value>Reading</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Reader_Text" xml:space="preserve"><value>In a book the buttons under the page turn forward or back. The leaf at the top right opens the contents: every section, any page, and the PDF where there is one. On a scroll you scroll down to read on.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Select_Title" xml:space="preserve"><value>Choose and share</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Select_Text" xml:space="preserve"><value>Hold your finger on a sentence until a small hand appears beside it. Then tap more sentences to add them or leave them out. At the bottom you can copy just those sentences, share them as text or share them as a card, always with their source.</value><comment>First-start step-by-step guide.</comment></data>
 </root>

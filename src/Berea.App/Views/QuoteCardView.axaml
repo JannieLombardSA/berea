@@ -1,0 +1,21 @@
+<!--
+  QUOTE CARD: sentences chosen from a passage of a book, as a card of their own: the old-book frame, the words with a
+  red initial, where they come from, and Waterpoort's name. Never on screen: the bar for chosen sentences
+  (Views/ShellView) draws it into the picture it shares (Controls/ShareButton). It has a fixed width and grows with
+  its text.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
+             x:Class="Berea.App.Views.QuoteCardView"
+             x:DataType="vm:QuoteCardViewModel">
+  <controls:CardFrame Classes="card quote">
+    <StackPanel Spacing="10">
+      <controls:InitialTextBlock Classes="body" Paragraph="{Binding Text}" />
+      <TextBlock Classes="label" TextWrapping="Wrap" Text="{Binding Source}" Margin="0,8,0,0" />
+      <TextBlock Classes="footer" Text="{x:Static res:Strings.Share_Footer}" />
+    </StackPanel>
+  </controls:CardFrame>
+</UserControl>

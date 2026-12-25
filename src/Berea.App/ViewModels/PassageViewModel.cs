@@ -154,6 +154,15 @@ public sealed partial class PassageViewModel : ViewModelBase
     public string ShareText { get; }
 
     /// <summary>
+    /// Gets where the passage stands, as one line under words chosen from it (TextSelection): the work, the section
+    /// and the passage, e.g. "Calvyn: Institusie …, Boek 1, hoofstuk 1 · Afdeling 1". The section is left out where
+    /// it says no more than the label, and the label where the section already ends with it ("Boek 1: Oorsig").
+    /// </summary>
+    public string SourceLine => Section.Length == 0 || Section == Label
+        ? $"{WorkTitle} · {Label}"
+        : Section.EndsWith(Label, StringComparison.Ordinal) ? $"{WorkTitle}, {Section}" : $"{WorkTitle}, {Section} · {Label}";
+
+    /// <summary>
     /// What a passage is called: its own label from the pack, or "Vraag" and its number for a catechism, whose
     /// packs have no labels.
     /// </summary>

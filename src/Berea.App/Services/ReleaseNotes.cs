@@ -9,6 +9,13 @@ using Berea.Core.Settings;
 namespace Berea.App.Services;
 
 /// <summary>
+/// What changed since the last time Waterpoort was opened.
+/// </summary>
+/// <param name="Text">The notes, newest first, a line per change.</param>
+/// <param name="SeenBefore">The newest note seen before this update; guide steps newer than it show what is new.</param>
+public sealed record UnseenNotes(string Text, int SeenBefore);
+
+/// <summary>
 /// The notes on what changed, and which of them this person has seen.
 /// </summary>
 /// <param name="file">The notes.</param>
@@ -19,8 +26,8 @@ public sealed class ReleaseNotes(NotesFile file, SettingsStore store)
     /// Get the notes this person has not seen yet, newest first, as one text with a line per change, and mark them
     /// seen.
     /// </summary>
-    /// <returns>The text; null when there is nothing new, or on a new installation.</returns>
-    public string? TakeUnseen()
+    /// <returns>The text and the newest note seen before; null when there is nothing new, or on a new installation.</returns>
+    public UnseenNotes? TakeUnseen()
     {
         AppSettings settings = store.Load();
         int newest = file.Notes.Count == 0 ? 0 : file.Notes.Max(n => n.Id);
@@ -46,6 +53,6 @@ public sealed class ReleaseNotes(NotesFile file, SettingsStore store)
             }
         }
 
-        return text.ToString();
+        return new UnseenNotes(text.ToString(), settings.NotesSeen);
     }
 }

@@ -2,6 +2,21 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 22,
+      "af": [
+        "Weergawe 0.4.16: sinne kan gekies word, om net daardie woorde te kopieer of te deel.",
+        "’n Lang druk op ’n sin kies dit; daarna voeg ’n tik nog sinne by of laat hulle weg. Gekose sinne word met ’n ink-streep onderstreep, met ’n wysende handjie in die kantlyn, soos lesers in die 1600’s hulle boeke gemerk het. Die balk onder kopieer die sinne, of deel hulle as teks of as ’n kaart, altyd met die bron daarby.",
+        "Die inhoudsmenu van ’n boek is nou ’n drukkersblaartjie (❧) in die regterbovenste hoek, langs die terug-pyl, sodat die boek se titel die volle breedte kry.",
+        "Die gids is bygewerk. Na ’n opdatering bied hierdie kennisgewing net die nuwe stappe van die gids aan."
+      ],
+      "en": [
+        "Version 0.4.16: sentences can be chosen, to copy or share just those words.",
+        "A long press on a sentence chooses it; after that a tap adds more sentences or leaves them out. Chosen sentences are underlined with a stroke of ink, with a pointing hand in the margin, as readers of the 1600s marked their books. The bar at the bottom copies the sentences, or shares them as text or as a card, always with their source.",
+        "A book's contents menu is now a printer's leaf (❧) in the top right corner, beside the back arrow, so the book's title has the full width.",
+        "The guide has been brought up to date. After an update this notice offers only the guide's new steps."
+      ]
+    },
+    {
       "id": 21,
       "af": [
         "Weergawe 0.4.15: ’n afdeling oor eienaarskap en kopiereg op die bladsy Erkennings.",

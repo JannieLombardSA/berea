@@ -71,7 +71,13 @@
                   </Button>
                 </StackPanel>
               </WrapPanel>
-              <TextBlock Classes="scroll-text" Text="{Binding Answer}" />
+              <!-- A long press on a sentence chooses it, to copy or share just that; shared as a card, the chosen
+                   words become a letter of their own. -->
+              <controls:MarginHands>
+                <controls:InitialTextBlock Classes="scroll-text" HasInitial="False" Paragraph="{Binding Answer}"
+                                           IsSelectable="True" SelectionOwner="{Binding}"
+                                           SelectionSource="{Binding SourceLine}" SelectionLetter="{Binding Letter}" />
+              </controls:MarginHands>
               <TextBlock Classes="scroll-small" IsVisible="{Binding HasReferences}">
                 <Run Text="{x:Static res:Strings.Card_References}" />
                 <Run Text=" " />

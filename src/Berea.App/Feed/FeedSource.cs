@@ -141,7 +141,9 @@ public sealed record GuideFile(IReadOnlyList<GuideStepSource> Steps);
 /// </summary>
 /// <param name="Icon">The name of the icon's geometry in the style file, e.g. "IconFeed".</param>
 /// <param name="Words">The name of its words: "<c>Words</c>_Title" and "<c>Words</c>_Text" in the words file.</param>
-public sealed record GuideStepSource(string Icon, string Words);
+/// <param name="Since">The number of the update note that brought what the step shows; 0 for the first guide's steps.
+/// After an update only the steps newer than the notes already seen are offered.</param>
+public sealed record GuideStepSource(string Icon, string Words, int Since = 0);
 
 /// <summary>
 /// What changed in each build (Assets/Notes/notes.json).

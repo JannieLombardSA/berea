@@ -3,8 +3,10 @@
   the classes 'reveal' and 'late', so they rise into place when their card is 'revealed'. Below them: the
   Catechism's own Scripture references (references only, never Bible text), any editorial note and, on request,
   the English source, then the buttons to show the English, to mark the passage (Boekmerk) and to share the card
-  as a picture (Deel), and Berea's
-  name, which only the picture shows. Plain text blocks: text is shared as a picture, not selected. The feed card,
+  as a picture (Deel), and Waterpoort's
+  name, which only the picture shows. The answer's sentences can be chosen with a long press, to copy or share only
+  those (the bar at the foot of the screen, Views/ShellView); the rest are plain text blocks. The view does not cut
+  off what is drawn outside it, so the pointing hand beside a chosen sentence can stand in the card's margin. The feed card,
   the reader and search all show a passage through this one view.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
@@ -13,7 +15,8 @@
              xmlns:res="using:Berea.App.Resources"
              xmlns:controls="using:Berea.App.Controls"
              x:Class="Berea.App.Views.PassageView"
-             x:DataType="vm:PassageViewModel">
+             x:DataType="vm:PassageViewModel"
+             ClipToBounds="False">
   <StackPanel Spacing="6">
     <!-- Afrikaans, and English when asked for: one under the other, or side by side on a wide window (style file). -->
     <controls:LanguagesPanel Classes="languages">
@@ -21,8 +24,12 @@
     <controls:WordFit Classes="reveal" IsVisible="{Binding HasQuestion}">
       <TextBlock Classes="title" Text="{Binding Question}" />
     </controls:WordFit>
-    <!-- The answer opens with a large red initial (Controls/InitialTextBlock). -->
-    <controls:InitialTextBlock Classes="body reveal late" Paragraph="{Binding Answer}" Margin="0,8,0,0" />
+    <!-- The answer opens with a large red initial (Controls/InitialTextBlock). A long press on a sentence chooses it,
+         to copy or share just that (ViewModels/TextSelection). -->
+    <controls:MarginHands Classes="answer">
+      <controls:InitialTextBlock Classes="body reveal late" Paragraph="{Binding Answer}"
+                                 IsSelectable="True" SelectionOwner="{Binding}" SelectionSource="{Binding SourceLine}" />
+    </controls:MarginHands>
 
     <StackPanel Classes="reveal late" Spacing="2" Margin="0,10,0,0" IsVisible="{Binding HasReferences}">
       <TextBlock Classes="label" Text="{x:Static res:Strings.Card_References}" />

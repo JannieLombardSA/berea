@@ -1,37 +1,55 @@
 {
-  "_about": "The first-start guide, step by step: the icon each step shows (a geometry in Styles/Berea.axaml) and the name of its words in Resources/Strings.resx; '<name>_Title' and '<name>_Text' are looked up.",
+  "_about": "The guide, step by step: the icon each step shows (a geometry in Styles/Berea.axaml), the name of its words in Resources/Strings.resx ('<name>_Title' and '<name>_Text' are looked up), and 'since': the number of the update note (Assets/Notes/notes.json) that brought what the step shows. A new installation shows every step; after an update the pop-up offers only the steps newer than the notes already seen. Every feature people can see gets a step in the same release (docs/STANDARD.md).",
   "steps": [
     {
       "icon": "IconSuggest",
-      "words": "Guide_Welcome"
+      "words": "Guide_Welcome",
+      "since": 0
     },
     {
       "icon": "IconFeed",
-      "words": "Guide_Feed"
+      "words": "Guide_Feed",
+      "since": 0
     },
     {
       "icon": "IconLibrary",
-      "words": "Guide_Library"
+      "words": "Guide_Library",
+      "since": 0
+    },
+    {
+      "icon": "IconMenu",
+      "words": "Guide_Reader",
+      "since": 22
     },
     {
       "icon": "IconSearch",
-      "words": "Guide_Search"
+      "words": "Guide_Search",
+      "since": 0
     },
     {
       "icon": "IconEnglish",
-      "words": "Guide_English"
+      "words": "Guide_English",
+      "since": 0
     },
     {
       "icon": "IconBookmark",
-      "words": "Guide_Bookmark"
+      "words": "Guide_Bookmark",
+      "since": 0
     },
     {
       "icon": "IconShare",
-      "words": "Guide_Share"
+      "words": "Guide_Share",
+      "since": 0
+    },
+    {
+      "icon": "Manicule",
+      "words": "Guide_Select",
+      "since": 22
     },
     {
       "icon": "IconSettings",
-      "words": "Guide_Settings"
+      "words": "Guide_Settings",
+      "since": 0
     }
   ]
 }
