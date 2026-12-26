@@ -50,14 +50,18 @@
 
     <Grid Classes="pagers" Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
       <!-- A page back or forward (ReaderView.axaml.cs); at a section's edge, on into the next or previous one. -->
-      <Button x:Name="PreviousPage" Grid.Column="0" Classes="pager" Content="‹" Click="OnPreviousPage"
+      <Button x:Name="PreviousPage" Grid.Column="0" Classes="pager" Click="OnPreviousPage"
               AutomationProperties.Name="{x:Static res:Strings.Reader_Previous}"
-              ToolTip.Tip="{x:Static res:Strings.Reader_Previous}" />
+              ToolTip.Tip="{x:Static res:Strings.Reader_Previous}" >
+        <TextBlock Classes="pager-arrow" Text="‹" />
+      </Button>
       <TextBlock Grid.Column="1" Classes="label" Text="{Binding PagePosition}"
                  HorizontalAlignment="Center" VerticalAlignment="Center" />
-      <Button x:Name="NextPage" Grid.Column="2" Classes="pager" Content="›" Click="OnNextPage"
+      <Button x:Name="NextPage" Grid.Column="2" Classes="pager" Click="OnNextPage"
               AutomationProperties.Name="{x:Static res:Strings.Reader_Next}"
-              ToolTip.Tip="{x:Static res:Strings.Reader_Next}" />
+              ToolTip.Tip="{x:Static res:Strings.Reader_Next}" >
+        <TextBlock Classes="pager-arrow" Text="›" />
+      </Button>
     </Grid>
   </Grid>
 

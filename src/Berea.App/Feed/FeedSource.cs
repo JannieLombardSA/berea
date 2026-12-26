@@ -64,7 +64,9 @@ public sealed record TimelineEntrySource(string Year, string Text);
 /// <param name="Source">Where it comes from.</param>
 /// <param name="Scene">The small cartoon at the top of its card (Controls/Scenes), e.g. "drukpers"; none for a plain
 /// card. A scene shows only what the fact's source says.</param>
-public sealed record FactSource(string Text, string Source, string? Scene = null);
+/// <param name="Id">The fact's lasting name, e.g. <c>luther-reis-worms</c>: what the shuffled feed remembers as seen,
+/// and what Feed/seasons.json lists under a season. It stays the same when the fact's wording is improved.</param>
+public sealed record FactSource(string Text, string Source, string? Scene = null, string? Id = null);
 
 /// <summary>
 /// One day in the faith history of the Christian Afrikaner, for the "Op hierdie dag" card. Every entry names its
@@ -162,6 +164,14 @@ public sealed record NotesFile(IReadOnlyList<NoteSource> Notes);
 public sealed record NoteSource(int Id, IReadOnlyList<string> Af, IReadOnlyList<string> En);
 
 /// <summary>
+/// Which cards belong to which season of the church year (Feed/seasons.json). The cards themselves carry no season:
+/// a card is put in a season, moved or taken out here, in one place.
+/// </summary>
+/// <param name="Seasons">For each season's name (see SeasonCalendar), the cards that belong to it, as keys such as
+/// <c>fact:luther-95-stellinge</c>, <c>person:luther</c> or <c>timeline:Sleuteljare van die Hervorming</c>.</param>
+public sealed record SeasonsFile(IReadOnlyDictionary<string, IReadOnlyList<string>> Seasons);
+
+/// <summary>
 /// The content files' JSON shapes, generated at build time so Android trimming keeps them working.
 /// </summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
@@ -173,6 +183,7 @@ public sealed record NoteSource(int Id, IReadOnlyList<string> Af, IReadOnlyList<
 [JsonSerializable(typeof(ShelfFile))]
 [JsonSerializable(typeof(CreditsFile))]
 [JsonSerializable(typeof(PrivacyFile))]
+[JsonSerializable(typeof(SeasonsFile))]
 internal sealed partial class ContentJsonContext : JsonSerializerContext
 {
 }

@@ -81,6 +81,11 @@ public enum ThemeChoice
 /// For every other work, the section its reader had open last, by the work's pack id, e.g.
 /// <c>dordt</c> → <c>Hoofstuk 2</c>; null before any reading. (The Catechism keeps its own setting above.)
 /// </param>
+/// <param name="CardsSeen">
+/// For each kind of feed card (facts, people, timelines, and each work's passages), the cards already shown in the
+/// current round, by their keys, so the shuffled feed shows every card once before any comes round again; null before
+/// the feed has been opened.
+/// </param>
 public sealed record AppSettings(
     LanguageChoice Language = LanguageChoice.Afrikaans,
     MotionChoice Motion = MotionChoice.FollowSystem,
@@ -90,4 +95,5 @@ public sealed record AppSettings(
     [property: JsonPropertyName("tutorialSeen")] bool GuideSeen = false,
     ThemeChoice Theme = ThemeChoice.FollowSystem,
     int NotesSeen = 0,
-    IReadOnlyDictionary<string, string>? ReadingPlaces = null);
+    IReadOnlyDictionary<string, string>? ReadingPlaces = null,
+    IReadOnlyDictionary<string, IReadOnlyList<string>>? CardsSeen = null);

@@ -190,6 +190,11 @@
       <x:Double x:Key="RailWidth">80</x:Double>
       <!-- Touch targets at least 48 dp (docs/STANDARD.md, section 8). -->
       <x:Double x:Key="TouchTarget">48</x:Double>
+      <!-- Icon sizes: on buttons, in the menu, and the drawn circle of a round button. The circle may be smaller than
+           TouchTarget: the button around it still takes taps over the full 48 x 48. -->
+      <x:Double x:Key="IconSize">22</x:Double>
+      <x:Double x:Key="NavIconSize">26</x:Double>
+      <x:Double x:Key="RoundButtonSize">40</x:Double>
 
       <!-- Fluent's own controls (option buttons, switches, progress bar) take Berea's red instead of Fluent blue. -->
       <Color x:Key="SystemAccentColor">#A32D2D</Color>
@@ -451,8 +456,8 @@
   </Style>
   <!-- A menu icon: drawn in whatever colour its button has, so the open tab's icon turns gold. -->
   <Style Selector="Button.nav Path.icon">
-    <Setter Property="Width" Value="30" />
-    <Setter Property="Height" Value="30" />
+    <Setter Property="Width" Value="{StaticResource NavIconSize}" />
+    <Setter Property="Height" Value="{StaticResource NavIconSize}" />
   </Style>
 
   <!--
@@ -460,8 +465,8 @@
     follows it. Buttons with only an icon carry their name for screen readers and as a tooltip.
   -->
   <Style Selector=":is(Button) Path.icon">
-    <Setter Property="Width" Value="26" />
-    <Setter Property="Height" Value="26" />
+    <Setter Property="Width" Value="{StaticResource IconSize}" />
+    <Setter Property="Height" Value="{StaticResource IconSize}" />
     <Setter Property="Stretch" Value="Uniform" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
@@ -480,13 +485,13 @@
     <Setter Property="Margin" Value="0,2,14,0" />
   </Style>
   <Style Selector="Button.back Path.icon">
-    <Setter Property="Width" Value="42" />
-    <Setter Property="Height" Value="30" />
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="26" />
   </Style>
   <!-- A book's contents menu, the printer's leaf, in the top right corner level with the way back. -->
   <Style Selector="Button.book-menu Path.icon">
-    <Setter Property="Width" Value="30" />
-    <Setter Property="Height" Value="30" />
+    <Setter Property="Width" Value="{StaticResource NavIconSize}" />
+    <Setter Property="Height" Value="{StaticResource NavIconSize}" />
   </Style>
 
   <!-- A notice's text scrolls when long, leaving room on any phone for its heading and buttons. -->
@@ -575,14 +580,61 @@
 
   <!-- A button that is only an icon: round, so it reads as one thing to tap. -->
   <Style Selector=":is(Button).icon">
-    <Setter Property="Padding" Value="9" />
-    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="CornerRadius" Value="20" />
+  </Style>
+  <!--
+    Round and icon buttons draw their shape smaller than the space they take. The template puts the drawn button
+    (PART_ContentPresenter, the name Fluent's hover and disabled styles look for) in the middle of a transparent
+    panel the size of the button, and the transparent panel still takes taps, so the touch target stays at least
+    TouchTarget (48 x 48) and nothing around the button moves when its drawing is made smaller.
+  -->
+  <Style Selector=":is(Button).icon, Button.pager">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <ContentPresenter
+            Name="PART_ContentPresenter"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            CornerRadius="{TemplateBinding CornerRadius}"
+            Content="{TemplateBinding Content}"
+            ContentTemplate="{TemplateBinding ContentTemplate}"
+            Padding="{TemplateBinding Padding}"
+            RecognizesAccessKey="True"
+            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <!-- The round pager buttons are drawn at RoundButtonSize inside their 48 x 48 touch target. -->
+  <Style Selector="Button.pager /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Width" Value="{StaticResource RoundButtonSize}" />
+    <Setter Property="Height" Value="{StaticResource RoundButtonSize}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <!-- The arrow on a pager, in the middle of its circle. Every TextBlock wraps by default, which would stretch it
+       across the circle and push the arrow to the left edge, so the arrow does not wrap. -->
+  <Style Selector="TextBlock.pager-arrow">
+    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
   <!-- A card's action with its name under the icon: a rounded button wide enough for the word, not a circle. -->
   <Style Selector="WrapPanel.actions :is(Button).icon">
-    <Setter Property="Padding" Value="12,6" />
-    <Setter Property="CornerRadius" Value="12" />
-    <Setter Property="MinWidth" Value="76" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="MinWidth" Value="68" />
   </Style>
   <!-- A book's menu (top right): no taller than the way back, so the row over the page keeps its height and the page keeps its room. -->
   <Style Selector="Button.book-menu">
@@ -670,14 +722,12 @@
     <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
     <Setter Property="BorderThickness" Value="1.5" />
-    <Setter Property="CornerRadius" Value="24" />
+    <Setter Property="CornerRadius" Value="20" />
     <Setter Property="Width" Value="{StaticResource TouchTarget}" />
     <Setter Property="Height" Value="{StaticResource TouchTarget}" />
-    <Setter Property="Padding" Value="0,0,0,4" />
+    <Setter Property="Padding" Value="0" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="FontFamily" Value="{StaticResource ReadingSemiBoldFont}" />
-    <Setter Property="FontSize" Value="32" />
   </Style>
   <!-- At the first or last card the button fades instead of turning into Fluent's grey disabled look. -->
   <Style Selector="Button.pager:pointerover /template/ ContentPresenter, Button.pager:pressed /template/ ContentPresenter">

@@ -6,6 +6,7 @@ using Berea.App.Feed;
 using Berea.App.Services;
 using Berea.App.ViewModels;
 using Berea.Core.Platform;
+using Berea.Core.Settings;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Berea.App.Tests;
@@ -63,6 +64,10 @@ public sealed class FeedTests
     public void FeedKeepsGoingWithoutRepeats()
     {
         using ServiceProvider services = Build(FixedTime.MapDay);
+
+        // A fresh round of the shuffle, so the count below starts at the beginning of one.
+        SettingsStore store = services.GetRequiredService<SettingsStore>();
+        store.Save(store.Load() with { CardsSeen = null });
         FeedViewModel feed = services.GetRequiredService<FeedViewModel>();
 
         Assert.True(feed.Cards[0].IsActive);

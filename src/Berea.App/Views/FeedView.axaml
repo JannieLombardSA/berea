@@ -26,14 +26,18 @@
     </Grid>
 
     <Grid Classes="pagers" Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
-      <Button Grid.Column="0" Classes="pager" Content="‹" Command="{Binding PreviousCommand}"
+      <Button Grid.Column="0" Classes="pager" Command="{Binding PreviousCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Feed_Previous}"
-              ToolTip.Tip="{x:Static res:Strings.Feed_Previous}" />
+              ToolTip.Tip="{x:Static res:Strings.Feed_Previous}" >
+        <TextBlock Classes="pager-arrow" Text="‹" />
+      </Button>
       <TextBlock Grid.Column="1" Classes="label" Text="{Binding Position}"
                  HorizontalAlignment="Center" VerticalAlignment="Center" />
-      <Button Grid.Column="2" Classes="pager" Content="›" Command="{Binding NextCommand}"
+      <Button Grid.Column="2" Classes="pager" Command="{Binding NextCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Feed_Next}"
-              ToolTip.Tip="{x:Static res:Strings.Feed_Next}" />
+              ToolTip.Tip="{x:Static res:Strings.Feed_Next}" >
+        <TextBlock Classes="pager-arrow" Text="›" />
+      </Button>
     </Grid>
   </Grid>
 </UserControl>

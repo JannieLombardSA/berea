@@ -27,6 +27,15 @@ public sealed class ContentLoader
     }
 
     /// <summary>
+    /// Read which cards belong to which season of the church year.
+    /// </summary>
+    /// <returns>The seasons and their cards.</returns>
+    public SeasonsFile LoadSeasons()
+    {
+        return Load("Feed/seasons.json", ContentJsonContext.Default.SeasonsFile);
+    }
+
+    /// <summary>
     /// Read the Persone profiles.
     /// </summary>
     /// <returns>The profiles and the note that goes with them.</returns>

@@ -1,8 +1,10 @@
-// DAILY FEED PLANNER: decides what today's cards are. Every day brings the next Sondag of the Catechism, the nearest
-// day in the faith history ("Op hierdie dag"), a person, three facts and a timeline, in turn, so the feed is
-// different each day and over the weeks covers everything. The
-// plan depends only on the date: the same day always gives the same feed, with no tracking of what was read.
+// DAILY FEED PLANNER: decides what today's cards are. The date decides the Sondag of the Catechism (read in order,
+// one a day) and the nearest day in the faith history ("Op hierdie dag"). The person, the three facts, the timeline
+// and the passage from the shelf are drawn from the CardDeck: shuffled each time the app opens, with no card shown
+// again until all of its kind have been, and a season's cards first while that season is on. Without a deck (some
+// tests) they follow the date in turn instead, so the same day gives the same feed.
 
+using System.Globalization;
 using Berea.App.Feed;
 using Berea.Core.Packs;
 
@@ -62,6 +64,9 @@ public sealed class DailyFeedPlanner
     /// <summary>The other works on the shelf, each with its passages that have words, for the library card.</summary>
     private readonly List<WorkSource> _library;
 
+    /// <summary>Shuffles the person, facts, timeline and passage; null to follow the date instead.</summary>
+    private readonly CardDeck? _deck;
+
     /// <summary>
     /// Create the planner.
     /// </summary>
@@ -69,12 +74,15 @@ public sealed class DailyFeedPlanner
     /// <param name="content">The feed content.</param>
     /// <param name="people">The Persone profiles.</param>
     /// <param name="library">The other works on the shelf, in shelf order; one passage a day comes from them in turn.</param>
+    /// <param name="deck">Shuffles the person, facts, timeline and passage; null to follow the date instead.</param>
     public DailyFeedPlanner(
         IReadOnlyList<Passage> catechism,
         FeedContent content,
         IReadOnlyList<PersonSource> people,
-        IReadOnlyList<WorkSource>? library = null)
+        IReadOnlyList<WorkSource>? library = null,
+        CardDeck? deck = null)
     {
+        _deck = deck;
         ArgumentNullException.ThrowIfNull(catechism);
         ArgumentNullException.ThrowIfNull(content);
         ArgumentNullException.ThrowIfNull(people);
@@ -97,44 +105,104 @@ public sealed class DailyFeedPlanner
     /// Plan one day's feed.
     /// </summary>
     /// <param name="day">The day.</param>
-    /// <returns>The plan: the same for the same day, different from the day before.</returns>
+    /// <returns>The plan: a different Sondag from the day before, and freshly shuffled cards when there is a
+    /// deck.</returns>
     public DailyPlan Plan(DateOnly day)
     {
         int n = day.DayNumber;
         IGrouping<string, Passage> section = _sections[n % _sections.Count];
-        List<FactSource> facts = Enumerable.Range(0, FactsPerDay)
-            .Select(i => _content.Facts[((n * FactsPerDay) + i) % _content.Facts.Count])
-            .ToList();
-
         return new DailyPlan(
             section.Key,
             section.ToList(),
-            _people[n % _people.Count],
-            facts,
-            _content.Timelines[n % _content.Timelines.Count],
+            PersonFor(day),
+            FactsFor(day),
+            TimelineFor(day),
             n % MapEveryNthDay == 0,
             NextHistoryDay(day),
             _content.Days.Any(d => d.Month == day.Month && d.Day == day.Day),
-            FromLibrary(n));
+            FromLibrary(day));
     }
 
     /// <summary>
-    /// Choose the day's passage from the library: the works take turns, a day each, and each work goes through its
-    /// passages in order, so over the weeks every passage of every work comes round.
+    /// The day's person: drawn from the deck, or else everyone in turn by date.
     /// </summary>
-    /// <param name="n">The day's number.</param>
+    /// <param name="day">The day.</param>
+    /// <returns>The person.</returns>
+    private PersonSource PersonFor(DateOnly day)
+    {
+        return _deck is null
+            ? _people[day.DayNumber % _people.Count]
+            : _deck.Draw(new CardKind<PersonSource>("person", _people, PersonName), 1, day)[0];
+    }
+
+    /// <summary>
+    /// The day's facts: drawn from the deck, or else in turn by date.
+    /// </summary>
+    /// <param name="day">The day.</param>
+    /// <returns>The facts.</returns>
+    private IReadOnlyList<FactSource> FactsFor(DateOnly day)
+    {
+        if (_deck is not null)
+        {
+            return _deck.Draw(new CardKind<FactSource>("fact", _content.Facts, FactName), FactsPerDay, day);
+        }
+
+        int first = day.DayNumber * FactsPerDay;
+        return [.. Enumerable.Range(first, FactsPerDay).Select(i => _content.Facts[i % _content.Facts.Count])];
+    }
+
+    /// <summary>
+    /// The day's timeline: drawn from the deck, or else in turn by date.
+    /// </summary>
+    /// <param name="day">The day.</param>
+    /// <returns>The timeline.</returns>
+    private CardSource TimelineFor(DateOnly day)
+    {
+        return _deck is null
+            ? _content.Timelines[day.DayNumber % _content.Timelines.Count]
+            : _deck.Draw(new CardKind<CardSource>("timeline", _content.Timelines, TimelineName), 1, day)[0];
+    }
+
+    /// <summary>
+    /// Choose the day's passage from the library: the works take turns, a day each, so every work comes round. Within
+    /// a work the passage is drawn from the deck, or else its passages go in order.
+    /// </summary>
+    /// <param name="day">The day.</param>
     /// <returns>The work and passage; null when there are no other works.</returns>
-    private LibraryPick? FromLibrary(int n)
+    private LibraryPick? FromLibrary(DateOnly day)
     {
         if (_library.Count == 0)
         {
             return null;
         }
 
+        int n = day.DayNumber;
         WorkSource work = _library[n % _library.Count];
-        Passage passage = work.Passages[(n / _library.Count) % work.Passages.Count];
+        Passage passage = _deck is null
+            ? work.Passages[(n / _library.Count) % work.Passages.Count]
+            : _deck.Draw(new CardKind<Passage>("passage-" + work.PackId, work.Passages, PassageName), 1, day)[0];
         return new LibraryPick(work.PackId, work.Title, passage);
     }
+
+    /// <summary>A person's lasting name for the deck: the profile's id.</summary>
+    /// <param name="person">The person.</param>
+    /// <returns>The id, e.g. <c>luther</c>.</returns>
+    private static string PersonName(PersonSource person) => person.Id;
+
+    /// <summary>A fact's lasting name for the deck: its id, or its text if it has none.</summary>
+    /// <param name="fact">The fact.</param>
+    /// <returns>The id, e.g. <c>luther-reis-worms</c>.</returns>
+    private static string FactName(FactSource fact) => fact.Id ?? fact.Text;
+
+    /// <summary>A timeline's lasting name for the deck: its heading.</summary>
+    /// <param name="timeline">The timeline.</param>
+    /// <returns>The heading, e.g. <c>Sleuteljare van die Hervorming</c>.</returns>
+    private static string TimelineName(CardSource timeline) => timeline.Heading ?? string.Empty;
+
+    /// <summary>A passage's lasting name for the deck: its number in the work's pack.</summary>
+    /// <param name="passage">The passage.</param>
+    /// <returns>The passage's id as text.</returns>
+    private static string PassageName(Passage passage) => passage.Id.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>
     /// Find the history entry for a date: the one on that date, or else the next one in the calendar, going round

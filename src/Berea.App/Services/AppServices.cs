@@ -113,11 +113,19 @@ public static class AppServices
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPrivacy());
         services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));
         services.AddSingleton(provider => WorksFile.From(provider.GetRequiredService<PackLibrary>()));
+        services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadSeasons());
+        // The feed's shuffle. TryAdd for the random source: a test can give a seeded one.
+        services.TryAddSingleton(Random.Shared);
+        services.AddSingleton(provider => new CardDeck(
+            provider.GetRequiredService<SettingsStore>(),
+            provider.GetRequiredService<SeasonsFile>(),
+            provider.GetRequiredService<Random>()));
         services.AddSingleton(provider => new DailyFeedPlanner(
             provider.GetRequiredService<CatechismSource>().Passages,
             provider.GetRequiredService<FeedContent>(),
             provider.GetRequiredService<PeopleFile>().People,
-            [.. provider.GetRequiredService<WorksFile>().All.Where(work => work.PackId != CatechismSource.PackId)]));
+            [.. provider.GetRequiredService<WorksFile>().All.Where(work => work.PackId != CatechismSource.PackId)],
+            provider.GetRequiredService<CardDeck>()));
         services.AddSingleton<ReleaseNotes>();
         return services;
     }

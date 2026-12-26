@@ -1,0 +1,12 @@
+{
+  "_about": "Which feed cards belong to which season of the church year. The cards carry no season themselves: put a card in a season, move it or take it out here. Keys: fact:<id> (feed.json), person:<id> (persone.json), timeline:<heading> (feed.json). The seasons and their dates are worked out each year in Services/SeasonCalendar.cs. While a season is on, its cards are shown before the others.",
+  "seasons": {
+    "advent": [],
+    "kersfees": [],
+    "lydenstyd": [],
+    "paasfees": [],
+    "hemelvaart": [],
+    "pinkster": [],
+    "hervormingsdag": []
+  }
+}
