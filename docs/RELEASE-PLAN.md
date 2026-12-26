@@ -147,6 +147,13 @@ in English as fully as in Afrikaans.
 1. The original beside the translation: the 1563 German, 1619 Latin and 1523 texts next to the Afrikaans and
    English, a tapped word showing the original word, and a link to a scan of the old print.
 2. The South African Reformation story (Weergawe 4) brought forward, told from the sources.
+3. **Paul Kruger's *Gedenkschriften* (1902) on the shelf,** in the original Dutch with the printed book's page
+   numbers, in a section of its own for sources and histories (with Engelbrecht and Gerdener later), labelled as
+   Kruger's own account, dictated to H.C. Bredell and P. Grobler and edited by F. Rompel. Public domain (Kruger
+   d. 1904, Rompel d. 1940). The text comes from the scan's OCR, checked page by page against the scans. Only the
+   passages the cards use are translated into Afrikaans. The Kruger cards in the feed come first.
+4. **A card's source opens the source:** tapping the source line on a card shows the page it comes from (the scan
+   or the original text), so a reader can check the card for themselves.
 
 ## 0.8–0.9: Beta
 

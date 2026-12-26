@@ -681,6 +681,15 @@ These are the plan's principles, written as rules for whoever prepares a text.
 15. **History is told as the sources tell it,** with what is to the people's
     credit and what is hard, in their own words. Nothing is hidden and
     nothing is added.
+16. **Politics only where faith shapes it.** A political or military event
+    belongs in the app only where the sources show faith at work in it: a
+    decision taken with an appeal to Scripture, to prayer or to conscience
+    before God, in the person's own words. Such a card says what happened,
+    gives the reason as the person gave it, and cites the page. Politics
+    for its own sake stays out.
+17. **A person's own account is marked as theirs.** Memoirs, speeches and
+    letters are cited as what the person says ("Kruger vertel…"), not as
+    settled fact.
 
 ## 12. Testing
 
