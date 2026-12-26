@@ -14,6 +14,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.18: names under the menu and card icons, the open tab marked with a gold bar, darker gold headings in the light
+theme, the ox-wagon scene corrected (direction, a Boer beside the oxen), and a page turn in a book always starts on a
+whole line.
 0.4.17: small moving cartoon scenes on some fact cards (printing press, synod, ox-wagon, ships), still with
 animations off; a guide step about them.
 0.4.16: long press chooses sentences (quill underline, pointing hand) to copy or share with their source; the

@@ -2,6 +2,23 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 24,
+      "af": [
+        "Weergawe 0.4.18: die knoppies dra nou hulle name.",
+        "Onder elke ikoon in die spyskaart staan sy naam (Stroom, Biblioteek, Soek, Instellings), en die oop oortjie is duidelik gemerk met ’n goue streep bo-op. Die knoppies onder ’n kaart sê nou ook wat hulle doen: Engels, Boekmerk en Deel.",
+        "Die goue opskrifte in die boeke is ’n bietjie donkerder, sodat hulle in die ligte tema makliker lees.",
+        "Die ossewa op die veld ry nou die regte kant toe, en die man by die osse is ’n Boer in hemp, langbroek en leerhoed.",
+        "Wanneer jy in ’n boek blaai, begin die volgende bladsy nie meer halfpad deur ’n reël nie."
+      ],
+      "en": [
+        "Version 0.4.18: the buttons now carry their names.",
+        "Under each icon in the menu stands its name (Stroom, Biblioteek, Soek, Instellings), and the open tab is clearly marked with a gold bar along the top. The buttons under a card now say what they do too: Engels, Boekmerk and Deel.",
+        "The gold headings in the books are a little darker, so they read more easily in the light theme.",
+        "The ox-wagon on the veld now travels the right way, and the man beside the oxen is a Boer in shirt, long trousers and leather hat.",
+        "When you turn a page in a book, the next page no longer starts halfway through a line."
+      ]
+    },
+    {
       "id": 23,
       "af": [
         "Weergawe 0.4.17: klein bewegende prente op sommige Weet jy?-kaarte.",
