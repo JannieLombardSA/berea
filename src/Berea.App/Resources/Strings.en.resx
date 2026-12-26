@@ -52,6 +52,8 @@
   <data name="Card_References" xml:space="preserve"><value>Look them up</value><comment>Label above a passage's Scripture references. References only; the reader looks them up in their own Bible.</comment></data>
   <data name="Card_Note" xml:space="preserve"><value>Note</value><comment>Label above an editorial note.</comment></data>
   <data name="Card_Share" xml:space="preserve"><value>Share</value><comment>Button: share a picture of the card (WhatsApp, Facebook, …).</comment></data>
+  <data name="Card_WordEnglish" xml:space="preserve"><value>English</value><comment>Short name under the English button on a card.</comment></data>
+  <data name="Card_WordMark" xml:space="preserve"><value>Bookmark</value><comment>Short name under the bookmark button on a card.</comment></data>
   <data name="Card_PersonLabel" xml:space="preserve"><value>Person of the day</value><comment>Label on the person card.</comment></data>
   <data name="Card_ReadMore" xml:space="preserve"><value>Read more</value><comment>Button on the person card: opens the full profile.</comment></data>
   <data name="Fact_Heading" xml:space="preserve"><value>Did you know?</value><comment>Heading of a fact card.</comment></data>

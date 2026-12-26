@@ -26,8 +26,12 @@
             <SolidColorBrush x:Key="RedBrush" Color="#A32D2D" />
             <SolidColorBrush x:Key="TealBrush" Color="#0F6E56" />
             <SolidColorBrush x:Key="GoldBrush" Color="#BA7517" />
+            <!-- Gold for small text: the ornament gold is too pale to read at body sizes on parchment (WCAG 1.4.3, 4.5:1). -->
+            <SolidColorBrush x:Key="GoldTextBrush" Color="#8A560F" />
             <SolidColorBrush x:Key="GoldLightBrush" Color="#FAC775" />
             <SolidColorBrush x:Key="NavBrush" Color="#412402" />
+            <!-- Behind the open tab in the menu: a light wash of the menu's gold. -->
+            <SolidColorBrush x:Key="NavSelectedBrush" Color="#3FFAC775" />
             <!-- Behind a search match, with strong contrast to bold ink on it. -->
             <SolidColorBrush x:Key="MarkBrush" Color="#F6DDA8" />
             <!-- The ink a reader marks chosen sentences with: brown iron-gall ink on parchment. -->
@@ -68,8 +72,12 @@
             <SolidColorBrush x:Key="RedBrush" Color="#EE8A6C" />
             <SolidColorBrush x:Key="TealBrush" Color="#DCC08A" />
             <SolidColorBrush x:Key="GoldBrush" Color="#DBA64E" />
+            <!-- On the dark parchment the ornament gold already reads well as text. -->
+            <SolidColorBrush x:Key="GoldTextBrush" Color="#DBA64E" />
             <SolidColorBrush x:Key="GoldLightBrush" Color="#F2C77E" />
             <SolidColorBrush x:Key="NavBrush" Color="#140705" />
+            <!-- Behind the open tab in the menu: a light wash of the menu's gold. -->
+            <SolidColorBrush x:Key="NavSelectedBrush" Color="#33F2C77E" />
             <!-- Behind a search match, with strong contrast to bold ink on it. -->
             <SolidColorBrush x:Key="MarkBrush" Color="#6B4426" />
             <!-- The ink a reader marks chosen sentences with: faded gold, which shows on the dark page. -->
@@ -570,6 +578,12 @@
     <Setter Property="Padding" Value="9" />
     <Setter Property="CornerRadius" Value="22" />
   </Style>
+  <!-- A card's action with its name under the icon: a rounded button wide enough for the word, not a circle. -->
+  <Style Selector="WrapPanel.actions :is(Button).icon">
+    <Setter Property="Padding" Value="12,6" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="MinWidth" Value="76" />
+  </Style>
   <!-- A book's menu (top right): no taller than the way back, so the row over the page keeps its height and the page keeps its room. -->
   <Style Selector="Button.book-menu">
     <Setter Property="Margin" Value="0,4,8,0" />
@@ -611,6 +625,37 @@
 
   <Style Selector="Button.nav.selected">
     <Setter Property="Foreground" Value="{DynamicResource GoldLightBrush}" />
+  </Style>
+  <!--
+    The open tab is marked by more than its colour (WCAG 1.4.1): a gold bar along its top edge and a light backing.
+    Every tab keeps a clear bar of the same thickness, so choosing a tab moves nothing.
+  -->
+  <Style Selector="Button.nav /template/ ContentPresenter">
+    <Setter Property="BorderThickness" Value="0,3,0,0" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.nav.selected /template/ ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldLightBrush}" />
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+  </Style>
+  <!-- A tab's name under its icon, in the tab's own colour, so the open tab's name turns gold with its icon. -->
+  <Style Selector="TextBlock.nav-word">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
+    <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+  </Style>
+  <Style Selector="Button.nav.selected TextBlock.nav-word">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- An action's name under its icon on a card (Engels, Boekmerk, Deel), in the button's own colour. -->
+  <Style Selector="TextBlock.action-word">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
+    <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
   </Style>
   <Style Selector="Button.nav:pointerover /template/ ContentPresenter, Button.nav:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="#5A3610" />
@@ -1445,7 +1490,7 @@
   <Style Selector="TextBlock.section-heading">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
     <Setter Property="FontSize" Value="{StaticResource SizeHeading}" />
-    <Setter Property="Foreground" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldTextBrush}" />
     <Setter Property="Margin" Value="0,14,0,0" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>

@@ -53,13 +53,25 @@
     <WrapPanel Classes="actions" Margin="0,14,0,0">
       <Button Classes="link icon" Classes.marked="{Binding ShowEnglish}" Command="{Binding ToggleEnglishCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Card_ShowEnglish}" ToolTip.Tip="{x:Static res:Strings.Card_ShowEnglish}">
-        <Path Classes="icon" Data="{StaticResource IconEnglish}" />
+        <StackPanel Spacing="2">
+          <Path Classes="icon" Data="{StaticResource IconEnglish}" />
+          <TextBlock Classes="action-word" Text="{x:Static res:Strings.Card_WordEnglish}" />
+        </StackPanel>
       </Button>
       <Button Classes="link icon" Classes.marked="{Binding IsMarked}" Command="{Binding ToggleMarkCommand}"
               AutomationProperties.Name="{Binding MarkLabel}" ToolTip.Tip="{Binding MarkLabel}">
-        <Path Classes="icon" Data="{StaticResource IconBookmark}" />
+        <StackPanel Spacing="2">
+          <Path Classes="icon" Data="{StaticResource IconBookmark}" />
+          <TextBlock Classes="action-word" Text="{x:Static res:Strings.Card_WordMark}" />
+        </StackPanel>
       </Button>
-      <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}" />
+      <!-- The share button's icon with its name under it, like the two before it. -->
+      <controls:ShareButton Classes="link icon" ShareText="{Binding ShareText}">
+        <StackPanel Spacing="2">
+          <Path Classes="icon" Data="{StaticResource IconShare}" />
+          <TextBlock Classes="action-word" Text="{x:Static res:Strings.Card_Share}" />
+        </StackPanel>
+      </controls:ShareButton>
     </WrapPanel>
     <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />
   </StackPanel>

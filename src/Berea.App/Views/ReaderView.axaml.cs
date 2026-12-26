@@ -330,7 +330,33 @@ public partial class ReaderView : UserControl
                 start = bottom;
             }
 
-            MoveTo(Math.Min(start, MaxOffset()));
+            if (start > MaxOffset())
+            {
+                // The last page of the section: the list cannot scroll as far as the line, and the furthest it can
+                // scroll may stop halfway through a line. Start the page at that line's top instead, so it shows
+                // whole (the line may repeat from the page before); if that would not move on, scroll to the end.
+                double last = StartOfRow(MaxOffset());
+                start = last > _scroller.Offset.Y + 1 ? last : MaxOffset();
+            }
+
+            MoveTo(start);
+
+            // The list builds a passage only when it comes on screen, so the line at the new top may not have been
+            // measured before the move. Once the passages there are built, start the page at that line's top if
+            // the move stopped inside it.
+            Dispatcher.UIThread.Post(
+                () =>
+                {
+                    if (_scroller is not null && _scroller.Offset.Y > 0)
+                    {
+                        double top = StartOfRow(_scroller.Offset.Y);
+                        if (top < _scroller.Offset.Y - 0.5)
+                        {
+                            MoveTo(top);
+                        }
+                    }
+                },
+                DispatcherPriority.Loaded);
         }
         else if (_reader.NextCommand.CanExecute(null))
         {

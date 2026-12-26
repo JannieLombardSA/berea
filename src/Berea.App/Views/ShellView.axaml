@@ -84,26 +84,38 @@
       <!-- The navigation: at the bottom on a phone, within thumb reach; a rail on the left when wider (style file). -->
       <Border Classes="nav">
         <UniformGrid Classes="nav">
-          <!-- Icons only; each keeps its name for screen readers and as a tooltip on the desktop. -->
+          <!-- Each tab shows its icon with its name under it (the name is also read out by screen readers). -->
           <Button Classes="nav" Classes.selected="{Binding IsFeedShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Feed}" ToolTip.Tip="{x:Static res:Strings.Nav_Feed}"
                   Command="{Binding ShowFeedCommand}">
-            <Path Classes="icon" Data="{StaticResource IconFeed}" />
+            <StackPanel Spacing="2">
+              <Path Classes="icon" Data="{StaticResource IconFeed}" />
+              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Feed}" />
+            </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsLibraryShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Library}" ToolTip.Tip="{x:Static res:Strings.Nav_Library}"
                   Command="{Binding ShowLibraryCommand}">
-            <Path Classes="icon" Data="{StaticResource IconLibrary}" />
+            <StackPanel Spacing="2">
+              <Path Classes="icon" Data="{StaticResource IconLibrary}" />
+              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Library}" />
+            </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsSearchShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Search}" ToolTip.Tip="{x:Static res:Strings.Nav_Search}"
                   Command="{Binding ShowSearchCommand}">
-            <Path Classes="icon" Data="{StaticResource IconSearch}" />
+            <StackPanel Spacing="2">
+              <Path Classes="icon" Data="{StaticResource IconSearch}" />
+              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Search}" />
+            </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsSettingsShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}" ToolTip.Tip="{x:Static res:Strings.Nav_Settings}"
                   Command="{Binding ShowSettingsCommand}">
-            <Path Classes="icon" Data="{StaticResource IconSettings}" />
+            <StackPanel Spacing="2">
+              <Path Classes="icon" Data="{StaticResource IconSettings}" />
+              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Settings}" />
+            </StackPanel>
           </Button>
         </UniformGrid>
       </Border>
