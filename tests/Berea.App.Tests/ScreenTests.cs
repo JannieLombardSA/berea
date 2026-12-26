@@ -598,6 +598,18 @@ public sealed class ScreenTests
         Run(0.4);
         AssertWholeLines("a page back");
 
+        // Scrolling by hand is smooth, like a scroll (Jan's video, 26 December 2026): the text stays where the finger
+        // leaves it, halfway through a line or not, and is not cut under the last line; the next page turn by the
+        // buttons shows whole lines again.
+        double byHand = list.Offset.Y + 37.3;
+        list.Offset = new Vector(0, byHand);
+        Run(0.6);
+        Assert.Equal(byHand, list.Offset.Y, 1);
+        Assert.Null(passages.Clip);
+        next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Run(0.3);
+        AssertWholeLines("a page turn after scrolling by hand");
+
         // The theme and text size are saved in the shared settings file, so they are put back for the other tests
         // (left at Groter, they made SettingsTests.TextSizeWorksAtOnceAndIsSaved fail when it ran afterwards).
         shell.Settings.IsTextNormal = true;

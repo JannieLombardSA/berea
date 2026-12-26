@@ -7,8 +7,10 @@
 //
 // - A page shows whole lines only, as on an e-reader: the text is cut off under the last line that fits (a clip
 //   on the list), and the next page starts with the line that was cut off. Turning back, the page before ends just
-//   above the line the current one starts with. After scrolling with a finger the text settles on the nearest whole
-//   line (tester's report, 24 December 2026: a page began and ended halfway through a line).
+//   above the line the current one starts with.
+// - Scrolling with a finger, the mouse wheel or the scroll bar is smooth, like the scrolls: the text follows the
+//   finger and stays where it stops, with no cut under the last line and no jump to a line afterwards (Jan's report,
+//   26 December 2026: the text jumped back while scrolling). The next page turn by the buttons shows whole lines again.
 // - At the end of a section the next arrow opens the next section at its first page; at the start of one, the
 //   previous arrow opens the previous section at its last page.
 // - A new section starts at its top. Before, the list kept the scroll position of the section just read, so the
@@ -36,9 +38,6 @@ public partial class ReaderView : UserControl
     /// <summary>How close to the end of a section counts as its last page, in logical pixels (about a heading).</summary>
     private const double EndSlack = 100;
 
-    /// <summary>How long scrolling must have stopped before the text settles on a whole line, in milliseconds.</summary>
-    private const int SettleDelay = 250;
-
     /// <summary>The smallest page turn, for a very short window.</summary>
     private const double SmallestStep = 60;
 
@@ -63,11 +62,21 @@ public partial class ReaderView : UserControl
     /// <summary>The screen size and text size the letters per page were measured for.</summary>
     private (double Width, double Height, double Scale) _measuredFor;
 
-    /// <summary>Waits for scrolling to stop, then settles the text on a whole line.</summary>
-    private readonly DispatcherTimer _settle = new() { Interval = TimeSpan.FromMilliseconds(SettleDelay) };
-
     /// <summary>True while the view itself moves the list, so that move is not taken for a finger's.</summary>
     private bool _moving;
+
+    /// <summary>
+    /// True once a finger, the mouse wheel or the scroll bar has moved the text: it then scrolls smoothly, like the
+    /// scrolls, with no cut under the last line and no jump to a line when it stops. A page turn by the buttons sets
+    /// it back to false, and that page shows whole lines again.
+    /// </summary>
+    private bool _scrolledByHand;
+
+    /// <summary>
+    /// The offset the view itself last moved the list to. The scroller reports a move after the layout that follows
+    /// it, when the view's own move is already over, so a reported offset equal to this one is the view's, not a hand's.
+    /// </summary>
+    private double _offsetSetByView = double.NaN;
 
     /// <summary>
     /// Where a page turned back must end (the top of the page it came from), and the offset that applies to; NaN
@@ -85,11 +94,6 @@ public partial class ReaderView : UserControl
         // Passages are built and laid out as they come on screen (and change height when their English is shown):
         // each time, cut the text off again under its last whole line. Setting the clip does not lay anything out.
         PassageList.LayoutUpdated += (_, _) => ClipToWholeLines();
-        _settle.Tick += (_, _) =>
-        {
-            _settle.Stop();
-            SettleOnLine();
-        };
     }
 
     /// <summary>Where a newly opened section is scrolled to.</summary>
@@ -414,12 +418,13 @@ public partial class ReaderView : UserControl
     {
         CountPages();
         ClipToWholeLines();
-        if (!_moving && e.OffsetDelta.Y != 0)
+        bool viewsOwnMove = _scroller is not null && Math.Abs(_scroller.Offset.Y - _offsetSetByView) < 0.5;
+        if (!_moving && !viewsOwnMove && e.OffsetDelta.Y != 0)
         {
-            // A finger or the mouse wheel: settle on a whole line once the scrolling stops.
+            // A finger, the mouse wheel or the scroll bar: from now the text scrolls freely, without a cut or a jump.
             _pageEnd = (double.NaN, double.NaN);
-            _settle.Stop();
-            _settle.Start();
+            _scrolledByHand = true;
+            PassageList.Clip = null;
         }
     }
 
@@ -435,9 +440,11 @@ public partial class ReaderView : UserControl
         }
 
         _moving = true;
+        _scrolledByHand = false;
         try
         {
-            _scroller.Offset = new Vector(0, Math.Clamp(offset, 0, MaxOffset()));
+            _offsetSetByView = Math.Clamp(offset, 0, MaxOffset());
+            _scroller.Offset = new Vector(0, _offsetSetByView);
         }
         finally
         {
@@ -448,28 +455,19 @@ public partial class ReaderView : UserControl
     }
 
     /// <summary>
-    /// After scrolling by hand: put the nearest whole line at the top of the screen.
-    /// </summary>
-    private void SettleOnLine()
-    {
-        if (_scroller is null || _scroller.Offset.Y <= 0 || _scroller.Offset.Y >= MaxOffset() - 1)
-        {
-            return;
-        }
-
-        double offset = _scroller.Offset.Y;
-        double up = StartOfRow(offset);
-        double down = EndOfRow(offset);
-        MoveTo(offset - up <= down - offset ? up : down);
-    }
-
-    /// <summary>
     /// Cut the text off under the last whole line on screen, so no line shows only its top half.
     /// </summary>
     private void ClipToWholeLines()
     {
         if (_scroller is null || _scroller.Viewport.Height <= 0)
         {
+            return;
+        }
+
+        if (_scrolledByHand)
+        {
+            // Scrolling by hand: the text runs on smoothly to the bottom edge, like a scroll.
+            PassageList.Clip = null;
             return;
         }
 

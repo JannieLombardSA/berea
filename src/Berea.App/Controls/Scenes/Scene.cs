@@ -31,6 +31,8 @@ internal abstract class Scene
         "sinode" => new SynodScene(),
         "ossewa" => new OxWagonScene(),
         "skepe" => new ShipsScene(),
+        "huisgodsdiens" => new HomeWorshipScene(),
+        "ballingskap" => new ExileReadingScene(),
         _ => null,
     };
 

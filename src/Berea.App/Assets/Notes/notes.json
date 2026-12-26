@@ -2,6 +2,21 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 26,
+      "af": [
+        "Weergawe 0.4.20: nege nuwe kaarte uit Paul Kruger se eie herinneringe.",
+        "Die nuwe Weet jy?-kaarte kom uit die Gedenkschriften van Paul Kruger (1902), wat hy self gedikteer het: van sy vader wat hom op die trek saans die Bybel geleer het, tot sy dae in ballingskap met die Bybel. Elke kaart noem die bladsy in die boek.",
+        "Twee nuwe prentjies beweeg op die kaarte: ’n gesin aan tafel by kerslig met die Bybel oop, en ’n ou man wat by ’n reënerige venster die Bybel lees.",
+        "In die boeke rol die teks nou glad saam met jou vinger, soos op die rolle, sonder om terug te spring. Die pyltjies onderaan blaai steeds bladsy vir bladsy."
+      ],
+      "en": [
+        "Version 0.4.20: nine new cards from Paul Kruger's own memoirs.",
+        "The new Did you know? cards come from Paul Kruger's Gedenkschriften (1902), which he dictated himself: from his father teaching him the Bible in the evenings on the trek, to his days in exile with the Bible. Each card gives the page in the book.",
+        "Two new moving pictures appear on the cards: a family at the table by candlelight with the Bible open, and an old man reading the Bible by a rainy window.",
+        "In the books the text now scrolls smoothly with your finger, as on the scrolls, without jumping back. The arrows at the bottom still turn page by page."
+      ]
+    },
+    {
       "id": 25,
       "af": [
         "Weergawe 0.4.19: die kaarte skommel elke keer as jy die program oopmaak.",

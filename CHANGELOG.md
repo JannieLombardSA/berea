@@ -14,6 +14,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.20: nine Weet jy? cards from Paul Kruger's Gedenkschriften (1902), each with its page; two new scenes
+(huisgodsdiens, ballingskap); content rules on politics where faith shapes it and on a person's own account; books
+scroll smoothly by hand, with no jump back to a line (page turns by the arrows still show whole lines).
 0.4.19: the feed shuffled every time the app opens, with no card repeated until all have been shown, and seasons of
 the church year in their own file; the Weet jy? cards rewritten to say what each fact meant, eight dropped; smaller
 round and icon buttons inside full-size touch targets.

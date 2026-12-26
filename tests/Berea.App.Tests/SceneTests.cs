@@ -24,7 +24,7 @@ namespace Berea.App.Tests;
 public sealed class SceneTests
 {
     /// <summary>Every scene's name.</summary>
-    private static readonly string[] Names = ["drukpers", "gemeente", "sinode", "ossewa", "skepe"];
+    private static readonly string[] Names = ["drukpers", "gemeente", "sinode", "ossewa", "skepe", "huisgodsdiens", "ballingskap"];
 
     /// <summary>
     /// Each scene draws at a card's width in the scene's shape, and its picture changes as time passes. (Whether the
