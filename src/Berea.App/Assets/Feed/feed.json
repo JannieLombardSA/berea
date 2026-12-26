@@ -233,149 +233,88 @@
   "facts": [
     {
       "id": "kategismus-indeling",
-      "text": "Die Heidelbergse Kategismus het 129 vrae en antwoorde, verdeel in 52 Sondae, sodat die hele Kategismus in een jaar deurgegaan kan word.",
-      "source": "Die Heidelbergse Kategismus (1563)"
+      "text": "Die Heidelbergse Kategismus is in 52 Sondae verdeel, sodat die hele leer elke jaar in die erediens behandel word: van die enigste troos in lewe en sterwe (Vraag 1) tot die laaste woord van die gebed, Amen (Vraag 129). So het die gemeente elke jaar weer gehoor dat hulle nie aan hulself behoort nie, maar aan hulle getroue Verlosser Jesus Christus.",
+      "source": "Die Heidelbergse Kategismus (1563), V. 1 en 129"
     },
     {
       "id": "luther-95-stellinge",
-      "text": "Luther se 95 stellinge is gedateer op 31 Oktober 1517.",
-      "source": "Luther, Weimar-uitgawe, deel 1"
+      "text": "Luther se 95 stellinge, gedateer 31 Oktober 1517, was ’n protes teen die verkoop van aflate, asof vergewing met geld gekoop kon word. Stelling 62 sê waar die ware skat van die kerk lê: in die hoogheilige Evangelie van die heerlikheid en die genade van God.",
+      "source": "Luther, 95 Stellinge (Weimar-uitgawe, deel 1), stelling 62"
     },
     {
       "id": "luther-reis-worms",
-      "text": "Luther het op 2 April 1521 uit Wittenberg vertrek en op 16 April in Worms aangekom. Onderweg het hy in Erfurt gepreek.",
+      "text": "Toe Luther in April 1521 na die Ryksdag in Worms gereis het, het sy vriende gevrees dat die keiser se vrygeleide nie vir ’n veroordeelde ketter gehou sou word nie, en Spalatin het hom gewaarsku dat hy die lot van Hus kon ly. Tog het hy onderweg gepreek, in Erfurt oor “Vrede vir julle”, en in Hersfeld en Eisenach selfs teen die keiser se verbod in. Hy het geskryf dat hy na Worms sou gaan, al was daar soveel duiwels as dakpanne op die huise.",
       "source": "J. Köstlin, Life of Luther"
     },
     {
       "id": "zwingli-67-artikels",
-      "text": "Zwingli het sy 67 artikels op 29 Januarie 1523 by die Eerste Disputasie in Zürich verdedig, en aangebied om dit uit die Skrif alleen te bewys.",
-      "source": "Zwingli, 67 artikels (1523)"
+      "text": "Op 29 Januarie 1523 het Zwingli sy 67 artikels in Zürich verdedig en aangebied om elkeen uit die Skrif alleen te bewys. Die eerste artikel sê: almal wat sê dat die evangelie niks is sonder die goedkeuring van die kerk nie, dwaal en laster God. Die Skrif staan op God se gesag, nie op dié van mense nie.",
+      "source": "Zwingli, 67 Artikels (1523), artikel 1"
     },
     {
       "id": "calvyn-institusie-uitgawes",
-      "text": "Calvyn se Institusie het die eerste keer in Maart 1536 in Basel verskyn. Die laaste uitgawe wat hy self besorg het, is dié van 1559.",
-      "source": "Calvyn, Institusie (1536; 1559)",
+      "text": "Calvyn was 26 toe sy Institusie in 1536 in Basel verskyn het. Hy het dit opgedra aan koning Frans I van Frankryk, om die saak van al die godvrugtiges te bepleit wat daar vervolg is, teen die beskuldiging dat hulle leer net daarop uit was om konings hulle skepters te ontneem. Die boek het 23 jaar lank gegroei, tot die laaste uitgawe van 1559.",
+      "source": "Calvyn, Institusie, opdrag aan Frans I (vert. J. Allen); uitgawes 1536 en 1559",
       "scene": "drukpers"
     },
     {
-      "id": "beveridge-vertaling",
-      "text": "Henry Beveridge se Engelse vertaling van Calvyn se Institusie het in 1845 in Edinburg verskyn, vir die Calvin Translation Society.",
-      "source": "Calvin Translation Society, 1845"
-    },
-    {
       "id": "skotse-belydenis-opgestel",
-      "text": "Die Skotse Belydenis van 1560 is in vier dae opgestel deur ses predikante wat almal John geheet het, onder wie John Knox.",
-      "source": "Knox, History of the Reformation in Scotland",
+      "text": "Die Skotse Belydenis van 1560 is in vier dae opgestel deur ses predikante wat almal John geheet het, onder wie John Knox. In die voorwoord beloof hulle: as iemand iets daarin vind wat teen God se heilige Woord is, sal hulle hom antwoord uit God se eie mond, die Heilige Skrif, of dit regstel. Die belydenis het die Skrif bo homself gestel.",
+      "source": "Knox, History of the Reformation in Scotland; Skotse Belydenis (1560), voorwoord",
       "scene": "sinode"
     },
     {
       "id": "nederlandse-geloofsbelydenis",
-      "text": "Die Nederlandse Geloofsbelydenis het 37 artikels. Guido de Brès het dit in 1561 opgestel.",
-      "source": "Nederlandse Geloofsbelydenis (1561)"
-    },
-    {
-      "id": "ursinus-ouderdom",
-      "text": "Zacharias Ursinus was 28 jaar oud toe die Heidelbergse Kategismus in 1563 verskyn het.",
-      "source": "Heidelbergse Kategismus (1563)"
+      "text": "Guido de Brès het die Nederlandse Geloofsbelydenis in 1561 opgestel en dit aan koning Filips II gestuur, om te toon dat die vervolgde gelowiges ten onregte skeurmakers, oproermakers en ketters genoem is: hulle het die Christelike geloof volgens die Skrif bely. Hy het dit met sy lewe betaal: op 31 Mei 1567 is hy in Valenciennes tereggestel.",
+      "source": "Opdragbrief aan Filips II (1561); Schaff-Herzog, “Brès, Guy de”"
     },
     {
       "id": "sinode-dordrecht-duur",
-      "text": "Die Sinode van Dordrecht het van 13 November 1618 tot 9 Mei 1619 vergader.",
+      "text": "Die Sinode van Dordrecht het van 13 November 1618 tot 9 Mei 1619 vergader. Dit het die Dordtse Leerreëls oor die verlossing uit genade alleen aanvaar, en ook besluit dat die Bybel uit die oorspronklike tale opnuut in Nederlands vertaal moes word. Daaruit kom die Statenvertaling van 1637, die Bybel wat ons voorvaders gelees het.",
       "source": "Acta van die Sinode van Dordrecht",
       "scene": "sinode"
     },
     {
-      "id": "dordtse-leerreels-indeling",
-      "text": "Die Dordtse Leerreëls is in hoofstukke van die leer ingedeel: I, II, III/IV en V. Die derde en vierde word saam behandel.",
-      "source": "Dordtse Leerreëls (1619)"
-    },
-    {
-      "id": "van-riebeeck-aankoms",
-      "text": "Jan van Riebeeck het op 6 April 1652 met die Drommedaris, die Reijger en die Goede Hoop in Tafelbaai aangekom.",
-      "source": "Van Riebeeck, Daghregister",
+      "id": "van-riebeeck-dankdag",
+      "text": "Op 6 April 1652 het Jan van Riebeeck in Tafelbaai aangekom. Twee jaar later, op 6 April 1654, skryf hy in sy Daghregister dat besluit is om dié dag vir altyd as ’n vaste dank- en biddag te hou, sodat die nageslag die Here se weldade nooit sal vergeet nie.",
+      "source": "Van Riebeeck, Daghregister, 6 April 1652 en 6 April 1654",
       "scene": "skepe"
     },
     {
-      "id": "van-riebeeck-dankdag",
-      "text": "Op 6 April 1654 skryf Van Riebeeck in sy Daghregister dat besluit is om dié dag vir altyd as ’n vaste dank- en biddag te hou, sodat die nageslag die Here se weldade nooit sal vergeet nie.",
-      "source": "Van Riebeeck, Daghregister, 6 April 1654"
-    },
-    {
-      "id": "van-der-hoff-aankoms",
-      "text": "Ds. Dirk van der Hoff het in 1853 in Potchefstroom aangekom as die eerste vaste predikant in Transvaal.",
-      "source": "NHKA, Grepe uit die geskiedenis: ds. Dirk van der Hoff"
-    },
-    {
       "id": "van-der-hoff-enigste-predikant",
-      "text": "Agt jaar lank, van 1853 tot 1861, was ds. Dirk van der Hoff die enigste predikant in Transvaal. Hy het per ossewa tussen gemeentes ver uitmekaar gereis.",
+      "text": "Toe ds. Dirk van der Hoff in 1853 in Potchefstroom aankom, was hy die eerste vaste predikant in Transvaal, en agt jaar lank die enigste. Per ossewa het hy tussen gemeentes ver uitmekaar gereis. In Mei 1855 het hy sy been gebreek toe hy op ’n gevaarlike oomblik uit die wa moes spring, en terwyl hy op ’n plaas verpleeg is, het hy kinders van sy bed af gedoop.",
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205.",
       "scene": "ossewa"
     },
     {
       "id": "pretoria-philadelphia",
-      "text": "Ds. Van der Hoff het die gemeente Pretoria in 1854 gestig en dit Pretoria Philadelphia genoem: “Pretorius-broederskap”, na generaal A.W.J. Pretorius.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 154."
-    },
-    {
-      "id": "eerste-kerk-pretoria",
-      "text": "Die eerste kerk in Pretoria, ingewy op 22 Februarie 1857, is in 1882 deur ’n brand vernietig.",
+      "text": "Ds. Van der Hoff het die gemeente Pretoria in 1854 gestig en dit Pretoria Philadelphia genoem: Pretorius-broederskap. By die inwyding van die eerste kerk op 22 Februarie 1857 het hy 114 kinders gedoop en 100 nuwe lidmate voorgestel. Daar was meer as 200 waens, en die kerk was so vol dat mense op die balke gesit het.",
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 154."
     },
     {
       "id": "voortrekkers-kerkraad",
-      "text": "Die Voortrekkers het in 1837 nog sonder ’n predikant hulle eie kerkraad aangestel en ’n kollektelys geopen vir ’n predikant se salaris.",
+      "text": "Die Voortrekkers wou die Woord onder hulle hê. Op 8 Februarie 1837, nog sonder ’n predikant, het hulle self ’n kerkraad ingestel. Op 19 Mei het hulle ’n kollektelys geopen vir ’n predikant se salaris en die bou van ’n kerk, en in Junie het hulle ’n handelaar in Kaapstad gevra om vir hulle ’n predikant te soek.",
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 53."
     },
     {
-      "id": "van-der-hoff-begemann",
-      "text": "Ds. Van der Hoff en ds. Begemann is albei deur dieselfde Kommissie vir die Indiese Protestantse Kerk in Nederland georden, agt jaar uitmekaar.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 205."
-    },
-    {
       "id": "van-der-hoff-laaste-nagmaal",
-      "text": "By sy laaste nagmaal in Oktober 1881, ’n week voor sy dood, het ds. Van der Hoff nog 63 nuwe lidmate bevestig.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 326."
-    },
-    {
-      "id": "dordrecht-buffelsrivier",
-      "text": "Ds. Van der Hoff wou in 1856 by die Buffelsrivier ’n gemeente stig met die naam Dordrecht, sy geboortestad in Nederland.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 292."
+      "text": "By sy laaste kerkviering, op 1 en 2 Oktober 1881, was ds. Van der Hoff so swak dat hy nie meer kon staan nie. Die kerkraad het ’n stoel in die preekstoel gesit, en hy het sittend gepreek, 63 nuwe lidmate bevestig en meer as vyftig kinders gedoop. Op 9 Oktober is hy oorlede. In sy 28 jaar in Transvaal het hy 13 720 kinders gedoop.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 326–327."
     },
     {
       "id": "rustenburg-na-oorlog",
-      "text": "Ná die Driejarige Oorlog het in die gemeente Rustenburg net sowat twintig huise ongeskonde gestaan.",
+      "text": "Toe die Driejarige Oorlog op 31 Mei 1902 eindig, het in die uitgestrekte gemeente Rustenburg net sowat twintig huise ongeskonde gestaan. Duisende vroue en kinders het in die kampe gesterf, kerkraadslede het omgekom of is as krygsgevangenes oorsee gestuur, en die predikante is uit hulle gemeentes verdryf. Uit dié ellende moes die Kerk weer opgebou word.",
       "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 426."
     },
     {
-      "id": "teologiese-fakulteit-1918",
-      "text": "Toe die Teologiese Fakulteit in 1918 in Pretoria begin het, was die Hervormde Kerk die enigste kerk wat sy aanstaande predikante daar wou laat oplei.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 432."
-    },
-    {
       "id": "van-belkum",
-      "text": "Ds. Jac. van Belkum het van 1891 tot sy emeritaat in 1927 in Transvaal gearbei; teen 1927 was die Hervormde Kerk in ’n bloeiende toestand.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 382."
-    },
-    {
-      "id": "middelburg-lydenburg",
-      "text": "Die gemeente Middelburg het oorspronklik Lydenburg geheet. Die naam het eers ná 1868 geleidelik verander.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 293."
-    },
-    {
-      "id": "sustersvereniging-kongres",
-      "text": "Die eerste kongres van die Hervormde Sustersvereniging, in Mei 1940 in Pretoria, is deur meer as honderd vroue bygewoon.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 441."
-    },
-    {
-      "id": "transvaalsche-kerkbode",
-      "text": "De Transvaalsche Kerkbode, die Kerk se amptelike weekblad, het in September 1904 die eerste keer verskyn.",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 429.",
-      "scene": "drukpers"
+      "text": "Ds. Jac. van Belkum het in 1891 uit Zierikzee na Rustenburg gekom. Engelbrecht noem hom ’n man van geloof wat besonder veel bygedra het om die Kerk geestelik op te bou. In die oorlog is hy na die konsentrasiekamp Merebank by Durban gestuur, en tog was die Kerk by sy emeritaat in 1927 grootliks danksy sy werkkrag in ’n bloeiende toestand.",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 382 en 426."
     },
     {
       "id": "van-der-hoff-25-jaar",
-      "text": "By die viering van ds. Van der Hoff se 25 jaar as leraar, in 1878, het die skoolkinders vir hom gesing: “U, Eerste Leeraar van Transvaal!”",
-      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 313."
+      "text": "By sy 25-jarige herdenking as leraar, in 1878, het ds. Van der Hoff in sy feesrede die skeurings in die Kerk genoem sonder dat ’n bitter woord oor sy lippe gekom het, al het dit hom baie leed aangedoen. Die skoolkinders het vir hom gesing: “U, Eerste Leeraar van Transvaal! God blijve steeds Uw steun.”",
+      "source": "S.P. Engelbrecht, Geskiedenis van die Nederduitsch Hervormde Kerk van Afrika (3de uitg., 1953), bl. 312–313."
     }
   ],
   "days": [

@@ -4,9 +4,14 @@
     "advent": [],
     "kersfees": [],
     "lydenstyd": [],
-    "paasfees": [],
+    "paasfees": [
+      "fact:luther-reis-worms"
+    ],
     "hemelvaart": [],
     "pinkster": [],
-    "hervormingsdag": []
+    "hervormingsdag": [
+      "fact:luther-95-stellinge",
+      "fact:zwingli-67-artikels"
+    ]
   }
 }
