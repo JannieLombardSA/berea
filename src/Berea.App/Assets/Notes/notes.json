@@ -2,6 +2,21 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 25,
+      "af": [
+        "Weergawe 0.4.19: die kaarte skommel elke keer as jy die program oopmaak.",
+        "Die feite, persone, tydlyne en gedeeltes uit die boeke kom elke keer in ’n nuwe volgorde, en geen kaart kom terug voordat jy al die ander gesien het nie. Die Kategismus se Sondag en “Op hierdie dag” volg steeds die datum.",
+        "Die Weet jy?-kaarte is herskryf: elkeen sê nou nie net wat gebeur het nie, maar ook wat dit beteken het, uit sy bron. Kaarte met net ’n datum of ’n naam is weggelaat.",
+        "Die ronde knoppies en die ikone is ’n bietjie kleiner, maar ewe maklik om te tik."
+      ],
+      "en": [
+        "Version 0.4.19: the cards are shuffled every time you open the app.",
+        "The facts, people, timelines and passages from the books come in a new order each time, and no card comes back before you have seen all the others. The Catechism's Sondag and “Op hierdie dag” still follow the date.",
+        "The Did you know? cards have been rewritten: each now says not only what happened but also what it meant, from its source. Cards with only a date or a name have been left out.",
+        "The round buttons and the icons are a little smaller, but just as easy to tap."
+      ]
+    },
+    {
       "id": 24,
       "af": [
         "Weergawe 0.4.18: die knoppies dra nou hulle name.",

@@ -17,9 +17,9 @@
         </controls:WordFit>
         <Border Classes="rule" />
         <controls:SceneView Scene="{Binding Fact.Scene}" IsVisible="{Binding Fact.Scene, Converter={x:Static ObjectConverters.IsNotNull}}" />
-        <controls:WordFit>
-          <TextBlock Classes="title" Text="{Binding Fact.Text}" Margin="0,8,0,0" />
-        </controls:WordFit>
+        <!-- The fact in the reading size of every card's body text: a fact now tells what happened and what it
+             meant, three or four sentences, which the large title size could not hold on a phone. -->
+        <TextBlock Classes="body" Text="{Binding Fact.Text}" Margin="0,4,0,0" />
         <TextBlock Classes="credit" Text="{Binding Fact.Source}" />
         <controls:ShareButton Classes="link icon" HorizontalAlignment="Left" Margin="0,8,0,0" ShareText="{Binding ShareText}" />
         <TextBlock Classes="footer captureOnly" Text="{x:Static res:Strings.Share_Footer}" />

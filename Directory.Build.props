@@ -49,18 +49,18 @@
     <Product>Waterpoort</Product>
     <Authors>Jan Louis Lombard</Authors>
     <!-- The app's version, Semantic Versioning (docs/STANDARD.md, section 9). Changed only for a release. -->
-    <Version>0.4.18</Version>
+    <Version>0.4.19</Version>
     <!-- Afrikaans is the app's own language: Strings.resx holds Afrikaans, Strings.en.resx English. -->
     <NeutralLanguage>af</NeutralLanguage>
   </PropertyGroup>
 
   <!-- VERSION NUMBER for updates (docs/STANDARD.md, section 13), set here once for every project.
-       BereaVersionBase = major x 10000 + minor x 100 + patch, so 0.4.18 is 418 (0.4.17 was 417, 0.4.16 was 416, 0.4.15 was 415, 0.4.14 was 414, 0.4.13 was 413, 0.4.12 was 412, 0.4.11 was 411, 0.4.10 was 410, 0.4.9 was 409, 0.4.8 was 408, 0.4.7 was 407, 0.4.6 was 406, 0.4.5 was 405, 0.4.4 was 404, 0.4.3 was 403, 0.4.2 was 402, 0.4.1 was 401, 0.4.0 was 400, 0.3.0 was 300, 0.2.0 was 200, 0.1.0 was 100).
+       BereaVersionBase = major x 10000 + minor x 100 + patch, so 0.4.19 is 419 (0.4.18 was 418, 0.4.17 was 417, 0.4.16 was 416, 0.4.15 was 415, 0.4.14 was 414, 0.4.13 was 413, 0.4.12 was 412, 0.4.11 was 411, 0.4.10 was 410, 0.4.9 was 409, 0.4.8 was 408, 0.4.7 was 407, 0.4.6 was 406, 0.4.5 was 405, 0.4.4 was 404, 0.4.3 was 403, 0.4.2 was 402, 0.4.1 was 401, 0.4.0 was 400, 0.3.0 was 300, 0.2.0 was 200, 0.1.0 was 100).
        BereaBuildNumber is the build server's run number (0 for a build on a laptop).
        BereaVersionCode = BereaVersionBase x 1000 + BereaBuildNumber: Android's versionCode, which must rise with
        every build that is installed as an update. 0.1.0 build 12 is 100012; 0.2.0 build 0 is 200000. -->
   <PropertyGroup>
-    <BereaVersionBase>418</BereaVersionBase>
+    <BereaVersionBase>419</BereaVersionBase>
     <BereaBuildNumber Condition="'$(BereaBuildNumber)' == ''">0</BereaBuildNumber>
     <BereaVersionCode>$([MSBuild]::Add($([MSBuild]::Multiply($(BereaVersionBase), 1000)), $(BereaBuildNumber)))</BereaVersionCode>
     <!-- What people read: "0.1.0" for a laptop build, "0.1.0-proef.12" for trial build 12. -->
