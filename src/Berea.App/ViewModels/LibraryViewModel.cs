@@ -175,6 +175,7 @@ public sealed partial class LibraryViewModel : ViewModelBase
     private void Open(WorkTileViewModel book)
     {
         _openedFrom = book;
+        book.Reader.OfferResume();
         Page = book.Reader;
         IsClosing = false;
         Animating = book;

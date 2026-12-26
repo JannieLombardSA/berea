@@ -1,11 +1,12 @@
 <!--
-  READER: a book, a section at a time (a scroll, the 95 Theses, is read in ScrollReaderView instead). Each question
-  and answer is a card of its own (PassageCardView, through App.axaml). The previous and next buttons turn a page (a
-  screenful of whole lines), as an e-reader does, and go on to the next section at the end of one; under the text
-  stands the page of the whole book (ReaderView.axaml.cs, ReaderViewModel.Pages.cs). Over the text is only a slim
-  running head; the menu in the top right corner (the printer's leaf, in Views/LibraryView) opens the contents pane: the work's title, the PDF where there is one, a slider to
-  any page, every section, and the open section's passages. On a wide window the list of sections also stands
-  on the left (style file), so any section is one click away.
+  READER: a book, a section at a time (a scroll, the 95 Theses, is read in ScrollReaderView instead). A page is one
+  passage, as on an e-reader (Kindle): one question and answer, one article. A long passage scrolls on its page; the
+  previous and next buttons turn to the previous or next passage, and go on to the next section at the end of one.
+  Under the text stands the page of the whole book (ReaderViewModel.Pages.cs). Over the text is only a slim running
+  head; the menu in the top right corner (the printer's leaf, in Views/LibraryView) opens the contents pane: the
+  work's title, the PDF where there is one, a slider to any page, every section, and the open section's passages. On
+  a wide window the list of sections also stands on the left (style file), so any section is one click away. On
+  opening a book read before, a small card asks whether to go on where the reader stopped.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -32,38 +33,44 @@
       <TextBlock Classes="running section" Text="{Binding Section}" />
     </StackPanel>
 
-    <!-- Only the cards on screen are built (a virtualising list), so a long chapter opens without a pause. -->
-    <ItemsControl x:Name="PassageList" Grid.Row="1" ItemsSource="{Binding Passages}">
-      <ItemsControl.Template>
-        <ControlTemplate>
-          <ScrollViewer Name="PART_ScrollViewer" VerticalScrollBarVisibility="Auto">
-            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
-          </ScrollViewer>
-        </ControlTemplate>
-      </ItemsControl.Template>
-      <ItemsControl.ItemsPanel>
-        <ItemsPanelTemplate>
-          <VirtualizingStackPanel />
-        </ItemsPanelTemplate>
-      </ItemsControl.ItemsPanel>
-    </ItemsControl>
+    <!-- The page: one passage (its card, PassageCardView, through App.axaml). Only it is built, so a page turn
+         lays out one card and nothing else; a long passage scrolls here. -->
+    <ScrollViewer x:Name="PageScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <ContentControl Content="{Binding Page}" />
+    </ScrollViewer>
 
     <Grid Classes="pagers" Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="16,4,16,10">
-      <!-- A page back or forward (ReaderView.axaml.cs); at a section's edge, on into the next or previous one. -->
-      <Button x:Name="PreviousPage" Grid.Column="0" Classes="pager" Click="OnPreviousPage"
+      <!-- A page back or forward; at a section's edge, on into the next or previous one. -->
+      <Button x:Name="PreviousPage" Grid.Column="0" Classes="pager" Command="{Binding PreviousPageCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Reader_Previous}"
               ToolTip.Tip="{x:Static res:Strings.Reader_Previous}" >
         <TextBlock Classes="pager-arrow" Text="‹" />
       </Button>
       <TextBlock Grid.Column="1" Classes="label" Text="{Binding PagePosition}"
                  HorizontalAlignment="Center" VerticalAlignment="Center" />
-      <Button x:Name="NextPage" Grid.Column="2" Classes="pager" Click="OnNextPage"
+      <Button x:Name="NextPage" Grid.Column="2" Classes="pager" Command="{Binding NextPageCommand}"
               AutomationProperties.Name="{x:Static res:Strings.Reader_Next}"
               ToolTip.Tip="{x:Static res:Strings.Reader_Next}" >
         <TextBlock Classes="pager-arrow" Text="›" />
       </Button>
     </Grid>
   </Grid>
+
+  <!-- On opening a book read before: go on where the reader stopped, or start at the beginning. -->
+  <Border Grid.ColumnSpan="2" Classes="scrim" IsVisible="{Binding IsResumeOfferOpen}">
+    <controls:CardFrame Classes="card notice">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="heading" Text="{x:Static res:Strings.Reader_ResumeTitle}" />
+        <TextBlock Classes="body" Text="{Binding ResumeText}" />
+        <WrapPanel Classes="actions" HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8">
+          <Button x:Name="StartOver" Classes="link" Content="{x:Static res:Strings.Reader_ResumeStart}"
+                  Command="{Binding StartAtBeginningCommand}" />
+          <Button x:Name="ContinueReading" Classes="primary" Content="{x:Static res:Strings.Reader_ResumeContinue}"
+                  Command="{Binding ContinueReadingCommand}" />
+        </WrapPanel>
+      </StackPanel>
+    </controls:CardFrame>
+  </Border>
 
   <!-- The contents pane, over the reader. -->
   <Border Grid.ColumnSpan="2" Classes="scrim" IsVisible="{Binding IsContentsOpen}" PointerPressed="OnScrimPressed">

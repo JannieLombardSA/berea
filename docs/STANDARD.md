@@ -402,7 +402,7 @@ object is one a reader of the 1500s would know):
 
 | Action | Icon |
 |---|---|
-| Stroom, Biblioteek, Soek, Instellings (menu) | scroll, book on a lectern, reading glass, key |
+| Vlugskrif, Biblioteek, Soek, Instellings (menu) | scroll, book on a lectern, reading glass, key |
 | Deel | sealed letter |
 | Inhoud (a book's contents menu, top right) | printer's leaf, ❧ (replaced three bars in 0.4.16) |
 | A chosen sentence (in the margin) | pointing hand (manicule), with a quill underline |

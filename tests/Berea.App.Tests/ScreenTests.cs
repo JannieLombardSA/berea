@@ -451,9 +451,9 @@ public sealed class ScreenTests
     }
 
     /// <summary>
-    /// Opening a work builds only the passages on screen, not the whole work: the scroll (all 95 theses) and a long
-    /// chapter of the Dordtse Leerreëls each build a handful. Building every passage at once took seconds on a phone,
-    /// which froze the opening animation until the reader suddenly appeared, and again on the way back.
+    /// Opening a work builds only what is on screen, not the whole work: a book builds its one page (one passage),
+    /// and the scroll (all 95 theses) builds a handful. Building every passage at once took seconds on a phone, which
+    /// froze the opening animation until the reader suddenly appeared, and again on the way back.
     /// </summary>
     [AvaloniaFact]
     public void OpeningAWorkBuildsOnlyWhatIsOnScreen()
@@ -467,14 +467,22 @@ public sealed class ScreenTests
         Run(0.3);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
 
-        foreach (int work in new[] { 2, 4, 5 })
+        foreach (WorkTileViewModel work in shell.Library.Works)
         {
-            shell.Library.Works[work].OpenCommand.Execute(null);
+            work.OpenCommand.Execute(null);
             library.Opening.Skip();
             Run(0.3);
-            ItemsControl list = window.GetVisualDescendants().OfType<ItemsControl>()
-                .First(items => items.IsEffectivelyVisible && items.ItemsPanelRoot is VirtualizingStackPanel);
-            Assert.InRange(list.GetRealizedContainers().Count(), 1, 12);
+            if (work.Reader.IsScroll)
+            {
+                ItemsControl list = window.GetVisualDescendants().OfType<ItemsControl>()
+                    .First(items => items.IsEffectivelyVisible && items.ItemsPanelRoot is VirtualizingStackPanel);
+                Assert.InRange(list.GetRealizedContainers().Count(), 1, 12);
+            }
+            else
+            {
+                ReaderView view = window.GetVisualDescendants().OfType<ReaderView>().First();
+                Assert.Single(view.GetVisualDescendants().OfType<PassageCardView>());
+            }
 
             shell.Library.BackCommand.Execute(null);
             library.Opening.Skip();
@@ -483,10 +491,10 @@ public sealed class ScreenTests
     }
 
     /// <summary>
-    /// A book turns its pages like an e-reader: the next arrow scrolls one screenful, the label counts the pages of
-    /// the whole book, at the end of a section the next arrow opens the next section at its top with the following
-    /// page number, and the previous arrow at a section's start opens the previous section at its end (Jan,
-    /// 24 December 2026: "very much like Kindle").
+    /// A book turns its pages like an e-reader, and a page is one passage (Jan, 26 December 2026: "only show one page
+    /// per view … to go to page 2 you need to use the arrow just like Kindle"). The label counts the passages of the
+    /// whole book; at the end of a section the next arrow opens the next section's first passage with the following
+    /// page number, and the previous arrow at a section's start opens the previous section's last passage.
     /// </summary>
     [AvaloniaFact]
     public void BooksTurnPageByPage()
@@ -506,114 +514,91 @@ public sealed class ScreenTests
         Run(0.6);
 
         ReaderView view = window.GetVisualDescendants().OfType<ReaderView>().First();
-        ScrollViewer list = view.GetVisualDescendants().OfType<ScrollViewer>().First();
         Button next = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "NextPage");
         Button previous = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "PreviousPage");
+        Assert.False(dordt.IsResumeOfferOpen, "The first page should not ask whether to go on.");
         Assert.Equal(1, dordt.PageNumber);
         Assert.True(dordt.PageCount > dordt.Sections.Count, "The book should have more pages than sections.");
-        Assert.StartsWith("Bladsy 1 van ", dordt.PagePosition, StringComparison.Ordinal);
+        Assert.Equal($"Bladsy 1 van {dordt.PageCount}", dordt.PagePosition);
+        Assert.False(previous.IsEffectivelyEnabled, "There is no page before the first.");
+        Assert.Same(dordt.Passages[0], dordt.Page);
 
-        next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Save(window, "reader-page");
+        next.Command?.Execute(null);
         Run(0.3);
-        Assert.True(list.Offset.Y > list.Viewport.Height / 2, "One page on should scroll about a screenful.");
         Assert.Equal(2, dordt.PageNumber);
+        Assert.Same(dordt.Passages[1], dordt.Page);
 
         // On to the end of the section, then over into the next one.
-        int guard = 0;
-        while (dordt.Index == 0 && guard++ < 200)
+        int inFirst = dordt.Passages.Count;
+        while (dordt.Index == 0)
         {
-            next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Run(0.15);
+            next.Command?.Execute(null);
         }
 
         Run(0.4);
         Assert.Equal(1, dordt.Index);
-        Assert.Equal(0, list.Offset.Y);
-        int firstOfSecond = dordt.PageNumber;
-        Assert.True(firstOfSecond > 2);
+        Assert.Equal(inFirst + 1, dordt.PageNumber);
+        Assert.Same(dordt.Passages[0], dordt.Page);
 
-        // Back over the edge: the first section again, at its end.
-        previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        // Back over the edge: the first section again, at its last passage.
+        previous.Command?.Execute(null);
         Run(0.6);
         Assert.Equal(0, dordt.Index);
-        Assert.True(list.Offset.Y > 0, "Going back a section should open it at its end.");
-        Assert.Equal(firstOfSecond - 1, dordt.PageNumber);
+        Assert.Equal(inFirst, dordt.PageNumber);
+        Assert.Same(dordt.Passages[^1], dordt.Page);
+
+        // The last page of the book has no next.
+        dordt.GoToPage(dordt.PageCount);
+        Run(0.3);
+        Assert.False(next.IsEffectivelyEnabled, "There is no page after the last.");
     }
 
     /// <summary>
-    /// A page shows whole lines only: it starts at the top of a line and the text is cut off under the last line that
-    /// fits, turning on or back (Jan's screenshot of Burgon's Voorwoord, 24 December 2026, Groter and dark, where a
-    /// page began and ended halfway through a line). The running head is one slim bar, so the text has the screen.
+    /// The reader remembers the page it was on, and on opening the book again asks whether to go on there or start
+    /// at the beginning (Jan, 26 December 2026).
     /// </summary>
     [AvaloniaFact]
-    public void APageShowsWholeLinesOnly()
+    public void TheReaderAsksToGoOnWhereItStopped()
     {
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
         store.Save(store.Load() with { GuideSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
-        shell.Settings.IsThemeDark = true;
-        shell.Settings.IsTextLarger = true;
         Window window = Show(shell);
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
-        WorkTileViewModel burgon = shell.Library.Works.First(w => w.Reader.Title.StartsWith("Burgon", StringComparison.Ordinal));
-        burgon.Reader.GoToSection(2);
-        burgon.OpenCommand.Execute(null);
+        WorkTileViewModel work = shell.Library.Works[0];
+        work.Reader.GoToPassage(9, 1);
+        int page = work.Reader.PageNumber;
+        Assert.Equal(1, store.Load().ReadingPassages?[work.Reader.PackId]);
+
+        // A reader made afresh (the next start of the app) opens at the same page.
+        WorkSource source = services.GetRequiredService<WorksFile>().All.First(w => w.PackId == work.Reader.PackId);
+        ReaderViewModel again = new(source, store, services.GetRequiredService<Bookmarks>());
+        Assert.Equal(page, again.PageNumber);
+
+        work.OpenCommand.Execute(null);
         library.Opening.Skip();
-        Run(0.6);
-
-        ReaderView view = window.GetVisualDescendants().OfType<ReaderView>().First();
-        ScrollViewer list = view.GetVisualDescendants().OfType<ScrollViewer>().First();
-        ItemsControl passages = view.GetVisualDescendants().OfType<ItemsControl>().First(c => c.Name == "PassageList");
-        Button next = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "NextPage");
-        Button previous = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "PreviousPage");
-        // The list measures before the text size scales it; on the screen it is 1.3 times taller. Before the slim
-        // running head the text had under half the screen.
-        double shown = list.Viewport.Height * shell.Settings.TextScale;
-        Assert.True(shown > window.Height * 0.62, $"The text should have most of the screen, not {shown} of {window.Height}.");
-
-        void AssertWholeLines(string when)
-        {
-            double top = list.Offset.Y;
-            double bottom = top + (passages.Clip?.Bounds.Height ?? list.Viewport.Height);
-            foreach ((double rowTop, double rowBottom) in view.Rows())
-            {
-                Assert.False(rowTop < top - 0.5 && rowBottom > top + 0.5, $"{when}: a line is cut at the top ({rowTop}-{rowBottom}, page at {top}).");
-                Assert.False(rowTop < bottom - 0.5 && rowBottom > bottom + 0.5, $"{when}: a line is cut at the bottom ({rowTop}-{rowBottom}, page ends {bottom}).");
-            }
-        }
-
-        AssertWholeLines("first page");
-        for (int page = 0; page < 4; page++)
-        {
-            next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Run(0.3);
-            AssertWholeLines($"after {page + 1} pages on");
-        }
-
-        Save(window, "reader-whole-lines");
-        previous.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Run(0.4);
-        AssertWholeLines("a page back");
+        Assert.True(work.Reader.IsResumeOfferOpen);
+        Assert.Contains(work.Reader.Page!.Label, work.Reader.ResumeText, StringComparison.Ordinal);
+        Save(window, "reader-resume");
 
-        // Scrolling by hand is smooth, like a scroll (Jan's video, 26 December 2026): the text stays where the finger
-        // leaves it, halfway through a line or not, and is not cut under the last line; the next page turn by the
-        // buttons shows whole lines again.
-        double byHand = list.Offset.Y + 37.3;
-        list.Offset = new Vector(0, byHand);
-        Run(0.6);
-        Assert.Equal(byHand, list.Offset.Y, 1);
-        Assert.Null(passages.Clip);
-        next.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        // Going on keeps the page; starting over goes to the first.
+        work.Reader.ContinueReadingCommand.Execute(null);
+        Assert.False(work.Reader.IsResumeOfferOpen);
+        Assert.Equal(page, work.Reader.PageNumber);
+        shell.Library.BackCommand.Execute(null);
+        library.Opening.Skip();
         Run(0.3);
-        AssertWholeLines("a page turn after scrolling by hand");
-
-        // The theme and text size are saved in the shared settings file, so they are put back for the other tests
-        // (left at Groter, they made SettingsTests.TextSizeWorksAtOnceAndIsSaved fail when it ran afterwards).
-        shell.Settings.IsTextNormal = true;
-        shell.Settings.IsThemeSystem = true;
+        work.OpenCommand.Execute(null);
+        library.Opening.Skip();
+        Run(0.3);
+        work.Reader.StartAtBeginningCommand.Execute(null);
+        Assert.False(work.Reader.IsResumeOfferOpen);
+        Assert.Equal(1, work.Reader.PageNumber);
     }
 
     /// <summary>
@@ -647,6 +632,7 @@ public sealed class ScreenTests
         Run(0.6);
         Assert.False(catechism.IsContentsOpen);
         Assert.Equal(9, catechism.Index);
+        Assert.Same(catechism.Passages[1], catechism.Page);
 
         // A page near the end of the book.
         catechism.ToggleContentsCommand.Execute(null);
@@ -654,6 +640,7 @@ public sealed class ScreenTests
         catechism.GoToChosenPageCommand.Execute(null);
         Run(0.8);
         Assert.Equal(catechism.Sections.Count - 1, catechism.Index);
+        Assert.Equal(catechism.PageCount, catechism.PageNumber);
     }
 
     /// <summary>
@@ -693,33 +680,37 @@ public sealed class ScreenTests
     }
 
     /// <summary>
-    /// Turning to the next section of a book starts that section at its top. Before, the list kept the scroll
-    /// position of the section just read, so the next one opened at its bottom (tester's report, 24 December 2026).
+    /// A new page starts at its top. Before, the reader kept the scroll position of what was read just before, so the
+    /// next part opened at its bottom (tester's report, 24 December 2026).
     /// </summary>
     [AvaloniaFact]
-    public void TheNextSectionStartsAtTheTop()
+    public void TheNextPageStartsAtTheTop()
     {
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         SettingsStore store = services.GetRequiredService<SettingsStore>();
         store.Save(store.Load() with { GuideSeen = true });
         ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        shell.Settings.IsTextLarger = true;
         Window window = Show(shell);
         shell.ShowLibraryCommand.Execute(null);
         Run(0.3);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
-        shell.Library.Works[2].OpenCommand.Execute(null);
+        WorkTileViewModel burgon = shell.Library.Works.First(w => w.Reader.Title.StartsWith("Burgon", StringComparison.Ordinal));
+        burgon.Reader.GoToSection(2);
+        burgon.OpenCommand.Execute(null);
         library.Opening.Skip();
         Run(0.5);
 
-        ScrollViewer list = window.GetVisualDescendants().OfType<ReaderView>().First()
-            .GetVisualDescendants().OfType<ScrollViewer>().First();
-        list.Offset = new Vector(0, list.Extent.Height);
+        ScrollViewer page = window.GetVisualDescendants().OfType<ReaderView>().First()
+            .GetVisualDescendants().OfType<ScrollViewer>().First(s => s.Name == "PageScroller");
+        page.Offset = new Vector(0, page.Extent.Height);
         Run(0.3);
-        Assert.True(list.Offset.Y > 100, "The section could not be scrolled down for the test.");
+        Assert.True(page.Offset.Y > 100, "The page could not be scrolled down for the test.");
 
-        shell.Library.Works[2].Reader.NextCommand.Execute(null);
+        burgon.Reader.NextPageCommand.Execute(null);
         Run(0.5);
-        Assert.Equal(0, list.Offset.Y);
+        Assert.Equal(0, page.Offset.Y);
+        shell.Settings.IsTextNormal = true;
     }
 
     /// <summary>

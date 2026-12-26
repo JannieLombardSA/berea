@@ -2,6 +2,23 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 27,
+      "af": [
+        "Weergawe 0.4.21: een gedeelte op ’n bladsy, en die Stroom heet nou Vlugskrif.",
+        "In die boeke is elke bladsy nou een gedeelte: een vraag en antwoord, een artikel. Is dit lank, rol jy op die bladsy self; die pyltjies onderaan blaai na die volgende of vorige gedeelte, soos op ’n e-leser. Die bladsynommers is nou presies.",
+        "Maak jy ’n boek weer oop, vra Waterpoort of jy wil voortgaan waar jy laas gelees het, of van voor af wil begin.",
+        "Die kaarte van die dag heet nou Vlugskrif, na die vlugskrifte wat in die Hervorming van hand tot hand gegaan het. Maak jy Waterpoort toe en weer oop, word die kaarte ook weer vars geskommel.",
+        "Vyf nuwe Weet jy?-kaarte uit Paul Kruger se Gedenkschriften (1902), elk met sy bladsy in die boek."
+      ],
+      "en": [
+        "Version 0.4.21: one passage per page, and the Stroom is now called Vlugskrif (Pamphlet).",
+        "In the books each page is now one passage: one question and answer, one article. If it is long, you scroll on the page itself; the arrows at the bottom turn to the next or previous passage, as on an e-reader. The page numbers are now exact.",
+        "When you open a book again, Waterpoort asks whether you want to continue where you last read, or start over.",
+        "The day's cards are now called Vlugskrif (Pamphlet), after the pamphlets that went from hand to hand in the Reformation. When you close Waterpoort and open it again, the cards are freshly shuffled again too.",
+        "Five new Did you know? cards from Paul Kruger's Gedenkschriften (1902), each with its page in the book."
+      ]
+    },
+    {
       "id": 26,
       "af": [
         "Weergawe 0.4.20: nege nuwe kaarte uit Paul Kruger se eie herinneringe.",

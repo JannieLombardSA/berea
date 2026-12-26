@@ -152,7 +152,7 @@ in English as fully as in Afrikaans.
    Kruger's own account, dictated to H.C. Bredell and P. Grobler and edited by F. Rompel. Public domain (Kruger
    d. 1904, Rompel d. 1940). The text comes from the scan's OCR, checked page by page against the scans. Only the
    passages the cards use are translated into Afrikaans. The Kruger cards in the feed come first.
-4. **Five more Kruger cards for the next release** (approved for the release after 0.4.20), all from the
+4. **Five more Kruger cards** (in 0.4.21), all from the
    *Gedenkschriften* (1902): Christ, not the state, as Head of the Church (1898 swearing-in, bl. 240); the gospel
    of Abel's lamb pointing to Christ in the same speech (bl. 239); the telegram of 20 June 1900, "is it not still the
    same God?" (bl. 266–267); Sunday kept during the civil war of 1861–64 (bl. 55); the State Girls' School opened

@@ -7,7 +7,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App_Title" xml:space="preserve"><value>Waterpoort</value><comment>Window title and app name.</comment></data>
-  <data name="Nav_Feed" xml:space="preserve"><value>Feed</value><comment>Bottom navigation: the card feed.</comment></data>
+  <data name="Nav_Feed" xml:space="preserve"><value>Pamphlet</value><comment>Bottom navigation: the card feed.</comment></data>
   <data name="Nav_Search" xml:space="preserve"><value>Search</value><comment>Bottom navigation: search.</comment></data>
   <data name="Feed_Previous" xml:space="preserve"><value>Previous card</value><comment>Button and screen-reader name.</comment></data>
   <data name="Feed_Next" xml:space="preserve"><value>Next card</value><comment>Button and screen-reader name.</comment></data>
@@ -101,7 +101,7 @@
   <data name="Suggest_Reason" xml:space="preserve"><value>How would it help you? (optional)</value><comment>Label.</comment></data>
   <data name="Suggest_HeadingIdea" xml:space="preserve"><value>What it should do</value><comment>Heading in the sent text.</comment></data>
   <data name="Suggest_HeadingReason" xml:space="preserve"><value>How it would help</value><comment>Heading in the sent text.</comment></data>
-  <data name="Area_Feed" xml:space="preserve"><value>Stroom (the day's cards)</value><comment>Report area.</comment></data>
+  <data name="Area_Feed" xml:space="preserve"><value>Pamphlet (the day’s cards)</value><comment>Report area.</comment></data>
   <data name="Area_Catechism" xml:space="preserve"><value>The books (text or references)</value><comment>Report area.</comment></data>
   <data name="Area_People" xml:space="preserve"><value>Persone (people)</value><comment>Report area.</comment></data>
   <data name="Area_Search" xml:space="preserve"><value>Search</value><comment>Report area.</comment></data>
@@ -129,7 +129,7 @@
   <data name="Nav_Back" xml:space="preserve"><value>Back</value><comment>Name of the back button (pointing hand) for screen readers and as a tooltip.</comment></data>
   <data name="Guide_Welcome_Title" xml:space="preserve"><value>Welcome to Waterpoort</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Welcome_Text" xml:space="preserve"><value>A Bible study guide to use with your own Bible: the confessions, the writings of the Reformers and other writers, the people of the Reformation and our history of faith. Here is a short step-by-step guide.</value><comment>First-start step-by-step guide.</comment></data>
-  <data name="Guide_Feed_Title" xml:space="preserve"><value>Stroom</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Feed_Title" xml:space="preserve"><value>Pamphlet</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Feed_Text" xml:space="preserve"><value>Every day brings new cards. Swipe left or right to turn them, or press the buttons under the card.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Library_Title" xml:space="preserve"><value>Biblioteek (library)</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Library_Text" xml:space="preserve"><value>Choose a book or a scroll on the shelf: the Catechism, the Three Creeds, the Canons of Dort, Calvin, Burgon, Luther, Zwingli and the Gelofte. Meet the people, find your bookmarks again, and see in the Acknowledgements where everything comes from.</value><comment>First-start step-by-step guide.</comment></data>
@@ -173,10 +173,14 @@
   <data name="Update_Notice" xml:space="preserve"><value>Version {0} is available ({1}). Tap Download: the new version downloads, and then you install it yourself when your device asks. Once Waterpoort is on Google Play, Google Play updates it itself.</value><comment>Start-up pop-up when a newer version is out. {0} = the version, {1} = its download size. Shown every time Waterpoort opens while a newer version exists.</comment></data>
   <data name="Reader_Pdf" xml:space="preserve"><value>Download the whole book in English (PDF)</value><comment>Reader: under a book's title, when the whole book can be downloaded as a PDF (Burgon's The Revision Revised, in English).</comment></data>
   <data name="Feed_FromLibrary" xml:space="preserve"><value>From the Biblioteek</value><comment>Feed: the small label above the day's passage from another work on the shelf (LibraryCardView).</comment></data>
-  <data name="Reader_Page" xml:space="preserve"><value>Page {0} of {1}</value><comment>Reader: under the text, the open page of the whole book (estimated for sections not yet opened).</comment></data>
+  <data name="Reader_Page" xml:space="preserve"><value>Page {0} of {1}</value><comment>Reader: under the text, the open page of the whole book; a page is one passage.</comment></data>
   <data name="Reader_GoToPage" xml:space="preserve"><value>Go to page {0}</value><comment>Reader contents pane: the button under the page slider.</comment></data>
   <data name="Reader_Contents" xml:space="preserve"><value>Contents</value><comment>Reader: the button that opens the contents pane, and its heading.</comment></data>
   <data name="Reader_Close" xml:space="preserve"><value>Close</value><comment>Reader contents pane: closes it.</comment></data>
+  <data name="Reader_ResumeTitle" xml:space="preserve"><value>Continue?</value><comment>Reader: the question on opening a book that was read before.</comment></data>
+  <data name="Reader_ResumeText" xml:space="preserve"><value>You last read at {0}. Do you want to continue there, or start from the beginning?</value><comment>Reader: the question on opening; {0} is where the reader stopped, e.g. Sondag 3, Vraag 8.</comment></data>
+  <data name="Reader_ResumeContinue" xml:space="preserve"><value>Continue</value><comment>Reader: go on where the reader stopped.</comment></data>
+  <data name="Reader_ResumeStart" xml:space="preserve"><value>Start over</value><comment>Reader: start the book at its first page.</comment></data>
   <data name="Update_Downloading" xml:space="preserve"><value>The new version is downloading; the notifications at the top of your screen show how far it is. Stay in Waterpoort: when it has finished, Android opens its own page to update the programme. The first time, Android asks whether Waterpoort may install programmes; allow it and go back. You will also find the file in Downloads later.</value><comment>After Laai af on Android: the new version went to the system downloader (notification bar, Downloads).</comment></data>
   <data name="Update_GoToPage" xml:space="preserve"><value>Download</value><comment>Button: downloads the new version (the APK on Android, the archive on Linux) in the browser; the download page if that fails.</comment></data>
   <data name="Update_FromStore" xml:space="preserve"><value>Google Play keeps Waterpoort up to date.</value><comment>The update card in the copy from Google Play, which does not check by itself.</comment></data>

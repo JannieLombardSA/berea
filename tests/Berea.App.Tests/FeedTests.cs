@@ -40,6 +40,31 @@ public sealed class FeedTests
     }
 
     /// <summary>
+    /// Opening the app again deals the cards afresh: other facts than the first time, from the first card. On Android
+    /// the app stayed in memory after its screen was closed, and the same cards came back on reopening (Jan's report,
+    /// 26 December 2026).
+    /// </summary>
+    [AvaloniaFact]
+    public void ReopeningDealsTheCardsAfresh()
+    {
+        using ServiceProvider services = Build(FixedTime.MapDay);
+        ShellViewModel shell = services.GetRequiredService<ShellViewModel>();
+        FeedViewModel feed = shell.Feed;
+        List<string> first = [.. feed.Cards.OfType<FactCardViewModel>().Select(card => card.Fact.Text)];
+        feed.NextCommand.Execute(null);
+        shell.ShowLibraryCommand.Execute(null);
+
+        shell.Reopen();
+
+        List<string> again = [.. feed.Cards.OfType<FactCardViewModel>().Select(card => card.Fact.Text)];
+        Assert.Equal(0, feed.SelectedIndex);
+        Assert.True(shell.IsFeedShown);
+        Assert.Equal(first.Count, again.Count);
+        Assert.Empty(first.Intersect(again));
+        Assert.IsType<EndCardViewModel>(feed.Cards[^1]);
+    }
+
+    /// <summary>
     /// The next day brings the next Sondag and another person; the same day always brings the same.
     /// </summary>
     [AvaloniaFact]

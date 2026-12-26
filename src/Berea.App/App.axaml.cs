@@ -58,8 +58,19 @@ public partial class App : Application
             // Android can recreate the activity at any time (turning the phone, coming back from the background),
             // so it asks for a fresh view each time; the shell and its state stay the same.
             // Each new view is recorded, so the browser launcher can find the phone's screen (MainViewTracker).
+            // A view asked for after the first means the screen was closed and opened again while the app stayed in
+            // memory (turning the phone does not ask: the activity handles that itself), so the cards are dealt
+            // afresh and the app opens on them, as after a fresh start.
             MainViewTracker views = _services.GetRequiredService<MainViewTracker>();
-            activity.MainViewFactory = () => views.View = CreateShellView(shell);
+            activity.MainViewFactory = () =>
+            {
+                if (views.View is not null)
+                {
+                    shell.Reopen();
+                }
+
+                return views.View = CreateShellView(shell);
+            };
         }
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleView)
         {

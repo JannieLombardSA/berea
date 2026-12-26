@@ -1,4 +1,4 @@
-// SHELL: the frame around every screen, with the bottom navigation (Stroom, Biblioteek, Soek, Instellings). It also carries
+// SHELL: the frame around every screen, with the bottom navigation (Vlugskrif, Biblioteek, Soek, Instellings). It also carries
 // the reduced-motion setting, which the shell view turns into a style class on the whole app, and the notices
 // (pop-ups): what changed after an update, a new version found, or a failed check. Notices wait their turn, one
 // at a time, so none replaces another unseen.
@@ -378,6 +378,16 @@ public sealed partial class ShellViewModel : ViewModelBase
         {
             next();
         }
+    }
+
+    /// <summary>
+    /// The app was opened again after its screen was closed: open on the Vlugskrif with freshly dealt cards, as
+    /// after a fresh start.
+    /// </summary>
+    public void Reopen()
+    {
+        Feed.Deal();
+        CurrentPage = Feed;
     }
 
     /// <summary>

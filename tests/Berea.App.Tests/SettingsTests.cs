@@ -26,7 +26,7 @@ public sealed class SettingsTests
     {
         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-ZA");
         LanguageSetup.Apply(LanguageChoice.Afrikaans);
-        Assert.Equal("Stroom", Strings.Nav_Feed);
+        Assert.Equal("Vlugskrif", Strings.Nav_Feed);
         Assert.Equal("Instellings", Strings.Nav_Settings);
     }
 
@@ -39,7 +39,7 @@ public sealed class SettingsTests
         try
         {
             LanguageSetup.Apply(LanguageChoice.English);
-            Assert.Equal("Feed", Strings.Nav_Feed);
+            Assert.Equal("Pamphlet", Strings.Nav_Feed);
         }
         finally
         {

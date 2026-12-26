@@ -52,6 +52,9 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <summary>Whether animations are kept to a minimum.</summary>
     private readonly bool _reducedMotion;
 
+    /// <summary>The clock, for today's date when the cards are dealt.</summary>
+    private readonly TimeProvider _time;
+
     /// <summary>Gets or sets the index of the card on screen; -1 when there are no cards.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Position), nameof(LeftCard), nameof(RightCard))]
@@ -97,19 +100,8 @@ public sealed partial class FeedViewModel : ViewModelBase
         _planner = planner;
         _catechismTitle = catechism.Title;
         _bookmarks = bookmarks;
-        _lastDay = DateOnly.FromDateTime(time.GetLocalNow().DateTime);
-        DailyPlan plan = planner.Plan(_lastDay);
-        Section = plan.Section;
-        AddDay(plan, plan.IsToday);
-
-        // Today ends with the card that offers to go deeper; the feed carries on after it.
-        Cards.Add(new EndCardViewModel(
-            plan.Section,
-            () => ReaderRequested?.Invoke(this, plan.Section),
-            () => PeopleRequested?.Invoke(this, EventArgs.Empty),
-            () => SearchRequested?.Invoke(this, EventArgs.Empty)));
-
-        SelectedIndex = 0;
+        _time = time;
+        Deal();
     }
 
     /// <summary>Raised when the end card asks for the search screen.</summary>
@@ -125,7 +117,7 @@ public sealed partial class FeedViewModel : ViewModelBase
     public event EventHandler<string>? PersonRequested;
 
     /// <summary>Gets today's Sondag, e.g. "Sondag 3".</summary>
-    public string Section { get; }
+    public string Section { get; private set; } = string.Empty;
 
     /// <summary>Gets today's cards, in order.</summary>
     public ObservableCollection<CardViewModel> Cards { get; } = [];
@@ -144,6 +136,32 @@ public sealed partial class FeedViewModel : ViewModelBase
     public CardViewModel? RightCard => PageSize > 1 && SelectedIndex >= 0 && SelectedIndex + 1 < Cards.Count
         ? Cards[SelectedIndex + 1]
         : null;
+
+    /// <summary>
+    /// Deal the cards afresh, freshly shuffled, from the first. The app does this when it is opened again after it was
+    /// closed: on Android the app itself can stay in memory after its screen is closed, and before this the same
+    /// cards came back on reopening (Jan's report, 26 December 2026).
+    /// </summary>
+    public void Deal()
+    {
+        SelectedIndex = -1;
+        Cards.Clear();
+        _used.Clear();
+        _lastDay = DateOnly.FromDateTime(_time.GetLocalNow().DateTime);
+        DailyPlan plan = _planner.Plan(_lastDay);
+        Section = plan.Section;
+        OnPropertyChanged(nameof(Section));
+        AddDay(plan, plan.IsToday);
+
+        // Today ends with the card that offers to go deeper; the feed carries on after it.
+        Cards.Add(new EndCardViewModel(
+            plan.Section,
+            () => ReaderRequested?.Invoke(this, plan.Section),
+            () => PeopleRequested?.Invoke(this, EventArgs.Empty),
+            () => SearchRequested?.Invoke(this, EventArgs.Empty)));
+
+        SelectedIndex = 0;
+    }
 
     /// <summary>
     /// Start the cards that arrived and reset the ones that left.

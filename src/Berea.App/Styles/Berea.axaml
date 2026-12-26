@@ -205,7 +205,7 @@
         Menu icons, drawn in the manner of a 16th-century woodcut: line work only, on a 48 by 48 grid, so each one
         takes the colour of the button it sits in. Each object was in daily use in the 1500s.
       -->
-      <!-- Stroom: a scroll, the day's readings unrolled one after another. -->
+      <!-- Vlugskrif (the day's cards): a scroll, the day's readings unrolled one after another. -->
       <StreamGeometry x:Key="IconFeed">M11.5,7 H36.5 A3.5,3.5 0 0 1 36.5,14 H11.5 A3.5,3.5 0 0 1 11.5,7 Z M11.5,34 H36.5 A3.5,3.5 0 0 1 36.5,41 H11.5 A3.5,3.5 0 0 1 11.5,34 Z M12,14 V34 M36,14 V34 M16,19 H32 M16,23 H30 M16,27 H32 M16,31 H26</StreamGeometry>
       <!-- Biblioteek: an open book on a lectern. -->
       <StreamGeometry x:Key="IconLibrary">M24,15 C18,11 11,11 6,13 V30 C11,28 18,28 24,32 Z M24,15 C30,11 37,11 42,13 V30 C37,28 30,28 24,32 Z M10,17 C14,16 18,16.5 21,18 M10,21 C14,20 18,20.5 21,22 M27,18 C30,16.5 34,16 38,17 M27,22 C30,20.5 34,20 38,21 M24,32 V42 M16,42 H32 M20,36 H28</StreamGeometry>

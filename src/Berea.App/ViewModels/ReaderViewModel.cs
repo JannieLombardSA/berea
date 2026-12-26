@@ -1,6 +1,7 @@
 // READER: one work section by section (the Catechism Sondag by Sondag, the Dordtse Leerreëls chapter by chapter),
-// with the English source, the Scripture references and the notes. Berea remembers the section that was open last
-// in every work, so each reader carries on where the user left off.
+// with the English source, the Scripture references and the notes. A page is one passage (ReaderViewModel.Pages.cs).
+// Berea remembers the section and the page that were open last in every work, so each reader carries on where the
+// user left off, and asks on opening whether to go on there or start at the beginning.
 
 using System.Globalization;
 using System.Text;
@@ -63,8 +64,10 @@ public sealed partial class ReaderViewModel : ViewModelBase
         Description = work.Description;
         _settings = settings;
         _sections = work.Passages.GroupBy(passage => passage.Section).ToList();
-        _index = Math.Max(0, IndexOf(PlaceIn(settings.Load())));
+        AppSettings saved = settings.Load();
+        _index = Math.Max(0, IndexOf(PlaceIn(saved)));
         _passages = MakePassages();
+        _place = Math.Clamp(saved.ReadingPassages?.GetValueOrDefault(_packId) ?? 0, 0, Math.Max(0, _passages.Count - 1));
     }
 
     /// <summary>Gets the pack the work comes from, e.g. <c>dordt</c>.</summary>
@@ -90,7 +93,7 @@ public sealed partial class ReaderViewModel : ViewModelBase
     /// else asking get the same passages, and nothing is rebuilt each time the list is read.
     /// </summary>
     [ObservableProperty]
-    private IReadOnlyList<PassageViewModel> _passages = [];
+    private List<PassageViewModel> _passages = [];
 
     /// <summary>
     /// Gets a value indicating whether the work is read as a scroll (the 95 Theses): every passage on one long page
@@ -205,13 +208,50 @@ public sealed partial class ReaderViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Remember the section being read, so the reader opens there next time.
+    /// A new section: make its passages, open its first page, and remember the place, so the reader opens there next
+    /// time. (Going back a section opens its last page instead: the page turn sets that afterwards.)
     /// </summary>
     /// <param name="value">The new index.</param>
     partial void OnIndexChanged(int value)
     {
         Passages = MakePassages();
-        _settings.Save(WithPlace(_settings.Load()));
+        if (Place == 0)
+        {
+            // The page stays the first, so only the passage shown changes.
+            OnPropertyChanged(nameof(Page));
+            OnPropertyChanged(nameof(PageNumber));
+            OnPropertyChanged(nameof(PagePosition));
+            SavePlace();
+        }
+        else
+        {
+            Place = 0;
+        }
+
+        NextPageCommand.NotifyCanExecuteChanged();
+        PreviousPageCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// A new page: remember it, so the reader opens there next time.
+    /// </summary>
+    /// <param name="value">The new page's place in the section.</param>
+    partial void OnPlaceChanged(int value)
+    {
+        SavePlace();
+        NextPageCommand.NotifyCanExecuteChanged();
+        PreviousPageCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// Save the section and the page being read.
+    /// </summary>
+    private void SavePlace()
+    {
+        AppSettings settings = WithPlace(_settings.Load());
+        Dictionary<string, int> pages = settings.ReadingPassages is null ? [] : new(settings.ReadingPassages);
+        pages[_packId] = Place;
+        _settings.Save(settings with { ReadingPassages = pages });
     }
 
     /// <summary>
