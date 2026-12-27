@@ -2,6 +2,19 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 30,
+      "af": [
+        "Weergawe 0.4.24: nog ’n rol van Luther op die rak, sy Vermaning tot die sakrament (1530): waarom ’n Christen gewillig en gereeld nagmaal gebruik.",
+        "Vyf nuwe kaarte uit Luther se kantaantekeninge by die Tien Gebooie.",
+        "Klein regstellings: ‘septer’ in plaas van ‘skepter’, en Luther se aanspreekvorm vir raadslede lui nou ‘agbare en wyse’."
+      ],
+      "en": [
+        "Version 0.4.24: another Luther scroll on the shelf, his Exhortation to the Sacrament (1530): why a Christian takes the Lord's Supper willingly and often.",
+        "Five new cards from Luther's margin notes on the Ten Commandments.",
+        "Small corrections: ‘septer’ instead of ‘skepter’, and Luther's form of address for councillors now reads ‘agbare en wyse’."
+      ]
+    },
+    {
       "id": 29,
       "af": [
         "Weergawe 0.4.23: twee nuwe rolle van Luther op die rak, uit die Duits van 1530 vertaal.",

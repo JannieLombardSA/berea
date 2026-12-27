@@ -1,6 +1,6 @@
 {
   "id": "luther-dolmetsch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "titleAf": "Luther: Sendbrief oor vertaal (1530)",
   "englishSource": "Martin Luther, Ein Sendbrief vom Dolmetschen und Fürbitte der Heiligen (Nuremberg: Johann Stüchs, 1530). German: D. Martin Luthers Werke, Kritische Gesamtausgabe, vol. 30, part 2 (Weimar: Hermann Böhlaus Nachfolger, 1909), pp. 627-646, edited by K. Drescher and O. Brenner; public domain; scan: Internet Archive. The English is the project's own translation from the German.",
   "licence": "The Afrikaans and the English are the project's own translations, made from the German of 1530 as printed in the Weimar edition (vol. 30 II, 1909), with the variant readings of the other 1530 prints where they make the sense clearer. They may still change. The German is in the public domain. Luther's quotations of Scripture are translated as he gave them, as part of his argument; the Latin is kept as he wrote it. The section headings are the project's own; the page numbers are those of the Weimar edition.",
@@ -26,11 +26,11 @@
       "number": 1,
       "section": "Aanhef",
       "questionAf": "",
-      "answerAf": "Aan die agbare en versigtige N., my gunstige heer en vriend.\n\nGenade en vrede in Christus. Agbare, versigtige, liewe heer en vriend, ek het u skrywe ontvang met die twee vrae waaroor u my mening vra.\n\nEerstens: waarom ek in Romeine, in die derde hoofstuk, die woorde van Paulus, Arbitramur hominem iustificari ex fide absque operibus, so vertaal het: “Ons hou daarvan dat die mens regverdig word sonder die werke van die wet, alleen deur die geloof.” U wys daarby ook hoe die papiste hulle uitermate opwerk omdat die woord sola (alleen) nie in Paulus se teks staan nie, en dat so ’n byvoeging van my in God se woorde nie geduld kan word nie.\n\nTweedens: of die afgestorwe heiliges ook vir ons bid, aangesien ons lees dat die engele wel vir ons bid.\n\nOp die eerste vraag kan u, as u lus het, u papiste namens my so antwoord:",
+      "answerAf": "Aan die agbare en wyse N., my gunstige heer en vriend.\n\nGenade en vrede in Christus. Agbare, wyse, liewe heer en vriend, ek het u skrywe ontvang met die twee vrae waaroor u my mening vra.\n\nEerstens: waarom ek in Romeine, in die derde hoofstuk, die woorde van Paulus, Arbitramur hominem iustificari ex fide absque operibus, so vertaal het: “Ons hou daarvan dat die mens regverdig word sonder die werke van die wet, alleen deur die geloof.” U wys daarby ook hoe die papiste hulle uitermate opwerk omdat die woord sola (alleen) nie in Paulus se teks staan nie, en dat so ’n byvoeging van my in God se woorde nie geduld kan word nie.\n\nTweedens: of die afgestorwe heiliges ook vir ons bid, aangesien ons lees dat die engele wel vir ons bid.\n\nOp die eerste vraag kan u, as u lus het, u papiste namens my so antwoord:",
       "questionEn": "",
       "answerEn": "To the honourable and prudent N., my gracious lord and friend.\n\nGrace and peace in Christ. Honourable, prudent, dear lord and friend, I have received your letter with the two questions on which you ask my view.\n\nFirst: why in Romans, chapter three, I translated the words of Saint Paul, Arbitramur hominem iustificari ex fide absque operibus, like this: “We hold that a man is justified without the works of the law, by faith alone.” You also point out how the papists work themselves up beyond measure because the word sola (alone) does not stand in Paul’s text, and say that such an addition of mine to God’s words cannot be tolerated.\n\nSecond: whether the departed saints also pray for us, since we read that the angels do pray for us.\n\nTo the first question you may, if you like, answer your papists on my behalf as follows:",
       "sourceRef": "WA 30 II, 632–633",
-      "noteAf": "",
+      "noteAf": "‘Agbaar en wys’ (Duits: erbar und fürsichtig, Latyn providus) was die gewone aanspreekvorm vir raadslede en vooraanstaande burgers.",
       "scriptureRefs": [
         "Rom. 3:28"
       ],
@@ -474,7 +474,7 @@
       "number": 34,
       "section": "Slot",
       "questionAf": "",
-      "answerAf": "Maar dit word nou te lank. Laat dit vir dié keer genoeg wees as antwoord op die vraag; ’n ander keer meer. En neem my my lang skrywe ten goede. Christus, ons Here, sy met ons almal. Amen.\n\nEx Eremo, 8 September 1530.\n\nMartinus Luther, u goeie vriend.\n\nAan die agbare en versigtige N., my gunstige heer en vriend.",
+      "answerAf": "Maar dit word nou te lank. Laat dit vir dié keer genoeg wees as antwoord op die vraag; ’n ander keer meer. En neem my my lang skrywe ten goede. Christus, ons Here, sy met ons almal. Amen.\n\nEx Eremo, 8 September 1530.\n\nMartinus Luther, u goeie vriend.\n\nAan die agbare en wyse N., my gunstige heer en vriend.",
       "questionEn": "",
       "answerEn": "But it is getting too long now. Let that be enough for this time as an answer to the question; more another time. And take my long letter in good part. Christ our Lord be with us all. Amen.\n\nEx Eremo, 8 September 1530.\n\nMartinus Luther, your good friend.\n\nTo the honourable and prudent N., my gracious lord and friend.",
       "sourceRef": "WA 30 II, 646",
