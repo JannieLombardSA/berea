@@ -336,6 +336,13 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
 
 - **Spelling:** the *Afrikaanse Woordelys en Spelreëls* (1936 and 1960).
 - **Anglicisms:** checked against the 2020 *Afrikaanse Taalgids*.
+- **Words are checked in the project's dictionaries and wordlists first:** the
+  *Woordelys en Spelreëls* (1960), the *Verklarende Afrikaanse Woordeboek*, the
+  Afrikaans–Nederlands and Afrikaans–English dictionaries and the list of
+  anglicisms. The web is used only where these do not cover a word.
+- **Translations read as Afrikaans:** short sentences in Afrikaans word order,
+  no German or Dutch sentence structure, no literal idioms, and the author's
+  tone kept, neither softened nor sharpened.
 - **Word choices already made:** *hervorming*, *hervormingsbeginsels*, *leuse*,
   *kodebeskrywings*, *kode-opmerkings*, *versyfer*.
 - **The apostrophe in ’n** is the typographic ’ (U+2019).
