@@ -1712,9 +1712,11 @@
     <Setter Property="Spacing" Value="4" />
     <Setter Property="Margin" Value="0,0,0,20" />
   </Style>
+  <!-- The scroll's reading sizes are the books' own (SizeBody, SizeCaption, SizeSmall), so every work on the shelf
+       reads at the same size; a size is changed in one place, for books and scrolls alike. -->
   <Style Selector="TextBlock.scroll-label">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
-    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
     <Setter Property="LetterSpacing" Value="0.5" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="TextWrapping" Value="Wrap" />
@@ -1727,8 +1729,8 @@
   </Style>
   <Style Selector="TextBlock.scroll-text, controls|InitialTextBlock.scroll-text">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
-    <Setter Property="FontSize" Value="18" />
-    <Setter Property="LineHeight" Value="26" />
+    <Setter Property="FontSize" Value="{StaticResource SizeBody}" />
+    <Setter Property="LineHeight" Value="27" />
     <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
@@ -1738,7 +1740,7 @@
   </Style>
   <Style Selector="TextBlock.scroll-small">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
-    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
     <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
     <Setter Property="Opacity" Value="0.8" />
     <Setter Property="TextWrapping" Value="Wrap" />
@@ -1748,7 +1750,7 @@
   </Style>
   <Style Selector="TextBlock.scroll-english">
     <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
-    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
     <Setter Property="FontStyle" Value="Italic" />
     <Setter Property="LineHeight" Value="23" />
     <Setter Property="Foreground" Value="{StaticResource TitleInkBrush}" />
@@ -1763,7 +1765,7 @@
   </Style>
   <Style Selector="TextBlock.scroll-english-label">
     <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
-    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
     <Setter Property="Foreground" Value="{StaticResource TitleRedBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
