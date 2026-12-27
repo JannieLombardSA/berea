@@ -46,7 +46,7 @@ public sealed class LibraryTests
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         IReadOnlyList<WorkTileViewModel> works = services.GetRequiredService<LibraryViewModel>().Works;
 
-        Assert.Equal(["heidelberg", "geloofsbelydenisse", "dordt", "calvyn-institusie", "burgon-hersiening", "luther-stellings", "zwingli-artikels", "gelofte", "luther-dolmetsch"], works.Select(work => work.Reader.PackId));
+        Assert.Equal(["heidelberg", "geloofsbelydenisse", "dordt", "calvyn-institusie", "burgon-hersiening", "luther-stellings", "zwingli-artikels", "gelofte", "luther-dolmetsch", "luther-skool"], works.Select(work => work.Reader.PackId));
         Assert.All(works, work => Assert.NotEmpty(work.Reader.Passages));
 
         // The tests share one settings file, so open each work at its start rather than where an earlier test left it.
@@ -82,7 +82,7 @@ public sealed class LibraryTests
         using ServiceProvider services = FeedTests.Build(FixedTime.MapDay);
         LibraryViewModel library = services.GetRequiredService<LibraryViewModel>();
 
-        Assert.Equal(["brown", "scroll", "red", "black", "green", "scroll", "scroll", "scroll", "scroll"], library.Works.Select(work => work.Look.Colour));
+        Assert.Equal(["brown", "scroll", "red", "black", "green", "scroll", "scroll", "scroll", "scroll", "scroll"], library.Works.Select(work => work.Look.Colour));
 
         // The three creeds stand as one scroll next to the Catechism.
         Assert.True(library.Works[1].IsScroll);
@@ -95,6 +95,10 @@ public sealed class LibraryTests
         // Luther's open letter on translating (1530) is a scroll too, as a letter.
         Assert.True(library.Works[8].IsScroll);
         Assert.Equal("MDXXX", library.Works[8].Look.YearRoman);
+
+        // His sermon on keeping children at school (1530) follows it as a scroll.
+        Assert.True(library.Works[9].IsScroll);
+        Assert.Equal("Luther: Kinders en die skool", library.Works[9].CoverTitle);
         Assert.True(library.Works[5].IsScroll);
         Assert.False(library.Works[0].IsScroll);
         Assert.Equal("MDXVII", library.Works[5].Look.YearRoman);

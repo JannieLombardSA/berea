@@ -99,6 +99,18 @@
       "letter": { "placeAndDate": "Ex Eremo, 8 September 1530", "source": "Luther: Sendbrief oor vertaal" }
     },
     {
+      "packId": "luther-skool",
+      "colour": "scroll",
+      "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },
+      "coverTitle": "Luther: Kinders en die skool",
+      "year": "1530",
+      "titleTop": "’n Preek",
+      "titleBottom": "dat ’n mens kinders skool toe moet stuur",
+      "imprint": "Wittenberg, Nickel Schirlentz",
+      "yearRoman": "MDXXX",
+      "letter": { "placeAndDate": "Veste Coburg, Julie 1530", "source": "Luther: Preek oor kinders en die skool" }
+    },
+    {
       "packId": "gelofte",
       "colour": "scroll",
       "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },
