@@ -87,6 +87,18 @@
       "letter": { "placeAndDate": "Zürich, 29 Januarie 1523", "source": "Zwingli: Die 67 Artikels" }
     },
     {
+      "packId": "luther-dolmetsch",
+      "colour": "scroll",
+      "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },
+      "coverTitle": "Luther: Oor vertaal",
+      "year": "1530",
+      "titleTop": "’n Sendbrief",
+      "titleBottom": "oor vertaal en die voorbidding van die heiliges",
+      "imprint": "Neurenberg, Johann Stüchs",
+      "yearRoman": "MDXXX",
+      "letter": { "placeAndDate": "Ex Eremo, 8 September 1530", "source": "Luther: Sendbrief oor vertaal" }
+    },
+    {
       "packId": "gelofte",
       "colour": "scroll",
       "frame": { "left": 7, "right": 258, "topLeft": 70, "topRight": 70, "bottomLeft": 576, "bottomRight": 576 },

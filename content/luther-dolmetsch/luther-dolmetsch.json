@@ -1,0 +1,509 @@
+{
+  "id": "luther-dolmetsch",
+  "version": "1.0.0",
+  "titleAf": "Luther: Sendbrief oor vertaal (1530)",
+  "englishSource": "Martin Luther, Ein Sendbrief vom Dolmetschen und Fürbitte der Heiligen (Nuremberg: Johann Stüchs, 1530). German: D. Martin Luthers Werke, Kritische Gesamtausgabe, vol. 30, part 2 (Weimar: Hermann Böhlaus Nachfolger, 1909), pp. 627-646, edited by K. Drescher and O. Brenner; public domain; scan: Internet Archive. The English is the project's own translation from the German.",
+  "licence": "The Afrikaans and the English are the project's own translations, made from the German of 1530 as printed in the Weimar edition (vol. 30 II, 1909), with the variant readings of the other 1530 prints where they make the sense clearer. They may still change. The German is in the public domain. Luther's quotations of Scripture are translated as he gave them, as part of his argument; the Latin is kept as he wrote it. The section headings are the project's own; the page numbers are those of the Weimar edition.",
+  "descriptionAf": "Luther se oop brief van September 1530 oor hoe hy die Bybel vertaal het, waarom hy in Romeine 3:28 ‘alleen’ geskryf het, en of die afgestorwe heiliges vir ons bid.",
+  "order": 7,
+  "passages": [
+    {
+      "number": 0,
+      "section": "Voorwoord van Wenceslaus Linck",
+      "questionAf": "",
+      "answerAf": "Wenceslaus Linck aan alle Christengelowiges: God se genade en barmhartigheid.\n\nDie wyse Salomo sê in Spreuke 11: “Wie koring terughou, dié vervloek die mense; maar seën kom oor hom wat dit verkoop.” Dié spreuk moet eintlik verstaan word van alles wat tot die gemeenskaplike nut of troos van die Christenheid kan dien. Daarom noem die Here in die Evangelie die ontroue dienskneg ook ’n lui skelm, omdat hy sy geld in die grond begrawe en weggesteek het. Om sodanige vloek van die Here en van die hele gemeente te vermy, het ek gemeen ek mag hierdie sendbrief, wat deur ’n goeie vriend in my hande gekom het, nie terughou nie, maar moet dit openlik laat druk.\n\nWant daar word baie gepraat oor die vertaling van die Ou en die Nuwe Testament: die vyande van die waarheid beweer naamlik dat die teks op baie plekke verander of selfs vervals is, sodat baie eenvoudige Christene, ook onder die geleerdes wat nie Hebreeus en Grieks ken nie, ontstel en skrikkerig word. Daarom is daar goeie hoop dat hiermee ten minste gedeeltelik die goddeloses se lastering gestuit en die vromes se twyfel weggeneem sal word; miskien sal dit ook daartoe lei dat meer oor sulke vrae en sake geskryf word.\n\nDaarom vra ek elke liefhebber van die waarheid om hierdie werk ten beste op te neem, en God getrou te bid om ’n regte verstand van die Goddelike Skrif, tot verbetering en vermeerdering van die gemeenskaplike Christenheid. Amen.\n\nNeurenberg, 15 September 1530.",
+      "questionEn": "",
+      "answerEn": "Wenceslaus Linck to all believing Christians: God’s grace and mercy.\n\nThe wise Solomon says in Proverbs 11: “He who withholds corn, the people curse him; but blessing comes upon him who sells it.” This saying is properly to be understood of everything that can serve the common good or comfort of Christendom. That is why the Lord in the Gospel also calls the unfaithful servant a lazy rogue, because he had buried and hidden his money in the earth. To avoid such a curse of the Lord and of the whole congregation, I felt I could not keep back this open letter, which came into my hands through a good friend, but must have it printed publicly.\n\nFor there is much talk about the translation of the Old and New Testaments: the enemies of the truth claim that the text has been changed or even falsified in many places, so that many simple Christians, even among the learned who do not know Hebrew and Greek, are upset and alarmed. So there is good hope that this will at least in part check the slander of the godless and take away the doubts of the devout; perhaps it will also lead to more being written on such questions and matters.\n\nI therefore ask every lover of the truth to take this work in good part, and to pray faithfully to God for a right understanding of the divine Scripture, for the improvement and increase of all Christendom. Amen.\n\nNuremberg, 15 September 1530.",
+      "sourceRef": "WA 30 II, 632",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Spr. 11:26",
+        "Matt. 25:24–30"
+      ],
+      "labelAf": "Bladsy 632"
+    },
+    {
+      "number": 1,
+      "section": "Aanhef",
+      "questionAf": "",
+      "answerAf": "Aan die agbare en versigtige N., my gunstige heer en vriend.\n\nGenade en vrede in Christus. Agbare, versigtige, liewe heer en vriend, ek het u skrywe ontvang met die twee vrae waaroor u my mening vra.\n\nEerstens: waarom ek in Romeine, in die derde hoofstuk, die woorde van Paulus, Arbitramur hominem iustificari ex fide absque operibus, so vertaal het: “Ons hou daarvan dat die mens regverdig word sonder die werke van die wet, alleen deur die geloof.” U wys daarby ook hoe die papiste hulle uitermate opwerk omdat die woord sola (alleen) nie in Paulus se teks staan nie, en dat so ’n byvoeging van my in God se woorde nie geduld kan word nie.\n\nTweedens: of die afgestorwe heiliges ook vir ons bid, aangesien ons lees dat die engele wel vir ons bid.\n\nOp die eerste vraag kan u, as u lus het, u papiste namens my so antwoord:",
+      "questionEn": "",
+      "answerEn": "To the honourable and prudent N., my gracious lord and friend.\n\nGrace and peace in Christ. Honourable, prudent, dear lord and friend, I have received your letter with the two questions on which you ask my view.\n\nFirst: why in Romans, chapter three, I translated the words of Saint Paul, Arbitramur hominem iustificari ex fide absque operibus, like this: “We hold that a man is justified without the works of the law, by faith alone.” You also point out how the papists work themselves up beyond measure because the word sola (alone) does not stand in Paul’s text, and say that such an addition of mine to God’s words cannot be tolerated.\n\nSecond: whether the departed saints also pray for us, since we read that the angels do pray for us.\n\nTo the first question you may, if you like, answer your papists on my behalf as follows:",
+      "sourceRef": "WA 30 II, 632–633",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Rom. 3:28"
+      ],
+      "labelAf": "Bladsy 632"
+    },
+    {
+      "number": 2,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Eerstens: as ek, dr. Luther, kon verwag het dat die papiste almal saam so bekwaam sou wees om een hoofstuk in die Skrif reg en goed in Duits oor te sit, dan sou ek my waarlik so nederig betoon het om hulle om hulp en bystand te vra om die Nuwe Testament te vertaal. Maar omdat ek geweet het, en nog voor oë sien, dat nie een van hulle reg weet hoe ’n mens moet vertaal of Duits moet praat nie, het ek hulle en myself sulke moeite gespaar.\n\n’n Mens merk egter goed dat hulle uit my vertaling en my Duits leer om Duits te praat en te skryf, en so steel hulle my taal, waarvan hulle tevore min geweet het. Hulle bedank my egter nie daarvoor nie, maar gebruik dit eerder teen my. Maar ek gun dit hulle graag, want dit doen my tog goed dat ek ook my ondankbare leerlinge, ja my vyande, leer praat het.",
+      "questionEn": "",
+      "answerEn": "First: if I, Dr Luther, could have expected that the papists all together were skilled enough to put one chapter of Scripture rightly and well into German, I would truly have shown the humility to ask them for help and support in translating the New Testament. But because I knew, and still see before my eyes, that not one of them rightly knows how one should translate or speak German, I spared them and myself such trouble.\n\nOne notices well, though, that they learn to speak and write German from my translation and my German, and so they steal my language, of which they knew little before. Yet they do not thank me for it, but would rather use it against me. But I gladly grant it to them, for it does me good after all that I have taught even my ungrateful pupils, yes, my enemies, to speak.",
+      "sourceRef": "WA 30 II, 633",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 633"
+    },
+    {
+      "number": 3,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Tweedens kan u sê dat ek die Nuwe Testament na my beste vermoë en volgens my gewete vertaal het. Ek het niemand daarmee gedwing om dit te lees nie, maar dit vrygelaat, en dit net gedoen as ’n diens aan dié wat dit nie beter kan doen nie. Niemand word verbied om ’n beter een te maak nie. Wie dit nie wil lees nie, laat dit lê; ek vra en vlei niemand daarom nie. Dit is my testament en my vertaling, en dit sal myne bly en wees.\n\nAs ek êrens daarin gefouteer het (waarvan ek nie bewus is nie, en ek sou beslis nie moedswillig een letter verkeerd vertaal nie), dan duld ek nie die papiste as regters daaroor nie, want hulle ore is nog te lank daarvoor, en hulle i-a is te swak om my vertaling te beoordeel. Ek weet goed, en hulle weet dit minder as die meulenaar se dier, watter kuns, vlyt, verstand en insig by ’n goeie vertaler hoort, want hulle het dit nooit probeer nie.",
+      "questionEn": "",
+      "answerEn": "Second, you may say that I translated the New Testament to the best of my ability and according to my conscience. I forced no one to read it, but left it free, and did it only as a service to those who cannot do it better. No one is forbidden to make a better one. Whoever does not want to read it, let him leave it lying; I beg and flatter no one for it. It is my testament and my translation, and it shall stay and be mine.\n\nIf I have erred anywhere in it (which I am not aware of, and I would certainly not wilfully translate a single letter wrongly), I will not accept the papists as judges over it, for their ears are still too long for that, and their hee-haw is too weak to judge my translation. I know well, and they know it less than the miller’s beast, what art, diligence, reason and understanding belong to a good translator, for they have never tried it.",
+      "sourceRef": "WA 30 II, 633",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 633"
+    },
+    {
+      "number": 4,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Daar is ’n spreekwoord: “Wie langs die pad bou, het baie meesters.” So gaan dit ook met my. Dié wat nog nooit reg kon praat nie, wat nog te sê vertaal, is almal my meesters, en ek moet hulle almal se leerling wees. As ek hulle sou gevra het hoe ’n mens die eerste twee woorde van Matteus 1, Liber generationis, in Duits moet oorsit, sou nie een van hulle geweet het om eers ‘boe’ daarop te sê nie. En nou beoordeel die fyn kêrels vir my die hele werk.\n\nSo het dit ook met Sint Hiëronimus gegaan toe hy die Bybel vertaal het: die hele wêreld was sy meester; hy alleen was die een wat niks kon nie. En die goeie man se werk is beoordeel deur dié wat nie goed genoeg was om sy skoene skoon te vee nie. Daarom is groot geduld nodig as iemand iets goeds in die openbaar wil doen, want die wêreld wil meester Slimjan bly, en moet altyd die perd onder die stert optoom: alles bemeester en self niks kan nie. Dit is sy aard, en hy kan nie daarvan afsien nie.",
+      "questionEn": "",
+      "answerEn": "There is a proverb: “Whoever builds by the roadside has many masters.” So it goes with me too. Those who have never been able to speak properly, let alone translate, are all my masters, and I must be the pupil of them all. If I had asked them how to put the first two words of Matthew 1, Liber generationis, into German, not one of them would have known how to say so much as ‘boo’ to it. And now these fine fellows judge the whole work for me.\n\nSo it went with Saint Jerome too when he translated the Bible: the whole world was his master; he alone was the one who knew nothing. And the good man’s work was judged by those who were not good enough to wipe his shoes. That is why great patience is needed if anyone wants to do something good in public, for the world wants to remain Master Know-all, and must always bridle the horse at the tail: master everything and be able to do nothing itself. That is its nature, and it cannot leave off.",
+      "sourceRef": "WA 30 II, 633–634",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Matt. 1:1"
+      ],
+      "labelAf": "Bladsy 633"
+    },
+    {
+      "number": 5,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Ek sou nog graag die papis wil sien wat na vore kom en een brief van Paulus of een profeet in Duits oorsit, sonder om Luther se Duits en vertaling daarvoor te gebruik. Dan sou ’n mens ’n fyn, mooi, lofwaardige Duits of vertaling sien! Want ons het tog die Knoeier van Dresden gesien wat my Nuwe Testament bemeester het (ek wil sy naam nie meer in my boeke noem nie; hy het nou ook sy Regter, en is in elk geval goed bekend). Hy het erken dat my Duits soet en goed is, en het goed gesien dat hy dit nie beter kon maak nie; en tog wou hy dit te skande maak. Toe gaan hy aan, neem my Nuwe Testament byna woord vir woord soos ek dit gemaak het, haal my voorwoord, kanttekeninge en naam daaruit weg, skryf sy eie naam, voorwoord en kanttekeninge daarby, en verkoop so my Nuwe Testament onder sy naam.\n\nAg, liewe kinders, hoe seer het dit my gedoen toe sy landsvors met ’n gruwelike voorwoord verdoem en verbied het dat Luther se Nuwe Testament gelees word, maar terselfdertyd beveel het dat die Knoeier se Nuwe Testament gelees word, wat tog presies dieselfde is as wat Luther gemaak het!",
+      "questionEn": "",
+      "answerEn": "I would still dearly like to see the papist who comes forward and puts one epistle of Saint Paul or one prophet into German without using Luther’s German and translation for it. Then one would see a fine, beautiful, praiseworthy German or translation! For we have indeed seen the Bungler of Dresden who mastered my New Testament (I will no longer name him in my books; he now also has his Judge, and is well enough known anyway). He admitted that my German is sweet and good, and saw well that he could not do it better; and yet he wanted to bring it to shame. So he went ahead, took my New Testament almost word for word as I had made it, removed my preface, glosses and name, wrote his own name, preface and glosses in their place, and so sold my New Testament under his name.\n\nAh, dear children, how it hurt me when his prince, with a dreadful preface, condemned and forbade the reading of Luther’s New Testament, and at the same time ordered the reading of the Bungler’s New Testament, which is exactly the same as what Luther made!",
+      "sourceRef": "WA 30 II, 634–635",
+      "noteAf": "Die Knoeier van Dresden is Hieronymus Emser († 1527), wie se Nuwe Testament van 1527 grootliks op Luther s’n berus het; sy landsvors was hertog George van Sakse.",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 634"
+    },
+    {
+      "number": 6,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "En sodat niemand hier dink ek lieg nie: neem albei die Testamente voor jou, Luther s’n en die Knoeier s’n, hou hulle teen mekaar, dan sal jy sien wie in albei die vertaler is. Want wat hy op ’n paar plekke gelap en verander het (al hou ek nie van alles nie), dit kan ek goed verdra, en dit skaad my nie besonder wat die teks betref nie. Daarom wou ek ook nooit daarteen skryf nie, maar moes lag oor die groot wysheid dat my Nuwe Testament so gruwelik gelaster, verdoem en verbied word omdat dit onder my naam uitgegaan het, maar tog gelees moet word omdat dit onder iemand anders se naam uitgegaan het.\n\nWatter deug dit is om ’n ander se boek te laster en te skend, dit daarna te steel en tog onder jou eie naam te laat uitgaan, en so deur ’n ander se gelasterde werk eie lof en naam te soek, dit laat ek aan sy Regter oor. Intussen is dit vir my genoeg, en ek is bly dat my werk (soos Paulus ook roem) selfs deur my vyande bevorder moet word, en dat Luther se boek sonder Luther se naam onder sy vyande se naam gelees word. Hoe kon ek my beter wreek?",
+      "questionEn": "",
+      "answerEn": "And so that no one here thinks I am lying: take both Testaments before you, Luther’s and the Bungler’s, hold them against each other, and you will see who is the translator in both. For what he patched and changed in a few places (though I do not like all of it), I can well bear, and it does me no particular harm as far as the text is concerned. That is why I never wanted to write against it, but had to laugh at the great wisdom by which my New Testament is so dreadfully slandered, condemned and forbidden because it went out under my name, and yet must be read because it went out under someone else’s name.\n\nWhat a virtue it is to slander and disgrace another man’s book, then steal it and still let it go out under your own name, and so seek praise and a name of your own through another’s slandered work, that I leave to his Judge. Meanwhile it is enough for me, and I am glad that my work (as Saint Paul also boasts) must be furthered even by my enemies, and that Luther’s book is read without Luther’s name, under his enemies’ name. How could I take better revenge?",
+      "sourceRef": "WA 30 II, 634–635",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Fil. 1:15–18"
+      ],
+      "labelAf": "Bladsy 634"
+    },
+    {
+      "number": 7,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "En om terug te kom by die saak: as u papis hom baie wil opwerk oor die woord sola, alleen, sê dan dadelik vir hom so: Dr. Martinus Luther wil dit so hê, en sê: papis en esel is een ding. Sic volo, sic iubeo, sit pro ratione voluntas: so wil ek, so beveel ek, laat die wil vir rede geld. Want ons wil nie die papiste se leerlinge of dissipels wees nie, maar hulle meesters en regters. Ons wil ook ’n slag trots wees en spog teenoor die eselskoppe; en soos Paulus hom teenoor sy dwase heiliges beroem, so wil ek my ook teenoor hierdie esels van my beroem.\n\nIs hulle doktore? Ek ook. Is hulle geleerd? Ek ook. Is hulle predikers? Ek ook. Is hulle teoloë? Ek ook. Is hulle debatteerders? Ek ook. Is hulle filosowe? Ek ook. Is hulle dialektici? Ek ook. Is hulle dosente? Ek ook. Skryf hulle boeke? Ek ook.",
+      "questionEn": "",
+      "answerEn": "And to come back to the matter: if your papist wants to make a great fuss about the word sola, alone, tell him straight away: Dr Martinus Luther will have it so, and says: papist and donkey are one thing. Sic volo, sic iubeo, sit pro ratione voluntas: thus I will, thus I command, let my will stand for reason. For we will not be the papists’ pupils or disciples, but their masters and judges. We too want for once to be proud and to boast against the donkey-heads; and as Paul boasts against his foolish saints, so I will boast against these donkeys of mine.\n\nAre they doctors? So am I. Are they learned? So am I. Are they preachers? So am I. Are they theologians? So am I. Are they disputers? So am I. Are they philosophers? So am I. Are they dialecticians? So am I. Are they lecturers? So am I. Do they write books? So do I.",
+      "sourceRef": "WA 30 II, 635",
+      "noteAf": "",
+      "scriptureRefs": [
+        "2 Kor. 11:21–23"
+      ],
+      "labelAf": "Bladsy 635"
+    },
+    {
+      "number": 8,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "En ek wil verder roem: ek kan psalms en profete uitlê; dit kan hulle nie. Ek kan vertaal; dit kan hulle nie. Ek kan die Heilige Skrif lees; dit kan hulle nie. Ek kan bid; dit kan hulle nie. En om afwaarts te kom: ek ken hulle eie dialektiek en filosofie beter as hulle almal saam. En ek weet bowendien vir seker dat nie een van hulle hulle Aristoteles verstaan nie. En as daar een onder hulle almal is wat een inleiding of hoofstuk in Aristoteles reg verstaan, dan laat ek my opgooi. Ek sê nou nie te veel nie, want ek is in al hulle kuns opgevoed en het dit van jongs af ervaar; ek weet heel goed hoe diep en wyd dit is. Hulle weet ook goed dat ek alles weet en kan wat hulle kan. Tog gaan die heillose mense met my om asof ek ’n vreemdeling in hulle kuns is, wat eers vanoggend aangekom het en nog nooit gesien of gehoor het wat hulle leer of kan nie. So pragtig paradeer hulle met hulle kuns, en leer my wat ek twintig jaar gelede aan my skoene stukkend geloop het, sodat ek op al hulle geblêr en geskreeu met daardie vrou moet sing: ek het sewe jaar gelede al geweet dat hoefspykers yster is.\n\nLaat dit genoeg wees as antwoord op u eerste vraag. En ek vra u: antwoord sulke esels op hulle nuttelose geblêr oor die woord sola nie anders of meer nie as so: Luther wil dit so hê, en sê hy is ’n doktor bo alle doktore in die hele pousdom; daarby moet dit bly. Ek wil hulle voortaan net verag en geminag hê, solank hulle sulke mense (ek wou sê) esels is. Want daar is sulke skaamtelose skurke onder hulle wat selfs hulle eie, die sofiste se kuns, nooit geleer het nie, soos dr. Smid en dr. Snotlepel en hulle soort; en tog sit hulle hulle teen my in hierdie saak, wat nie net bo die sofisterye nie, maar (soos Paulus sê) bo al die wysheid en verstand van die wêreld is. ’n Esel hoef immers nie veel te sing nie; ’n mens ken hom anders ook goed aan sy ore.",
+      "questionEn": "",
+      "answerEn": "And I will boast further: I can expound psalms and prophets; they cannot. I can translate; they cannot. I can read Holy Scripture; they cannot. I can pray; they cannot. And to come down a step: I know their own dialectic and philosophy better than all of them together. What is more, I know for certain that not one of them understands his Aristotle. And if there is one among them all who rightly understands one prologue or chapter of Aristotle, I will let myself be tossed in a blanket. I am not saying too much now, for I was brought up in all their art and have experienced it from my youth; I know quite well how deep and wide it is. They also know well that I know and can do everything they can. Yet the wretched people treat me as if I were a stranger in their art, who had only arrived this morning and had never yet seen or heard what they teach or know. So splendidly do they parade in with their art, and teach me what I wore out on my shoes twenty years ago, so that to all their bleating and shouting I must sing with that woman: I knew seven years ago that horseshoe nails are iron.\n\nLet that be the answer to your first question. And I ask you: answer such donkeys on their useless bleating about the word sola no differently and no more than this: Luther will have it so, and says he is a doctor above all doctors in the whole papacy; there it shall stay. From now on I will simply despise them and have them despised, as long as they are such people (I meant to say) donkeys. For there are such shameless rascals among them who have never learned even their own, the sophists’ art, like Dr Smith and Dr Snotspoon and their like; and yet they set themselves against me in this matter, which is above not only sophistry but (as Saint Paul says) all the wisdom and reason of the world. A donkey, after all, need not sing much; one knows him well enough by his ears anyway.",
+      "sourceRef": "WA 30 II, 635–636",
+      "noteAf": "Dr. Smid is Johann Faber, ’n smid se seun; dr. Snotlepel is Johannes Cochlaeus. Albei het teen Luther geskryf.",
+      "scriptureRefs": [
+        "1 Kor. 1:20"
+      ],
+      "labelAf": "Bladsy 635"
+    },
+    {
+      "number": 9,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Maar aan u en aan ons mense wil ek wys waarom ek die woord sola wou gebruik, hoewel ek in Romeine 3 nie sola nie, maar solum of tantum gebruik het. So fyn kyk die esels na my teks! Tog het ek elders wel sola fide gebruik, en ek wil albei hê, solum en sola.\n\nEk het my in die vertaling daarop toegelê om suiwer en helder Duits te gee. En dit het ons dikwels oorgekom dat ons veertien dae, drie, vier weke lank na ’n enkele woord gesoek en gevra het, en dit soms tog nie gevind het nie. In Job het ons, meester Philippus, Aurogallus en ek, so gewerk dat ons in vier dae soms skaars drie reëls kon klaarmaak.\n\nMy liewe vriend, noudat dit vertaal en gereed is, kan enigeen dit lees en bemeester. Iemand loop nou met sy oë oor drie, vier bladsye en stamp nie een keer nie, maar merk nie watter klippe en blokke daar gelê het waaroor hy nou loop soos oor ’n geskaafde plank nie, waar ons moes sweet en angstig wees voordat ons sulke klippe en blokke uit die pad geruim het, sodat ’n mens so fyn kon aanstap. Dit is goed ploeg as die land skoongemaak is. Maar om die bos en die stompe uit te roei en die land gereed te maak, daaraan wil niemand nie. By die wêreld is geen dank te verdien nie. God self kan met die son, ja met hemel en aarde, en selfs met die dood van sy eie Seun geen dank verdien nie. Die wêreld is en bly wêreld, in die duiwel se naam, omdat hy dit nie anders wil hê nie.",
+      "questionEn": "",
+      "answerEn": "But to you and to our people I will show why I wanted to use the word sola, although in Romans 3 I used not sola but solum or tantum. So closely do the donkeys look at my text! Yet elsewhere I have used sola fide, and I want both, solum and sola.\n\nIn translating I have taken pains to give pure and clear German. And it has often happened to us that for fourteen days, three, four weeks we searched and asked for a single word, and sometimes still did not find it. In Job we worked like this, Master Philip, Aurogallus and I, so that in four days we could sometimes barely finish three lines.\n\nMy dear friend, now that it is translated and ready, anyone can read it and criticise it. A man now runs his eyes over three, four pages and does not stumble once, but does not notice what stones and logs lay there that he now walks over as over a planed board, where we had to sweat and fret before we cleared such stones and logs out of the way, so that one could walk along so nicely. Ploughing is good when the field is cleared. But to root out the wood and the stumps and make the field ready, no one will take that on. There is no thanks to be earned from the world. God himself cannot earn thanks with the sun, yes, with heaven and earth, nor even with the death of his own Son. The world is and remains world, in the devil’s name, since it will have it no other way.",
+      "sourceRef": "WA 30 II, 636",
+      "noteAf": "Meester Philippus is Philippus Melanchthon; Matthäus Aurogallus was die Hebreeus-professor in Wittenberg.",
+      "scriptureRefs": [
+        "Rom. 3:28"
+      ],
+      "labelAf": "Bladsy 636"
+    },
+    {
+      "number": 10,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "So het ek hier in Romeine 3 heel goed geweet dat die woord solum nie in die Latynse en Griekse teks staan nie, en die papiste hoef my dit nie te leer nie. Dit is waar: hierdie vier letters, s-o-l-a, staan nie daarin nie. Na hierdie letters staar die eselskoppe soos ’n koei na ’n nuwe hek. Maar hulle sien nie dat die betekenis van die teks dit tog in hom het nie, en as ’n mens dit duidelik en kragtig in Duits wil oorsit, dan hoort dit daarin. Want ek wou Duits praat, nie Latyn of Grieks nie, aangesien ek my voorgeneem het om in die vertaling Duits te praat.\n\nDit is nou die aard van ons Duitse taal: as daar sprake is van twee dinge, waarvan ’n mens die een bevestig en die ander ontken, dan gebruik ’n mens die woord solum (alleen) saam met die woord nie of geen. Soos wanneer ’n mens sê: “Die boer bring alleen koring en geen geld nie.” “Nee, ek het waarlik nou geen geld nie, maar alleen koring.” “Ek het alleen geëet en nog nie gedrink nie.” “Het jy dit alleen geskryf en nie deurgelees nie?” En talle soortgelyke maniere in die daaglikse gebruik.",
+      "questionEn": "",
+      "answerEn": "So here in Romans 3 I knew very well that the word solum does not stand in the Latin and Greek text, and the papists need not teach me that. It is true: these four letters, s-o-l-a, are not in it. At these letters the donkey-heads stare like a cow at a new gate. But they do not see that the meaning of the text nevertheless contains it, and if one wants to put it into German clearly and forcefully, it belongs there. For I wanted to speak German, not Latin or Greek, since I had resolved to speak German in the translation.\n\nNow this is the way of our German language: when it speaks of two things, one of which is affirmed and the other denied, one uses the word solum (alone) together with the word not or no. As when one says: “The farmer brings only corn and no money.” “No, I really have no money now, only corn.” “I have only eaten and not yet drunk.” “Have you only written it and not read it through?” And countless such ways in daily use.",
+      "sourceRef": "WA 30 II, 636–637",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 636"
+    },
+    {
+      "number": 11,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "In al hierdie uitdrukkings, al doen die Latynse of Griekse taal dit nie, doen die Duitse dit tog; dit is haar aard dat sy die woord alleen byvoeg, sodat die woord nie of geen des te voller en duideliker is. Want al sê ek ook: “Die boer bring koring en geen geld nie,” klink die woord geen geld tog nie so vol en duidelik nie as wanneer ek sê: “Die boer bring alleen koring en geen geld nie.” En hier help die woord alleen die woord geen soveel dat dit ’n volle, Duitse, helder uitdrukking word.\n\nWant ’n mens moet nie die letters in die Latynse taal vra hoe ’n mens Duits moet praat, soos hierdie esels doen nie; maar ’n mens moet die moeder in die huis, die kinders op die straat, die gewone man op die mark daarna vra, en hulle op die mond kyk hoe hulle praat, en daarna vertaal. Dan verstaan hulle dit en merk dat ’n mens Duits met hulle praat.",
+      "questionEn": "",
+      "answerEn": "In all these expressions, even though the Latin or Greek language does not do it, the German does; it is its way to add the word alone, so that the word not or no is all the fuller and clearer. For although I also say, “The farmer brings corn and no money,” the words no money do not sound as full and clear as when I say, “The farmer brings only corn and no money.” And here the word alone helps the word no so much that it becomes a full, German, clear expression.\n\nFor one must not ask the letters in the Latin language how one should speak German, as these donkeys do; but one must ask the mother in the house, the children in the street, the common man in the market, and look them in the mouth to see how they speak, and translate accordingly. Then they understand it and notice that one is speaking German with them.",
+      "sourceRef": "WA 30 II, 637",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 637"
+    },
+    {
+      "number": 12,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Soos wanneer Christus sê: Ex abundantia cordis os loquitur. As ek die esels moet volg, sal hulle die letters voor my neerlê en so vertaal: “Uit die oorvloed van die hart praat die mond.” Sê my, is dit Duits gepraat? Watter Duitser verstaan so iets? Wat is die oorvloed van die hart vir ’n ding? Dit kan geen Duitser sê nie, tensy hy wil sê dit is dat iemand ’n te groot hart het, of te veel hart het; maar dit is ook nog nie reg nie. Want oorvloed van die hart is geen Duits nie, net so min as dit Duits is: oorvloed van die huis, oorvloed van die kaggel, oorvloed van die bank. Maar só praat die moeder in die huis en die gewone man: “Waarvan die hart vol is, daarvan loop die mond oor.” Dit heet goed Duits gepraat, en daarop het ek my toegelê, en dit helaas nie altyd bereik of getref nie. Want die Latynse letters belemmer uitermate om baie goed Duits te praat.",
+      "questionEn": "",
+      "answerEn": "As when Christ says: Ex abundantia cordis os loquitur. If I am to follow the donkeys, they will lay the letters before me and translate like this: “Out of the abundance of the heart the mouth speaks.” Tell me, is that spoken German? What German understands such a thing? What sort of thing is the abundance of the heart? No German can say, unless he means that someone has too big a heart, or too much heart; and even that is not right. For abundance of the heart is no German, any more than it is German to say: abundance of the house, abundance of the stove, abundance of the bench. But this is how the mother in the house and the common man speak: “What the heart is full of, the mouth runs over with.” That is speaking good German, and I have taken pains over it, and alas not always reached or hit it. For the Latin letters hinder exceedingly from speaking very good German.",
+      "sourceRef": "WA 30 II, 637",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Matt. 12:34",
+        "Luk. 6:45"
+      ],
+      "labelAf": "Bladsy 637"
+    },
+    {
+      "number": 13,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "So ook wanneer die verraaier Judas sê, in Matteus 26: Ut quid perditio haec? en in Markus 14: Ut quid perditio ista unguenti facta est? As ek die esels en letterknegte volg, moet ek dit so vertaal: “Waarom het hierdie verlies van die salf gebeur?” Maar watter soort Duits is dit? Watter Duitser praat so: “verlies van die salf het gebeur”? En as hy dit wel verstaan, dink hy die salf is verlore en moet êrens weer gesoek word; hoewel dit ook nog donker en onseker klink. As dit nou goed Duits is, waarom tree hulle nie na vore en maak vir ons so ’n fyn, mooi, nuwe Duitse Testament, en laat Luther se Testament lê nie? Ek sou meen hulle moet hulle kuns aan die lig bring.\n\nMaar die Duitse man sê Ut quid so: “Waarvoor tog so ’n vermorsing?” of: “Waarvoor tog so ’n skade?” Nee: “Dit is jammer van die salf.” Dit is goed Duits, waaruit ’n mens verstaan dat Magdalena met die uitgegote salf verkwistend omgegaan en skade gedoen het. Dit was Judas se bedoeling, want hy het gedink hy kon dit beter gebruik.",
+      "questionEn": "",
+      "answerEn": "So too when the traitor Judas says, in Matthew 26: Ut quid perditio haec? and in Mark 14: Ut quid perditio ista unguenti facta est? If I follow the donkeys and letter-slaves, I must translate it like this: “Why has this loss of the ointment happened?” But what sort of German is that? What German talks like this: “loss of the ointment has happened”? And if he does understand it, he thinks the ointment is lost and must be looked for again somewhere; though even that still sounds dark and uncertain. Now if that is good German, why do they not come forward and make us such a fine, pretty, new German Testament, and leave Luther’s Testament lying? I would think they should bring their art to light.\n\nBut the German says Ut quid like this: “What is the point of such waste?” or: “What is the point of such loss?” No: “It is a pity about the ointment.” That is good German, from which one understands that Magdalene dealt wastefully with the poured-out ointment and did harm. That was Judas’ meaning, for he thought he could put it to better use.",
+      "sourceRef": "WA 30 II, 637–638",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Matt. 26:8",
+        "Mark. 14:4"
+      ],
+      "labelAf": "Bladsy 637"
+    },
+    {
+      "number": 14,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Net so wanneer die engel Maria groet en sê: “Gegroet, Maria, vol genade, die Here is met jou.” Goed, so is dit tot nou toe eenvoudig volgens die Latynse letters vertaal. Maar sê my of dit ook goed Duits is. Waar praat die Duitse man so: “jy is vol genade”? En watter Duitser verstaan wat gesê word: vol genade? Hy moet dink aan ’n vat vol bier of ’n beurs vol geld. Daarom het ek dit vertaal: “Jy begenadigde”, sodat ’n Duitser des te meer kan dink wat die engel met sy groet bedoel.\n\nMaar hier wil die papiste my mal word, omdat ek die Engelse groet bederf het, hoewel ek tog daarmee nie die beste Duits getref het nie. As ek hier die beste Duits sou neem en die groet so vertaal het: “God groet jou, liewe Maria” (want soveel wil die engel sê, en so sou hy gepraat het as hy haar in Duits wou groet), dan sou hulle, dink ek, hulleself uit groot toewyding aan die liewe Maria opgehang het, omdat ek die groet so tot niet gemaak het.",
+      "questionEn": "",
+      "answerEn": "Likewise when the angel greets Mary and says: “Hail Mary, full of grace, the Lord is with you.” Well, so far it has been translated simply according to the Latin letters. But tell me whether that is also good German. Where does a German speak like this: “you are full of grace”? And what German understands what is meant by full of grace? He has to think of a barrel full of beer or a purse full of money. That is why I translated it: “You gracious one”, so that a German can all the better think what the angel means by his greeting.\n\nBut here the papists want to go mad at me because I have spoiled the Angelic Greeting, although even so I have not hit the best German with it. Had I taken the best German here and translated the greeting like this: “God greet you, dear Mary” (for that is what the angel means to say, and that is how he would have spoken had he wanted to greet her in German), I think they would have hanged themselves out of great devotion to dear Mary, because I had made the greeting so worthless.",
+      "sourceRef": "WA 30 II, 638",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Luk. 1:28"
+      ],
+      "labelAf": "Bladsy 638"
+    },
+    {
+      "number": 15,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Maar wat gee ek daarvoor om? Laat hulle tier of raas; ek wil nie keer dat hulle vertaal wat hulle wil nie. Maar ek wil ook vertaal, nie soos hulle wil nie, maar soos ek wil. Wie dit nie wil hê nie, laat dit vir my staan en hou sy meesterskap by homself, want ek wil dit nie sien of hoor nie. Hulle hoef nie vir my vertaling te antwoord of rekenskap te gee nie.\n\nU hoor dit goed: ek wil sê “jy begenadigde Maria, jy liewe Maria”, en laat hulle sê “jy vol-genade Maria”. Wie Duits ken, weet goed watter hartlike, fyn woord dit is: die liewe Maria, die liewe God, die liewe keiser, die liewe vors, die liewe man, die liewe kind. En ek weet nie of ’n mens die woord liewe ook so hartlik en genoegsaam in Latyn of ander tale kan sê, sodat dit so in die hart indring en klink, deur al die sinne, soos dit in ons taal doen nie.",
+      "questionEn": "",
+      "answerEn": "But what do I care? Let them rage or rave; I will not stop them translating what they like. But I too will translate, not as they like, but as I like. Whoever does not want it, let him leave it alone and keep his mastery to himself, for I will neither see nor hear it. They need not answer or give account for my translation.\n\nYou hear it well: I will say “you gracious Mary, you dear Mary”, and let them say “you full-of-grace Mary”. Whoever knows German knows well what a heartfelt, fine word that is: dear Mary, dear God, the dear emperor, the dear prince, the dear man, the dear child. And I do not know whether the word dear can be said as heartily and fully in Latin or other languages, so that it presses and rings into the heart, through all the senses, as it does in our language.",
+      "sourceRef": "WA 30 II, 638–639",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 638"
+    },
+    {
+      "number": 16,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Want ek meen Sint Lukas, as meester in die Hebreeuse en Griekse taal, wou die Hebreeuse woord wat die engel gebruik het met die Griekse kecharitomene tref en duidelik weergee. En ek dink die engel Gabriël het met Maria gepraat soos hy met Daniël praat, en noem hom Hamudoth en Isch Hamudoth, vir desideriorum, dit is: jy liewe Daniël. Want dit is Gabriël se manier om te praat, soos ons in Daniël sien.\n\nAs ek nou volgens die letters, uit die esels se kuns, die engel se woorde moet vertaal, moet ek so sê: “Daniël, jy man van die begeertes” of: “Daniël, jy man van die luste.” O, dit sou mooi Duits wees! ’n Duitser hoor wel dat man, luste of begeertes Duitse woorde is, hoewel nie heeltemal suiwer Duitse woorde nie; lus en begeerte sou beter wees. Maar as hulle so saamgevat word, “jy man van die begeertes”, dan weet geen Duitser wat gesê is nie, en dink dat Daniël miskien vol bose luste steek. Dit sou dan fyn vertaal wees!\n\nDaarom moet ek hier die letters laat vaar en ondersoek hoe die Duitse man so iets sê wat die Hebreeuse man met Isch Hamudoth sê. Dan vind ek dat die Duitse man so praat: “jy liewe Daniël”, “jy liewe Maria”, of “jy begenadigde maagd”, “jy fyn jonkvrou”, “jy tere vrou”, en dergelike. Want wie wil vertaal, moet ’n groot voorraad woorde hê, sodat hy hulle byderhand kan hê waar een nie oral wil klink nie.",
+      "questionEn": "",
+      "answerEn": "For I think Saint Luke, as a master of the Hebrew and Greek languages, wanted to capture and render clearly with the Greek kecharitomene the Hebrew word that the angel used. And I think the angel Gabriel spoke with Mary as he speaks with Daniel, calling him Hamudoth and Ish Hamudoth, vir desideriorum, that is: you dear Daniel. For that is Gabriel’s way of speaking, as we see in Daniel.\n\nNow if I had to translate the angel’s words according to the letters, by the donkeys’ art, I would have to say: “Daniel, you man of desires” or: “Daniel, you man of lusts.” Oh, that would be fine German! A German hears well enough that man, lusts or desires are German words, though not altogether pure German words; lust and desire would be better. But when they are put together like that, “you man of desires”, no German knows what is meant, and thinks that Daniel is perhaps full of evil lusts. That would be fine translating!\n\nSo here I must let the letters go and find out how the German says what the Hebrew says with Ish Hamudoth. Then I find that the German speaks like this: “you dear Daniel”, “you dear Mary”, or “you gracious maid”, “you fine maiden”, “you gentle woman”, and the like. For whoever wants to translate must have a great store of words, so that he has them at hand where one will not sound right everywhere.",
+      "sourceRef": "WA 30 II, 639",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Luk. 1:28",
+        "Dan. 9:23",
+        "Dan. 10:11",
+        "Dan. 10:19"
+      ],
+      "labelAf": "Bladsy 639"
+    },
+    {
+      "number": 17,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "En wat moet ek baie en lank oor vertaal sê? As ek die redes en gedagtes agter al my woorde sou wys, sou ek wel ’n jaar lank daaraan moes skryf. Watter kuns en arbeid vertaal is, dit het ek goed ervaar. Daarom duld ek geen pous-esel of muilesel wat niks probeer het nie as regter of berisper hierin. Wie my vertaling nie wil hê nie, laat dit staan. Die duiwel bedank hom wat dit ongaarne het, of sonder my wil en wete daaraan bemeester. As dit bemeester moet word, sal ek dit self doen. Waar ek dit nie self doen nie, laat my vertaling in vrede, en laat elkeen vir homself maak wat hy wil, en ’n goeie jaar hê.",
+      "questionEn": "",
+      "answerEn": "And why should I say much and at length about translating? If I were to show the reasons and thoughts behind all my words, I would surely need a year to write it. What art and labour translating is, I have learned well. That is why I will tolerate no papal donkey or mule who has tried nothing as judge or critic in this. Whoever does not want my translation, let him leave it. The devil thank him who dislikes it, or meddles with it without my will and knowledge. If it is to be corrected, I will do it myself. Where I do not do it myself, let my translation be in peace, and let everyone make for himself what he will, and have a good year.",
+      "sourceRef": "WA 30 II, 639",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 639"
+    },
+    {
+      "number": 18,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Dit kan ek met ’n goeie gewete getuig, dat ek my hoogste trou en vlyt daarin betoon het en nooit valse gedagtes gehad het nie. Want ek het geen sent daarvoor geneem of gesoek of daarmee verdien nie. Ek het ook nie my eer daarin gesoek nie; dit weet God, my Here. Maar ek het dit gedoen as ’n diens aan die liewe Christene, en tot eer van Een wat daarbo sit, wat my elke uur soveel goed doen dat, al het ek duisend maal soveel en so vlytig vertaal, ek nog nie een uur verdien sou hê om te lewe of een gesonde oog te hê nie. Alles wat ek is en het, is sy genade en barmhartigheid, ja, dit is van sy kosbare bloed en suur sweet. Daarom moet dit ook alles (as God wil) tot sy eer dien, met vreugde en van harte.\n\nAs die knoeiers en pous-esels my laster, goed; dan prys die vrome Christene my saam met hulle Here Christus, en ek is meer as ryklik beloon as een enkele Christen my as ’n getroue arbeider erken. Ek gee niks om vir pous-esels nie; hulle is dit nie werd om my werk te erken nie, en dit sou my in die grond van my hart spyt as hulle my prys. Hulle lastering is my hoogste roem en eer. Ek wil tog ’n doktor wees, ja ’n uitnemende doktor, en hulle sal my die naam nie ontneem nie tot op die Jongste Dag; dit weet ek vir seker.",
+      "questionEn": "",
+      "answerEn": "This I can testify with a good conscience, that I have shown my utmost faithfulness and diligence in it and never had false thoughts. For I have not taken or sought a penny for it, nor earned anything by it. Nor have I sought my honour in it; that God my Lord knows. But I did it as a service to the dear Christians, and to the honour of One who sits above, who does me so much good every hour that, had I translated a thousand times as much and as diligently, I would still not have earned one hour of life or one healthy eye. All that I am and have is his grace and mercy, yes, it is of his precious blood and bitter sweat. Therefore it shall also all (God willing) serve his honour, with joy and from the heart.\n\nIf the bunglers and papal donkeys slander me, very well; then the devout Christians praise me together with their Lord Christ, and I am more than richly rewarded if a single Christian recognises me as a faithful worker. I care nothing for papal donkeys; they are not worthy to recognise my work, and it would grieve me to the bottom of my heart if they praised me. Their slander is my highest glory and honour. I will be a doctor after all, yes, an outstanding doctor, and they shall not take the name from me until the Last Day; that I know for certain.",
+      "sourceRef": "WA 30 II, 640",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 640"
+    },
+    {
+      "number": 19,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Tog het ek aan die ander kant ook nie die letters al te vry laat vaar nie, maar met groot sorg saam met my helpers daarop gelet dat waar daar êrens op ’n woord iets aangekom het, ek dit volgens die letters behou het en nie so vry daarvan afgewyk het nie. Soos in Johannes 6, waar Christus sê: “Hom het God die Vader verseël.” Daar sou beter Duits gewees het: “Hom het God die Vader gemerk,” of: “Hom bedoel God die Vader.” Maar ek wou eerder die Duitse taal kortdoen as om van die woord af te wyk.\n\nAg, vertaal is mos nie elkeen se kuns soos die dwase heiliges meen nie. Daarvoor is nodig ’n regte, vrome, getroue, vlytige, godvresende, Christelike, geleerde, ervare, geoefende hart. Daarom meen ek dat geen valse Christen of sektegees getrou kan vertaal nie, soos dit wel blyk uit die Profete wat in Worms vertaal is. Daarin is waarlik groot vlyt aangewend, en dit volg my Duits baie na; maar daar was Jode by wat Christus nie veel guns betoon het nie, anders was daar kuns en vlyt genoeg.",
+      "questionEn": "",
+      "answerEn": "Yet on the other hand I have not let the letters go too freely either, but with great care, together with my helpers, saw to it that where something depended on a word, I kept it according to the letters and did not depart from it so freely. As in John 6, where Christ says: “Him has God the Father sealed.” There it would have been better German to say: “Him has God the Father marked,” or: “Him God the Father means.” But I preferred to do violence to the German language rather than depart from the word.\n\nAh, translating is surely not everyone’s art, as the foolish saints think. It needs a right, devout, faithful, diligent, God-fearing, Christian, learned, experienced, practised heart. That is why I hold that no false Christian or sectarian spirit can translate faithfully, as is plain from the Prophets translated at Worms. Truly great diligence went into it, and it follows my German closely; but there were Jews involved who showed Christ no great favour; otherwise there was art and diligence enough.",
+      "sourceRef": "WA 30 II, 640",
+      "noteAf": "Die Profete van Worms (1527) is deur Ludwig Hätzer en Hans Denck vertaal.",
+      "scriptureRefs": [
+        "Joh. 6:27"
+      ],
+      "labelAf": "Bladsy 640"
+    },
+    {
+      "number": 20,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Soveel oor vertaal en die aard van die tale. Maar nou het ek nie alleen op die aard van die taal vertrou en dit gevolg toe ek in Romeine 3 solum (alleen) bygevoeg het nie; die teks en die bedoeling van Sint Paulus eis dit en dwing dit met krag af. Want hy behandel daar juis die hoofstuk van die Christelike leer, naamlik dat ons deur die geloof in Christus sonder al die werke van die wet regverdig word.\n\nEn hy sny alle werke so skoon af dat hy selfs sê dat die werke van die wet (wat tog God se wet en woord is) nie tot die geregtigheid help nie. En hy stel Abraham as voorbeeld: dat hy so heeltemal sonder werke regverdig geword het dat selfs die hoogste werk, wat destyds nuut deur God beveel is bo en voor alle ander wette en werke, naamlik die besnydenis, hom nie tot geregtigheid gehelp het nie; maar hy is sonder die besnydenis en sonder alle werke regverdig gemaak deur die geloof, soos hy in hoofstuk 4 sê: “As Abraham deur werke regverdig geword het, het hy roem, maar nie by God nie.”\n\nWaar ’n mens egter alle werke so skoon afsny, daar moet die bedoeling tog wees dat alleen die geloof regverdig maak. En wie duidelik en reguit van so ’n afsny van die werke wil praat, moet sê: “Alleen die geloof, en nie die werke nie, maak ons regverdig.” Dit dwing die saak self af, naas die aard van die taal.",
+      "questionEn": "",
+      "answerEn": "So much for translating and the nature of languages. But I did not rely on and follow the nature of the language alone when in Romans 3 I added solum (alone); the text and the meaning of Saint Paul demand it and force it with power. For there he is dealing with the very chief article of Christian teaching, namely that we are justified by faith in Christ without any works of the law.\n\nAnd he cuts off all works so cleanly that he even says that the works of the law (which is surely God’s law and word) do not help towards righteousness. And he sets Abraham as an example: that he was justified so entirely without works that even the highest work, newly commanded by God at that time above and before all other laws and works, namely circumcision, did not help him towards righteousness; but he was justified without circumcision and without any works, by faith, as he says in chapter 4: “If Abraham was justified by works, he has something to boast about, but not before God.”\n\nBut where all works are cut off so cleanly, the meaning must surely be that faith alone justifies. And whoever wants to speak clearly and plainly of such a cutting off of works must say: “Faith alone, and not works, justifies us.” The matter itself compels it, besides the nature of the language.",
+      "sourceRef": "WA 30 II, 640–641",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Rom. 3:28",
+        "Rom. 4:2"
+      ],
+      "labelAf": "Bladsy 640"
+    },
+    {
+      "number": 21,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "“Ja,” sê hulle, “dit klink aanstootlik, en die mense leer daaruit verstaan dat hulle geen goeie werke hoef te doen nie.” Liewe vriend, wat moet ’n mens sê? Is dit nie baie meer aanstootlik dat Sint Paulus self nie sê “alleen die geloof” nie, maar dit nog growwer uitstort en die vat se boom uitslaan en sê: “sonder die werke van die wet”, en in Galasiërs 1: “nie deur die werke van die wet nie”, en dit op baie ander plekke nog meer? Want die woord “alleen die geloof” kan nog ’n verklaring kry; maar die woord “sonder die werke van die wet” is so grof, aanstootlik, skandelik, dat ’n mens met geen verklaring kan help nie.\n\nHoeveel meer kan die mense hieruit leer om geen goeie werke te doen nie, wanneer hulle hoor dat daar met sulke kaal, sterk woorde van die werke self gepreek word: “geen werk”, “sonder werke”, “nie deur werke nie”? As dit nou nie aanstootlik is dat ’n mens “sonder werke”, “geen werke”, “nie deur werke nie” preek nie, waarom sou dit dan aanstootlik wees as ’n mens hierdie “alleen die geloof” preek?",
+      "questionEn": "",
+      "answerEn": "“Yes,” they say, “it sounds offensive, and people learn from it to understand that they need do no good works.” Dear friend, what is one to say? Is it not much more offensive that Saint Paul himself does not say “faith alone”, but pours it out even more coarsely and knocks the bottom out of the barrel, saying “without the works of the law”, and in Galatians 1, “not by the works of the law”, and much more besides in other places? For the words “faith alone” might still find a gloss; but the words “without the works of the law” are so coarse, offensive, shameful, that no gloss can help.\n\nHow much more might people learn from this to do no good works, when they hear it preached about works themselves with such bare, strong words: “no works”, “without works”, “not by works”? If it is not offensive to preach “without works”, “no works”, “not by works”, why should it be offensive to preach this “faith alone”?",
+      "sourceRef": "WA 30 II, 641",
+      "noteAf": "Luther skryf “Galasiërs 1”; die woorde staan in Galasiërs 2:16.",
+      "scriptureRefs": [
+        "Rom. 3:28",
+        "Gal. 2:16"
+      ],
+      "labelAf": "Bladsy 641"
+    },
+    {
+      "number": 22,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "En wat nog meer aanstootlik is: Sint Paulus verwerp nie net gewone werke nie, maar dié van die wet self. Daaroor kan iemand hom nog meer erger en sê die wet is verdoem en vervloek voor God, en ’n mens moet net kwaad doen, soos dié in Romeine 3 gedoen het: “Laat ons kwaad doen, sodat die goeie daaruit kan kom,” soos ook ’n sektegees in ons tyd begin het. Moet ’n mens om so ’n aanstoot ontwil Sint Paulus se woord verloën, of nie vrymoedig en reguit van die geloof praat nie?\n\nLiewe vriend, juis Sint Paulus en ons wíl so ’n aanstoot hê, en leer om geen ander rede so sterk teen die werke en dring alleen op die geloof aan nie as dat die mense hulle sal erger, stamp en val, sodat hulle kan leer en weet dat hulle nie deur hulle goeie werke vroom word nie, maar alleen deur Christus se dood en opstanding. As hulle nou nie deur goeie werke van die wet vroom kan word nie, hoeveel minder sal hulle vroom word deur bose werke en sonder die wet! Daarom volg dit nie: goeie werke help nie, dus help bose werke; net so min as dit volg: die son kan die blinde nie help om te sien nie, dus moet die nag en die duisternis hom help om te sien.",
+      "questionEn": "",
+      "answerEn": "And what is still more offensive: Saint Paul rejects not just ordinary works, but those of the law itself. At that someone might take even more offence and say the law is condemned and cursed before God, and one should do nothing but evil, as those in Romans 3 did: “Let us do evil, that good may come of it,” as a sectarian spirit in our time also began to do. Should one for the sake of such offence deny Saint Paul’s word, or not speak boldly and freely of faith?\n\nDear friend, it is precisely Saint Paul and we who want such offence, and teach so strongly against works and insist on faith alone for no other reason than that people shall take offence, stumble and fall, so that they may learn and know that they do not become righteous by their good works, but only by Christ’s death and resurrection. Now if they cannot become righteous by good works of the law, how much less will they become righteous by evil works and without the law! So it does not follow: good works do not help, therefore evil works help; any more than it follows: the sun cannot help the blind man to see, therefore night and darkness must help him to see.",
+      "sourceRef": "WA 30 II, 641–642",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Rom. 3:8"
+      ],
+      "labelAf": "Bladsy 641"
+    },
+    {
+      "number": 23,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Dit verwonder my egter dat ’n mens jou in hierdie openlike saak so kan teësit. Sê my tog: is Christus se dood en opstanding ons werk wat ons doen, of nie? Dit is mos nie ons werk nie, ook nie enige wet se werk nie. Nou maak alleen Christus se dood en opstanding ons vry van sondes en vroom, soos Paulus in Romeine 4 sê: “Hy is gesterf om ons sondes ontwil en opgewek om ons geregtigheid ontwil.”\n\nVerder, sê my: watter werk is dit waarmee ons Christus se dood en opstanding aangryp en vashou? Dit kan mos geen uiterlike werk wees nie, maar alleen die ewige geloof in die hart. Dié alleen, ja heeltemal alleen en sonder alle werke, gryp so ’n dood en opstanding aan waar dit deur die evangelie gepreek word.\n\nWat is dit dan nou dat ’n mens so tier en woed, as ketter uitskel en verbrand, terwyl die saak in sigself duidelik daar lê en bewys dat alleen die geloof Christus se dood en opstanding aangryp, sonder alle werke, en dat dieselfde dood en opstanding ons lewe en geregtigheid is? As dit dan in sigself so openlik is dat alleen die geloof ons so ’n lewe en geregtigheid bring, aangryp en gee, waarom moet ’n mens dan nie ook so praat nie? Dit is nie kettery dat die geloof alleen Christus aangryp en die lewe gee nie; maar kettery moet dit wees as iemand dit sê of uitspreek! Is hulle nie mal, dwaas en sinneloos nie? Die saak erken hulle as reg, en tog straf hulle die woorde oor dieselfde saak as verkeerd: een en dieselfde ding moet tegelyk reg en verkeerd wees.",
+      "questionEn": "",
+      "answerEn": "But I wonder that anyone can resist so in this plain matter. Tell me now: is Christ’s death and resurrection our work, which we do, or not? It is surely not our work, nor any work of the law. Now Christ’s death and resurrection alone make us free from sins and righteous, as Paul says in Romans 4: “He died for our sins and rose for our righteousness.”\n\nFurther, tell me: what is the work by which we grasp and hold Christ’s death and resurrection? It can surely be no outward work, but only the eternal faith in the heart. That alone, yes, entirely alone and without any works, grasps such a death and resurrection where it is preached through the Gospel.\n\nWhat is it then that men so rage and storm, call heretic and burn, when the matter in itself lies plain and proves that faith alone grasps Christ’s death and resurrection, without any works, and that the same death and resurrection are our life and righteousness? Since it is so plain in itself that faith alone brings, grasps and gives us such life and righteousness, why should one not also speak so? It is no heresy that faith alone grasps Christ and gives life; but it must be heresy if anyone says or speaks it! Are they not mad, foolish and senseless? The thing they confess to be right, and yet they punish the words about the same thing as wrong: one and the same thing must be right and wrong at once.",
+      "sourceRef": "WA 30 II, 642",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Rom. 4:25"
+      ],
+      "labelAf": "Bladsy 642"
+    },
+    {
+      "number": 24,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Ek is ook nie die enigste of die eerste wat sê alleen die geloof maak regverdig nie. Ambrosius, Augustinus en baie ander het dit voor my gesê. En wie Sint Paulus moet lees en verstaan, moet wel so sê en kan nie anders nie. Sy woorde is te sterk en duld geen, ja hoegenaamd geen werk nie. As dit geen werk is nie, dan moet dit die geloof alleen wees.\n\nO, wat sou dit ’n fyn, stigtelike, onaanstootlike leer wees as die mense leer dat hulle naas die geloof ook deur werke vroom kan word! Dit sou soveel beteken as dat nie alleen Christus se dood ons sondes wegneem nie, maar dat ons werke ook iets daartoe bydra. Dit sou Christus se dood mooi eer, dat ons werke hom help en ook kan doen wat hy doen, sodat ons net so goed en sterk soos hy is! Dit is die duiwel, wat die bloed van Christus nie ongeskonde kan laat nie.",
+      "questionEn": "",
+      "answerEn": "Nor am I the only one, or the first, to say that faith alone justifies. Ambrose, Augustine and many others said it before me. And whoever is to read and understand Saint Paul must surely say so and can do no other. His words are too strong and allow no works, yes, no works at all. If it is no work, then it must be faith alone.\n\nOh, what a fine, edifying, inoffensive teaching it would be if people learned that besides faith they might also become righteous by works! That would amount to saying that it is not Christ’s death alone that takes away our sins, but that our works also contribute something. That would be a fine way of honouring Christ’s death, that our works help him and can also do what he does, so that we are as good and strong as he! It is the devil, who cannot leave the blood of Christ undishonoured.",
+      "sourceRef": "WA 30 II, 642",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 642"
+    },
+    {
+      "number": 25,
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "questionAf": "",
+      "answerAf": "Omdat die saak self dan in die grond eis dat ’n mens sê “alleen die geloof maak regverdig”, en omdat ons Duitse taal se aard ons ook leer om dit so uit te spreek; omdat ek bowendien die voorbeeld van die heilige vaders het; en omdat die gevaar vir die mense dit ook afdwing, sodat hulle nie aan die werke bly hang, van die geloof afdwaal en Christus verloor nie, veral in hierdie tyd, nou hulle so lank aan die werke gewoond is en met mag daarvan weggeruk moet word: daarom is dit nie alleen reg nie, maar ook hoogs nodig dat ’n mens op die allerduidelikste en volste manier sê: “Alleen die geloof sonder werke maak vroom.”\n\nEn dit spyt my dat ek nie ook “alle” en “van alle” bygevoeg het nie, dus: “sonder alle werke van alle wette”, sodat dit vol en rond uitgespreek is. Daarom sal dit in my Nuwe Testament bly, en al word al die pous-esels mal en dwaas, sal hulle dit nie daaruit kry nie. Laat dit nou genoeg daaroor wees. Verder wil ek (as God genade gee) daaroor praat in die boekie De iustificatione.",
+      "questionEn": "",
+      "answerEn": "Since the matter itself then demands at bottom that one say “faith alone justifies”, and the nature of our German language also teaches us to express it so; since I have besides the example of the holy fathers; and since the danger to people also compels it, so that they do not stay hanging on works, fall away from faith and lose Christ, especially at this time, when they have been used to works for so long and must be torn away from them by force: therefore it is not only right but highly necessary to say as clearly and fully as possible: “Faith alone, without works, makes righteous.”\n\nAnd I regret that I did not also add “all” and “of all”, thus: “without all works of all laws”, so that it would be said fully and roundly. Therefore it shall stay in my New Testament, and though all the papal donkeys go mad and foolish, they shall not get it out of me. Let that be enough on it for now. More I will say (if God gives grace) in the little book De iustificatione.",
+      "sourceRef": "WA 30 II, 643",
+      "noteAf": "Die boekie De iustificatione is nooit voltooi nie; die fragmente daarvan staan in dieselfde band van die Weimar-uitgawe.",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 643"
+    },
+    {
+      "number": 26,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "Op die ander vraag, of die afgestorwe heiliges vir ons bid, wil ek nou kortliks antwoord, want ek is van plan om ’n preek oor die liewe engele uit te gee waarin ek hierdie stuk (as God wil) verder sal behandel.\n\nEerstens weet u dat in die pousdom nie net geleer is dat die heiliges in die hemel vir ons bid nie, wat ons tog nie kan weet nie omdat die Skrif dit nie vir ons sê nie; maar ook dat ’n mens die heiliges tot gode gemaak het, sodat hulle ons beskermheiliges moes wees wat ons moet aanroep. Sommige van hulle het selfs nooit bestaan nie. En aan elke heilige is besondere krag en mag toegeskryf: aan een oor vuur, aan dié oor water, aan dié oor pes, koors en allerhande plae, sodat God self heeltemal ledig moes wees en die heiliges in sy plek laat werk en skep.\n\nHierdie gruwel voel die papiste nou goed, en trek in die stilte die stert in, en tooi en versier hulle nou met die voorbidding van die heiliges. Maar dit wil ek nou uitstel. Maar wat wed jy dat ek dit nie vergeet en hierdie tooi en versier so ongestraf laat verbygaan nie?",
+      "questionEn": "",
+      "answerEn": "To the other question, whether the departed saints pray for us, I will now answer briefly, for I intend to publish a sermon on the dear angels in which I will deal with this point further (God willing).\n\nFirst, you know that in the papacy it has been taught not only that the saints in heaven pray for us, which we cannot know, since Scripture does not tell us so; but also that the saints have been made into gods, so that they had to be our patrons whom we should call upon. Some of them never even existed. And to each saint a special power and might was assigned: to one over fire, to this one over water, to that one over plague, fever and all kinds of affliction, so that God himself had to be quite idle and let the saints work and act in his place.\n\nThe papists now feel this abomination well, and quietly pull in their horns, and dress and adorn themselves now with the intercession of the saints. But this I will put off for now. But what do you bet that I will not forget it and let this dressing and adorning go by unpunished?",
+      "sourceRef": "WA 30 II, 643",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 643"
+    },
+    {
+      "number": 27,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "Tweedens weet u dat God met geen woord beveel het om engele of heiliges om voorbidding aan te roep nie, en u het ook geen voorbeeld daarvan in die Skrif nie. Want ’n mens vind dat die liewe engele met die vaders en profete gepraat het, maar nooit is een van hulle deur hulle om voorbidding gevra nie. So het ook die aartsvader Jakob sy worstelengel nie om voorbidding gevra nie, maar net die seën van hom geneem. Maar ’n mens vind wel die teendeel in die Openbaring, dat die engel hom nie deur Johannes wou laat aanbid nie. En so blyk dit dat die heiligediens louter mensewerk en ’n eie uitvindsel is, buite God se woord en die Skrif.",
+      "questionEn": "",
+      "answerEn": "Second, you know that God has not commanded with a single word that angels or saints should be called upon for intercession, and you have no example of it in Scripture either. For one finds that the dear angels spoke with the fathers and prophets, but never was one of them asked by them for intercession. So too the patriarch Jacob did not ask his wrestling angel for intercession, but only took the blessing from him. But one does find the opposite in the Revelation, that the angel would not let himself be worshipped by John. And so it turns out that the service of saints is mere human trifling and a self-made invention, outside God’s word and Scripture.",
+      "sourceRef": "WA 30 II, 643–644",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Gen. 32:24–29",
+        "Op. 22:8–9"
+      ],
+      "labelAf": "Bladsy 643"
+    },
+    {
+      "number": 28,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "Omdat dit ons in die diens van God nie pas om iets sonder God se bevel te onderneem nie, en wie dit onderneem, God versoek, is dit nie raadsaam of te duld dat ’n mens die afgestorwe heiliges om voorbidding aanroep, of leer om hulle aan te roep nie; ’n mens moet eerder leer om dit te verwerp en te vermy. Daarom raai ek ook nie daartoe aan nie, en wil my gewete nie met ’n ander se oortreding belaai nie.\n\nDit het my self uitermate swaar geval om my van die heiliges los te ruk, want ek het bo alle mate diep daarin gesteek en daarin verdrink gewees. Maar die lig van die evangelie is nou so helder aan die dag dat voortaan niemand verontskuldig is as hy in die duisternis bly nie. Ons weet byna almal goed wat ons moet doen.",
+      "questionEn": "",
+      "answerEn": "Since in the service of God it does not become us to undertake anything without God’s command, and whoever undertakes it tempts God, it is not advisable or to be tolerated that one should call on the departed saints for intercession, or teach others to call on them; rather one should teach people to condemn and avoid it. That is why I do not advise it either, and will not burden my conscience with another man’s wrongdoing.\n\nIt was exceedingly hard for me myself to tear myself away from the saints, for I was stuck deep in it beyond all measure and drowned in it. But the light of the Gospel is now so bright in the day that from now on no one is excused if he stays in darkness. We nearly all know well what we ought to do.",
+      "sourceRef": "WA 30 II, 644",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 644"
+    },
+    {
+      "number": 29,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "Bowendien is dit in sigself ’n gevaarlike, aanstootlike diens, omdat die mense baie maklik gewoond raak om hulle van Christus af te keer, en gou leer om meer vertroue op die heiliges as op Christus self te stel. Want die natuur is in elk geval al te geneig om van God en Christus weg te vlug en op mense te vertrou. Ja, dit word uitermate moeilik om te leer om op God en Christus te vertrou, soos ons tog belowe het en verplig is.\n\nDaarom moet so ’n aanstoot nie geduld word nie, waarmee die swak en vleeslike mense ’n afgodery aanrig, teen die eerste gebod en teen ons doop. Dryf maar vrymoedig die vertroue en hoop van die heiliges na Christus toe, met leer sowel as met oefening; dit kos nog moeite en struikelblokke genoeg om by hom te kom en hom reg aan te gryp. ’n Mens hoef die duiwel nie bo die deur te skilder nie; hy kom vanself.",
+      "questionEn": "",
+      "answerEn": "Moreover it is in itself a dangerous, offensive service, because people very easily grow used to turning away from Christ, and soon learn to put more trust in the saints than in Christ himself. For nature is anyway all too inclined to flee from God and Christ and trust in men. Yes, it becomes exceedingly hard to learn to trust in God and Christ, as we have vowed and are bound to do.\n\nTherefore such offence is not to be tolerated, by which weak and carnal people set up idolatry, against the first commandment and against our baptism. Just drive the confidence and trust boldly away from the saints to Christ, by teaching and by practice alike; it still takes trouble and hindrance enough to come to him and grasp him rightly. One need not paint the devil over the door; he turns up by himself.",
+      "sourceRef": "WA 30 II, 644",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Eks. 20:3"
+      ],
+      "labelAf": "Bladsy 644"
+    },
+    {
+      "number": 30,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "Laastens is ons tog seker dat God nie daaroor toornig word nie, en ons is heel veilig as ons die heiliges nie om voorbidding aanroep nie, omdat Hy dit nêrens beveel het nie. Want Hy sê dat Hy ’n jaloerse God is wat die ongeregtigheid besoek aan dié wat sy gebod nie onderhou nie; maar hier is geen gebod nie, en daarom ook geen toorn om te vrees nie.\n\nAs daar dan aan hierdie kant veiligheid is, en aan die ander kant groot gevaar en aanstoot teen God se woord, waarom sou ons ons dan uit die veiligheid na die gevaar begewe, waar ons geen woord van God het wat ons in die nood kan vashou, troos of red nie? Want daar staan geskrywe: “Wie hom graag in gevaar begeef, sal daarin omkom.” En God se gebod sê ook: “Jy mag die Here jou God nie versoek nie.”",
+      "questionEn": "",
+      "answerEn": "Lastly, we are surely certain that God is not angry about it, and we are quite safe if we do not call on the saints for intercession, since he has nowhere commanded it. For he says that he is a jealous God who visits iniquity on those who do not keep his commandment; but here there is no commandment, and therefore no wrath to fear either.\n\nSince then on this side there is safety, and on the other great danger and offence against God’s word, why should we leave safety for danger, where we have no word of God that can hold, comfort or save us in need? For it is written: “He who loves danger will perish in it.” And God’s commandment also says: “You shall not tempt the Lord your God.”",
+      "sourceRef": "WA 30 II, 644",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Eks. 20:5",
+        "Sir. 3:27",
+        "Deut. 6:16",
+        "Matt. 4:7"
+      ],
+      "labelAf": "Bladsy 644"
+    },
+    {
+      "number": 31,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "“Ja,” sê hulle, “daarmee verdoem jy die hele Christenheid, wat dit tot nou toe oral so gehou het.” Antwoord: ek weet heel goed dat die pape en monnike so ’n dekmantel vir hulle gruwels soek en wat hulle self verwaarloos het op die Christenheid wil afskuif; sodat, as ons sê die Christenheid dwaal nie, ons ook moet sê dat hulle nie dwaal nie, en so geen leuen of dwaling aan hulle gestraf kan word nie, omdat die Christenheid dit so hou. So is dan geen bedevaart (hoe openlik die duiwel ook al daarin is) en geen aflaat (hoe grof die leuen ook al is) verkeerd nie. Kortom, daar is niks as heiligheid nie.\n\nDaarom moet u hierop so sê: ons handel nou nie oor wie verdoem of nie verdoem is nie. Hierdie vreemde saak meng hulle hierby in om ons van ons saak af te lei. Ons handel nou oor God se woord; wat die Christenheid is of doen, hoort op ’n ander plek. Hier word gevra wat God se woord is of nie. Wat nie God se woord is nie, maak ook geen Christenheid nie.",
+      "questionEn": "",
+      "answerEn": "“Yes,” they say, “with that you condemn the whole of Christendom, which has held to this everywhere until now.” Answer: I know very well that the priests and monks are looking for such a cloak for their abominations and want to push onto Christendom what they themselves have neglected; so that, if we say Christendom does not err, we must also say that they do not err, and so no lie or error of theirs could be punished, because Christendom holds it so. Then no pilgrimage (however openly the devil is in it) and no indulgence (however gross the lie) is wrong. In short, there is nothing but holiness.\n\nTherefore you should say this: we are not dealing now with who is condemned or not condemned. They mix in this foreign matter to lead us away from our subject. We are dealing now with God’s word; what Christendom is or does belongs in another place. Here the question is what is God’s word or not. What is not God’s word does not make Christendom either.",
+      "sourceRef": "WA 30 II, 644–645",
+      "noteAf": "",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 644"
+    },
+    {
+      "number": 32,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "Ons lees dat daar in die tyd van die profeet Elia openlik geen woord van God of diens van God in die hele volk Israel was nie, soos hy sê: “Here, hulle het u profete doodgemaak en u altare omgegrawe, en ek is heeltemal alleen.” Hier sou koning Agab en ander ook gesê het: “Elia, met so ’n uitspraak verdoem jy die hele volk van God.” Maar God het tog sewe duisend behou.\n\nHoe? Meen jy nie dat God onder die pousdom nou ook die sy kon bewaar het nie, al was die pape en monnike in die Christenheid niks anders as leraars van die duiwel wat na die hel gevaar het nie? Baie kinders en jong mense het in Christus gesterf. Want Christus het onder sy Antichris met krag die doop bewaar, en daarby die blote teks van die evangelie op die kansel, en die Onse Vader en die Geloof. Daarmee het Hy baie van sy Christene, en so sy Christenheid, bewaar, en die duiwel se leraars niks daarvan gesê nie.",
+      "questionEn": "",
+      "answerEn": "We read that in the time of the prophet Elijah there was openly no word of God and no service of God in the whole people of Israel, as he says: “Lord, they have killed your prophets and dug up your altars, and I am quite alone.” Here King Ahab and others will also have said: “Elijah, with such talk you condemn the whole people of God.” But God had nevertheless kept seven thousand.\n\nWhat? Do you not think that God could have kept his own under the papacy too, even though the priests and monks in Christendom were nothing but teachers of the devil and went to hell? Very many children and young people have died in Christ. For Christ, under his Antichrist, kept by his power baptism, and besides that the bare text of the Gospel in the pulpit, and the Lord’s Prayer and the Creed. By these he kept very many of his Christians, and so his Christendom, and said nothing of it to the devil’s teachers.",
+      "sourceRef": "WA 30 II, 645",
+      "noteAf": "",
+      "scriptureRefs": [
+        "1 Kon. 19:10",
+        "1 Kon. 19:18"
+      ],
+      "labelAf": "Bladsy 645"
+    },
+    {
+      "number": 33,
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "questionAf": "",
+      "answerAf": "En al het die Christene ook sommige stukke van die pouslike gruwels gedoen, het die pous-esels daarmee nog nie bewys dat die liewe Christene dit graag gedoen het nie; nog minder is daarmee bewys dat die Christene reg gedoen het. Christene kan almal saam wel dwaal en sondig; maar God het hulle almal saam leer bid om die vergewing van die sondes in die Onse Vader. En Hy het geweet om hulle die sondes te vergewe wat hulle ongraag, onwetend en deur die Antichris gedwing moes doen, en tog die pape en monnike niks daarvan te sê nie.\n\nMaar dit kan ’n mens wel bewys dat daar in die hele wêreld altyd ’n groot, heimlike gemompel en klag teen die geestelikes was, asof hulle nie reg met die Christenheid omgaan nie. En die pous-esels het so ’n gemompel tot op hierdie tyd met vuur en swaard uitnemend teengestaan. So ’n gemompel bewys goed hoe graag die Christene sulke gruwels gesien het, en hoe reg daarin gedoen is.\n\nJa, liewe pous-esels, kom nou hier en sê dat dit die leer van die Christenheid is, wat julle versin en gelieg het, en as die skurke en verraaiers van die liewe Christenheid met geweld opgedwing het, en waaroor julle as die aartsmoordenaars baie Christene vermoor het! Tog getuig al die letters in al die pouslike wette dat niks ooit uit die wil en raad van die Christenheid geleer is nie; daar is net districte praecipiendo mandamus (“ons beveel streng”); dit was hulle heilige gees. So ’n tirannie moes die Christenheid ly, waardeur die sakrament van haar geroof is en sy sonder haar skuld so in gevangenskap gehou is. En die esels wil so ’n ondraaglike tirannie van hulle eie moedswilligheid nou aan ons verkoop as ’n gewillige daad en voorbeeld van die Christenheid, en hulle so fyn uitdos.",
+      "questionEn": "",
+      "answerEn": "And even if Christians did perform some parts of the papal abominations, the papal donkeys have not yet proved by that that the dear Christians did them gladly; still less is it proved that the Christians did right. Christians may all together err and sin; but God taught them all together to pray for the forgiveness of sins in the Lord’s Prayer. And he knew how to forgive them the sins which they had to commit unwillingly, unknowingly and forced by the Antichrist, and still to tell the priests and monks nothing of it.\n\nBut this one can well prove: that in all the world there has always been a great secret murmuring and complaining against the clergy, as though they did not deal rightly with Christendom. And the papal donkeys have stoutly resisted such murmuring with fire and sword up to this present time. Such murmuring proves well how gladly the Christians saw such abominations, and how rightly it was done.\n\nYes, dear papal donkeys, come here now and say that it is the teaching of Christendom, what you have concocted and lied up, and forced on dear Christendom by violence as the scoundrels and traitors of it that you are, and over which you have murdered many Christians like the arch-murderers you are! Yet all the letters in all the papal laws bear witness that nothing was ever taught from the will and counsel of Christendom; there is nothing but districte praecipiendo mandamus (“we strictly command”); that was their holy spirit. Christendom had to suffer such tyranny, by which the sacrament was robbed from her and she was kept so in captivity through no fault of her own. And the donkeys would now sell us such unbearable tyranny of their own wantonness as a willing deed and example of Christendom, and dress themselves up so finely.",
+      "sourceRef": "WA 30 II, 645–646",
+      "noteAf": "",
+      "scriptureRefs": [
+        "Matt. 6:12"
+      ],
+      "labelAf": "Bladsy 645"
+    },
+    {
+      "number": 34,
+      "section": "Slot",
+      "questionAf": "",
+      "answerAf": "Maar dit word nou te lank. Laat dit vir dié keer genoeg wees as antwoord op die vraag; ’n ander keer meer. En neem my my lang skrywe ten goede. Christus, ons Here, sy met ons almal. Amen.\n\nEx Eremo, 8 September 1530.\n\nMartinus Luther, u goeie vriend.\n\nAan die agbare en versigtige N., my gunstige heer en vriend.",
+      "questionEn": "",
+      "answerEn": "But it is getting too long now. Let that be enough for this time as an answer to the question; more another time. And take my long letter in good part. Christ our Lord be with us all. Amen.\n\nEx Eremo, 8 September 1530.\n\nMartinus Luther, your good friend.\n\nTo the honourable and prudent N., my gracious lord and friend.",
+      "sourceRef": "WA 30 II, 646",
+      "noteAf": "Ex Eremo, “uit die wildernis”: Luther het die brief op die vesting Coburg geskryf, waar hy tydens die Ryksdag van Augsburg in 1530 gebly het.",
+      "scriptureRefs": [],
+      "labelAf": "Bladsy 646"
+    }
+  ],
+  "commonQuestions": [
+    {
+      "textAf": "Waarom het Luther ‘alleen’ in Romeine 3:28 geskryf?",
+      "textEn": "Why did Luther write ‘alone’ in Romans 3:28?",
+      "search": "alleen die geloof",
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "number": 20
+    },
+    {
+      "textAf": "Hoe het Luther gesê moet ’n mens vertaal?",
+      "textEn": "How did Luther say one should translate?",
+      "search": "moeder in die huis",
+      "section": "Die eerste vraag: die woord ‘alleen’",
+      "number": 11
+    },
+    {
+      "textAf": "Bid die afgestorwe heiliges vir ons?",
+      "textEn": "Do the departed saints pray for us?",
+      "search": "voorbidding",
+      "section": "Die tweede vraag: die voorbidding van die heiliges",
+      "number": 26
+    }
+  ]
+}
