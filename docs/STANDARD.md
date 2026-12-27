@@ -619,7 +619,10 @@ These are the plan's principles, written as rules for whoever prepares a text.
    - explanations go in a note, never in the translation
 3. **English sources are public-domain editions** (for example Beveridge's
    1845 *Institutes*). Modern translations are never used, not even as a help.
-4. **No Bible text.** Scripture references only.
+4. **No modern Bible text.** Modern Bible translations are under copyright, so the app gives Scripture
+   references, not their text. The exception is history: where a historical source quotes Scripture (a speech, a
+   letter, a sermon, Burgon's own quotations), the text is shown as that source has it, in an out-of-copyright
+   version of its own time, for example the Statenvertaling (1637) or the rhymed psalms of 1773.
 5. **History comes from primary sources,** and every person is described by
    their own church and convictions. Commentary and later opinion are not
    sources. Wikipedia and Britannica are never a source for history or
