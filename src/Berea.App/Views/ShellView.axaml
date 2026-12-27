@@ -32,7 +32,14 @@
           <!-- The container "page" is the room the page really has once the text size is applied, so the style
                file can give a narrow page tighter margins (Styles/Berea.axaml, NARROW PAGE). -->
           <Panel Container.Name="page" Container.Sizing="Width">
-            <ContentControl Content="{Binding CurrentPage}" />
+            <!-- The four main pages are each built once and then only shown or hidden, so a tap on the menu
+                 switches at once; building a page afresh on every switch took a noticeable moment on a phone.
+                 Pages opened from them (the report form, the privacy policy) are built when they open. -->
+            <ContentControl Content="{Binding Feed}" IsVisible="{Binding IsFeedShown}" />
+            <ContentControl Content="{Binding Library}" IsVisible="{Binding IsLibraryShown}" />
+            <ContentControl Content="{Binding Search}" IsVisible="{Binding IsSearchShown}" />
+            <ContentControl Content="{Binding Settings}" IsVisible="{Binding IsSettingsPageShown}" />
+            <ContentControl Content="{Binding OtherPage}" IsVisible="{Binding OtherPage, Converter={x:Static ObjectConverters.IsNotNull}}" />
           </Panel>
         </LayoutTransformControl>
       </LayoutTransformControl>

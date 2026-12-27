@@ -8,6 +8,7 @@
 
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Runtime.InteropServices;
 using System.Text;
 using Berea.App.Feed;
 using Berea.App.Resources;
@@ -55,6 +56,9 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <summary>The clock, for today's date when the cards are dealt.</summary>
     private readonly TimeProvider _time;
 
+    /// <summary>Shuffles the order of a day's cards.</summary>
+    private readonly Random _random;
+
     /// <summary>Gets or sets the index of the card on screen; -1 when there are no cards.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Position), nameof(LeftCard), nameof(RightCard))]
@@ -82,25 +86,29 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <param name="time">The clock; a fixed one in tests.</param>
     /// <param name="motion">Whether animations should play.</param>
     /// <param name="bookmarks">The marked passages.</param>
+    /// <param name="random">Shuffles the order of a day's cards.</param>
     public FeedViewModel(
         DailyFeedPlanner planner,
         CatechismSource catechism,
         FeedContent content,
         TimeProvider time,
         MotionPolicy motion,
-        Bookmarks bookmarks)
+        Bookmarks bookmarks,
+        Random random)
     {
         ArgumentNullException.ThrowIfNull(planner);
         ArgumentNullException.ThrowIfNull(catechism);
         ArgumentNullException.ThrowIfNull(content);
         ArgumentNullException.ThrowIfNull(time);
         ArgumentNullException.ThrowIfNull(motion);
+        ArgumentNullException.ThrowIfNull(random);
 
         _reducedMotion = motion.ReducedMotion;
         _planner = planner;
         _catechismTitle = catechism.Title;
         _bookmarks = bookmarks;
         _time = time;
+        _random = random;
         Deal();
     }
 
@@ -187,55 +195,63 @@ public sealed partial class FeedViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Add one day's cards. The order mixes the kinds, so no two cards of the same kind follow each other after the
-    /// questions. Anything already shown in this session is left out (the Catechism moves on by itself).
+    /// Add a day's cards, in a shuffled order: every card belongs to the day (its Sondag, its date in the faith
+    /// history), but which comes first changes every time the cards are dealt (Jan, 27 December 2026: "shuffle them
+    /// but fitting to the day"). The Sondag's questions stay together and in their order, as they are read.
     /// </summary>
     /// <param name="plan">The day's plan.</param>
     /// <param name="isToday">Whether the history card's date is today's date.</param>
     private void AddDay(DailyPlan plan, bool isToday)
     {
-        foreach (Core.Packs.Passage question in plan.Questions)
+        List<List<CardViewModel>> day = [[.. plan.Questions.Select(question =>
+            (CardViewModel)new CatechismCardViewModel(_catechismTitle, question, _bookmarks))]];
+        day.AddRange(MakeOthers(plan, isToday).Select(card => new List<CardViewModel> { card }));
+        day.RemoveAll(cards => cards.Count == 0);
+        _random.Shuffle(CollectionsMarshal.AsSpan(day));
+        foreach (CardViewModel card in day.SelectMany(cards => cards))
         {
-            Cards.Add(new CatechismCardViewModel(_catechismTitle, question, _bookmarks));
+            Cards.Add(card);
         }
-
-        AddOthers(plan, isToday);
     }
 
     /// <summary>
-    /// Add a day's cards other than the Catechism, leaving out what this session has already shown.
+    /// Make a day's cards other than the Catechism, leaving out what this session has already shown.
     /// </summary>
     /// <param name="plan">The day's plan.</param>
     /// <param name="isToday">Whether the history card's date is today's date.</param>
-    private void AddOthers(DailyPlan plan, bool isToday)
+    /// <returns>The cards, in the planner's order.</returns>
+    private List<CardViewModel> MakeOthers(DailyPlan plan, bool isToday)
     {
+        List<CardViewModel> cards = [];
         FeedContent content = _planner.Content;
         if (plan.HistoryDay is not null)
         {
             DaySource day = Fresh(plan.HistoryDay, content.Days);
-            Cards.Add(new HistoryDayCardViewModel(day, isToday && day == plan.HistoryDay));
+            cards.Add(new HistoryDayCardViewModel(day, isToday && day == plan.HistoryDay));
         }
 
         PersonSource person = Fresh(plan.Person, _planner.People);
-        Cards.Add(new PersonCardViewModel(person, id => PersonRequested?.Invoke(this, id)));
+        cards.Add(new PersonCardViewModel(person, id => PersonRequested?.Invoke(this, id)));
         if (plan.FromLibrary is not null)
         {
             // One passage from another work on the shelf; the works take turns from day to day.
-            Cards.Add(new LibraryCardViewModel(plan.FromLibrary, _bookmarks));
+            cards.Add(new LibraryCardViewModel(plan.FromLibrary, _bookmarks));
         }
 
-        Cards.Add(new FactCardViewModel(Fresh(plan.Facts[0], content.Facts)));
-        Cards.Add(new TimelineCardViewModel(Fresh(plan.Timeline, content.Timelines)));
-        Cards.Add(new FactCardViewModel(Fresh(plan.Facts[1], content.Facts)));
+        cards.Add(new FactCardViewModel(Fresh(plan.Facts[0], content.Facts)));
+        cards.Add(new TimelineCardViewModel(Fresh(plan.Timeline, content.Timelines)));
+        cards.Add(new FactCardViewModel(Fresh(plan.Facts[1], content.Facts)));
         if (plan.IncludeMap && _used.Add(content.Map))
         {
-            Cards.Add(new MapCardViewModel(content.Map));
+            cards.Add(new MapCardViewModel(content.Map));
         }
 
         foreach (FactSource fact in plan.Facts.Skip(2))
         {
-            Cards.Add(new FactCardViewModel(Fresh(fact, content.Facts)));
+            cards.Add(new FactCardViewModel(Fresh(fact, content.Facts)));
         }
+
+        return cards;
     }
 
     /// <summary>

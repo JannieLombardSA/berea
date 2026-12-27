@@ -325,6 +325,9 @@ public sealed class SelectionTests
         ScreenTests.Run(0.3);
         LibraryView library = window.GetVisualDescendants().OfType<LibraryView>().First();
         WorkTileViewModel work = shell.Library.Works.First(tile => tile.Look.PackId.StartsWith(pack, StringComparison.Ordinal));
+
+        // From its first page, so the reader does not ask whether to go on where another test left it.
+        work.Reader.GoToSection(0);
         work.OpenCommand.Execute(null);
         library.Opening.Skip();
         ScreenTests.Run(0.5);

@@ -353,6 +353,7 @@ public sealed class ScreenTests
         try
         {
             Window window = Show(shell);
+            shell.Feed.SelectedIndex = shell.Feed.Cards.IndexOf(shell.Feed.Cards.OfType<CatechismCardViewModel>().First());
             Run(1.5);
             Controls.ShareButton deel = window.GetVisualDescendants().OfType<Controls.ShareButton>()
                 .First(button => button.IsEffectivelyVisible);

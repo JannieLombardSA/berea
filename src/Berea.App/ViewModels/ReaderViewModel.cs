@@ -302,14 +302,22 @@ public sealed partial class ReaderViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanGoPrevious))]
     private void Previous()
     {
-        Index--;
+        // Also guarded here: a command can be run without asking CanExecute first.
+        if (CanGoPrevious())
+        {
+            Index--;
+        }
     }
 
     /// <summary>Go to the next section.</summary>
     [RelayCommand(CanExecute = nameof(CanGoNext))]
     private void Next()
     {
-        Index++;
+        // Also guarded here: a command can be run without asking CanExecute first.
+        if (CanGoNext())
+        {
+            Index++;
+        }
     }
 
     /// <summary>Whether there is a section before this one.</summary>

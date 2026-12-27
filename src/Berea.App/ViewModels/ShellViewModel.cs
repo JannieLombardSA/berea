@@ -25,7 +25,7 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// Gets or sets the screen being shown.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsSearchShown), nameof(IsSettingsShown))]
+    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsSearchShown), nameof(IsSettingsShown), nameof(IsSettingsPageShown), nameof(OtherPage))]
     private ViewModelBase _currentPage;
 
     /// <summary>Gets or sets the guide when it is showing; null otherwise.</summary>
@@ -187,6 +187,18 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// navigation button).
     /// </summary>
     public bool IsSettingsShown => CurrentPage == Settings || CurrentPage is FeedbackViewModel or PrivacyViewModel;
+
+    /// <summary>Gets a value indicating whether the Instellings page itself is on screen.</summary>
+    public bool IsSettingsPageShown => CurrentPage == Settings;
+
+    /// <summary>
+    /// Gets the page on screen when it is none of the four main pages (the report form, the privacy policy); null
+    /// otherwise. The main pages are built once and kept (ShellView.axaml); these are built when they open.
+    /// </summary>
+    public ViewModelBase? OtherPage =>
+        CurrentPage == Feed || CurrentPage == Library || CurrentPage == Search || CurrentPage == Settings
+            ? null
+            : CurrentPage;
 
     /// <summary>Gets a value indicating whether a notice (pop-up) is on screen.</summary>
     public bool HasNotice => NoticeText is not null;

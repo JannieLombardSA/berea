@@ -51,6 +51,7 @@ public sealed class ShareTests
                 Window window = new() { Width = 412, Height = 915, Content = new ShellView { DataContext = shell } };
                 window.Show();
                 shell.ShowFeedCommand.Execute(null);
+                shell.Feed.SelectedIndex = shell.Feed.Cards.IndexOf(shell.Feed.Cards.OfType<CatechismCardViewModel>().First());
                 Run(0.5);
 
                 ShareButton button = window.GetVisualDescendants().OfType<ShareButton>().First(b => b.IsEffectivelyVisible);

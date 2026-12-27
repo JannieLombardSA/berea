@@ -188,6 +188,7 @@ public sealed class LibraryTests
             LibraryViewModel library = first.GetRequiredService<LibraryViewModel>();
             library.Reader.OpenSection("Sondag 3");
             ReaderViewModel dordt = library.Works[2].Reader;
+            dordt.GoToSection(0);
             dordt.NextCommand.Execute(null);
             dordtSection = dordt.Section;
         }

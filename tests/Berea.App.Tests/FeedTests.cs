@@ -17,26 +17,60 @@ namespace Berea.App.Tests;
 public sealed class FeedTests
 {
     /// <summary>
-    /// A day's feed starts with the day's Sondag, then a day from the faith history, a person, a passage from another
-    /// work on the shelf, facts, a timeline and the map, and ends with the end card: about a dozen cards, not four.
+    /// A day's feed holds the day's Sondag, a day from the faith history, a person, a passage from another work on
+    /// the shelf, facts, a timeline and the map, and ends with the end card: about a dozen cards, not four. The order
+    /// is shuffled, but the Sondag's questions stay together and in their order.
     /// </summary>
     [AvaloniaFact]
-    public void DayHasItsSondagThenTheOtherKinds()
+    public void DayHasItsSondagAndTheOtherKinds()
     {
         using ServiceProvider services = Build(FixedTime.MapDay);
         FeedViewModel feed = services.GetRequiredService<FeedViewModel>();
-        int questions = feed.Cards.OfType<CatechismCardViewModel>().Count();
+        List<int> at = [.. feed.Cards.Select((card, index) => (card, index))
+            .Where(pair => pair.card is CatechismCardViewModel).Select(pair => pair.index)];
 
-        Assert.InRange(questions, 2, 4);
-        Assert.All(feed.Cards.Take(questions), card => Assert.IsType<CatechismCardViewModel>(card));
-        Assert.IsType<HistoryDayCardViewModel>(feed.Cards[questions]);
-        Assert.IsType<PersonCardViewModel>(feed.Cards[questions + 1]);
+        Assert.InRange(at.Count, 2, 4);
+        Assert.Equal(at.Count - 1, at[^1] - at[0]);
+        List<string> labels = [.. feed.Cards.OfType<CatechismCardViewModel>().Select(card => card.Passage.Label)];
+        Assert.Equal(labels.OrderBy(Number), labels);
+        Assert.Single(feed.Cards.OfType<HistoryDayCardViewModel>());
+        Assert.Single(feed.Cards.OfType<PersonCardViewModel>());
+        Assert.Single(feed.Cards.OfType<LibraryCardViewModel>());
         Assert.Equal(3, feed.Cards.OfType<FactCardViewModel>().Count());
         Assert.Single(feed.Cards.OfType<TimelineCardViewModel>());
         Assert.Single(feed.Cards.OfType<MapCardViewModel>());
-        Assert.IsType<LibraryCardViewModel>(feed.Cards[questions + 2]);
         Assert.IsType<EndCardViewModel>(feed.Cards[^1]);
         Assert.InRange(feed.Cards.Count, 11, 14);
+    }
+
+    /// <summary>
+    /// The day's cards come in another order from one dealing to the next, but stay the day's: the same Sondag.
+    /// </summary>
+    [AvaloniaFact]
+    public void TheDaysCardsComeInAnotherOrder()
+    {
+        using ServiceProvider services = Build(FixedTime.MapDay);
+        FeedViewModel feed = services.GetRequiredService<FeedViewModel>();
+        string section = feed.Section;
+        HashSet<string> orders = [];
+        for (int dealing = 0; dealing < 6; dealing++)
+        {
+            feed.Deal();
+            Assert.Equal(section, feed.Section);
+            orders.Add(string.Join(",", feed.Cards.Select(card => card.GetType().Name)));
+        }
+
+        Assert.True(orders.Count > 1, "Six dealings all came in the same order.");
+    }
+
+    /// <summary>
+    /// The number in a question's label, e.g. 8 in "Vraag 8".
+    /// </summary>
+    /// <param name="label">The label.</param>
+    /// <returns>The number.</returns>
+    private static int Number(string label)
+    {
+        return int.Parse(new string([.. label.Where(char.IsDigit)]), System.Globalization.CultureInfo.InvariantCulture);
     }
 
     /// <summary>
@@ -60,7 +94,8 @@ public sealed class FeedTests
         Assert.Equal(0, feed.SelectedIndex);
         Assert.True(shell.IsFeedShown);
         Assert.Equal(first.Count, again.Count);
-        Assert.Empty(first.Intersect(again));
+        // The facts are dealt afresh. (Not all new: when every fact has been shown, a new round may bring one back.)
+        Assert.NotEqual(first, again);
         Assert.IsType<EndCardViewModel>(feed.Cards[^1]);
     }
 
@@ -98,17 +133,17 @@ public sealed class FeedTests
         Assert.True(feed.Cards[0].IsActive);
         Assert.False(feed.PreviousCommand.CanExecute(null));
 
-        // Well past today's cards: a hundred pages on, there is still a next card.
-        for (int i = 0; i < 100; i++)
+        // Well past today's cards: two hundred pages on, there is still a next card.
+        for (int i = 0; i < 200; i++)
         {
             Assert.True(feed.NextCommand.CanExecute(null));
             feed.NextCommand.Execute(null);
         }
 
-        Assert.Equal(100, feed.SelectedIndex);
-        Assert.True(feed.Cards.Count > 100);
+        Assert.Equal(200, feed.SelectedIndex);
+        Assert.True(feed.Cards.Count > 200);
         Assert.False(feed.Cards[0].IsActive);
-        Assert.Equal("Kaart 101", feed.Position);
+        Assert.Equal("Kaart 201", feed.Position);
 
         // The Catechism moves on: several different Sondae appear, and no question is shown twice.
         List<string> questions = feed.Cards.OfType<CatechismCardViewModel>().Select(card => card.Passage.Label).ToList();
@@ -118,8 +153,10 @@ public sealed class FeedTests
         // Every fact and every person is shown once before any of them comes round again.
         FeedContent content = services.GetRequiredService<FeedContent>();
         List<string> facts = feed.Cards.OfType<FactCardViewModel>().Select(card => card.Fact.Text).ToList();
-        Assert.True(facts.Count >= content.Facts.Count);
-        Assert.Equal(content.Facts.Count, facts.Take(content.Facts.Count).Distinct().Count());
+        // A day's cards come in a shuffled order, so where one round ends and the next begins, a day's first fact
+        // can be from the new round: every fact is shown within the first round's length plus one day's facts.
+        Assert.True(facts.Count >= content.Facts.Count + 3);
+        Assert.Equal(content.Facts.Count, facts.Take(content.Facts.Count + 3).Distinct().Count());
         int everyone = services.GetRequiredService<DailyFeedPlanner>().People.Count;
         List<string> people = feed.Cards.OfType<PersonCardViewModel>().Select(card => card.Person.Name).ToList();
         Assert.Equal(Math.Min(everyone, people.Count), people.Take(everyone).Distinct().Count());
