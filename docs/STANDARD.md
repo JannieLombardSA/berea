@@ -623,6 +623,11 @@ These are the plan's principles, written as rules for whoever prepares a text.
    references, not their text. The exception is history: where a historical source quotes Scripture (a speech, a
    letter, a sermon, Burgon's own quotations), the text is shown as that source has it, in an out-of-copyright
    version of its own time, for example the Statenvertaling (1637) or the rhymed psalms of 1773.
+   - Where such a source quotes a translation that is still under copyright, the quotation is kept short (a verse
+     or two), stays within the person's own words and names its translation, as section 12(3) of the Copyright
+     Act 98 of 1978 allows; anything longer is given as a reference.
+   - The study works (the Catechism, the confessions, the Canons of Dordt, Calvin and the rest) always give
+     references only, never the text, so that the reader opens a Bible to study the passage.
 5. **History comes from primary sources,** and every person is described by
    their own church and convictions. Commentary and later opinion are not
    sources. Wikipedia and Britannica are never a source for history or
