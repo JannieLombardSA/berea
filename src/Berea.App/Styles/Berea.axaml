@@ -291,6 +291,7 @@
     <Setter Property="Padding" Value="22,36,22,22" />
   </Style>
 
+
   <Style Selector="Border.rule">
     <Setter Property="Height" Value="2" />
     <Setter Property="Background" Value="{DynamicResource GoldBrush}" />
@@ -396,6 +397,39 @@
     <Setter Property="FontStyle" Value="Italic" />
     <Setter Property="FontSize" Value="{StaticResource SizeSmall}" />
     <Setter Property="Foreground" Value="{DynamicResource InkSoftBrush}" />
+  </Style>
+
+  <!-- ===== The Vlugskrif's cards as 1600s pamphlets =====
+       A pamphlet of the Reformation was printed, not bound: black ink on paper, a title in capitals with a thick and
+       a thin rule under it, a printed border square at the corners with printer's flowers, and the imprint (who
+       printed it, where) centred at the foot. Here the source line stands where the imprint stood. Only the
+       Vlugskrif's cards look like this; the books keep their bound look. These styles stand after the general
+       ones they refine, because in Avalonia the later of two matching styles wins. -->
+  <Style Selector="views|FeedView controls|CardFrame.card">
+    <Setter Property="IsPrinted" Value="True" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="BorderThickness" Value="3" />
+    <Setter Property="BorderBrush" Value="{DynamicResource InkBrush}" />
+    <Setter Property="OrnamentBrush" Value="{DynamicResource InkBrush}" />
+  </Style>
+  <!-- The title (e.g. "Weet jy?") centred, as on a title page; red ink, as titles were often printed in two colours. -->
+  <Style Selector="views|FeedView controls|CardFrame.card controls|WordFit">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="views|FeedView controls|CardFrame.card TextBlock.heading">
+    <Setter Property="TextAlignment" Value="Center" />
+  </Style>
+  <!-- Under the title, the printer's thick and thin rule in place of a woodcut. -->
+  <Style Selector="views|FeedView controls|CardFrame.card Border.rule">
+    <Setter Property="Height" Value="6" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource InkBrush}" />
+    <Setter Property="BorderThickness" Value="0,2.5,0,1" />
+  </Style>
+  <!-- The source at the foot, centred like an imprint. -->
+  <Style Selector="views|FeedView controls|CardFrame.card TextBlock.credit">
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,6,0,0" />
   </Style>
 
   <Style Selector="TextBlock.year">

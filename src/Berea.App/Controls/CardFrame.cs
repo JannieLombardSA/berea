@@ -4,6 +4,10 @@
 // rule), a gold-tooled dotted line, a small corner piece in each corner and, on the feed's cards, an ornament band
 // (headpiece) at the top. The look is the same in both themes; only the colours change, which come from the style
 // file (docs/STANDARD.md, section 8), so this file holds shapes only, never a colour.
+//
+// The Vlugskrif's cards are printed pamphlets rather than bound books (IsPrinted): a 1600s title page had no gilt or
+// tooling but a printed border: a thick rule with a thin one inside it, square at the corners, with a printer's
+// flower (fleuron) in each corner, in the same ink as the text. The headpiece stays, printed in that ink.
 
 using Avalonia;
 using Avalonia.Controls;
@@ -46,6 +50,25 @@ public sealed class CardFrame : Decorator
     public static readonly StyledProperty<bool> ShowOrnamentsProperty =
         AvaloniaProperty.Register<CardFrame, bool>(nameof(ShowOrnaments), defaultValue: true);
 
+    /// <summary>Defines the <see cref="IsPrinted"/> property.</summary>
+    public static readonly StyledProperty<bool> IsPrintedProperty =
+        AvaloniaProperty.Register<CardFrame, bool>(nameof(IsPrinted));
+
+    /// <summary>How far inside the outer border the thin rule of a printed border runs.</summary>
+    private const double PrintedRuleInset = 6;
+
+    /// <summary>The size of a printer's flower in a printed border's corner.</summary>
+    private const double FleuronSize = 13;
+
+    /// <summary>
+    /// A printer's flower: four leaves round a centre, as cast in type and set in the corners of a border.
+    /// Drawn in a 10 by 10 box.
+    /// </summary>
+    private static readonly Geometry Fleuron = Geometry.Parse(
+        "M5,0.6 C6.4,2 6.4,3.4 5,4.2 C3.6,3.4 3.6,2 5,0.6 Z M5,9.4 C6.4,8 6.4,6.6 5,5.8 C3.6,6.6 3.6,8 5,9.4 Z "
+        + "M0.6,5 C2,3.6 3.4,3.6 4.2,5 C3.4,6.4 2,6.4 0.6,5 Z M9.4,5 C8,3.6 6.6,3.6 5.8,5 C6.6,6.4 8,6.4 9.4,5 Z "
+        + "M5,5 m-0.8,0 a0.8,0.8 0 1 0 1.6,0 a0.8,0.8 0 1 0 -1.6,0 Z");
+
     /// <summary>How far inside the outer border the second gilt rule runs.</summary>
     private const double InnerRuleInset = 5;
 
@@ -77,7 +100,7 @@ public sealed class CardFrame : Decorator
     static CardFrame()
     {
         AffectsRender<CardFrame>(BackgroundProperty, BorderBrushProperty, BorderThicknessProperty, CornerRadiusProperty,
-            OrnamentBrushProperty, GrainBrushProperty, HeadpieceProperty, ShowOrnamentsProperty);
+            OrnamentBrushProperty, GrainBrushProperty, HeadpieceProperty, ShowOrnamentsProperty, IsPrintedProperty);
         AffectsMeasure<CardFrame>(BorderThicknessProperty);
     }
 
@@ -138,6 +161,16 @@ public sealed class CardFrame : Decorator
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the card is a printed pamphlet (a printed border with fleurons) rather
+    /// than a bound book (gilt rules, tooling and corner pieces).
+    /// </summary>
+    public bool IsPrinted
+    {
+        get => GetValue(IsPrintedProperty);
+        set => SetValue(IsPrintedProperty, value);
+    }
+
+    /// <summary>
     /// Draw the card: its face, the grain, the outer rule, then the ornaments. The content is drawn afterwards, on
     /// top, and sits inside the padding, clear of the ornaments.
     /// </summary>
@@ -160,6 +193,17 @@ public sealed class CardFrame : Decorator
 
         if (!ShowOrnaments || OrnamentBrush is not { } gilt)
         {
+            return;
+        }
+
+        if (IsPrinted)
+        {
+            DrawPrintedBorder(context, gilt, bounds);
+            if (Headpiece is { } printedHead)
+            {
+                DrawHeadpiece(context, gilt, printedHead, bounds);
+            }
+
             return;
         }
 
@@ -222,6 +266,29 @@ public sealed class CardFrame : Decorator
             using (context.PushTransform(place))
             {
                 context.DrawGeometry(null, pen, Corner);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Draw a printed border inside the outer rule: a thin rule, square at the corners, and a printer's flower in each
+    /// corner between the two rules.
+    /// </summary>
+    /// <param name="context">Where to draw.</param>
+    /// <param name="ink">The printer's ink.</param>
+    /// <param name="bounds">The card's bounds.</param>
+    private static void DrawPrintedBorder(DrawingContext context, IBrush ink, Rect bounds)
+    {
+        context.DrawRectangle(null, new Pen(ink, 0.9), bounds.Deflate(PrintedRuleInset));
+        double scale = FleuronSize / 10;
+        double inset = PrintedRuleInset + 3;
+        double right = bounds.Width - inset - FleuronSize;
+        double bottom = bounds.Height - inset - FleuronSize;
+        foreach ((double x, double y) in new[] { (inset, inset), (right, inset), (inset, bottom), (right, bottom) })
+        {
+            using (context.PushTransform(Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(x, y)))
+            {
+                context.DrawGeometry(ink, null, Fleuron);
             }
         }
     }
