@@ -14,6 +14,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.22: Vlugskrif cards printed like 1600s pamphlets (printed border with fleurons, thick and thin rule, imprint-style
+source); the day's cards dealt in a shuffled order; the main pages built once so the menu switches at once; eight more
+Kruger cards and five Engelbrecht cards; the reader's section commands guard themselves.
 0.4.21: books show one passage per page (scroll within it, the arrows turn to the next or previous passage, exact
 page numbers), remember the page and ask on opening whether to continue there; Stroom renamed Vlugskrif (Pamphlet);
 the cards dealt afresh when the app is opened again after being closed (Android kept the app in memory); five more
