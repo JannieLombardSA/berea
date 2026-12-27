@@ -2,6 +2,21 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 29,
+      "af": [
+        "Weergawe 0.4.23: twee nuwe rolle van Luther op die rak, uit die Duits van 1530 vertaal.",
+        "Luther se Sendbrief oor vertaal: hoe hy die Bybel vertaal het, waarom hy in Romeine 3:28 ‘alleen’ geskryf het, en of die afgestorwe heiliges vir ons bid.",
+        "Luther se preek oor kinders en die skool: waarom ouers hulle kinders skool toe moet stuur, vir die kerk en vir die land, met die nuwe voorwoord van 1541.",
+        "Die rolle se teks is nou ewe groot as dié in die boeke."
+      ],
+      "en": [
+        "Version 0.4.23: two new Luther scrolls on the shelf, translated from the German of 1530.",
+        "Luther's open letter on translating: how he translated the Bible, why he wrote ‘alone’ in Romans 3:28, and whether the departed saints pray for us.",
+        "Luther's sermon on children and school: why parents should send their children to school, for the church and for the land, with the new preface of 1541.",
+        "The scrolls' text is now the same size as in the books."
+      ]
+    },
+    {
       "id": 28,
       "af": [
         "Weergawe 0.4.22: die Vlugskrif lyk nou soos ’n vlugskrif uit die 1600's.",

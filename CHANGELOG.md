@@ -14,6 +14,9 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.23: two new Luther scrolls on the shelf, translated from the Weimar edition (WA 30 II): the Sendbrief vom
+Dolmetschen (1530) and the sermon on keeping children at school (1530, with the 1541 preface); scrolls read at the
+books' own text sizes.
 0.4.22: Vlugskrif cards printed like 1600s pamphlets (printed border with fleurons, thick and thin rule, imprint-style
 source); the day's cards dealt in a shuffled order; the main pages built once so the menu switches at once; eight more
 Kruger cards and five Engelbrecht cards; the reader's section commands guard themselves.
