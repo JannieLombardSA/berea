@@ -339,7 +339,10 @@ applications") and *Avalonia and ReactiveUI: MVVM, DI, Clean Architecture*
 - **Words are checked in the project's dictionaries and wordlists first:** the
   *Woordelys en Spelreëls* (1960), the *Verklarende Afrikaanse Woordeboek*, the
   Afrikaans–Nederlands and Afrikaans–English dictionaries and the list of
-  anglicisms. The web is used only where these do not cover a word.
+  anglicisms. Proverbs and idioms are checked in Malherbe's *Afrikaanse
+  Spreekwoorde en Verwante Vorme* (1924), so that a saying in a translation is
+  one Afrikaans already has. The web is used only where these do not cover a
+  word.
 - **Translations read as Afrikaans:** short sentences in Afrikaans word order,
   no German or Dutch sentence structure, no literal idioms, and the author's
   tone kept, neither softened nor sharpened.
