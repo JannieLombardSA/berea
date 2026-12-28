@@ -15,10 +15,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using Berea.App.Resources;
-using Berea.Core.Notes;
 using Avalonia.Threading;
+using Berea.App.Resources;
 using Berea.App.ViewModels;
+using Berea.Core.Notes;
 
 namespace Berea.App.Views;
 

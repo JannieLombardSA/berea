@@ -5,10 +5,10 @@
 // It also tells the shell when Waterpoort comes back after being out of sight for at least AwayLimit, so it locks
 // again; a shorter time away (the unlock screen itself, choosing a file) does not count.
 
+using System.Runtime.Versioning;
 using Android.App;
 using Android.Content;
 using Android.Hardware.Biometrics;
-using System.Runtime.Versioning;
 using Android.OS;
 using Berea.App.Resources;
 using Berea.Core.Platform;
