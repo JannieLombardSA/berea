@@ -2,6 +2,17 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 31,
+      "af": [
+        "Weergawe 0.4.25: Luther se drie werke op die rak, die Vermaning tot die sakrament, die Sendbrief oor vertaling en die preek oor die skool, is herskryf in eenvoudiger Afrikaans: korter sinne en Afrikaanse woordorde, met Luther se toon behou.",
+        "Woordkeuses reggestel: ‘Christendom’ in plaas van ‘Christenheid’, ‘aandag’ in plaas van ‘andag’, en ‘priesters’ en ‘pousgesindes’ in plaas van ‘papies’."
+      ],
+      "en": [
+        "Version 0.4.25: Luther's three works on the shelf, the Exhortation to the Sacrament, the Letter on Translating and the sermon on schools, are rewritten in plainer Afrikaans: shorter sentences and Afrikaans word order, with Luther's tone kept.",
+        "Word choices corrected: ‘Christendom’ instead of ‘Christenheid’, ‘aandag’ instead of ‘andag’, and ‘priesters’ and ‘pousgesindes’ instead of ‘papies’."
+      ]
+    },
+    {
       "id": 30,
       "af": [
         "Weergawe 0.4.24: nog ’n rol van Luther op die rak, sy Vermaning tot die sakrament (1530): waarom ’n Christen gewillig en gereeld nagmaal gebruik.",

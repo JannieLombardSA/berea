@@ -14,6 +14,10 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.25: the three Luther works (Vermaning tot die sakrament, Sendbrief, school sermon) rewritten in plain
+Afrikaans with short sentences and Afrikaans word order; "Christendom", "aandag", "priesters" and "pousgesindes"
+replace "Christenheid", "andag" and "papies"; words and idioms checked in the project's dictionaries and
+Malherbe's Afrikaanse Spreekwoorde (1924).
 0.4.24: a third Luther scroll, the Vermahnung zum Sakrament (1530); five cards from Luther's glosses on the Ten
 Commandments; "septer" for "skepter" in the Calvin card; Luther's form of address "erbar und fürsichtig" now
 rendered "agbare en wyse" in the Sendbrief and the school sermon.
