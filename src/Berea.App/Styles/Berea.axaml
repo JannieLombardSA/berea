@@ -1342,8 +1342,11 @@
   </Style>
   <!-- As wide as the frame's flat box (QuadDecorator.BoxWidth), so a title still wraps onto two lines before it is
        shrunk. -->
+  <!-- The padding above and below gives the last line room for the tails of letters such as g and y; without it the
+       line height (27 for a 25 font) trims them, and a y reads as a v (tester's report, 28 December 2026). -->
   <Style Selector="Viewbox.cover-fit > TextBlock.cover-title">
     <Setter Property="Width" Value="150" />
+    <Setter Property="Padding" Value="0,5,0,5" />
   </Style>
   <!-- The title tooled on a book's spine-side cover, and its year under the ornament. -->
   <Style Selector="TextBlock.cover-title">

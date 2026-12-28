@@ -2,6 +2,17 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 32,
+      "af": [
+        "Weergawe 0.4.26: die titels op die rak word nie meer onderaan afgesny nie, sodat ’n y nie meer soos ’n v lyk nie.",
+        "’n Sin in Luther se Vermaning tot die sakrament lui nou: ‘en watse goeie Christene was hulle nie!’"
+      ],
+      "en": [
+        "Version 0.4.26: the titles on the shelf are no longer cut off at the bottom, so a y no longer looks like a v.",
+        "A sentence in Luther's Exhortation to the Sacrament now reads: ‘en watse goeie Christene was hulle nie!’"
+      ]
+    },
+    {
       "id": 31,
       "af": [
         "Weergawe 0.4.25: Luther se drie werke op die rak, die Vermaning tot die sakrament, die Sendbrief oor vertaling en die preek oor die skool, is herskryf in eenvoudiger Afrikaans: korter sinne en Afrikaanse woordorde, met Luther se toon behou.",

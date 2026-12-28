@@ -14,6 +14,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.26: the tails of g and y no longer cut off in the titles on the shelf; "en watse goeie Christene was hulle
+nie!" in the Vermaning.
 0.4.25: the three Luther works (Vermaning tot die sakrament, Sendbrief, school sermon) rewritten in plain
 Afrikaans with short sentences and Afrikaans word order; "Christendom", "aandag", "priesters" and "pousgesindes"
 replace "Christenheid", "andag" and "papies"; words and idioms checked in the project's dictionaries and
