@@ -95,13 +95,15 @@
       <!-- The navigation: at the bottom on a phone, within thumb reach; a rail on the left when wider (style file). -->
       <Border Classes="nav">
         <UniformGrid Classes="nav">
-          <!-- Each tab shows its icon with its name under it (the name is also read out by screen readers). -->
+          <!-- Each tab shows its icon with its name under it (the name is also read out by screen readers). With five
+               tabs a long name (Instellings, in bold when open) did not fit a narrow phone's fifth of the width and was
+               cut off (tester's report, 28 December 2026), so each name shrinks to fit its tab when it must, never grows. -->
           <Button Classes="nav" Classes.selected="{Binding IsFeedShown}"
                   AutomationProperties.Name="{x:Static res:Strings.Nav_Feed}" ToolTip.Tip="{x:Static res:Strings.Nav_Feed}"
                   Command="{Binding ShowFeedCommand}">
             <StackPanel Spacing="2">
               <Path Classes="icon" Data="{StaticResource IconFeed}" />
-              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Feed}" />
+              <Viewbox Classes="nav-fit"><TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Feed}" /></Viewbox>
             </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsLibraryShown}"
@@ -109,7 +111,7 @@
                   Command="{Binding ShowLibraryCommand}">
             <StackPanel Spacing="2">
               <Path Classes="icon" Data="{StaticResource IconLibrary}" />
-              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Library}" />
+              <Viewbox Classes="nav-fit"><TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Library}" /></Viewbox>
             </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsStudyShown}"
@@ -117,7 +119,7 @@
                   Command="{Binding ShowStudyCommand}">
             <StackPanel Spacing="2">
               <Path Classes="icon" Data="{StaticResource IconStudy}" />
-              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Study}" />
+              <Viewbox Classes="nav-fit"><TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Study}" /></Viewbox>
             </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsSearchShown}"
@@ -125,7 +127,7 @@
                   Command="{Binding ShowSearchCommand}">
             <StackPanel Spacing="2">
               <Path Classes="icon" Data="{StaticResource IconSearch}" />
-              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Search}" />
+              <Viewbox Classes="nav-fit"><TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Search}" /></Viewbox>
             </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsSettingsShown}"
@@ -133,7 +135,7 @@
                   Command="{Binding ShowSettingsCommand}">
             <StackPanel Spacing="2">
               <Path Classes="icon" Data="{StaticResource IconSettings}" />
-              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Settings}" />
+              <Viewbox Classes="nav-fit"><TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Settings}" /></Viewbox>
             </StackPanel>
           </Button>
         </UniformGrid>

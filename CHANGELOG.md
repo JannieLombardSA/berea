@@ -14,6 +14,8 @@ All notable changes to the Berea app are recorded here, newest first. The format
 0.4.5: the app is renamed Waterpoort, with "Waarom Waterpoort?" on the Erkennings page, and the layout fits at the
 large text sizes.
 0.4.6: no words broken at the large text sizes on a narrow phone, Martin Luther, and "program" for "app".
+0.4.28: the lock now asks for the phone's unlock screen (the USE_BIOMETRIC permission was missing, so Android
+refused to show it and the setting switched itself off); the menu's names shrink to fit their tab on a narrow phone.
 0.4.27: Ondersoek, a fifth tab for study: a Sondag of the Heidelberg, a chapter of Dordt or a part of a Luther
 work at a time, with the work's own question, its Scripture references to read and tick off, the answer hidden until
 asked for, and the person's own notes, kept on the device only and encrypted (AES-256-GCM; on Android the key is locked

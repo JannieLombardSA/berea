@@ -6,10 +6,15 @@
   - REQUEST_INSTALL_PACKAGES, in the GitHub copy only (added by InstallSession.cs, never in the Google Play copy): so
     that after Laai af the app can open Android's own "update this app?" page. Android asks the person once to allow
     it, and asks again for every update; nothing installs without that tap.
+  - USE_BIOMETRIC: only so Waterpoort may ask Android to show its own unlock screen (PIN, pattern, password or
+    fingerprint) when the person locks Waterpoort with the phone's lock (Instellings, Slot). Android grants it without
+    asking; Waterpoort never sees what is typed or touched. Without it the unlock screen refused to show (tester's
+    report, 28 December 2026).
   Nothing else: no location, contacts, storage or other permissions.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
   <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.USE_BIOMETRIC" />
   <application android:label="Waterpoort" android:icon="@drawable/Icon" android:allowBackup="false">
     <!-- Lets the app a card is shared to read its picture; nothing else (Resources/xml/update_paths.xml). The
          authority keeps its first name, ".updates", so nothing that already refers to it changes. -->

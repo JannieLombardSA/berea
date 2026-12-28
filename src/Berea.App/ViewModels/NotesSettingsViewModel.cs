@@ -281,7 +281,17 @@ public sealed partial class NotesSettingsViewModel : ViewModelBase
     /// <returns>A task that ends when done.</returns>
     private async Task SwitchLockOnAsync()
     {
-        bool owner = await _lock.UnlockAsync().ConfigureAwait(true);
+        bool owner;
+        try
+        {
+            owner = await _lock.UnlockAsync().ConfigureAwait(true);
+        }
+        catch (InvalidOperationException)
+        {
+            owner = false;
+        }
+
+        // Saved either way, so the switch on screen always shows what was really kept.
         Save(owner);
     }
 

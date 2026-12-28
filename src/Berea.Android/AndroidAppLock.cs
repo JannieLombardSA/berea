@@ -130,6 +130,12 @@ public sealed class AndroidAppLock : IAppLock
 
             return await AskWithKeyguardAsync(activity).ConfigureAwait(true);
         }
+        catch (Exception error) when (error is Java.Lang.Exception or InvalidOperationException)
+        {
+            // Android refused to show its unlock screen: Waterpoort stays locked (or the lock stays off) rather than
+            // opening without it. The lock screen's button asks again.
+            return false;
+        }
         finally
         {
             _unlocking = false;

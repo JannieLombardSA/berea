@@ -737,6 +737,14 @@
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="TextWrapping" Value="NoWrap" />
   </Style>
+  <!-- A tab's name shrinks to fit its tab when it must (a narrow phone, five tabs), and never grows. -->
+  <Style Selector="Viewbox.nav-fit">
+    <Setter Property="StretchDirection" Value="DownOnly" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <!-- A little room on each side, so neighbouring names never touch. -->
+    <Setter Property="Margin" Value="3,0" />
+  </Style>
   <Style Selector="Button.nav.selected TextBlock.nav-word">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
