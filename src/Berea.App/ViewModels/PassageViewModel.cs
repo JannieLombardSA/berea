@@ -154,6 +154,15 @@ public sealed partial class PassageViewModel : ViewModelBase
     public string ShareText { get; }
 
     /// <summary>
+    /// Gets the command that opens this passage's study in Ondersoek (the card's Bestudeer button); null where there
+    /// is none (the reader, search, or a section without Scripture references), and the button is then hidden.
+    /// </summary>
+    public IRelayCommand? StudyCommand { get; init; }
+
+    /// <summary>Gets a value indicating whether this passage can be studied in Ondersoek.</summary>
+    public bool CanStudy => StudyCommand is not null;
+
+    /// <summary>
     /// Gets where the passage stands, as one line under words chosen from it (TextSelection): the work, the section
     /// and the passage, e.g. "Calvyn: Institusie …, Boek 1, hoofstuk 1 · Afdeling 1". The section is left out where
     /// it says no more than the label, and the label where the section already ends with it ("Boek 1: Oorsig").

@@ -4,6 +4,7 @@
 using Berea.App.Services;
 using Berea.Core.Packs;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Berea.App.ViewModels;
 
@@ -25,9 +26,10 @@ public sealed partial class CatechismCardViewModel : CardViewModel
     /// <param name="workTitle">The work's title.</param>
     /// <param name="passage">The question and answer.</param>
     /// <param name="bookmarks">The marked passages.</param>
-    public CatechismCardViewModel(string workTitle, Passage passage, Bookmarks bookmarks)
+    /// <param name="study">Opens the passage's study in Ondersoek; null where there is none.</param>
+    public CatechismCardViewModel(string workTitle, Passage passage, Bookmarks bookmarks, IRelayCommand? study = null)
     {
-        Passage = new PassageViewModel(CatechismSource.PackId, workTitle, passage, bookmarks);
+        Passage = new PassageViewModel(CatechismSource.PackId, workTitle, passage, bookmarks) { StudyCommand = study };
     }
 
     /// <summary>Gets the question and answer as shown.</summary>

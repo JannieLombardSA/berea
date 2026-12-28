@@ -1,0 +1,56 @@
+<!--
+  ONDERSOEK (the study tab): its home lists the works that can be studied, under the study opened last ("Gaan voort").
+  A work opens its list of studies, a study its page (StudyWorkView, StudyUnitView), under a back button, so the
+  bottom navigation stays where it is, as in the Biblioteek.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
+             x:Class="Berea.App.Views.StudyView"
+             x:DataType="vm:StudyViewModel">
+  <Grid>
+    <!-- Home. -->
+    <ScrollViewer IsVisible="{Binding IsHome}" VerticalScrollBarVisibility="Auto">
+      <StackPanel Classes="reading-page">
+        <Viewbox Classes="title-fit">
+          <TextBlock Classes="page-heading" TextWrapping="NoWrap" Text="{x:Static res:Strings.Study_Title}" />
+        </Viewbox>
+        <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Study_Intro}" />
+
+        <!-- The study opened last. -->
+        <controls:CardFrame Classes="card" IsVisible="{Binding HasContinue}" Margin="0,12,0,0">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="{x:Static res:Strings.Study_Continue}" />
+            <TextBlock Classes="title" TextWrapping="Wrap" Text="{Binding ContinueLine}" />
+            <Button Classes="primary" HorizontalAlignment="Left" Margin="0,6,0,0"
+                    Content="{x:Static res:Strings.Study_Open}" Command="{Binding OpenContinueCommand}" />
+          </StackPanel>
+        </controls:CardFrame>
+
+        <TextBlock Classes="label" Margin="0,18,0,6" Text="{x:Static res:Strings.Study_Works}" />
+        <ItemsControl ItemsSource="{Binding Works}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:StudyWorkViewModel">
+              <Button Classes="study-work" Command="{Binding $parent[UserControl].((vm:StudyViewModel)DataContext).OpenWorkCommand}"
+                      CommandParameter="{Binding}" AutomationProperties.Name="{Binding Title}">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="title" TextWrapping="Wrap" Text="{Binding Title}" />
+                  <TextBlock Classes="caption" Text="{Binding CountLine}" />
+                  <ProgressBar Classes="study" Minimum="0" Maximum="1" Value="{Binding Fraction}" />
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- A work's studies, or one study, under the back button. -->
+    <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsHome}">
+      <Button Grid.Row="0" Classes="back" Command="{Binding BackCommand}" />
+      <ContentControl Grid.Row="1" Content="{Binding Page}" />
+    </Grid>
+  </Grid>
+</UserControl>

@@ -5,6 +5,9 @@
 // or bottom edge shows them for a moment. The left and right edges belong to Berea, so a sideways swipe to turn a
 // card is never taken for Android's back gesture and the app does not close by accident. The swipe up from the
 // bottom always still goes home: Android does not let an app take that away, and Berea would not want to.
+//
+// It also tells the phone-lock service (AndroidAppLock) when Waterpoort comes and goes, and gives it and the screen
+// privacy (AndroidScreenPrivacy) the activity they work with.
 
 using Android.App;
 using Android.Content.PM;
@@ -45,6 +48,12 @@ public sealed class MainActivity : AvaloniaMainActivity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        if (Application is BereaApplication app)
+        {
+            app.AppLock.Attach(this);
+            app.ScreenPrivacy.Attach(this);
+        }
+
         EnterFullScreen();
         View? decor = Window?.DecorView;
         if (decor is not null)
@@ -54,6 +63,57 @@ public sealed class MainActivity : AvaloniaMainActivity
                 KeepSideEdges(decor);
                 MeasureCutout(decor);
             };
+        }
+    }
+
+    /// <summary>
+    /// Waterpoort comes into sight: the lock decides whether it was away long enough to lock again.
+    /// </summary>
+    protected override void OnStart()
+    {
+        base.OnStart();
+        (Application as BereaApplication)?.AppLock.OnStarted();
+    }
+
+    /// <summary>
+    /// Waterpoort is in front: the unlock screen may be shown now.
+    /// </summary>
+    protected override void OnResume()
+    {
+        base.OnResume();
+        (Application as BereaApplication)?.AppLock.OnResumed();
+    }
+
+    /// <summary>
+    /// Waterpoort is no longer in front.
+    /// </summary>
+    protected override void OnPause()
+    {
+        (Application as BereaApplication)?.AppLock.OnPaused();
+        base.OnPause();
+    }
+
+    /// <summary>
+    /// Waterpoort went out of sight; turning the phone does not count.
+    /// </summary>
+    protected override void OnStop()
+    {
+        (Application as BereaApplication)?.AppLock.OnStopped(IsChangingConfigurations);
+        base.OnStop();
+    }
+
+    /// <summary>
+    /// The older unlock screen's answer (Android 7 to 9), passed on to the lock.
+    /// </summary>
+    /// <param name="requestCode">Which request it answers.</param>
+    /// <param name="resultCode">Whether the person unlocked.</param>
+    /// <param name="data">Not used.</param>
+    protected override void OnActivityResult(int requestCode, Result resultCode, global::Android.Content.Intent? data)
+    {
+        base.OnActivityResult(requestCode, resultCode, data);
+        if (requestCode == AndroidAppLock.ConfirmRequest)
+        {
+            (Application as BereaApplication)?.AppLock.OnConfirmResult(resultCode == Result.Ok);
         }
     }
 

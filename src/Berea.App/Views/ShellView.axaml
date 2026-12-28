@@ -36,10 +36,11 @@
                  switches at once; building a page afresh on every switch took a noticeable moment on a phone.
                  Pages opened from them (the report form, the privacy policy) are built when they open.
                  A hidden page is only laid out the first time it is shown, which made the first tap on each menu
-                 button slow; the code-behind therefore lays out the three hidden pages once, unseen, soon after
+                 button slow; the code-behind therefore lays out the hidden pages once, unseen, soon after
                  the app opens (WarmUpPages). -->
             <ContentControl Content="{Binding Feed}" IsVisible="{Binding IsFeedShown}" />
             <ContentControl x:Name="LibraryPage" Content="{Binding Library}" IsVisible="{Binding IsLibraryShown}" />
+            <ContentControl x:Name="StudyPage" Content="{Binding Study}" IsVisible="{Binding IsStudyShown}" />
             <ContentControl x:Name="SearchPage" Content="{Binding Search}" IsVisible="{Binding IsSearchShown}" />
             <ContentControl x:Name="SettingsPage" Content="{Binding Settings}" IsVisible="{Binding IsSettingsPageShown}" />
             <ContentControl Content="{Binding OtherPage}" IsVisible="{Binding OtherPage, Converter={x:Static ObjectConverters.IsNotNull}}" />
@@ -109,6 +110,14 @@
             <StackPanel Spacing="2">
               <Path Classes="icon" Data="{StaticResource IconLibrary}" />
               <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Library}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav" Classes.selected="{Binding IsStudyShown}"
+                  AutomationProperties.Name="{x:Static res:Strings.Nav_Study}" ToolTip.Tip="{x:Static res:Strings.Nav_Study}"
+                  Command="{Binding ShowStudyCommand}">
+            <StackPanel Spacing="2">
+              <Path Classes="icon" Data="{StaticResource IconStudy}" />
+              <TextBlock Classes="nav-word" Text="{x:Static res:Strings.Nav_Study}" />
             </StackPanel>
           </Button>
           <Button Classes="nav" Classes.selected="{Binding IsSearchShown}"
@@ -182,6 +191,18 @@
           </StackPanel>
         </controls:CardFrame>
         </LayoutTransformControl>
+      </Border>
+
+      <!-- The lock screen (Instellings, Slot), over everything, the menu included, until the phone's own lock says it
+           is the owner. Nothing of Waterpoort shows under it. It asks by itself when it appears (code-behind); the
+           button asks again after a cancel. -->
+      <Border x:Name="LockScreen" Grid.RowSpan="2" Grid.ColumnSpan="2" Classes="lock" IsVisible="{Binding IsLocked}">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="18">
+          <Path Classes="lock-lamp" Data="{StaticResource IconStudy}" HorizontalAlignment="Center" />
+          <TextBlock Classes="heading" HorizontalAlignment="Center" Text="{x:Static res:Strings.Lock_Title}" />
+          <Button Classes="primary" HorizontalAlignment="Center" Content="{x:Static res:Strings.Lock_Unlock}"
+                  Command="{Binding UnlockCommand}" />
+        </StackPanel>
       </Border>
     </Grid>
   </Border>

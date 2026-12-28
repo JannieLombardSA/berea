@@ -27,6 +27,11 @@
       "since": 22
     },
     {
+      "icon": "IconStudy",
+      "words": "Guide_Study",
+      "since": 33
+    },
+    {
       "icon": "IconSearch",
       "words": "Guide_Search",
       "since": 0

@@ -253,6 +253,11 @@
       <StreamGeometry x:Key="Headpiece">M32,12 C28,9 26,5 29,3 C30.5,2 32,3 32,5 C32,3 33.5,2 35,3 C38,5 36,9 32,12 Z M27,7 C20,7 16,3 11,5 C8,6.5 9,10 12,9.5 C14,9 13.5,7 12,7.5 M37,7 C44,7 48,3 53,5 C56,6.5 55,10 52,9.5 C50,9 50.5,7 52,7.5 M4,7 m-1.2,0 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0 M60,7 m-1.2,0 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0</StreamGeometry>
       <!-- Opdatering: a printing press, for a new edition. -->
       <StreamGeometry x:Key="IconUpdate">M10,41 V7 H38 V41 M24,7 V18 M17,12 H31 M15,18 H33 V23 H15 Z M12,31 H36 V36 H12 Z M8,41 H40</StreamGeometry>
+      <!-- Ondersoek: an oil lamp, its flame at the spout ("U woord is 'n lamp vir my voet", Ps. 119:105 - the
+           reference only), in daily use in the 1500s like the other menu objects. -->
+      <StreamGeometry x:Key="IconStudy">M7,28 C7,34 14,36 22,36 C28,36 33,34 36.5,31 L41.5,28.8 C43,28.2 42.8,26.6 41.2,26.5 L35.5,26.2 C32.5,23.6 27.5,22.6 22,22.6 C14,22.6 7,24 7,28 Z M19.5,26 A2.5,1.2 0 1 1 24.5,26 A2.5,1.2 0 1 1 19.5,26 Z M7.5,27 C3,27 2.5,21 6.5,21 C8.5,21 9.5,22.2 10,23.4 M16,36 L15,40 H29 L28,36 M41,26 C37.5,22 38.5,16.5 41.5,12 C44.5,16.5 45,22 41,26 Z</StreamGeometry>
+      <!-- A tick: a study done, a Scripture reference read. -->
+      <StreamGeometry x:Key="IconTick">M11,25 L20,34 L37,14</StreamGeometry>
     </ResourceDictionary>
   </Styles.Resources>
 
@@ -1560,6 +1565,88 @@
     <Setter Property="Background" Value="{StaticResource EndpaperBrush}" />
     <Setter Property="CornerRadius" Value="2" />
     <Setter Property="BoxShadow" Value="inset 0 0 16 0 #73603C19" />
+  </Style>
+
+  <!-- ===== Ondersoek: the study tab ===== -->
+  <!-- A work on the study tab's home, and a study in a work's list: a plain card-like button, ink on the card colour. -->
+  <Style Selector="Button.study-work, Button.study-unit">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="16,12" />
+    <Setter Property="Margin" Value="0,0,0,10" />
+    <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
+  </Style>
+  <Style Selector="Button.study-unit">
+    <Setter Property="Padding" Value="16,8" />
+    <Setter Property="Margin" Value="0,0,0,6" />
+  </Style>
+  <Style Selector="Button.study-work:pointerover /template/ ContentPresenter, Button.study-work:pressed /template/ ContentPresenter, Button.study-unit:pointerover /template/ ContentPresenter, Button.study-unit:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TileHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+  </Style>
+  <!-- A study done: its tick in gold. -->
+  <Style Selector="Button.study-unit Path.done-mark">
+    <Setter Property="Stroke" Value="{DynamicResource GoldTextBrush}" />
+    <Setter Property="StrokeThickness" Value="2.4" />
+  </Style>
+  <Style Selector="ProgressBar.study">
+    <Setter Property="Foreground" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="MinHeight" Value="6" />
+    <Setter Property="Height" Value="6" />
+  </Style>
+  <!-- A Scripture reference to read in one's own Bible: a small rounded label; filled once ticked off as read. -->
+  <Style Selector="Button.ref">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldTextBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="12,6" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+    <Setter Property="MinHeight" Value="{StaticResource TouchTarget}" />
+    <Setter Property="FontFamily" Value="{StaticResource ReadingFont}" />
+    <Setter Property="FontSize" Value="{StaticResource SizeCaption}" />
+  </Style>
+  <Style Selector="Button.ref.read">
+    <Setter Property="Background" Value="{DynamicResource MarkBrush}" />
+  </Style>
+  <Style Selector="Button.ref:pointerover /template/ ContentPresenter, Button.ref:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldTextBrush}" />
+  </Style>
+  <Style Selector="Button.ref Path.ref-tick">
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+    <Setter Property="StrokeThickness" Value="2.4" />
+  </Style>
+  <!-- The study cards stand one under the other with a little room between. -->
+  <Style Selector="controls|CardFrame.study">
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <!-- The note box: room for a few lines from the start. -->
+  <Style Selector="TextBox.notes">
+    <Setter Property="MinHeight" Value="140" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <!-- The lock screen: the whole window in the parchment colour, the lamp and the word in the middle. -->
+  <Style Selector="Border.lock">
+    <Setter Property="Background" Value="{DynamicResource ParchmentBrush}" />
+  </Style>
+  <Style Selector="Border.lock Path.lock-lamp">
+    <Setter Property="Width" Value="72" />
+    <Setter Property="Height" Value="72" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="StrokeThickness" Value="1.6" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="Stroke" Value="{DynamicResource GoldTextBrush}" />
   </Style>
 
   <!-- ===== Erkennings and the privacy policy: plain reading pages ===== -->

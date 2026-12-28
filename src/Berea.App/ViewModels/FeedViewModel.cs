@@ -57,6 +57,9 @@ public sealed partial class FeedViewModel : ViewModelBase
     private readonly TimeProvider _time;
 
     /// <summary>Shuffles the order of a day's cards.</summary>
+    /// <summary>The studies in Ondersoek, for the cards' Bestudeer button.</summary>
+    private readonly StudyCatalog _studies;
+
     private readonly Random _random;
 
     /// <summary>Gets or sets the index of the card on screen; -1 when there are no cards.</summary>
@@ -87,6 +90,7 @@ public sealed partial class FeedViewModel : ViewModelBase
     /// <param name="motion">Whether animations should play.</param>
     /// <param name="bookmarks">The marked passages.</param>
     /// <param name="random">Shuffles the order of a day's cards.</param>
+    /// <param name="studies">The studies in Ondersoek, for the cards' Bestudeer button.</param>
     public FeedViewModel(
         DailyFeedPlanner planner,
         CatechismSource catechism,
@@ -94,7 +98,8 @@ public sealed partial class FeedViewModel : ViewModelBase
         TimeProvider time,
         MotionPolicy motion,
         Bookmarks bookmarks,
-        Random random)
+        Random random,
+        StudyCatalog studies)
     {
         ArgumentNullException.ThrowIfNull(planner);
         ArgumentNullException.ThrowIfNull(catechism);
@@ -109,6 +114,7 @@ public sealed partial class FeedViewModel : ViewModelBase
         _bookmarks = bookmarks;
         _time = time;
         _random = random;
+        _studies = studies;
         Deal();
     }
 
@@ -117,6 +123,9 @@ public sealed partial class FeedViewModel : ViewModelBase
 
     /// <summary>Raised when the end card asks for a Sondag in the reader; the argument is the Sondag.</summary>
     public event EventHandler<string>? ReaderRequested;
+
+    /// <summary>Raised when a card's Bestudeer button asks for its study in Ondersoek.</summary>
+    public event EventHandler<StudyTarget>? StudyRequested;
 
     /// <summary>Raised when the end card asks for the Persone gallery.</summary>
     public event EventHandler? PeopleRequested;
@@ -204,7 +213,8 @@ public sealed partial class FeedViewModel : ViewModelBase
     private void AddDay(DailyPlan plan, bool isToday)
     {
         List<List<CardViewModel>> day = [[.. plan.Questions.Select(question =>
-            (CardViewModel)new CatechismCardViewModel(_catechismTitle, question, _bookmarks))]];
+            (CardViewModel)new CatechismCardViewModel(
+                _catechismTitle, question, _bookmarks, StudyCommandFor(CatechismSource.PackId, question.Section)))]];
         day.AddRange(MakeOthers(plan, isToday).Select(card => new List<CardViewModel> { card }));
         day.RemoveAll(cards => cards.Count == 0);
         _random.Shuffle(CollectionsMarshal.AsSpan(day));
@@ -212,6 +222,19 @@ public sealed partial class FeedViewModel : ViewModelBase
         {
             Cards.Add(card);
         }
+    }
+
+    /// <summary>
+    /// The Bestudeer button's command for a passage, when its section can be studied in Ondersoek.
+    /// </summary>
+    /// <param name="packId">The work's pack id.</param>
+    /// <param name="section">The passage's section.</param>
+    /// <returns>The command, or null when there is no such study (the button is then hidden).</returns>
+    private RelayCommand? StudyCommandFor(string packId, string section)
+    {
+        return _studies.Find(StudyCatalog.KeyOf(packId, section)) is null
+            ? null
+            : new RelayCommand(() => StudyRequested?.Invoke(this, new StudyTarget(packId, section)));
     }
 
     /// <summary>
@@ -235,7 +258,10 @@ public sealed partial class FeedViewModel : ViewModelBase
         if (plan.FromLibrary is not null)
         {
             // One passage from another work on the shelf; the works take turns from day to day.
-            cards.Add(new LibraryCardViewModel(plan.FromLibrary, _bookmarks));
+            cards.Add(new LibraryCardViewModel(
+                plan.FromLibrary,
+                _bookmarks,
+                StudyCommandFor(plan.FromLibrary.PackId, plan.FromLibrary.Passage.Section)));
         }
 
         cards.Add(new FactCardViewModel(Fresh(plan.Facts[0], content.Facts)));

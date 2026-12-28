@@ -4,6 +4,7 @@
 using Berea.App.Feed;
 using Berea.App.ViewModels;
 using Berea.Core.Feedback;
+using Berea.Core.Notes;
 using Berea.Core.Packs;
 using Berea.Core.Platform;
 using Berea.Core.Search;
@@ -54,6 +55,12 @@ public static class AppServices
         services.TryAddSingleton<IDownloadService, NoDownloadService>();
         services.TryAddSingleton<IScreenCutout, NoScreenCutout>();
         services.TryAddSingleton<IThemeSwitch, AvaloniaThemeSwitch>();
+        services.TryAddSingleton<IAppLock, NoAppLock>();
+        services.TryAddSingleton<IScreenPrivacy, NoScreenPrivacy>();
+
+        // The notes key: on the desktop a private file beside the settings. Android gives its own, locked by the
+        // Android Keystore (Berea.Android/AndroidNoteKeySource).
+        services.TryAddSingleton<INoteKeySource>(_ => new FileNoteKeySource(SettingsStore.DefaultFolder()));
         services.TryAddSingleton(TimeProvider.System);
         return services;
     }
@@ -72,6 +79,14 @@ public static class AppServices
         services.AddSingleton(settings);
         services.AddSingleton<AppVersion>();
         services.AddSingleton<Bookmarks>();
+        services.AddSingleton<StudyProgress>();
+
+        // The study notes, encrypted, in the same private folder as the settings (Berea.Core/Notes/NoteBook).
+        // TryAdd: the tests give their own, in a folder of their own.
+        services.TryAddSingleton(provider => new NoteBook(
+            SettingsStore.DefaultFolder(),
+            provider.GetRequiredService<INoteKeySource>(),
+            provider.GetRequiredService<TimeProvider>()));
 
         // One HTTP client for the whole app. It sends the app's name and version and nothing else about the user.
         // TryAdd: the tests give their own, which never touches the internet.
@@ -113,6 +128,7 @@ public static class AppServices
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadPrivacy());
         services.AddSingleton(provider => CatechismSource.From(provider.GetRequiredService<PackLibrary>()));
         services.AddSingleton(provider => WorksFile.From(provider.GetRequiredService<PackLibrary>()));
+        services.AddSingleton(provider => new StudyCatalog(provider.GetRequiredService<WorksFile>()));
         services.AddSingleton(provider => provider.GetRequiredService<ContentLoader>().LoadSeasons());
         // The feed's shuffle. TryAdd for the random source: a test can give a seeded one.
         services.TryAddSingleton(Random.Shared);
@@ -145,7 +161,9 @@ public static class AppServices
         services.AddSingleton<FeedViewModel>();
         services.AddSingleton<SearchViewModel>();
         services.AddSingleton<LibraryViewModel>();
+        services.AddSingleton<NotesSettingsViewModel>();
         services.AddSingleton<SettingsViewModel>();
+        services.AddSingleton<StudyViewModel>();
         services.AddSingleton<ShellViewModel>();
         return services;
     }

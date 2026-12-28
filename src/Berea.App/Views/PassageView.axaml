@@ -2,7 +2,8 @@
   PASSAGE: one question and answer, used inside the catechism card and the reader. The question and answer carry
   the classes 'reveal' and 'late', so they rise into place when their card is 'revealed'. Below them: the
   Catechism's own Scripture references (references only, never Bible text), any editorial note and, on request,
-  the English source, then the buttons to show the English, to mark the passage (Boekmerk) and to share the card
+  the English source, then the buttons to show the English, to mark the passage (Boekmerk), to study it in Ondersoek
+  (on the feed's cards only) and to share the card
   as a picture (Deel), and Waterpoort's
   name, which only the picture shows. The answer's sentences can be chosen with a long press, to copy or share only
   those (the bar at the foot of the screen, Views/ShellView); the rest are plain text blocks. The view does not cut
@@ -63,6 +64,15 @@
         <StackPanel Spacing="2">
           <Path Classes="icon" Data="{StaticResource IconBookmark}" />
           <TextBlock Classes="action-word" Text="{x:Static res:Strings.Card_WordMark}" />
+        </StackPanel>
+      </Button>
+      <!-- Bestudeer: opens this passage's study in Ondersoek. Only on the feed's cards, and only where the section
+           has Scripture references to study (PassageViewModel.StudyCommand). -->
+      <Button Classes="link icon" IsVisible="{Binding CanStudy}" Command="{Binding StudyCommand}"
+              AutomationProperties.Name="{x:Static res:Strings.Card_Study}" ToolTip.Tip="{x:Static res:Strings.Card_Study}">
+        <StackPanel Spacing="2">
+          <Path Classes="icon" Data="{StaticResource IconStudy}" />
+          <TextBlock Classes="action-word" Text="{x:Static res:Strings.Card_WordStudy}" />
         </StackPanel>
       </Button>
       <!-- The share button's icon with its name under it, like the two before it. -->

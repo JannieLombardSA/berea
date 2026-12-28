@@ -1,0 +1,85 @@
+<!--
+  ONE STUDY IN ONDERSOEK: each passage on its own card, with the work's question (to answer for yourself first), its
+  Scripture references to read in your own Bible and tick off (references only, never Bible text), and the work's
+  answer, hidden until asked for. Then the person's own notes, kept on the device only and encrypted, and the
+  buttons to mark the study done and to go on to the next. The note box tells the phone's keyboard not to learn
+  from what is typed (TextInputOptions.IsSensitive).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             xmlns:res="using:Berea.App.Resources"
+             xmlns:controls="using:Berea.App.Controls"
+             x:Class="Berea.App.Views.StudyUnitView"
+             x:DataType="vm:StudyUnitViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Classes="reading-page">
+      <TextBlock Classes="label" TextWrapping="Wrap" Text="{Binding WorkTitle}" />
+      <TextBlock Classes="page-heading" TextWrapping="Wrap" Text="{Binding Title}" />
+
+      <ItemsControl ItemsSource="{Binding Passages}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:StudyPassageViewModel">
+            <controls:CardFrame Classes="card study">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="{Binding Label}" />
+                <TextBlock Classes="title" TextWrapping="Wrap" Text="{Binding Question}" IsVisible="{Binding HasQuestion}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Study_TryFirst}"
+                           IsVisible="{Binding HasQuestion}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                  <TextBlock Classes="label" Text="{x:Static res:Strings.Study_ReadInBible}" />
+                  <TextBlock Classes="caption" VerticalAlignment="Center" Text="{Binding ReadLine}" />
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding References}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:StudyReferenceViewModel">
+                      <Button Classes="ref" Classes.read="{Binding IsRead}" Command="{Binding ToggleCommand}"
+                              AutomationProperties.Name="{Binding Name}">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                          <Path Classes="icon ref-tick" Data="{StaticResource IconTick}" IsVisible="{Binding IsRead}" />
+                          <TextBlock Text="{Binding Text}" />
+                        </StackPanel>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button Classes="link" HorizontalAlignment="Left" Margin="0,8,0,0" IsVisible="{Binding IsAnswerHidden}"
+                        Content="{x:Static res:Strings.Study_ShowAnswer}" Command="{Binding ShowAnswerCommand}" />
+                <TextBlock Classes="body" TextWrapping="Wrap" Margin="0,8,0,0" Text="{Binding Answer}"
+                           IsVisible="{Binding IsAnswerShown}" />
+              </StackPanel>
+            </controls:CardFrame>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- The person's own notes. -->
+      <controls:CardFrame Classes="card study">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="{x:Static res:Strings.Study_MyNotes}" />
+          <StackPanel Spacing="6" IsVisible="{Binding NotesAvailable}">
+            <TextBox Classes="field long notes" Text="{Binding Note}" TextInputOptions.IsSensitive="True"
+                     AutomationProperties.Name="{x:Static res:Strings.Study_MyNotes}" />
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Study_NotesHint}" />
+          </StackPanel>
+          <TextBlock Classes="body" TextWrapping="Wrap" IsVisible="{Binding !NotesAvailable}"
+                     Text="{x:Static res:Strings.Study_NotesUnavailable}" />
+        </StackPanel>
+      </controls:CardFrame>
+
+      <WrapPanel Margin="0,12,0,24">
+        <Button Classes="primary" Classes.done="{Binding IsDone}" Margin="0,0,12,8"
+                Content="{Binding DoneLabel}" Command="{Binding ToggleDoneCommand}" />
+        <Button Classes="link" Margin="0,0,0,8" IsVisible="{Binding HasNext}"
+                Content="{x:Static res:Strings.Study_Next}" Command="{Binding OpenNextCommand}" />
+      </WrapPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

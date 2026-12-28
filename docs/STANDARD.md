@@ -524,7 +524,26 @@ card.
 - **The 1.0 packs are bundled with the app,** so it works fully offline on
   first launch. Downloads are for corrections and new works.
 
-**The user database** holds bookmarks, notes, reading position and settings.
+**The study notes (Ondersoek)** are kept in a file of their own, `notes.bin`,
+apart from the settings:
+
+- Always encrypted with AES-256-GCM (`Berea.Core/Notes/NoteCipher`). The key
+  comes from the platform (`INoteKeySource`): on Android it is itself
+  encrypted by a key in the Android Keystore, which cannot leave the phone; on
+  the desktop it is a file only the user's account may read.
+- Rewritten whole in one step on each save; an emptied note is removed; a note
+  is at most 20 000 characters. No cache, log or old copy is kept, so the
+  storage never grows beyond the notes themselves.
+- If the key or the file cannot be read, the notes are never overwritten.
+- Moving notes to another device goes only through an export file locked with
+  the person's own password (PBKDF2-SHA256, 600 000 rounds, then AES-256-GCM).
+  On import the newer note of a study wins.
+- Android's backup stays off (`android:allowBackup="false"`); study pages and
+  the locked app are kept out of screenshots (`IScreenPrivacy`).
+- Text boxes for notes and passwords ask the keyboard not to learn from them
+  (`TextInputOptions.IsSensitive`).
+
+**The user database** holds bookmarks, reading position and settings.
 
 - It is a separate SQLite file. User data is never written into a pack.
 - Its schema is versioned with `PRAGMA user_version`.

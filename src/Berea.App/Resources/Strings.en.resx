@@ -206,4 +206,53 @@
   <data name="Guide_Select_Text" xml:space="preserve"><value>Hold your finger on a sentence until a small hand appears beside it. Then tap more sentences to add them or leave them out. At the bottom you can copy just those sentences, share them as text or share them as a card, always with their source.</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Scenes_Title" xml:space="preserve"><value>Pictures</value><comment>First-start step-by-step guide.</comment></data>
   <data name="Guide_Scenes_Text" xml:space="preserve"><value>Some cards have a small moving picture that fits the card’s fact. If you prefer still pictures, switch animations off in Settings.</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Nav_Study" xml:space="preserve"><value>Study</value><comment>Bottom navigation: the study tab (Hand. 17:11, the Bereans searched the Scriptures).</comment></data>
+  <data name="Study_Title" xml:space="preserve"><value>Study</value><comment>Heading of the study tab.</comment></data>
+  <data name="Study_Intro" xml:space="preserve"><value>Search the Scriptures yourself, like the people of Berea (Acts 17:11). Choose a work, read the references in your own Bible and write down your own thoughts.</value><comment>Under the study tab's heading. A Scripture reference only, never Bible text.</comment></data>
+  <data name="Study_Continue" xml:space="preserve"><value>Carry on</value><comment>Study tab: the card that reopens the study used last.</comment></data>
+  <data name="Study_Works" xml:space="preserve"><value>Works to study</value><comment>Study tab: heading over the list of works.</comment></data>
+  <data name="Study_WorkCount" xml:space="preserve"><value>{0} studies · {1} done</value><comment>Under a work in the study tab. {0} = studies in it, {1} = studies marked done.</comment></data>
+  <data name="Study_Open" xml:space="preserve"><value>Open</value><comment>Button: open a study.</comment></data>
+  <data name="Study_TryFirst" xml:space="preserve"><value>Try to answer it yourself before you read on.</value><comment>Under a question in a study.</comment></data>
+  <data name="Study_ReadInBible" xml:space="preserve"><value>Read in your Bible</value><comment>Heading over a passage's Scripture references in a study. Each can be ticked off.</comment></data>
+  <data name="Study_RefsRead" xml:space="preserve"><value>{0} of {1} read</value><comment>After the heading above. {0} = references ticked, {1} = all.</comment></data>
+  <data name="Study_RefMark" xml:space="preserve"><value>Mark {0} as read</value><comment>Screen-reader name of a reference button. {0} = the reference, e.g. Rom. 3:20.</comment></data>
+  <data name="Study_ShowAnswer" xml:space="preserve"><value>Show the answer</value><comment>Button in a study: shows the hidden answer.</comment></data>
+  <data name="Study_MyNotes" xml:space="preserve"><value>My notes</value><comment>Heading over the note box in a study.</comment></data>
+  <data name="Study_NotesHint" xml:space="preserve"><value>Write your own thoughts here. They stay on this device only, encrypted.</value><comment>Under the note box in a study.</comment></data>
+  <data name="Study_NotesUnavailable" xml:space="preserve"><value>Your notes cannot be opened on this device. They have not been deleted.</value><comment>Shown in place of the note box when the notes cannot be opened.</comment></data>
+  <data name="Study_MarkDone" xml:space="preserve"><value>Mark as done</value><comment>Button at the end of a study.</comment></data>
+  <data name="Study_Done" xml:space="preserve"><value>Done</value><comment>The same button once the study is marked done; tapping it again marks it open.</comment></data>
+  <data name="Study_Next" xml:space="preserve"><value>Next study</value><comment>Button at the end of a study: opens the next one in the work.</comment></data>
+  <data name="Card_Study" xml:space="preserve"><value>Study this in Ondersoek</value><comment>Card button: screen-reader name and tooltip.</comment></data>
+  <data name="Card_WordStudy" xml:space="preserve"><value>Study</value><comment>Card button: the word under the icon.</comment></data>
+  <data name="Settings_Notes" xml:space="preserve"><value>My notes</value><comment>Instellings heading: the study notes.</comment></data>
+  <data name="Settings_NotesHint" xml:space="preserve"><value>Your notes in Ondersoek stay on this device only, encrypted. To move them to a new phone or keep a copy, save a copy with a password of your own. If you lose the phone without a copy, they are gone.</value><comment>Under the heading above.</comment></data>
+  <data name="Settings_NotesCount" xml:space="preserve"><value>Notes on this device: {0}</value><comment>{0} = how many studies have a note.</comment></data>
+  <data name="Settings_NotesExport" xml:space="preserve"><value>Save a copy</value><comment>Button: export the notes, locked with a password.</comment></data>
+  <data name="Settings_NotesImport" xml:space="preserve"><value>Restore from a copy</value><comment>Button: bring in notes from a copy.</comment></data>
+  <data name="Settings_NotesPassword" xml:space="preserve"><value>Password for the copy</value><comment>Label of the password box.</comment></data>
+  <data name="Settings_NotesPasswordAgain" xml:space="preserve"><value>Type the password again</value><comment>Label of the second password box (saving only).</comment></data>
+  <data name="Settings_NotesPasswordHint" xml:space="preserve"><value>Choose a password you will remember: without it nobody can open the copy, not even you.</value><comment>Under the password boxes when saving.</comment></data>
+  <data name="Settings_NotesSave" xml:space="preserve"><value>Save</value><comment>Button: choose where to save the copy.</comment></data>
+  <data name="Settings_NotesRestore" xml:space="preserve"><value>Choose the copy</value><comment>Button: choose the copy to restore from.</comment></data>
+  <data name="Settings_NotesCancel" xml:space="preserve"><value>Cancel</value><comment>Button: close the password boxes.</comment></data>
+  <data name="Settings_NotesBusy" xml:space="preserve"><value>Working …</value><comment>While the copy is locked or unlocked (a second or two).</comment></data>
+  <data name="Settings_NotesSaved" xml:space="preserve"><value>The copy has been saved.</value><comment>After saving.</comment></data>
+  <data name="Settings_NotesRestored" xml:space="preserve"><value>{0} notes restored.</value><comment>After restoring. {0} = notes added or replaced.</comment></data>
+  <data name="Settings_NotesNothingNew" xml:space="preserve"><value>The copy had nothing new: your notes here are the same or newer.</value><comment>After restoring when nothing was taken.</comment></data>
+  <data name="Settings_NotesWrong" xml:space="preserve"><value>The password is wrong, or this is not a Waterpoort copy.</value><comment>When a copy cannot be opened.</comment></data>
+  <data name="Settings_NotesMismatch" xml:space="preserve"><value>The two passwords differ.</value><comment>Saving: the two boxes do not match.</comment></data>
+  <data name="Settings_NotesShort" xml:space="preserve"><value>Choose a password of at least 8 characters.</value><comment>Saving: password too short.</comment></data>
+  <data name="Settings_NotesFailed" xml:space="preserve"><value>That did not work. Try again.</value><comment>Saving or restoring failed for another reason.</comment></data>
+  <data name="Settings_NotesFileName" xml:space="preserve"><value>waterpoort-notes.wpa</value><comment>Suggested file name for a copy of the notes.</comment></data>
+  <data name="Settings_Lock" xml:space="preserve"><value>Lock</value><comment>Instellings heading.</comment></data>
+  <data name="Settings_LockOption" xml:space="preserve"><value>Lock Waterpoort with the phone's lock</value><comment>Switch.</comment></data>
+  <data name="Settings_LockHint" xml:space="preserve"><value>Waterpoort asks for your phone's PIN, pattern or password, or your finger, when it opens or comes back. Waterpoort never sees or keeps your PIN.</value><comment>Under the switch.</comment></data>
+  <data name="Lock_Title" xml:space="preserve"><value>Waterpoort is locked</value><comment>The lock screen.</comment></data>
+  <data name="Lock_Unlock" xml:space="preserve"><value>Unlock</value><comment>Button on the lock screen.</comment></data>
+  <data name="Lock_Prompt" xml:space="preserve"><value>Unlock Waterpoort</value><comment>Title of the phone's own unlock screen.</comment></data>
+  <data name="Lock_PromptText" xml:space="preserve"><value>With your phone's lock</value><comment>Under that title.</comment></data>
+  <data name="Guide_Study_Title" xml:space="preserve"><value>Study</value><comment>First-start step-by-step guide.</comment></data>
+  <data name="Guide_Study_Text" xml:space="preserve"><value>Here you study one Sondag or chapter at a time. First answer the question yourself, read the references in your own Bible and tick them off, then look at the answer and write down your own thoughts. Your notes stay on your device only, encrypted. The Bestudeer button on a card brings you here too.</value><comment>First-start step-by-step guide.</comment></data>
 </root>

@@ -6,6 +6,7 @@
 using Berea.App.Services;
 using Berea.Core.Packs;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Berea.App.ViewModels;
 
@@ -26,10 +27,11 @@ public sealed partial class LibraryCardViewModel : CardViewModel
     /// </summary>
     /// <param name="pick">The work and the passage chosen for the day.</param>
     /// <param name="bookmarks">The marked passages.</param>
-    public LibraryCardViewModel(LibraryPick pick, Bookmarks bookmarks)
+    /// <param name="study">Opens the passage's study in Ondersoek; null where there is none.</param>
+    public LibraryCardViewModel(LibraryPick pick, Bookmarks bookmarks, IRelayCommand? study = null)
     {
         ArgumentNullException.ThrowIfNull(pick);
-        Passage = new PassageViewModel(pick.PackId, pick.WorkTitle, pick.Passage, bookmarks);
+        Passage = new PassageViewModel(pick.PackId, pick.WorkTitle, pick.Passage, bookmarks) { StudyCommand = study };
     }
 
     /// <summary>Gets the passage as shown.</summary>

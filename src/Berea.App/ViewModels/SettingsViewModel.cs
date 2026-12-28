@@ -93,6 +93,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// <param name="downloads">The system's downloader, which fetches the new version on Android.</param>
     /// <param name="version">This installation's version.</param>
     /// <param name="theme">Puts a chosen theme into effect.</param>
+    /// <param name="notes">The notes and lock part.</param>
     public SettingsViewModel(
         SettingsStore store,
         UpdateChecker checker,
@@ -100,7 +101,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         ILinkOpener links,
         IDownloadService downloads,
         AppVersion version,
-        IThemeSwitch theme)
+        IThemeSwitch theme,
+        NotesSettingsViewModel notes)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(source);
@@ -112,6 +114,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _downloads = downloads;
         _version = version;
         _theme = theme;
+        Notes = notes;
         _atStart = store.Load();
         _current = _atStart;
         VersionText = string.Format(CultureInfo.CurrentCulture, VersionFormat, version.Display);
@@ -127,6 +130,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
     /// Occurs when the new version was handed to the system's downloader, so the shell can say where to find it.
     /// </summary>
     public event EventHandler? DownloadStarted;
+
+    /// <summary>Gets the notes and lock part (My aantekeninge, Slot).</summary>
+    public NotesSettingsViewModel Notes { get; }
 
     /// <summary>Gets this installation's version, as shown on the screen.</summary>
     public string VersionText { get; }

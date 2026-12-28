@@ -2,6 +2,25 @@
   "_about": "What changed or was added, shown once in a pop-up after an update. Give each new build's note the next number; the newest comes first. Afrikaans (af) and English (en), one line per change, in plain words for the reader.",
   "notes": [
     {
+      "id": 33,
+      "af": [
+        "Weergawe 0.4.27: Ondersoek, ’n nuwe knoppie onder. Bestudeer een Sondag of hoofstuk op ’n slag: beantwoord eers self die vraag, lees die verwysings in jou eie Bybel en merk hulle af, kyk dan na die antwoord en skryf jou eie gedagtes neer.",
+        "Jou aantekeninge bly net op jou toestel, geënkripteer. Om hulle na ’n nuwe foon te skuif, stoor ’n afskrif met ’n wagwoord van jou eie (Instellings, My aantekeninge).",
+        "Jy kan Waterpoort nou met jou foon se slot sluit (Instellings, Slot).",
+        "Die knoppie Bestudeer op die kaarte bring jou reguit na die studie.",
+        "Die eerste druk op elke knoppie onder is nou net so vinnig soos die res.",
+        "Die privaatheidsbeleid sê nou hoe die aantekeninge en die slot werk."
+      ],
+      "en": [
+        "Version 0.4.27: Ondersoek, a new button at the bottom. Study one Sondag or chapter at a time: answer the question yourself first, read the references in your own Bible and tick them off, then look at the answer and write down your own thoughts.",
+        "Your notes stay on your device only, encrypted. To move them to a new phone, save a copy with a password of your own (Instellings, My aantekeninge).",
+        "You can now lock Waterpoort with your phone's lock (Instellings, Slot).",
+        "The Bestudeer button on the cards takes you straight to the study.",
+        "The first tap on each button at the bottom is now as quick as the rest.",
+        "The privacy policy now says how the notes and the lock work."
+      ]
+    },
+    {
       "id": 32,
       "af": [
         "Weergawe 0.4.26: die titels op die rak word nie meer onderaan afgesny nie, sodat ’n y nie meer soos ’n v lyk nie.",

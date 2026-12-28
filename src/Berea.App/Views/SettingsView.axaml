@@ -1,5 +1,6 @@
 <!--
-  SETTINGS SCREEN (Instellings): four cards, one per subject: language, animations, updates, feedback. Each choice is
+  SETTINGS SCREEN (Instellings): one card per subject: language, text size, animations, theme, the study notes, the
+  lock (on a phone with a screen lock), updates, feedback. Each choice is
   saved at once; the screen says when a change needs Berea to be opened again.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
@@ -77,6 +78,56 @@
       <!-- Shown once a change to the language or animations needs Berea to open again; text size works at once. -->
       <TextBlock Classes="caption" TextWrapping="Wrap" TextAlignment="Center" Margin="24,0,24,6"
                  IsVisible="{Binding RestartNeeded}" Text="{x:Static res:Strings.Settings_RestartNotice}" />
+
+      <!-- The study notes (Ondersoek): how many, and a copy locked with a password of the person's own. The
+           password boxes tell the phone's keyboard not to learn from them (TextInputOptions.IsSensitive). -->
+      <controls:CardFrame Classes="card">
+        <StackPanel Spacing="8" DataContext="{Binding Notes}">
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Notes}" />
+          </controls:WordFit>
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_NotesHint}" />
+          <TextBlock Classes="body" Text="{Binding CountText}" />
+          <StackPanel Spacing="8" IsVisible="{Binding !IsFormOpen}">
+            <Button Classes="link" Command="{Binding StartSaveCommand}" Content="{x:Static res:Strings.Settings_NotesExport}" />
+            <Button Classes="link" Command="{Binding StartRestoreCommand}" Content="{x:Static res:Strings.Settings_NotesImport}" />
+          </StackPanel>
+          <StackPanel Spacing="8" IsVisible="{Binding IsFormOpen}">
+            <TextBlock Classes="label" Text="{x:Static res:Strings.Settings_NotesPassword}" />
+            <TextBox Classes="field" PasswordChar="●" Text="{Binding Password}" TextInputOptions.IsSensitive="True"
+                     AutomationProperties.Name="{x:Static res:Strings.Settings_NotesPassword}" />
+            <StackPanel Spacing="8" IsVisible="{Binding IsSaving}">
+              <TextBlock Classes="label" Text="{x:Static res:Strings.Settings_NotesPasswordAgain}" />
+              <TextBox Classes="field" PasswordChar="●" Text="{Binding PasswordAgain}" TextInputOptions.IsSensitive="True"
+                       AutomationProperties.Name="{x:Static res:Strings.Settings_NotesPasswordAgain}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_NotesPasswordHint}" />
+            </StackPanel>
+            <WrapPanel>
+              <Button Classes="primary" Margin="0,0,10,8" IsVisible="{Binding IsSaving}" IsEnabled="{Binding !IsBusy}"
+                      Content="{x:Static res:Strings.Settings_NotesSave}" Click="OnSaveCopyAsync" />
+              <Button Classes="primary" Margin="0,0,10,8" IsVisible="{Binding IsRestoring}" IsEnabled="{Binding !IsBusy}"
+                      Content="{x:Static res:Strings.Settings_NotesRestore}" Click="OnRestoreCopyAsync" />
+              <Button Classes="link" Margin="0,0,0,8" IsEnabled="{Binding !IsBusy}"
+                      Content="{x:Static res:Strings.Settings_NotesCancel}" Command="{Binding CancelCommand}" />
+            </WrapPanel>
+          </StackPanel>
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Message}"
+                     IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+      </controls:CardFrame>
+
+      <!-- The lock: only on a phone that has a screen lock. -->
+      <controls:CardFrame Classes="card" IsVisible="{Binding Notes.IsLockAvailable}">
+        <StackPanel Spacing="8">
+          <controls:WordFit>
+            <TextBlock Classes="heading" Text="{x:Static res:Strings.Settings_Lock}" />
+          </controls:WordFit>
+          <ToggleSwitch IsChecked="{Binding Notes.LockWithPhone}" OnContent="" OffContent="">
+            <TextBlock Classes="body" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_LockOption}" />
+          </ToggleSwitch>
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_LockHint}" />
+        </StackPanel>
+      </controls:CardFrame>
 
       <!-- Updates. -->
       <controls:CardFrame x:Name="UpdatesCard" Classes="card">

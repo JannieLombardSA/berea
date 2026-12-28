@@ -31,6 +31,12 @@ public sealed class BereaApplication : AvaloniaAndroidApplication<App.App>
     /// </summary>
     public AndroidScreenCutout Cutout { get; } = new();
 
+    /// <summary>Gets the phone's own lock, which the activity keeps up to date with its comings and goings.</summary>
+    public AndroidAppLock AppLock { get; } = new();
+
+    /// <summary>Gets the screen privacy, which the activity applies to its window.</summary>
+    public AndroidScreenPrivacy ScreenPrivacy { get; } = new();
+
     /// <summary>
     /// Register the Android platform services before the shared app starts.
     /// </summary>
@@ -51,6 +57,12 @@ public sealed class BereaApplication : AvaloniaAndroidApplication<App.App>
             services.AddSingleton<IDownloadService, AndroidDownloadService>();
 #endif
             services.AddSingleton<IScreenCutout>(Cutout);
+            services.AddSingleton<IAppLock>(AppLock);
+            services.AddSingleton<IScreenPrivacy>(ScreenPrivacy);
+
+            // The study notes' key, locked by the Android Keystore, beside the settings in the app's private folder.
+            services.AddSingleton<INoteKeySource>(
+                new AndroidNoteKeySource(Berea.Core.Settings.SettingsStore.DefaultFolder()));
         };
         return base.CustomizeAppBuilder(builder);
     }

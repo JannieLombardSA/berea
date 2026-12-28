@@ -25,6 +25,15 @@
     <DataTemplate DataType="vm:SettingsViewModel">
       <views:SettingsView />
     </DataTemplate>
+    <DataTemplate DataType="vm:StudyViewModel">
+      <views:StudyView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:StudyWorkViewModel">
+      <views:StudyWorkView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:StudyUnitViewModel">
+      <views:StudyUnitView />
+    </DataTemplate>
     <DataTemplate DataType="vm:CatechismCardViewModel">
       <views:CatechismCardView />
     </DataTemplate>

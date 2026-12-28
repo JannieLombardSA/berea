@@ -1,0 +1,29 @@
+<!--
+  ONE WORK IN ONDERSOEK: its studies one under the other, each with a mark once it is done.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Berea.App.ViewModels"
+             x:Class="Berea.App.Views.StudyWorkView"
+             x:DataType="vm:StudyWorkViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Classes="reading-page">
+      <TextBlock Classes="page-heading" TextWrapping="Wrap" Text="{Binding Title}" />
+      <TextBlock Classes="caption" Text="{Binding CountLine}" />
+      <ProgressBar Classes="study" Minimum="0" Maximum="1" Value="{Binding Fraction}" Margin="0,4,0,12" />
+      <ItemsControl ItemsSource="{Binding Units}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:StudyUnitItemViewModel">
+            <Button Classes="study-unit" Classes.done="{Binding IsDone}" Command="{Binding OpenCommand}"
+                    AutomationProperties.Name="{Binding Title}">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Title}" />
+                <Path Grid.Column="1" Classes="icon done-mark" Data="{StaticResource IconTick}" IsVisible="{Binding IsDone}" />
+              </Grid>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

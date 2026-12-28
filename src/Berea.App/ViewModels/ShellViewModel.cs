@@ -1,7 +1,11 @@
-// SHELL: the frame around every screen, with the bottom navigation (Vlugskrif, Biblioteek, Soek, Instellings). It also carries
+// SHELL: the frame around every screen, with the bottom navigation (Vlugskrif, Biblioteek, Ondersoek, Soek, Instellings). It also carries
 // the reduced-motion setting, which the shell view turns into a style class on the whole app, and the notices
 // (pop-ups): what changed after an update, a new version found, or a failed check. Notices wait their turn, one
 // at a time, so none replaces another unseen.
+//
+// It also keeps Waterpoort locked with the phone's own lock when the person asked for that (Instellings, Slot): locked
+// when it opens and whenever it comes back from out of sight, until the phone's own unlock screen says it is them.
+// While a study is open (Ondersoek, with the person's notes) the screen is kept out of screenshots and previews.
 
 using System.ComponentModel;
 using Berea.App.Feed;
@@ -25,12 +29,16 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// Gets or sets the screen being shown.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsSearchShown), nameof(IsSettingsShown), nameof(IsSettingsPageShown), nameof(OtherPage))]
+    [NotifyPropertyChangedFor(nameof(IsFeedShown), nameof(IsLibraryShown), nameof(IsStudyShown), nameof(IsSearchShown), nameof(IsSettingsShown), nameof(IsSettingsPageShown), nameof(OtherPage))]
     private ViewModelBase _currentPage;
 
     /// <summary>Gets or sets the guide when it is showing; null otherwise.</summary>
     [ObservableProperty]
     private GuideViewModel? _guide;
+
+    /// <summary>Whether Waterpoort is locked behind the phone's own lock (Instellings, Slot).</summary>
+    [ObservableProperty]
+    private bool _isLocked;
 
     /// <summary>Gets or sets the notice's heading; null for a notice without one.</summary>
     [ObservableProperty]
@@ -73,6 +81,15 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <summary>Where the settings are kept, to remember that the guide was seen.</summary>
     private readonly SettingsStore _store;
 
+    /// <summary>The phone's own lock.</summary>
+    private readonly IAppLock _lock;
+
+    /// <summary>Keeps private screens out of screenshots.</summary>
+    private readonly IScreenPrivacy _privacy;
+
+    /// <summary>Whether the phone's unlock screen is up, so a second one is never asked for over it.</summary>
+    private bool _unlocking;
+
     /// <summary>
     /// Create the shell with its screens.
     /// </summary>
@@ -80,6 +97,7 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <param name="library">The Biblioteek.</param>
     /// <param name="search">The search screen.</param>
     /// <param name="settings">The settings screen.</param>
+    /// <param name="study">The study tab (Ondersoek).</param>
     /// <param name="motion">Whether animations should play.</param>
     /// <param name="newFeedback">Makes an empty problem report or suggestion form.</param>
     /// <param name="guide">The first-start guide's steps.</param>
@@ -87,18 +105,23 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <param name="cutout">The screen's camera cut-out, kept clear at the top.</param>
     /// <param name="notes">The "what changed" notes, shown once after an update.</param>
     /// <param name="privacy">The privacy policy, opened from Instellings.</param>
+    /// <param name="appLock">The phone's own lock.</param>
+    /// <param name="screenPrivacy">Keeps private screens out of screenshots.</param>
     public ShellViewModel(
         FeedViewModel feed,
         LibraryViewModel library,
         SearchViewModel search,
         SettingsViewModel settings,
+        StudyViewModel study,
         MotionPolicy motion,
         Func<FeedbackKind, FeedbackViewModel> newFeedback,
         GuideFile guide,
         SettingsStore store,
         IScreenCutout cutout,
         ReleaseNotes notes,
-        PrivacyFile privacy)
+        PrivacyFile privacy,
+        IAppLock appLock,
+        IScreenPrivacy screenPrivacy)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(feed);
@@ -109,7 +132,12 @@ public sealed partial class ShellViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(cutout);
         ArgumentNullException.ThrowIfNull(notes);
         ArgumentNullException.ThrowIfNull(guide);
+        ArgumentNullException.ThrowIfNull(study);
+        ArgumentNullException.ThrowIfNull(appLock);
+        ArgumentNullException.ThrowIfNull(screenPrivacy);
         _notes = notes;
+        _lock = appLock;
+        _privacy = screenPrivacy;
         _guideFile = guide;
         _store = store;
 
@@ -121,6 +149,7 @@ public sealed partial class ShellViewModel : ViewModelBase
         Library = library;
         Search = search;
         Settings = settings;
+        Study = study;
         ReducedMotion = motion.ReducedMotion;
         _currentPage = feed;
         CutoutTop = cutout.Top;
@@ -129,6 +158,38 @@ public sealed partial class ShellViewModel : ViewModelBase
         feed.ReaderRequested += (_, section) => ShowInLibrary(() => library.OpenReaderAt(section));
         feed.PeopleRequested += (_, _) => ShowInLibrary(() => library.OpenPeopleCommand.Execute(null));
         feed.PersonRequested += (_, id) => ShowInLibrary(() => library.OpenPerson(id));
+        feed.StudyRequested += (_, target) =>
+        {
+            if (study.Open(target.PackId, target.Section))
+            {
+                CurrentPage = study;
+            }
+        };
+        study.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(StudyViewModel.Page))
+            {
+                UpdatePrivacy();
+            }
+        };
+
+        // Locked from the start, and again whenever Waterpoort comes back from out of sight, if the person asked for it.
+        _isLocked = ShouldLock();
+        appLock.ReturnedAfterAway += (_, _) =>
+        {
+            if (ShouldLock())
+            {
+                Lock();
+            }
+        };
+        settings.Notes.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(NotesSettingsViewModel.LockWithPhone))
+            {
+                UpdatePrivacy();
+            }
+        };
+        UpdatePrivacy();
         // The guide shows by itself the first time Waterpoort opens, and again whenever Instellings asks for it.
         settings.GuideRequested += (_, _) => OpenGuide(0);
         if (!store.Load().GuideSeen)
@@ -164,6 +225,9 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// <summary>Gets the Biblioteek.</summary>
     public LibraryViewModel Library { get; }
 
+    /// <summary>Gets the study tab (Ondersoek).</summary>
+    public StudyViewModel Study { get; }
+
     /// <summary>Gets the search screen.</summary>
     public SearchViewModel Search { get; }
 
@@ -178,6 +242,9 @@ public sealed partial class ShellViewModel : ViewModelBase
 
     /// <summary>Gets a value indicating whether the Biblioteek is on screen (marks its navigation button).</summary>
     public bool IsLibraryShown => CurrentPage == Library;
+
+    /// <summary>Gets a value indicating whether the study tab is on screen (marks its navigation button).</summary>
+    public bool IsStudyShown => CurrentPage == Study;
 
     /// <summary>Gets a value indicating whether search is on screen (marks its navigation button).</summary>
     public bool IsSearchShown => CurrentPage == Search;
@@ -196,7 +263,8 @@ public sealed partial class ShellViewModel : ViewModelBase
     /// otherwise. The main pages are built once and kept (ShellView.axaml); these are built when they open.
     /// </summary>
     public ViewModelBase? OtherPage =>
-        CurrentPage == Feed || CurrentPage == Library || CurrentPage == Search || CurrentPage == Settings
+        CurrentPage == Feed || CurrentPage == Library || CurrentPage == Study || CurrentPage == Search
+        || CurrentPage == Settings
             ? null
             : CurrentPage;
 
@@ -301,6 +369,10 @@ public sealed partial class ShellViewModel : ViewModelBase
         {
             Library.BackCommand.Execute(null);
         }
+        else if (CurrentPage == Study && !Study.IsHome)
+        {
+            Study.BackCommand.Execute(null);
+        }
         else if (CurrentPage != Feed)
         {
             CurrentPage = Feed;
@@ -333,12 +405,75 @@ public sealed partial class ShellViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Another screen opened: words chosen on the one left are let go.
+    /// Another screen opened: words chosen on the one left are let go, a study left in Ondersoek saves its note,
+    /// and the screen privacy follows the new screen.
     /// </summary>
-    /// <param name="value">The new screen.</param>
-    partial void OnCurrentPageChanged(ViewModelBase value)
+    /// <param name="oldValue">The screen left.</param>
+    /// <param name="newValue">The new screen.</param>
+    partial void OnCurrentPageChanged(ViewModelBase? oldValue, ViewModelBase newValue)
     {
         Selection.Clear();
+
+        // Leaving Ondersoek saves the open study's note.
+        if (oldValue == Study && newValue != Study)
+        {
+            Study.Close();
+        }
+
+        UpdatePrivacy();
+    }
+
+    /// <summary>
+    /// Keep the screen out of screenshots and previews while a study, with its notes, is on it.
+    /// </summary>
+    private void UpdatePrivacy()
+    {
+        // With the lock on, always: the recent-apps preview then never shows what was on screen.
+        _privacy.SetPrivate(ShouldLock() || (CurrentPage == Study && !Study.IsHome));
+    }
+
+    /// <summary>
+    /// Whether Waterpoort should lock: the person asked for it and the phone has a lock.
+    /// </summary>
+    /// <returns>True when it should lock.</returns>
+    private bool ShouldLock()
+    {
+        return _lock.IsAvailable && _store.Load().LockWithPhone;
+    }
+
+    /// <summary>
+    /// Lock Waterpoort: save and close any open study, so no note is left under the lock screen.
+    /// </summary>
+    private void Lock()
+    {
+        Study.Close();
+        IsLocked = true;
+    }
+
+    /// <summary>
+    /// Ask for the phone's own lock, and open Waterpoort when it says it is the owner.
+    /// </summary>
+    /// <returns>A task that ends when the unlock screen closes.</returns>
+    [RelayCommand]
+    private async Task UnlockAsync()
+    {
+        if (_unlocking)
+        {
+            return;
+        }
+
+        _unlocking = true;
+        try
+        {
+            if (await _lock.UnlockAsync().ConfigureAwait(true))
+            {
+                IsLocked = false;
+            }
+        }
+        finally
+        {
+            _unlocking = false;
+        }
     }
 
     /// <summary>
@@ -436,6 +571,20 @@ public sealed partial class ShellViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Show the study tab (Ondersoek); tapped again while open, it goes back to its home.
+    /// </summary>
+    [RelayCommand]
+    private void ShowStudy()
+    {
+        if (CurrentPage == Study)
+        {
+            Study.Close();
+        }
+
+        CurrentPage = Study;
+    }
+
+    /// <summary>
     /// Show the search screen.
     /// </summary>
     [RelayCommand]
@@ -450,6 +599,7 @@ public sealed partial class ShellViewModel : ViewModelBase
     [RelayCommand]
     private void ShowSettings()
     {
+        Settings.Notes.Refresh();
         CurrentPage = Settings;
     }
 }

@@ -6,7 +6,7 @@ Waterpoort, die Afrikaanse Bybelstudiegids / Waterpoort, the Afrikaans Bible stu
 
 ## Afrikaans
 
-Datum: 22 Desember 2026
+Datum: 28 Desember 2026
 
 ### Kortliks
 
@@ -18,7 +18,11 @@ Waterpoort is ’n gratis Afrikaanse Bybelstudiegids, gemaak deur Jan Louis Lomb
 
 ### Wat op jou toestel bly
 
-Jou instellings, boekmerke en waar jy laas gelees het, word net op jou toestel gestoor. Waterpoort stuur dit nêrens heen nie en maak nie ’n rugsteun daarvan in die wolk nie. As jy Waterpoort verwyder, word dit saam verwyder.
+Jou instellings, boekmerke, waar jy laas gelees het en wat jy in Ondersoek afgemerk het, word net op jou toestel gestoor. Jou eie aantekeninge in Ondersoek word ook net op jou toestel gestoor, en altyd geënkripteer. Op ’n foon word die sleutel daarvan deur die foon se beveiligde hardeware beskerm en kan dit nie van die foon af gekopieer word nie. Waterpoort stuur niks hiervan nêrens heen nie en maak nie ’n rugsteun daarvan in die wolk nie. Wil jy jou aantekeninge na ’n ander foon skuif, stoor jy self ’n afskrif wat met ’n wagwoord van jou eie gesluit is; sonder daardie wagwoord kan niemand dit oopmaak nie. As jy Waterpoort verwyder, word alles saam verwyder.
+
+### Die slot
+
+As jy Waterpoort met die foon se slot sluit (Instellings), vra die foon self jou PIN, patroon of wagwoord, of jou vinger. Waterpoort sien of stoor dit nooit nie: die foon sê net vir Waterpoort of dit jy is. Terwyl ’n studie met jou aantekeninge oop is, of terwyl die slot aan is, laat Waterpoort nie skermkiekies daarvan toe nie, en wys die foon se lys van onlangse programme ’n leë kaart.
 
 ### Probleemverslae en voorstelle
 
@@ -34,7 +38,7 @@ Die weergawe van Waterpoort wat van GitHub afgelaai word, kyk by die oopmaak of 
 
 ### Wat Waterpoort nie doen nie
 
-Waterpoort gebruik geen advertensies, analise-dienste of opsporing nie, en deel of verkoop niks met of aan ander nie. Dit vra nie toegang tot jou ligging, kontakte, kamera, mikrofoon of lêers nie.
+Waterpoort gebruik geen advertensies, analise-dienste of opsporing nie, en deel of verkoop niks met of aan ander nie. Dit vra nie toestemming vir jou ligging, kontakte, kamera, mikrofoon of lêers nie. ’n Afskrif van jou aantekeninge stoor of open jy self met die toestel se eie venster om ’n lêer te kies.
 
 ### Kinders
 
@@ -50,7 +54,7 @@ As hierdie beleid verander, kry dit ’n nuwe datum hierbo, en die verandering w
 
 ## English
 
-Date: 22 December 2026
+Date: 28 December 2026
 
 ### In short
 
@@ -62,7 +66,11 @@ Waterpoort is a free Afrikaans Bible study guide, made by Jan Louis Lombard and 
 
 ### What stays on your device
 
-Your settings, bookmarks and where you last read are stored only on your device. Waterpoort sends them nowhere and does not back them up to the cloud. If you remove Waterpoort, they are removed with it.
+Your settings, bookmarks, where you last read and what you ticked off in Ondersoek are kept on your device only. Your own notes in Ondersoek are kept on your device only as well, and always encrypted. On a phone their key is protected by the phone's secure hardware and cannot be copied off the phone. Waterpoort sends none of this anywhere and makes no backup of it in the cloud. If you want to move your notes to another phone, you save a copy yourself, locked with a password of your own; without that password nobody can open it. If you remove Waterpoort, all of it is removed with it.
+
+### The lock
+
+If you lock Waterpoort with the phone's lock (Instellings), the phone itself asks for your PIN, pattern or password, or your finger. Waterpoort never sees or stores it: the phone only tells Waterpoort whether it is you. While a study with your notes is open, or while the lock is on, Waterpoort does not allow screenshots of it, and the phone's list of recent apps shows a blank card.
 
 ### Problem reports and suggestions
 
@@ -78,7 +86,7 @@ The version of Waterpoort downloaded from GitHub checks for a new version when i
 
 ### What Waterpoort does not do
 
-Waterpoort uses no adverts, analytics services or tracking, and shares or sells nothing with or to anyone. It does not ask for access to your location, contacts, camera, microphone or files.
+Waterpoort uses no advertising, analytics or tracking, and shares or sells nothing with or to anyone. It asks for no permission to your location, contacts, camera, microphone or files. You save or open a copy of your notes yourself, through the device's own window for choosing a file.
 
 ### Children
 

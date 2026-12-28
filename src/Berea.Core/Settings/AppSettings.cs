@@ -90,6 +90,16 @@ public enum ThemeChoice
 /// current round, by their keys, so the shuffled feed shows every card once before any comes round again; null before
 /// the feed has been opened.
 /// </param>
+/// <param name="StudiesDone">The studies (Ondersoek) marked done, by key, e.g. <c>heidelberg|Sondag 1</c>.</param>
+/// <param name="ReferencesRead">
+/// For each study, the Scripture references the person ticked off as read in their own Bible. Only the references
+/// are kept here; the person's notes are kept apart, encrypted (Berea.Core/Notes/NoteBook).
+/// </param>
+/// <param name="LastStudy">The study opened last, so Ondersoek can offer to carry on with it; null before any.</param>
+/// <param name="LockWithPhone">
+/// Whether Waterpoort asks for the phone's own lock (PIN, pattern, password or fingerprint) when it opens or comes
+/// back; off unless the person switches it on.
+/// </param>
 public sealed record AppSettings(
     LanguageChoice Language = LanguageChoice.Afrikaans,
     MotionChoice Motion = MotionChoice.FollowSystem,
@@ -101,4 +111,8 @@ public sealed record AppSettings(
     int NotesSeen = 0,
     IReadOnlyDictionary<string, string>? ReadingPlaces = null,
     IReadOnlyDictionary<string, int>? ReadingPassages = null,
-    IReadOnlyDictionary<string, IReadOnlyList<string>>? CardsSeen = null);
+    IReadOnlyDictionary<string, IReadOnlyList<string>>? CardsSeen = null,
+    IReadOnlyList<string>? StudiesDone = null,
+    IReadOnlyDictionary<string, IReadOnlyList<string>>? ReferencesRead = null,
+    string? LastStudy = null,
+    bool LockWithPhone = false);

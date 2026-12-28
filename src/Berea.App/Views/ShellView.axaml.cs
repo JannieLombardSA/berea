@@ -10,7 +10,10 @@
 // card, which only a view can do (the clipboard, drawing a picture); and a tap anywhere beside the text and the bar
 // lets the chosen sentences go, as in other reading apps.
 //
-// Soon after the app opens it lays out the three hidden main pages once, unseen (WarmUpPages), so the first tap on
+// When Waterpoort is locked (Instellings, Slot), it asks for the phone's own lock by itself as soon as the lock screen
+// shows; the lock screen's button asks again after a cancel.
+//
+// Soon after the app opens it lays out the hidden main pages once, unseen (WarmUpPages), so the first tap on
 // each menu button is as quick as the later ones.
 
 using Avalonia;
@@ -83,6 +86,12 @@ public partial class ShellView : UserControl
             insets.IsSystemBarVisible = false;
         }
 
+        if (DataContext is ShellViewModel locked)
+        {
+            locked.PropertyChanged += OnShellChanged;
+            AskToUnlockIfLocked(locked);
+        }
+
         if (!_pagesWarmed)
         {
             _pagesWarmed = true;
@@ -91,13 +100,39 @@ public partial class ShellView : UserControl
     }
 
     /// <summary>
-    /// Lay out the three hidden main pages once, one at a time, so their views, pictures and text are ready before
+    /// When Waterpoort locks, ask for the phone's lock at once.
+    /// </summary>
+    /// <param name="sender">The shell.</param>
+    /// <param name="e">Which property changed.</param>
+    private void OnShellChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ShellViewModel.IsLocked) && sender is ShellViewModel shell)
+        {
+            AskToUnlockIfLocked(shell);
+        }
+    }
+
+    /// <summary>
+    /// If Waterpoort is locked, show the phone's own unlock screen once this view is ready. The phone's service
+    /// waits until Waterpoort is back in front before it shows it.
+    /// </summary>
+    /// <param name="shell">The shell.</param>
+    private static void AskToUnlockIfLocked(ShellViewModel shell)
+    {
+        if (shell.IsLocked)
+        {
+            Dispatcher.UIThread.Post(() => shell.UnlockCommand.Execute(null), DispatcherPriority.Background);
+        }
+    }
+
+    /// <summary>
+    /// Lay out the hidden main pages once, one at a time, so their views, pictures and text are ready before
     /// the first tap on the menu. Avalonia does not lay out a hidden control, so without this the first switch to
     /// each page built it while the person waited; afterwards switching was immediate.
     /// </summary>
     private void WarmUpPages()
     {
-        ContentControl[] pages = [LibraryPage, SearchPage, SettingsPage];
+        ContentControl[] pages = [LibraryPage, StudyPage, SearchPage, SettingsPage];
         foreach (ContentControl page in pages)
         {
             // Each page in its own turn at background priority, so a tap or a scroll in between is handled first.
@@ -137,6 +172,7 @@ public partial class ShellView : UserControl
     /// <returns>True when the page is the open one.</returns>
     private bool IsShownNow(ContentControl page) => DataContext is ShellViewModel shell && (
         (page == LibraryPage && shell.IsLibraryShown) ||
+        (page == StudyPage && shell.IsStudyShown) ||
         (page == SearchPage && shell.IsSearchShown) ||
         (page == SettingsPage && shell.IsSettingsPageShown));
 
@@ -150,6 +186,11 @@ public partial class ShellView : UserControl
         {
             _topLevel.BackRequested -= OnBackRequested;
             _topLevel = null;
+        }
+
+        if (DataContext is ShellViewModel shell)
+        {
+            shell.PropertyChanged -= OnShellChanged;
         }
 
         base.OnDetachedFromVisualTree(e);
