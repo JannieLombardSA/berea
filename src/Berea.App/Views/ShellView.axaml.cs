@@ -9,11 +9,15 @@
 // It also works the bar for chosen sentences (ViewModels/TextSelection): copying them, sharing them as words or as a
 // card, which only a view can do (the clipboard, drawing a picture); and a tap anywhere beside the text and the bar
 // lets the chosen sentences go, as in other reading apps.
+//
+// Soon after the app opens it lays out the three hidden main pages once, unseen (WarmUpPages), so the first tap on
+// each menu button is as quick as the later ones.
 
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
 using Berea.App.Controls;
@@ -34,6 +38,15 @@ public partial class ShellView : UserControl
 
     /// <summary>How far a finger may drift, in device-independent pixels, and still be a tap.</summary>
     private const double TapTolerance = 10;
+
+    /// <summary>
+    /// How long after the shell appears the hidden pages are laid out: long enough for the first card to be drawn
+    /// and the start-up work to settle, so the warm-up does not slow the opening of the app.
+    /// </summary>
+    private static readonly TimeSpan WarmUpDelay = TimeSpan.FromMilliseconds(800);
+
+    /// <summary>Whether the hidden pages have been laid out already; done once per run of the app.</summary>
+    private bool _pagesWarmed;
 
     /// <summary>The window (or phone screen) this view is shown in, while it is shown.</summary>
     private TopLevel? _topLevel;
@@ -69,7 +82,63 @@ public partial class ShellView : UserControl
             insets.DisplayEdgeToEdgePreference = true;
             insets.IsSystemBarVisible = false;
         }
+
+        if (!_pagesWarmed)
+        {
+            _pagesWarmed = true;
+            DispatcherTimer.RunOnce(WarmUpPages, WarmUpDelay);
+        }
     }
+
+    /// <summary>
+    /// Lay out the three hidden main pages once, one at a time, so their views, pictures and text are ready before
+    /// the first tap on the menu. Avalonia does not lay out a hidden control, so without this the first switch to
+    /// each page built it while the person waited; afterwards switching was immediate.
+    /// </summary>
+    private void WarmUpPages()
+    {
+        ContentControl[] pages = [LibraryPage, SearchPage, SettingsPage];
+        foreach (ContentControl page in pages)
+        {
+            // Each page in its own turn at background priority, so a tap or a scroll in between is handled first.
+            Dispatcher.UIThread.Post(() => WarmUp(page), DispatcherPriority.Background);
+        }
+    }
+
+    /// <summary>
+    /// Lay out one hidden page without showing it: it is made see-through and untouchable, laid out with the rest of
+    /// the window, and hidden again before anything is drawn. A page already on screen is left alone.
+    /// </summary>
+    /// <param name="page">The page's holder in the shell.</param>
+    private void WarmUp(ContentControl page)
+    {
+        if (page.IsVisible || _topLevel is null)
+        {
+            return;
+        }
+
+        double opacity = page.Opacity;
+        page.Opacity = 0;
+        page.IsHitTestVisible = false;
+
+        // SetCurrentValue keeps the binding: the page is shown or hidden by the menu as before.
+        page.SetCurrentValue(IsVisibleProperty, true);
+        _topLevel.UpdateLayout();
+        page.SetCurrentValue(IsVisibleProperty, IsShownNow(page));
+
+        page.IsHitTestVisible = true;
+        page.Opacity = opacity;
+    }
+
+    /// <summary>
+    /// Whether the menu has this page open right now, so the warm-up leaves it as the menu wants it.
+    /// </summary>
+    /// <param name="page">The page's holder in the shell.</param>
+    /// <returns>True when the page is the open one.</returns>
+    private bool IsShownNow(ContentControl page) => DataContext is ShellViewModel shell && (
+        (page == LibraryPage && shell.IsLibraryShown) ||
+        (page == SearchPage && shell.IsSearchShown) ||
+        (page == SettingsPage && shell.IsSettingsPageShown));
 
     /// <summary>
     /// Stop listening when the view leaves the screen.
